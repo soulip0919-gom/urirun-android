@@ -968,7 +968,7 @@ html, body {
 .prep-long-dist { font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 15px; font-weight: 700; }
 .prep-long-item-sub { font-size: 12px; }
 .prep-empty { font-size: 13px; color: var(--quiet); line-height: 1.5; }
-  /* ── 삼성헬스 · Health Connect 연동 ── */
+  /* ── 삼성헬스 · Health Connect 연동 (설정 탭) ── */
   .hero-brand svg { width: 22px; height: 22px; color: var(--accent); flex-shrink: 0; }
   .hc-panel { background: var(--fill); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px; margin-top: 14px; min-width: 0; }
   .hc-panel-gps { margin-top: 0; }
@@ -1042,7 +1042,7 @@ html, body {
     .tab-btn { min-width: 72px; min-height: 52px; font-size: 11px; padding: 6px 8px 5px; }
   }
 
-  /* ── 삼성헬스 고정 탭 ── */
+  /* ── 설정 고정 탭 (삼성헬스 · Health Connect 연동 / 탭 순서) ── */
   .hc-card { display: flex; flex-direction: column; gap: 12px; }
   .hc-card .gps-head { align-items: flex-start; }
   .hc-card .hc-status { flex-shrink: 0; }
@@ -1181,9 +1181,9 @@ html, body {
       </span>
       <span class="tab-label">러닝 시작</span>
     </button>
-    <button class="tab-btn" id="tabBtnHealth" data-tab="health" role="tab" aria-selected="false" aria-controls="panelHealth" aria-label="삼성헬스" type="button">
-      <svg class="glyph tab-ico" aria-hidden="true"><use href="#glyph-heart"></use></svg>
-      <span class="tab-label">삼성헬스</span>
+    <button class="tab-btn" id="tabBtnHealth" data-tab="health" role="tab" aria-selected="false" aria-controls="panelHealth" aria-label="설정" type="button">
+      <svg class="glyph tab-ico" aria-hidden="true"><use href="#glyph-settings"></use></svg>
+      <span class="tab-label">설정</span>
     </button>
   </nav>
 
@@ -1760,9 +1760,9 @@ html, body {
       <select class="select" id="gpsShoeSelect" aria-label="착용한 러닝화 선택"></select>
       <div class="quiet shoe-pick-hint hidden" id="gpsShoeHint"></div>
     </div>
-    <button class="hc-mini-link" id="gpsHcJump" type="button" aria-label="삼성헬스 탭으로 이동">
-      <svg class="glyph" aria-hidden="true"><use href="#glyph-heart"></use></svg>
-      <span class="hc-mini-label">삼성헬스 자동 전송</span>
+    <button class="hc-mini-link" id="gpsHcJump" type="button" aria-label="설정 탭으로 이동">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-settings"></use></svg>
+      <span class="hc-mini-label">설정 · 자동 전송</span>
       <span class="hc-mini-state on" id="gpsHcAutoState">ON</span>
       <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
     </button>
@@ -1804,10 +1804,10 @@ html, body {
     <div class="gps-head">
       <div>
         <div class="gps-title">
-          <svg class="glyph" aria-hidden="true"><use href="#glyph-heart"></use></svg>
-          <span>삼성헬스 · Health Connect</span>
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-settings"></use></svg>
+          <span>설정</span>
         </div>
-        <div class="gps-sub">삼성헬스 앱의 운동 기록을 Health Connect로 주고받아요. 저스트 런의 GPS 러닝 기록을 삼성헬스로 보내거나, 삼성헬스에 저장된 최근 러닝을 이 앱의 기록으로 불러올 수 있어요.</div>
+        <div class="gps-sub">삼성헬스 앱의 운동 기록을 Health Connect로 주고받고, 탭 순서도 여기서 설정해요. 저스트 런의 GPS 러닝 기록을 삼성헬스로 보내거나, 삼성헬스에 저장된 최근 러닝을 이 앱의 기록으로 불러올 수 있어요.</div>
       </div>
       <span class="hc-status" id="hcStatusHealth">연결 상태를 확인하는 중…</span>
     </div>
@@ -1843,7 +1843,7 @@ html, body {
         <span>기본 순서로</span>
       </button>
     </div>
-    <div class="gps-sub">앞의 7개 탭 순서를 바꿀 수 있어요. <strong>삼성헬스</strong> 탭은 항상 마지막에 고정돼요.</div>
+    <div class="gps-sub">앞의 7개 탭 순서를 바꿀 수 있어요. <strong>설정</strong> 탭은 항상 마지막에 고정돼요.</div>
     <div class="tab-order-list" id="tabOrderList"></div>
   </div>
   </section>
@@ -2314,7 +2314,7 @@ html, body {
     startDefault();
   }
 
-  /* ───────────── 8탭 (앞 7개 순서 변경 가능 · 삼성헬스는 항상 마지막 고정) ───────────── */
+  /* ───────────── 8탭 (앞 7개 순서 변경 가능 · 설정은 항상 마지막 고정) ───────────── */
   const MOVABLE_TABS = ['explore', 'races', 'prep', 'records', 'shoes', 'insta', 'gps'];
   const FIXED_LAST_TAB = 'health';
   const TAB_ORDER_STORAGE_KEY = 'rc_tab_order';
@@ -2326,7 +2326,7 @@ html, body {
     shoes: '러닝화 마일리지',
     insta: '인증샷',
     gps: '러닝 시작',
-    health: '삼성헬스'
+    health: '설정'
   };
   let TAB_ORDER = MOVABLE_TABS.concat([FIXED_LAST_TAB]);
   const tabBtns = {
@@ -4921,7 +4921,7 @@ html, body {
     if (result.ok) {
       hcSetNotice('gps', '<strong>삼성헬스(Health Connect)로 기록을 보냈어요.</strong> 삼성헬스 앱의 운동 기록에서 확인할 수 있어요.');
     } else if (result.errorCode === 'permission_denied') {
-      hcSetNotice('gps', '<strong>Health Connect 권한이 필요해요.</strong> 삼성헬스 탭의 <b>삼성헬스(Health Connect) 연결 상태 확인 / 권한 허용</b> 버튼을 눌러 권한을 허용해 주세요.');
+      hcSetNotice('gps', '<strong>Health Connect 권한이 필요해요.</strong> 설정 탭의 <b>삼성헬스(Health Connect) 연결 상태 확인 / 권한 허용</b> 버튼을 눌러 권한을 허용해 주세요.');
     } else if (result.errorCode === 'unavailable') {
       hcSetNotice('gps', '<strong>Health Connect를 사용할 수 없어요.</strong> ' + esc(result.message || ''));
     } else {
