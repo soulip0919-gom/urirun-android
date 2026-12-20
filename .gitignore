@@ -1,0 +1,16 @@
+# Android Studio / Gradle
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build
+/app/build
+/captures
+.externalNativeBuild
+.cxx
+
+# 서명 키 — 절대 저장소에 커밋하지 마세요
+*.jks
+*.keystore
+keystore.properties

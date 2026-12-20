@@ -1,0 +1,684 @@
+package com.urirun.app
+
+import android.Manifest
+import android.annotation.SuppressLint
+import android.content.ActivityNotFoundException
+import android.content.ContentValues
+import android.content.Intent
+import android.content.pm.ApplicationInfo
+import android.content.pm.PackageManager
+import android.graphics.Color
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.os.Environment
+import android.provider.MediaStore
+import android.util.Base64
+import android.util.Log
+import android.view.View
+import android.webkit.ConsoleMessage
+import android.webkit.GeolocationPermissions
+import android.webkit.JavascriptInterface
+import android.webkit.ValueCallback
+import android.webkit.WebChromeClient
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
+import android.webkit.WebSettings
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import android.widget.ProgressBar
+import android.widget.Toast
+import androidx.activity.OnBackPressedCallback
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
+import androidx.core.content.FileProvider
+import androidx.health.connect.client.HealthConnectClient
+import androidx.health.connect.client.PermissionController
+import androidx.lifecycle.lifecycleScope
+import androidx.webkit.WebViewAssetLoader
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.File
+
+/**
+ * WebView 로 assets/www/index.html(우리동네 러닝코스)을 띄우고,
+ * - 녹음/측정용 포그라운드 GPS 서비스
+ * - Health Connect(삼성헬스) 권한/읽기/쓰기
+ * - 런타임 권한(위치·알림·카메라), 파일 선택(카메라/앨범), 인증샷 저장
+ * 을 JS 브리지(window.AndroidHealth)와 window.__urirunNative 콜백으로 연결합니다.
+ */
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var webView: WebView
+    private lateinit var progressBar: ProgressBar
+    private lateinit var assetLoader: WebViewAssetLoader
+    private lateinit var healthManager: HealthConnectManager
+
+    @Volatile
+    private var healthGranted: Set<String> = emptySet()
+
+    @Volatile
+    private var healthStatusChecked: Boolean = false
+
+    private var pageReady: Boolean = false
+
+    // 런타임 권한 처리 상태
+    private var pendingGeoCallback: GeolocationPermissions.Callback? = null
+    private var pendingGeoOrigin: String? = null
+    private var pendingStartTracking: Boolean = false
+    private var pendingCameraChooser: Boolean = false
+
+    // 파일 선택(인증샷) 처리 상태
+    private var filePathCallback: ValueCallback<Array<Uri>>? = null
+    private var pendingCameraUri: Uri? = null
+    private var pendingCameraFile: File? = null
+
+    /* ───────────── ActivityResult 런처 ───────────── */
+
+    /** Health Connect 권한 요청 런처 (PermissionController 계약) */
+    private val healthPermissionLauncher: ActivityResultLauncher<Set<String>> =
+        registerForActivityResult(PermissionController.createRequestPermissionResultContract()) { granted ->
+            healthGranted = granted
+            healthStatusChecked = true
+            val status = buildHealthStatusJson()
+            callJs("window.__urirunNative && window.__urirunNative.onHealthStatus($status)")
+            callJs("window.__urirunNative && window.__urirunNative.onHealthPermissions($status)")
+        }
+
+    /** 위치·알림·카메라 런타임 권한 런처 */
+    private val runtimePermissionLauncher: ActivityResultLauncher<Array<String>> =
+        registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+            val geoCallback = pendingGeoCallback
+            if (geoCallback != null) {
+                pendingGeoCallback = null
+                val origin = pendingGeoOrigin ?: ""
+                pendingGeoOrigin = null
+                geoCallback.invoke(origin, hasLocationPermission(), false)
+            }
+
+            if (pendingStartTracking) {
+                pendingStartTracking = false
+                if (hasLocationPermission()) {
+                    startTrackingService()
+                } else {
+                    callJs(
+                        "window.__urirunNative && window.__urirunNative.onTrackingState(" +
+                            "{running:false, granted:false, message:'GPS 측정을 하려면 위치 권한을 허용해 주세요.'})"
+                    )
+                }
+            }
+
+            if (pendingCameraChooser) {
+                pendingCameraChooser = false
+                if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+                    launchCameraCapture()
+                } else {
+                    val cb = filePathCallback
+                    filePathCallback = null
+                    cb?.onReceiveValue(null)
+                    Toast.makeText(this, "카메라 권한이 필요해요.", Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+
+    /** 카메라 촬영 / 앨범 선택 결과 런처 */
+    private val fileChooserLauncher: ActivityResultLauncher<Intent> =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            val cb = filePathCallback
+            if (cb == null) {
+                cleanupCameraFile()
+                return@registerForActivityResult
+            }
+            filePathCallback = null
+            val cameraUri = pendingCameraUri
+            pendingCameraUri = null
+            if (result.resultCode != RESULT_OK) {
+                cleanupCameraFile()
+                pendingCameraFile = null
+                cb.onReceiveValue(null)
+                return@registerForActivityResult
+            }
+            val data = result.data
+            val uris: Array<Uri>? = when {
+                data?.clipData != null && data.clipData!!.itemCount > 0 -> {
+                    val clip = data.clipData!!
+                    Array(clip.itemCount) { i -> clip.getItemAt(i).uri }
+                }
+                data?.data != null -> arrayOf(data.data!!)
+                cameraUri != null && pendingCameraFile?.exists() == true -> arrayOf(cameraUri)
+                else -> null
+            }
+            pendingCameraFile = null
+            if (uris == null) {
+                cleanupCameraFile()
+                cb.onReceiveValue(null)
+            } else {
+                cb.onReceiveValue(uris)
+            }
+        }
+
+    /* ───────────── 생명주기 ───────────── */
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        webView = findViewById(R.id.webView)
+        progressBar = findViewById(R.id.progressBar)
+        healthManager = HealthConnectManager(applicationContext)
+
+        RunningForegroundService.onLocation = { payload ->
+            callJs("window.__urirunNative && window.__urirunNative.onLocation($payload)")
+        }
+        RunningForegroundService.onServiceStateChanged = { running ->
+            val message = if (!running && !hasLocationPermission()) "위치 권한이 필요해요." else ""
+            val messageJson = JSONObject.quote(message)
+            callJs(
+                "window.__urirunNative && window.__urirunNative.onTrackingState(" +
+                    "{running:$running, granted:${hasLocationPermission()}, message:$messageJson})"
+            )
+        }
+
+        setupWebView()
+        setupBackHandling()
+        refreshHealthStatus()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        refreshHealthStatus()
+        val messageJson = JSONObject.quote("")
+        callJs(
+            "window.__urirunNative && window.__urirunNative.onTrackingState(" +
+                "{running:${RunningForegroundService.isRunning}, granted:${hasLocationPermission()}, message:$messageJson})"
+        )
+    }
+
+    override fun onDestroy() {
+        // 앱이 완전히 종료될 때는 측정 중인 서비스도 함께 정리합니다.
+        if (RunningForegroundService.isRunning) {
+            try {
+                startService(RunningForegroundService.stopIntent(this))
+            } catch (_: Exception) {
+            }
+        }
+        RunningForegroundService.onLocation = null
+        RunningForegroundService.onServiceStateChanged = null
+        try {
+            webView.removeJavascriptInterface("AndroidHealth")
+        } catch (_: Exception) {
+        }
+        webView.destroy()
+        super.onDestroy()
+    }
+
+    /* ───────────── WebView 설정 ───────────── */
+
+    @SuppressLint("SetJavaScriptEnabled")
+    private fun setupWebView() {
+        assetLoader = WebViewAssetLoader.Builder()
+            .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
+            .build()
+
+        val debuggable = (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
+        WebView.setWebContentsDebuggingEnabled(debuggable)
+
+        webView.setBackgroundColor(Color.parseColor("#0E1116"))
+        webView.settings.apply {
+            javaScriptEnabled = true
+            domStorageEnabled = true
+            databaseEnabled = true
+            allowFileAccess = false
+            allowContentAccess = false
+            setSupportZoom(false)
+            builtInZoomControls = false
+            displayZoomControls = false
+            mediaPlaybackRequiresUserGesture = false
+            mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
+            cacheMode = WebSettings.LOAD_DEFAULT
+            useWideViewPort = true
+            loadWithOverviewMode = true
+            userAgentString = "$userAgentString UriRunAndroid/1.0"
+        }
+
+        webView.addJavascriptInterface(AndroidBridge(), "AndroidHealth")
+
+        webView.webViewClient = object : WebViewClient() {
+            override fun shouldInterceptRequest(view: WebView?, request: WebResourceRequest?): WebResourceResponse? {
+                val url = request?.url ?: return null
+                return assetLoader.shouldInterceptRequest(url)
+            }
+
+            override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
+                val url = request?.url ?: return false
+                // 앱 내부 자산(appassets.androidplatform.net)만 WebView 에서 열고, 외부 링크는 기본 브라우저로 보냅니다.
+                if (url.scheme.equals("https", ignoreCase = true) &&
+                    url.host == WebViewAssetLoader.DEFAULT_DOMAIN
+                ) {
+                    return false
+                }
+                openExternal(url)
+                return true
+            }
+
+            override fun onPageFinished(view: WebView?, url: String?) {
+                super.onPageFinished(view, url)
+                pageReady = true
+                progressBar.visibility = View.GONE
+            }
+        }
+
+        webView.webChromeClient = object : WebChromeClient() {
+            override fun onProgressChanged(view: WebView?, newProgress: Int) {
+                progressBar.progress = newProgress
+                progressBar.visibility = if (newProgress >= 100) View.GONE else View.VISIBLE
+            }
+
+            override fun onGeolocationPermissionsShowPrompt(
+                origin: String,
+                callback: GeolocationPermissions.Callback
+            ) {
+                // 브라우저 geolocation 폴백용 (앱에서는 네이티브 GPS 서비스를 우선 사용합니다)
+                if (hasLocationPermission()) {
+                    callback.invoke(origin, true, false)
+                } else {
+                    pendingGeoOrigin = origin
+                    pendingGeoCallback = callback
+                    runtimePermissionLauncher.launch(locationPermissions())
+                }
+            }
+
+            override fun onShowFileChooser(
+                webView: WebView?,
+                filePathCallback: ValueCallback<Array<Uri>>,
+                fileChooserParams: FileChooserParams?
+            ): Boolean {
+                this@MainActivity.filePathCallback?.onReceiveValue(null)
+                this@MainActivity.filePathCallback = filePathCallback
+
+                val capture = fileChooserParams?.isCaptureEnabled == true
+                if (capture) {
+                    if (ContextCompat.checkSelfPermission(
+                            this@MainActivity,
+                            Manifest.permission.CAMERA
+                        ) == PackageManager.PERMISSION_GRANTED
+                    ) {
+                        launchCameraCapture()
+                    } else {
+                        pendingCameraChooser = true
+                        runtimePermissionLauncher.launch(arrayOf(Manifest.permission.CAMERA))
+                    }
+                    return true
+                }
+
+                return try {
+                    val intent = Intent(Intent.ACTION_GET_CONTENT).apply {
+                        addCategory(Intent.CATEGORY_OPENABLE)
+                        type = "image/*"
+                        if (fileChooserParams?.mode == FileChooserParams.MODE_OPEN_MULTIPLE) {
+                            putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
+                        }
+                    }
+                    fileChooserLauncher.launch(Intent.createChooser(intent, "사진 선택"))
+                    true
+                } catch (e: Exception) {
+                    Log.w(TAG, "File chooser failed", e)
+                    this@MainActivity.filePathCallback = null
+                    filePathCallback.onReceiveValue(null)
+                    false
+                }
+            }
+
+            override fun onConsoleMessage(consoleMessage: ConsoleMessage): Boolean {
+                Log.d(TAG, "WebView: ${consoleMessage.message()} (${consoleMessage.sourceId()}:${consoleMessage.lineNumber()})")
+                return true
+            }
+        }
+
+        webView.loadUrl("https://${WebViewAssetLoader.DEFAULT_DOMAIN}/assets/www/index.html")
+    }
+
+    private fun setupBackHandling() {
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                if (!pageReady) {
+                    finish()
+                    return
+                }
+                // 웹 앱의 뒤로가기 처리 (예: 다른 탭 → 코스 탭으로 이동)
+                webView.evaluateJavascript(
+                    "(typeof window.__urirunHandleBack === 'function' && window.__urirunHandleBack()) ? '1' : '0'"
+                ) { result ->
+                    if (result == "\"1\"" || result == "1") {
+                        return@evaluateJavascript
+                    }
+                    if (webView.canGoBack()) {
+                        webView.goBack()
+                    } else if (RunningForegroundService.isRunning) {
+                        Toast.makeText(
+                            this@MainActivity,
+                            "GPS 측정 중이에요. 알림을 누르면 앱으로 돌아와요.",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                        moveTaskToBack(true)
+                    } else {
+                        finish()
+                    }
+                }
+            }
+        })
+    }
+
+    /* ───────────── 권한 · 서비스 ───────────── */
+
+    private fun locationPermissions(): Array<String> {
+        val list = mutableListOf(
+            Manifest.permission.ACCESS_FINE_LOCATION,
+            Manifest.permission.ACCESS_COARSE_LOCATION
+        )
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            list.add(Manifest.permission.POST_NOTIFICATIONS)
+        }
+        return list.toTypedArray()
+    }
+
+    private fun hasLocationPermission(): Boolean =
+        ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED ||
+            ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
+
+    private fun startTrackingService() {
+        try {
+            ContextCompat.startForegroundService(this, RunningForegroundService.startIntent(this))
+        } catch (e: Exception) {
+            Log.w(TAG, "startForegroundService failed", e)
+            val msg = JSONObject.quote("GPS 측정 서비스를 시작하지 못했어요.")
+            callJs(
+                "window.__urirunNative && window.__urirunNative.onTrackingState(" +
+                    "{running:false, granted:${hasLocationPermission()}, message:$msg})"
+            )
+        }
+    }
+
+    private fun stopTrackingService() {
+        if (!RunningForegroundService.isRunning) return
+        try {
+            startService(RunningForegroundService.stopIntent(this))
+        } catch (e: Exception) {
+            Log.w(TAG, "stop service failed", e)
+        }
+    }
+
+    private fun openExternal(uri: Uri) {
+        val scheme = (uri.scheme ?: "").lowercase()
+        if (scheme != "http" && scheme != "https" && scheme != "tel" && scheme != "mailto") return
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, uri))
+        } catch (e: ActivityNotFoundException) {
+            Toast.makeText(this, "이 링크를 열 수 있는 앱이 없어요.", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    /* ───────────── 파일 선택(인증샷) ───────────── */
+
+    private fun launchCameraCapture() {
+        val cb = filePathCallback
+        if (cb == null) {
+            Log.w(TAG, "launchCameraCapture: filePathCallback is null")
+            return
+        }
+        try {
+            val dir = File(cacheDir, "captures").apply { if (!exists()) mkdirs() }
+            val file = File(dir, "urirun_${System.currentTimeMillis()}.jpg")
+            val uri = FileProvider.getUriForFile(this, "$packageName.fileprovider", file)
+            pendingCameraFile = file
+            pendingCameraUri = uri
+            val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE).apply {
+                putExtra(MediaStore.EXTRA_OUTPUT, uri)
+                addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION or Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            fileChooserLauncher.launch(intent)
+        } catch (e: Exception) {
+            Log.w(TAG, "Camera launch failed", e)
+            cleanupCameraFile()
+            filePathCallback = null
+            cb.onReceiveValue(null)
+            Toast.makeText(this, "카메라를 열지 못했어요.", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun cleanupCameraFile() {
+        try {
+            pendingCameraFile?.let { if (it.exists()) it.delete() }
+        } catch (_: Exception) {
+        }
+        pendingCameraFile = null
+    }
+
+    /** 인증샷(데이터 URL)을 갤러리(Android 10+) 또는 앱 사진 폴더(Android 8~9)에 저장 */
+    private fun saveImageToGallery(fileName: String, dataUrl: String): JSONObject {
+        return try {
+            val comma = dataUrl.indexOf(',')
+            if (comma < 0) throw IllegalArgumentException("이미지 데이터가 올바르지 않아요.")
+            val header = dataUrl.substring(0, comma)
+            val mime = if (header.contains("png", ignoreCase = true)) "image/png" else "image/jpeg"
+            val bytes = Base64.decode(dataUrl.substring(comma + 1), Base64.DEFAULT)
+            val ext = if (mime == "image/png") ".png" else ".jpg"
+            val baseName = (fileName.ifBlank { "오운완_${System.currentTimeMillis()}" })
+                .replace(Regex("[/\\\\:*?\"<>|]"), "_")
+            val safeName = if (baseName.endsWith(".jpg", true) || baseName.endsWith(".png", true)) baseName else baseName + ext
+            val uri: Uri
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                val values = ContentValues().apply {
+                    put(MediaStore.Images.Media.DISPLAY_NAME, safeName)
+                    put(MediaStore.Images.Media.MIME_TYPE, mime)
+                    put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/우리동네 러닝코스")
+                    put(MediaStore.Images.Media.IS_PENDING, 1)
+                }
+                val resolver = contentResolver
+                uri = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)
+                    ?: throw IllegalStateException("갤러리에 저장할 위치를 만들지 못했어요.")
+                resolver.openOutputStream(uri)?.use { it.write(bytes) }
+                    ?: throw IllegalStateException("이미지 파일을 쓰지 못했어요.")
+                val done = ContentValues().apply { put(MediaStore.Images.Media.IS_PENDING, 0) }
+                resolver.update(uri, done, null, null)
+            } else {
+                val baseDir = getExternalFilesDir(Environment.DIRECTORY_PICTURES) ?: filesDir
+                val dir = File(baseDir, "인증샷").apply { if (!exists()) mkdirs() }
+                val file = File(dir, safeName)
+                file.writeBytes(bytes)
+                uri = Uri.fromFile(file)
+            }
+            JSONObject()
+                .put("ok", true)
+                .put("uri", uri.toString())
+                .put("message", "인증샷을 Pictures/우리동네 러닝코스 폴더에 저장했어요.")
+        } catch (e: Exception) {
+            JSONObject()
+                .put("ok", false)
+                .put("message", e.message ?: "이미지 저장에 실패했어요.")
+        }
+    }
+
+    /* ───────────── Health Connect 상태 ───────────── */
+
+    private fun buildHealthStatusJson(): String {
+        val statusCode = healthManager.sdkStatus()
+        val available = statusCode == HealthConnectClient.SDK_AVAILABLE
+        val required = HealthConnectManager.REQUIRED_PERMISSIONS
+        val grantedCount = required.count { healthGranted.contains(it) }
+        val hasAll = available && healthGranted.containsAll(required)
+        return JSONObject().apply {
+            put("available", available)
+            put("statusCode", statusCode)
+            put("statusText", healthManager.statusLabel(statusCode))
+            put("checked", healthStatusChecked)
+            put("grantedCount", grantedCount)
+            put("totalCount", required.size)
+            put("hasPermissions", hasAll)
+            put("granted", JSONArray(healthGranted.toList()))
+        }.toString()
+    }
+
+    private fun refreshHealthStatus() {
+        lifecycleScope.launch {
+            healthGranted = if (healthManager.isAvailable()) {
+                runCatching { healthManager.getGrantedPermissions() }.getOrDefault(emptySet())
+            } else {
+                emptySet()
+            }
+            healthStatusChecked = true
+            val status = buildHealthStatusJson()
+            callJs("window.__urirunNative && window.__urirunNative.onHealthStatus($status)")
+        }
+    }
+
+    private fun callJs(script: String) {
+        if (!::webView.isInitialized) return
+        webView.post {
+            try {
+                webView.evaluateJavascript(script, null)
+            } catch (e: Exception) {
+                Log.w(TAG, "evaluateJavascript failed", e)
+            }
+        }
+    }
+
+    /* ───────────── JS 브리지 (window.AndroidHealth) ───────────── */
+
+    private inner class AndroidBridge {
+
+        /** 동기 상태 스냅샷 (SDK 가용성 + 마지막으로 확인된 권한 캐시) */
+        @JavascriptInterface
+        fun getStatus(): String = buildHealthStatusJson()
+
+        /** Health Connect 권한 상태를 새로 읽어 onHealthStatus 콜백으로 전달 */
+        @JavascriptInterface
+        fun refreshStatus() {
+            refreshHealthStatus()
+        }
+
+        /** Health Connect 권한 요청 화면을 띄움 */
+        @JavascriptInterface
+        fun requestHealthPermissions() {
+            runOnUiThread {
+                val status = healthManager.sdkStatus()
+                if (status != HealthConnectClient.SDK_AVAILABLE) {
+                    val errorStatus = buildHealthStatusJson()
+                    callJs("window.__urirunNative && window.__urirunNative.onHealthPermissions($errorStatus)")
+                    return@runOnUiThread
+                }
+                try {
+                    healthPermissionLauncher.launch(HealthConnectManager.REQUIRED_PERMISSIONS)
+                } catch (e: Exception) {
+                    Log.w(TAG, "Health permission launch failed", e)
+                    val errorStatus = buildHealthStatusJson()
+                    callJs("window.__urirunNative && window.__urirunNative.onHealthPermissions($errorStatus)")
+                }
+            }
+        }
+
+        /** GPS 러닝 기록을 Health Connect(삼성헬스)로 저장 */
+        @JavascriptInterface
+        fun writeRun(payloadJson: String) {
+            lifecycleScope.launch {
+                val result = healthManager.writeRun(payloadJson)
+                callJs("window.__urirunNative && window.__urirunNative.onHealthWriteResult(${result.toJson()})")
+            }
+        }
+
+        /** 최근 N일(최대 30일) Health Connect 러닝 기록 읽기 */
+        @JavascriptInterface
+        fun readRecentRuns(days: Int) {
+            lifecycleScope.launch {
+                val result = healthManager.readRecentRuns(days)
+                callJs("window.__urirunNative && window.__urirunNative.onHealthRecentRuns(${result.toJson()})")
+            }
+        }
+
+        /** Health Connect 설정 화면 열기 (미설치/업데이트 필요 시 플레이 스토어로 이동) */
+        @JavascriptInterface
+        fun openHealthConnectSettings() {
+            runOnUiThread {
+                val status = healthManager.sdkStatus()
+                if (status == HealthConnectClient.SDK_UNAVAILABLE_PROVIDER_UPDATE_REQUIRED) {
+                    openPlayStoreForHealthConnect()
+                    return@runOnUiThread
+                }
+                try {
+                    startActivity(healthManager.settingsIntent())
+                } catch (e: Exception) {
+                    Log.w(TAG, "Health Connect settings launch failed", e)
+                    openPlayStoreForHealthConnect()
+                }
+            }
+        }
+
+        /** 포그라운드 GPS 측정 시작 (위치 권한이 없으면 먼저 요청) */
+        @JavascriptInterface
+        fun startTracking() {
+            runOnUiThread {
+                if (!hasLocationPermission()) {
+                    pendingStartTracking = true
+                    runtimePermissionLauncher.launch(locationPermissions())
+                } else {
+                    startTrackingService()
+                }
+            }
+        }
+
+        /** 포그라운드 GPS 측정 중지 */
+        @JavascriptInterface
+        fun stopTracking() {
+            runOnUiThread {
+                if (RunningForegroundService.isRunning) {
+                    stopTrackingService()
+                } else {
+                    callJs("window.__urirunNative && window.__urirunNative.onTrackingState({running:false, granted:${hasLocationPermission()}, message:''})")
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun isTracking(): Boolean = RunningForegroundService.isRunning
+
+        /** 인증샷 이미지(데이터 URL)를 갤러리에 저장 */
+        @JavascriptInterface
+        fun saveImage(fileName: String, dataUrl: String) {
+            lifecycleScope.launch {
+                val result = withContext(Dispatchers.IO) { saveImageToGallery(fileName, dataUrl) }
+                callJs("window.__urirunNative && window.__urirunNative.onImageSaved(${result.toString()})")
+                runOnUiThread {
+                    Toast.makeText(this@MainActivity, result.optString("message"), Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun toast(message: String) {
+            runOnUiThread {
+                Toast.makeText(this@MainActivity, message, Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    private fun openPlayStoreForHealthConnect() {
+        try {
+            startActivity(healthManager.playStoreIntent())
+        } catch (e: Exception) {
+            try {
+                startActivity(healthManager.playStoreWebIntent())
+            } catch (e2: Exception) {
+                Toast.makeText(this, "플레이 스토어를 열 수 없어요. Health Connect 앱을 설치해 주세요.", Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
+    companion object {
+        private const val TAG = "UriRun"
+    }
+}

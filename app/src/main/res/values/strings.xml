@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">우리동네 러닝코스</string>
+
+    <!-- Health Connect 권한 사유 화면 -->
+    <string name="health_rationale_title">Health Connect 권한 사용 안내</string>
+    <string name="rationale_title">우리동네 러닝코스 · Health Connect 권한 안내</string>
+    <string name="rationale_intro">우리동네 러닝코스는 삼성헬스와 Health Connect를 연동해 러닝 기록을 주고받기 위해 아래 권한을 사용합니다. 권한은 언제든지 Health Connect 설정에서 허용하거나 철회할 수 있습니다.</string>
+
+    <string name="rationale_data_title">1. 읽고 쓰는 건강 정보</string>
+    <string name="rationale_data_body">• 운동 세션(달리기) — 읽기/쓰기\n• 이동 거리 — 읽기/쓰기\n• 총 소모 칼로리 — 읽기/쓰기</string>
+
+    <string name="rationale_purpose_title">2. 사용 목적</string>
+    <string name="rationale_purpose_body">• 앱에서 GPS로 측정한 러닝 기록(운동 세션·거리·칼로리)을 삼성헬스(Health Connect)에 저장합니다.\n• 삼성헬스 등 Health Connect에 저장된 달리기 기록을 불러와 앱의 러닝기록·통계·엠블럼에 반영합니다.</string>
+
+    <string name="rationale_privacy_title">3. 저장 및 전송</string>
+    <string name="rationale_privacy_body">건강 정보는 사용자의 기기 안에서만 처리되며, 우리동네 러닝코스의 외부 서버로 전송하거나 제3자에게 판매·공유하지 않습니다. 앱의 러닝 기록도 기기 내부(앱 저장소)에만 보관됩니다.</string>
+
+    <string name="rationale_rights_title">4. 권한 철회 및 삭제</string>
+    <string name="rationale_rights_body">Health Connect 앱(또는 Android 14 이상의 설정 → 보안 및 개인정보 보호 → Health Connect)에서 언제든지 권한을 철회할 수 있습니다. 앱을 삭제하면 앱 저장소의 기록도 함께 삭제됩니다. Health Connect에 저장된 기록은 Health Connect 앱에서 직접 삭제할 수 있습니다.</string>
+
+    <string name="rationale_contact_title">5. 문의</string>
+    <string name="rationale_contact_body">개인정보 관련 문의: YOUR_EMAIL@example.com</string>
+
+    <string name="rationale_open_privacy">전체 개인정보처리방침 보기</string>
+    <string name="rationale_close">확인</string>
+    <string name="rationale_no_browser">개인정보처리방침을 열 수 있는 브라우저가 없어요.</string>
+    <string name="rationale_url_placeholder">개인정보처리방침 URL이 아직 설정되지 않았어요. README의 안내에 따라 strings.xml의 privacy_policy_url을 바꿔 주세요.</string>
+
+    <!-- 출시 전 반드시 본인이 운영하는 개인정보처리방침 페이지 URL로 바꾸세요. -->
+    <string name="privacy_policy_url" translatable="false">https://YOUR-DOMAIN.example/urirun/privacy</string>
+</resources>
