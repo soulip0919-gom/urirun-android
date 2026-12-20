@@ -49,6 +49,10 @@
     <!-- Android 11+ 에서 Health Connect(플레이 스토어 앱) 존재 여부 확인용 -->
     <queries>
         <package android:name="com.google.android.apps.healthdata" />
+        <!-- Android 11+ 에서 한국어 TTS 엔진(TextToSpeech)을 바인딩하기 위한 조회 -->
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
     </queries>
 
     <application

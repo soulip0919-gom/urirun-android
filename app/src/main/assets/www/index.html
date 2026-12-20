@@ -882,17 +882,55 @@ html, body {
 .emblem-head strong { font-size: 15px; }
 .emblem-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 @media (max-width: 380px) { .emblem-grid { gap: 6px; } }
-.emblem-card { background: var(--fill); border-radius: 16px; padding: 10px 4px 8px; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; min-width: 0; }
-.emblem-card.unlocked { background: linear-gradient(180deg, var(--card) 0%, var(--fill) 100%); box-shadow: inset 0 0 0 1px var(--track); }
+.emblem-card { background: var(--fill); border-radius: 16px; padding: 10px 4px 8px; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; min-width: 0; position: relative; }
+.emblem-card.unlocked { background: linear-gradient(180deg, var(--emb-tint, rgb(255 255 255 / .08)) 0%, var(--card) 72%); box-shadow: inset 0 0 0 1.5px var(--emb-border, var(--track)), 0 8px 18px -12px var(--emb-glow, rgb(0 0 0 / .4)); }
+.emblem-card.unlocked .emblem-req { color: var(--emb-border, var(--quiet)); }
+.emblem-card.locked { opacity: .86; }
+.emblem-card.locked .emblem-badge { filter: saturate(0); }
 .emblem-badge { position: relative; width: 68px; height: 68px; }
-.emblem-svg { width: 100%; height: 100%; display: block; }
-.emblem-card.unlocked .emblem-svg { filter: drop-shadow(0 3px 7px var(--emb-glow, rgb(0 0 0 / .25))); }
-.emblem-card.locked .emblem-svg { filter: grayscale(1); opacity: .38; }
-.emblem-lock { position: absolute; right: 0; bottom: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--card); color: var(--quiet); display: inline-flex; align-items: center; justify-content: center; }
+.emblem-svg { width: 100%; height: 100%; display: block; position: relative; z-index: 1; }
+.emblem-card.unlocked .emblem-svg { filter: drop-shadow(0 3px 8px var(--emb-glow, rgb(0 0 0 / .25))); }
+.emblem-card.locked .emblem-svg { filter: grayscale(1) brightness(.82); opacity: .36; }
+.emblem-card.unlocked .emblem-badge::before { content: ''; position: absolute; inset: -5%; border-radius: 50%; box-shadow: 0 0 14px 2px var(--emb-glow, transparent); opacity: .55; pointer-events: none; animation: embGlowPulse 3.8s ease-in-out infinite; }
+.emblem-card.unlocked .emblem-badge::after { content: ''; position: absolute; inset: 4%; border-radius: 50%; pointer-events: none; background: linear-gradient(115deg, transparent 38%, rgb(255 255 255 / .7) 50%, transparent 62%); -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 0 42%, transparent 46%); mask-image: radial-gradient(circle at 50% 45%, #000 0 42%, transparent 46%); opacity: 0; animation: embShimmerSweep 4.8s ease-in-out infinite; }
+.emblem-card.locked .emblem-badge::before, .emblem-card.locked .emblem-badge::after { display: none; }
+.emb-aura-ring { transform-box: view-box; transform-origin: 50px 45px; animation: embAuraSpin 14s linear infinite; }
+.emb-aura-ring2 { animation: embAuraSpinRev 18s linear infinite; }
+.emb-spark { opacity: 0; transform-box: fill-box; transform-origin: center; animation: embTwinkle 2.4s ease-in-out infinite; }
+.emblem-card.locked .emb-aura-ring, .emblem-card.locked .emb-spark { display: none; }
+.emblem-card.unlocked.emb-fx-1 .emblem-badge::before { animation-duration: 5.2s; opacity: .4; }
+.emblem-card.unlocked.emb-fx-1 .emblem-badge::after { animation-duration: 6.4s; }
+.emblem-card.unlocked.emb-fx-2 .emb-aura-ring { animation-duration: 16s; }
+.emblem-card.unlocked.emb-fx-2 .emblem-badge::after { animation-duration: 5.4s; }
+.emblem-card.unlocked.emb-fx-3 .emb-aura-ring { animation-duration: 11s; }
+.emblem-card.unlocked.emb-fx-3 .emblem-badge::before { animation-duration: 3.4s; }
+.emblem-card.unlocked.emb-fx-3 .emblem-badge::after { animation-duration: 4.4s; }
+.emblem-card.unlocked.emb-fx-4 .emb-aura-ring { animation-duration: 8s; stroke-width: 2.8; }
+.emblem-card.unlocked.emb-fx-4 .emblem-badge::before { animation-duration: 2.8s; opacity: .7; }
+.emblem-card.unlocked.emb-fx-4 .emblem-badge::after { animation-duration: 3.6s; }
+.emblem-card.unlocked.emb-fx-4 .emb-spark { animation-duration: 2s; }
+.emblem-card.unlocked.emb-fx-5 .emb-aura-ring { animation-duration: 6s; stroke-width: 3.2; }
+.emblem-card.unlocked.emb-fx-5 .emblem-badge::before { animation-duration: 2.2s; opacity: .85; inset: -9%; box-shadow: 0 0 20px 4px var(--emb-glow, transparent), 0 0 34px 8px var(--emb-aura, transparent); }
+.emblem-card.unlocked.emb-fx-5 .emblem-badge::after { animation-duration: 2.8s; }
+.emblem-card.unlocked.emb-fx-5 .emb-spark { animation-duration: 1.7s; }
+.emblem-card.unlocked.emb-legendary { background: linear-gradient(150deg, var(--emb-tint) 0%, rgb(255 255 255 / .06) 40%, var(--card) 78%, var(--emb-c2, var(--card)) 165%); box-shadow: inset 0 0 0 1.5px var(--emb-border), 0 0 0 1px rgb(255 255 255 / .22), 0 10px 26px -10px var(--emb-glow), 0 0 22px -6px var(--emb-aura); }
+.emblem-card.unlocked.emb-legendary .emblem-badge { animation: embBadgeFloat 4s ease-in-out infinite; }
+.emblem-card.unlocked.emb-legendary .emblem-name { color: var(--emb-border); text-shadow: 0 0 10px var(--emb-glow); }
+@keyframes embGlowPulse { 0%, 100% { opacity: .38; transform: scale(.97); } 50% { opacity: .9; transform: scale(1.04); } }
+@keyframes embShimmerSweep { 0% { transform: translateX(-125%) rotate(16deg); opacity: 0; } 14% { opacity: .85; } 48% { transform: translateX(125%) rotate(16deg); opacity: 0; } 100% { transform: translateX(125%) rotate(16deg); opacity: 0; } }
+@keyframes embAuraSpin { to { transform: rotate(360deg); } }
+@keyframes embAuraSpinRev { to { transform: rotate(-360deg); } }
+@keyframes embTwinkle { 0%, 100% { opacity: 0; transform: scale(.35); } 50% { opacity: 1; transform: scale(1.2); } }
+@keyframes embBadgeFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+@media (prefers-reduced-motion: reduce) {
+  .emblem-card.unlocked .emblem-badge::before, .emblem-card.unlocked .emblem-badge::after, .emb-aura-ring, .emb-spark, .emblem-card.unlocked.emb-legendary .emblem-badge { animation: none !important; }
+  .emb-spark { opacity: .7; }
+}
+.emblem-lock { position: absolute; right: 0; bottom: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--card); color: var(--quiet); display: inline-flex; align-items: center; justify-content: center; z-index: 2; }
 .emblem-lock .glyph { width: 13px; height: 13px; }
-.emblem-name { font-size: 11.5px; font-weight: 700; line-height: 1.25; word-break: keep-all; }
-.emblem-req { font-size: 11px; font-weight: 600; color: var(--quiet); }
-.emblem-date { font-size: 10.5px; color: var(--quiet); line-height: 1.3; }
+.emblem-name { font-size: 11.5px; font-weight: 700; line-height: 1.25; word-break: keep-all; position: relative; z-index: 1; }
+.emblem-req { font-size: 11px; font-weight: 600; color: var(--quiet); position: relative; z-index: 1; }
+.emblem-date { font-size: 10.5px; color: var(--quiet); line-height: 1.3; position: relative; z-index: 1; }
 .emblem-card.unlocked .emblem-date { color: var(--text); font-weight: 600; }
 @media (max-width: 360px) {
   .emblem-badge { width: 58px; height: 58px; }
@@ -968,6 +1006,26 @@ html, body {
 .prep-long-dist { font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 15px; font-weight: 700; }
 .prep-long-item-sub { font-size: 12px; }
 .prep-empty { font-size: 13px; color: var(--quiet); line-height: 1.5; }
+/* ── 대회준비 · 보급 음성 안내 (구간별 ON/OFF · 미리듣기 · 멘트) ── */
+.prep-voice-master { display: flex; align-items: center; gap: 10px; background: var(--fill); border-radius: 14px; padding: 10px 12px; min-width: 0; }
+.prep-voice-master-btn { flex-shrink: 0; min-height: 44px; padding: 0 14px; }
+.prep-voice-master-status { font-size: 12px; color: var(--quiet); line-height: 1.45; min-width: 0; }
+.prep-voice-master-status strong { color: var(--text); font-weight: 700; }
+.prep-gel-item { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 10px 10px 12px; }
+.prep-gel-main { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.prep-drink-item { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 10px 10px 14px; }
+.prep-drink-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.prep-voice-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.prep-voice-toggle { appearance: none; border: 0; border-radius: 999px; background: var(--card); color: var(--quiet); min-height: 44px; padding: 0 11px; font-family: inherit; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; flex-shrink: 0; transition: transform 120ms ease-out, background-color 140ms ease-out; }
+.prep-voice-toggle .glyph { width: 13px; height: 13px; opacity: .35; }
+.prep-voice-toggle.on { background: var(--key); color: var(--on-key); }
+.prep-voice-toggle.on .glyph { opacity: 1; }
+.prep-voice-toggle:active { transform: scale(.97); }
+.prep-voice-test { appearance: none; border: 0; border-radius: 999px; background: var(--card); color: var(--text); min-height: 44px; padding: 0 12px; font-family: inherit; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; flex-shrink: 0; transition: transform 120ms ease-out, background-color 140ms ease-out; }
+.prep-voice-test:active { transform: scale(.97); }
+.prep-voice-text { background: var(--card); min-height: 44px; flex: 1 1 150px; min-width: 0; font-size: 12.5px; }
+.prep-voice-card.is-off .prep-voice-row { opacity: .55; }
+.prep-voice-toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); max-width: min(92vw, 420px); background: var(--hero-bg); color: var(--hero-quiet); border: 1px solid var(--track); border-radius: 14px; padding: 10px 16px; font-size: 13px; font-weight: 600; line-height: 1.45; box-shadow: 0 10px 30px rgb(0 0 0 / .35); z-index: 60; pointer-events: none; text-align: center; }
   /* ── 삼성헬스 · Health Connect 연동 (설정 탭) ── */
   .hero-brand svg { width: 22px; height: 22px; color: var(--accent); flex-shrink: 0; }
   .hc-panel { background: var(--fill); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px; margin-top: 14px; min-width: 0; }
@@ -1420,6 +1478,23 @@ html, body {
     <div class="prep-splits" id="prepSplits"></div>
   </div>
 
+  <div class="card prep-card prep-voice-card" id="prepVoiceCard">
+    <div class="prep-head">
+      <div class="gps-title">
+        <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"></path><path d="M16.5 8.5a5 5 0 0 1 0 7"></path><path d="M19.5 5.5a9 9 0 0 1 0 13"></path></svg>
+        <span>보급 음성 안내</span>
+      </div>
+      <div class="gps-sub">러닝 시작(START)으로 달리는 중 젤·급수 구간에 도달하면 소리로 알려 드려요. 구간별로 켜고 끄거나 멘트를 바꿀 수 있어요.</div>
+    </div>
+    <div class="prep-voice-master">
+      <button type="button" class="prep-toggle prep-voice-master-btn on" id="prepVoiceMaster" role="switch" aria-checked="true" aria-label="보급 음성 안내 전체 켜기/끄기">
+        <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"></path></svg>
+        <span id="prepVoiceMasterLabel">전체 음성 안내 ON</span>
+      </button>
+      <div class="prep-voice-master-status" id="prepVoiceSummary">음성 안내를 준비하는 중이에요.</div>
+    </div>
+  </div>
+
   <div class="card prep-card" id="prepGelCard">
     <div class="prep-head">
       <div class="gps-title">
@@ -1848,6 +1923,7 @@ html, body {
   </div>
   </section>
 </div>
+<div class="prep-voice-toast hidden" id="prepVoiceToast" role="status" aria-live="polite"></div>
 
 <script>
 (function() {
@@ -2063,8 +2139,73 @@ html, body {
     { id: 'palgongsan_haneul', sido: '대구', sigungu: '군위군', dong: '부계면', region: '대구 군위군 · 부계면', name: '팔공산 하늘정원 업힐 (동산계곡)', dist: 15.0, level: '상급', gain: 700, minAlt: 300, maxAlt: 1000, surface: '아스팔트 산길', start: '동산계곡 입구 주차장', note: '해발 약 300m 동산계곡에서 약 1,000m 하늘정원 주차장까지 편도 7.5km, 왕복 15km. 계속 오르는 극한 업힐 코스예요.', purpose: 'uphill', detail: '동산계곡에서 하늘정원까지 편도 약 7.5km, 상승 700m의 아스팔트 업힐. 경사가 계속 이어지고 고도가 높아져 여름에도 서늘해요. 중간 보급이 없으니 물·에너지젤을 나눠 챙기고, 정상 하늘정원에서 팔공산 비로봉과 군위 전경을 볼 수 있어요. 편도라 하산 시 차량·무릎 부담 주의.', pts: [300,380,460,550,640,730,830,920,1000] },
     { id: 'hwangnyeongsan_uphill', sido: '부산', sigungu: '부산진구', dong: '전포동', region: '부산 부산진구 · 전포동', name: '황령산 봉수대 업힐 (전포레포츠공원~봉수대)', dist: 6.5, level: '상급', gain: 320, minAlt: 45, maxAlt: 400, surface: '급경사 아스팔트 로드', start: '전포레포츠공원 입구 (전포대로186번길 34)', note: '전포동에서 황령산 봉수대 전망대까지 계속되는 가파른 오르막. 왕복 6.5km의 정통 업힐 훈련 코스예요.', purpose: 'uphill', detail: '전포레포츠공원에서 봉수대 전망대까지 왕복 약 6.5km, 누적 상승 320m 안팎의 급경사 아스팔트. 정상에서 부산 시내 파노라마와 야경이 펼쳐져요. 차량 통행이 적은 이른 아침·늦은 저녁에 달리고, 입구 화장실 외 중간 급수대가 드물어 물을 챙기세요. 내리막 브레이크 제어에 주의.', pts: [45,100,160,220,280,340,400,260,45] },
     { id: 'geumjeongsan_uphill', sido: '부산', sigungu: '금정구', dong: '청룡동', region: '부산 금정구 · 청룡동', name: '금정산 범어사~산성고개 업힐', dist: 6.2, level: '상급', gain: 250, minAlt: 90, maxAlt: 330, surface: '아스팔트 인도·나무 데크', start: '범어사역 1번 출구 (범어사 방향)', note: '범어사역에서 범어사 입구까지 편도 3.1km, 왕복 6.2km. 평균 7~9%의 지속적인 오르막이 이어져요.', purpose: 'uphill', detail: '범어사역에서 범어사 매표소·회차지까지 왕복 6.2km, 누적 상승 250m 안팎. 차도 옆 보행자 전용 나무 데크와 인도로 안전하게 달릴 수 있고 소나무 숲 그늘이 이어져요. 입구 회차지에 화장실·매점이 있고 화명 대천천~금정산성 서문(왕복 7.5km)으로 확장할 수 있어요.', pts: [90,130,170,210,250,290,330,220,90] },
-    { id: 'palgongsan_donghwasa', sido: '대구', sigungu: '동구', dong: '도학동', region: '대구 동구 · 도학동', name: '팔공산 동화사 소나무숲길', dist: 4.0, level: '중급', gain: 90, minAlt: 380, maxAlt: 470, surface: '포장길·흙길 혼합 솔숲길', start: '동화사 집단시설지구 주차장', note: '동화사 집단시설지구에서 시작하는 호젓한 솔숲길. 사찰 진입로라 경사가 완만하고 팔공산 자락이라 여름에 서늘해요.', purpose: 'allround', detail: '동화사 집단시설지구에서 통일대불 방향으로 이어지는 완만한 솔숲 왕복 약 4km. 포장길과 흙길이 섞여 있고 중간 쉼터가 있어 가볍게 달리기 좋아요. 주차장·화장실이 입구에 있고, 비교적 완만해 업힐 입문 훈련에도 쓸 수 있어요.', pts: [380,395,410,425,440,455,470,430,380] }
-  ];
+    { id: 'palgongsan_donghwasa', sido: '대구', sigungu: '동구', dong: '도학동', region: '대구 동구 · 도학동', name: '팔공산 동화사 소나무숲길', dist: 4.0, level: '중급', gain: 90, minAlt: 380, maxAlt: 470, surface: '포장길·흙길 혼합 솔숲길', start: '동화사 집단시설지구 주차장', note: '동화사 집단시설지구에서 시작하는 호젓한 솔숲길. 사찰 진입로라 경사가 완만하고 팔공산 자락이라 여름에 서늘해요.', purpose: 'allround', detail: '동화사 집단시설지구에서 통일대불 방향으로 이어지는 완만한 솔숲 왕복 약 4km. 포장길과 흙길이 섞여 있고 중간 쉼터가 있어 가볍게 달리기 좋아요. 주차장·화장실이 입구에 있고, 비교적 완만해 업힐 입문 훈련에도 쓸 수 있어요.', pts: [380,395,410,425,440,455,470,430,380] },
+
+    /* ───────────── v1.0.3 추가: 전국 검증 러닝코스 64곳 (web_search 조사) ───────────── */
+    { id: 'incheon_grandpark', sido: '인천', sigungu: '남동구', dong: '장수동', region: '인천 남동구 · 장수동', name: '인천대공원 순환 코스', dist: 5.5, level: '초급', gain: 55, minAlt: 40, maxAlt: 95, surface: '아스팔트·숲길 산책로', start: '인천대공원 정문 (남동구 장수동)', note: '인천 최대 규모 공원. 호수와 숲길을 잇는 한 바퀴 약 5~5.5km로 완만한 업힐이 섞여 있어요.', purpose: 'allround', detail: '인천대공원 정문에서 호수 둘레와 숲길을 돌아오는 순환 코스. 1회전 약 5~5.5km(러너온 5.5km)로 약간의 업힐이 있지만 넓은 주행로라 초보도 달릴 만해요. 여름에는 큰 나무 그늘이 이어지고, 곳곳에 화장실이 있으며 정문 근처에 편의점이 있어요. 주차장은 유료(소형 3,000원)이고 주말 주차 대기가 길어요.', pts: [43,51,63,77,91,80,66,53,43] },
+    { id: 'incheon_wolmido', sido: '인천', sigungu: '중구', dong: '북성동', region: '인천 중구 · 북성동', name: '월미도 해안 산책로 (인천역~월미공원)', dist: 6.1, level: '초급', gain: 35, minAlt: 5, maxAlt: 40, surface: '해안 산책로·아스팔트', start: '인천역 1번 출구 → 월미문화의거리', note: '인천역에서 월미문화의거리를 지나 월미공원 정문까지 약 6.1km 왕복(인천둘레길 13코스 월미산 5.0km). 바다와 개항장 야경을 함께 봐요.', purpose: 'allround', detail: '인천역에서 월미도 문화의거리 해안길을 따라 월미공원 정문까지 왕복 약 6.1km(무브노트 기준, 한국관광공사 두루누비 인천둘레길 13코스는 5.0km). 완전 평지에 가까워 초보 러너도 부담이 없고, 야간에는 조명이 켜진 해안 산책로를 따라 달릴 수 있어요. 주말에는 관광객이 많으니 이른 아침을 권해요.', pts: [8,13,17,22,26,23,19,14,8] },
+    { id: 'incheon_gyeyangsan', sido: '인천', sigungu: '계양구', dong: '계산동', region: '인천 계양구 · 계산동', name: '계양산 둘레길 1코스 (계양산성박물관 순환)', dist: 7.3, level: '중급', gain: 360, minAlt: 70, maxAlt: 395, surface: '흙길·임도·데크', start: '계양산성박물관 입구 주차장 (계양구 계산동)', note: '계양산성박물관→계양산성→무당골→청수수목원→솔밭쉼터를 도는 약 7.3km 순환. 업다운이 반복돼 트레일 입문에 좋아요.', purpose: 'uphill', detail: '계양산성박물관 입구에서 출발해 계양산성 유적지·무당골·청수수목원·솔밭쉼터를 거쳐 돌아오는 약 7.3km 순환 코스(러너온 7.29km). 고도 395m 정상 부근까지 올라 업다운이 반복돼 트레일러닝 입문과 업힐 훈련에 좋아요. 정상~중구봉~천마산까지 연장하면 12.5km로 늘릴 수 있어요. 박물관 앞 무료 주차장이 있고 입구·중간 거점에 화장실이 있어요. 일출 시즌 새벽에는 입구부터 줄이 길어요.', pts: [70,184,298,395,304,216,330,206,70] },
+    { id: 'incheon_soorae', sido: '인천', sigungu: '남동구', dong: '논현동', region: '인천 남동구 · 논현동', name: '소래습지생태공원 순환 코스', dist: 4.0, level: '초급', gain: 10, minAlt: 3, maxAlt: 12, surface: '데크·흙길', start: '소래습지생태공원 주차장 (남동구 논현동)', note: '옛 염전과 갯벌을 생태공원으로 되살린 곳. 풍차와 탐방로를 도는 약 4km 평지 코스예요.', purpose: 'flat', detail: '옛 소래염전 터를 생태공원으로 되살린 곳으로 러너온 기준 약 4km 코스. 풍차와 염전 흔적, 갯벌 탐방로를 지나며 완전 평지라 가볍게 달리기 좋아요. 해안이라 바람이 세니 바람막이와 모자를 챙기면 편해요. 주차장이 있고 공원 입구에 화장실이 있어요.', pts: [4,5,6,7,8,8,7,5,4] },
+    { id: 'incheon_songdo_dalbit', sido: '인천', sigungu: '연수구', dong: '송도동', region: '인천 연수구 · 송도동', name: '송도 달빛공원~해찬솔공원 수변길', dist: 6.3, level: '초급', gain: 10, minAlt: 4, maxAlt: 12, surface: '수변 보행로·데크', start: '송도국제어린이도서관 주차장 (달빛공원)', note: '송도 수변을 따라 달빛공원에서 해찬솔공원까지 이어지는 평지 수변길. 순환 6.3km로 인적이 드물어 야간 페이스 훈련에 좋아요.', purpose: 'allround', detail: '송도와 연수구 구도심 사이의 수변을 따라 조성된 평지 코스로, 무브노트 기준 6.3km 순환·편도 약 5km. 경사가 없고 직선 구간이 길어 10km 이상으로 늘려 달리며 LSD·페이스 훈련에 좋아요. 일부 구간에서 자전거와 병목되니 뒤를 확인하세요. 송도국제어린이도서관 주차장(2시간 무료)과 공원 화장실을 이용할 수 있어요.', pts: [5,6,7,8,9,8,7,6,5] },
+    { id: 'ulsan_grandpark', sido: '울산', sigungu: '남구', dong: '옥동', region: '울산 남구 · 옥동', name: '울산대공원 순환 코스 (남문~호수공원)', dist: 6.0, level: '중급', gain: 70, minAlt: 40, maxAlt: 120, surface: '산책로·아스팔트·메타세쿼이아길', start: '울산대공원 남문 주차장 (남구 옥동)', note: '남문에서 호수공원·동문을 돌아오는 5~6km 순환. 짧은 오르막과 메타세쿼이아 숲길이 섞여 있어요.', purpose: 'allround', detail: '부지 188만여㎡의 울산 최대 도심공원. 남문 주차장에서 정문 방향 산책로~호수공원 한 바퀴~동문~남문으로 돌아오는 보통 5km, 동물원 방향을 더하면 6km 코스(무브노트·러너 기록). 경사가 제법 있는 구간이 있지만 길지 않고, 약 270m 메타세쿼이아길과 황토맨발산책로가 있어요. 공원 한 바퀴에 인근 도로를 붙이면 10km 대회 코스로도 쓰여요. 화장실·음수대가 여러 곳 있고 평일 아침 남문 주차가 여유로워요.', pts: [44,56,74,94,114,98,78,59,44] },
+    { id: 'ulsan_taehwa_100ri', sido: '울산', sigungu: '중구', dong: '태화동', region: '울산 중구 · 태화동', name: '태화강 100리길 1구간 (명촌교~선바위)', dist: 15.1, level: '초급', gain: 30, minAlt: 5, maxAlt: 30, surface: '강변 둔치 산책로·자전거길', start: '명촌교 아래 둔치 (중구 태화동 방향)', note: '하구 명촌교에서 상류 선바위까지 태화강을 따라 이어지는 15.1km 편도 코스. 하프를 노린다면 왕복으로 달려도 좋아요.', purpose: 'lsd', detail: '울산광역시 웹진 안내 기준 태화강 100리길 1구간은 명촌교~태화교~십리대숲~배리끝~망성교·선바위 15km(무브노트 경로 15.1km 편도). 전체 4구간 48km 중 가장 긴 구간으로 강바람을 맞으며 하프 거리를 확보하기 좋은 LSD 코스예요. 강 남북 둔치와 십리대밭교 등으로 순환 코스를 만들 수도 있어요. 태화강 국가정원 십리대숲을 지나고, 맞바람이 강한 날은 페이스 조절이 필요해요.', pts: [6,10,16,22,28,23,17,11,6] },
+    { id: 'ulsan_solmalu', sido: '울산', sigungu: '남구', dong: '옥동', region: '울산 남구 · 옥동', name: '솔마루길 트레일 (울산대공원~남산전망대 왕복)', dist: 20.0, level: '상급', gain: 480, minAlt: 60, maxAlt: 420, surface: '소나무 숲길·임도·흙길', start: '울산대공원 남문 (솔마루길 입구)', note: '선암호수공원~울산대공원~남산~태화강 둔치를 잇는 솔마루길 총 24km 중 대공원~남산전망대 왕복 약 20km 구간이에요.', purpose: 'uphill', detail: '울산 남구청 공식 안내 기준 솔마루길은 선암호수공원~신선산~울산대공원~문수국제양궁장~삼호산~남산~태화강 둔치 총 24km의 소나무 숲길 트레일. 그중 울산대공원~남산전망대 왕복이 약 20km로(무브노트) 도심 산등성이를 길게 달릴 수 있어요. 흙길과 임도가 이어지고 누적 상승이 커서 상급 트레일러닝 훈련지로 좋아요. 중간 보급이 드무니 물과 젤을 넉넉히 챙기세요.', pts: [60,186,312,420,319,222,348,211,60] },
+    { id: 'sejong_ieung', sido: '세종', sigungu: '세종시', dong: '보람동', region: '세종 세종시 · 보람동', name: '이응다리(금강보행교) 왕복 코스', dist: 2.8, level: '초급', gain: 8, minAlt: 10, maxAlt: 20, surface: '보행 전용 교량·데크', start: '이응다리 보람동 측 진입로', note: '금강을 가로지르는 길이 1,446m의 보행 전용 다리. 왕복 약 2.9km로 짧고 평탄해 가볍게 달리기 좋아요.', purpose: 'allround', detail: '세종시 금강보행교(이응다리)는 길이 1,446m로 소개되는 보행 전용 교량이에요(트립소다·세종시 안내). 다리만 왕복해도 약 2.9km가 되어 짧고 평탄하게 달리기 좋고, 공원 보행로를 더하면 5km 이상으로 늘릴 수 있어요. 운영 시간은 06:00~23:00 무료로 안내되지만 게시 시점에 따라 다를 수 있어 방문 전 확인하세요. 야간 조명이 들어오면 금강 야경이 좋아요.', pts: [11,12,14,15,16,15,14,13,11] },
+    { id: 'sejong_gobok', sido: '세종', sigungu: '세종시', dong: '연서면', region: '세종 세종시 · 연서면', name: '고복저수지 둘레길', dist: 3.7, level: '초급', gain: 25, minAlt: 40, maxAlt: 75, surface: '데크·흙길 산책로', start: '고복저수지 공영주차장 (세종시 연서면)', note: '세종 서쪽 고복저수지를 한 바퀴 도는 약 3.7km 둘레길. 한적하고 완만해 회복주로 좋아요.', purpose: 'allround', detail: '세종특별자치시 연서면 고복저수지를 한 바퀴 도는 약 3.7km 둘레길(러닝온 기준). 데크와 흙길이 섞여 있고 완만해 회복주·초보 러닝에 알맞아요. 도심에서 조금 떨어져 한적하고, 저수지 풍경이 시원해요. 주차장과 화장실이 있으며 비 온 뒤 데크는 미끄러우니 속도를 줄이세요.', pts: [44,48,52,57,61,58,54,49,44] },
+    { id: 'chuncheon_gongji', sido: '강원', sigungu: '춘천시', dong: '근화동', region: '강원 춘천시 · 근화동', name: '공지천 호반 입문런 (왕복 5km)', dist: 5.0, level: '초급', gain: 20, minAlt: 70, maxAlt: 95, surface: '호반 산책로·자전거길', start: '공지천 조각공원 (근화동)', note: '공지천 조각공원에서 호반을 따라 왕복 약 5km. 춘천마라톤 분위기를 맛보기 좋은 평탄한 입문 코스예요.', purpose: 'allround', detail: '공지천 조각공원을 출발해 의암호 호반 산책로를 따라갔다 돌아오는 왕복 약 5km(런픽·춘천시 안내). 포장 산책로와 자전거길이 나란히 이어지고 경사가 거의 없어 초보 러너의 첫 5km로 좋아요. 봄 벚꽃과 가을 단풍, 야간 황금비늘 조명이 볼거리예요. 자전거 통행이 있으니 보행 구간을 지키세요.', pts: [72,76,79,82,85,83,80,76,72] },
+    { id: 'gangneung_anmok_haean', sido: '강원', sigungu: '강릉시', dong: '견소동', region: '강원 강릉시 · 견소동', name: '강릉항~안목해변~솔바람다리~남항진해변', dist: 13.0, level: '중급', gain: 40, minAlt: 3, maxAlt: 20, surface: '해안 데크·아스팔트', start: '안목해변 커피거리 입구 (견소동)', note: '강릉항~안목해변~솔바람다리~남항진해변을 잇는 편도 6~7km 해안길. 왕복하면 12~14km라 장거리 훈련에 좋아요.', purpose: 'lsd', detail: '강릉항(또는 안목해변 커피거리 입구)에서 안목해변, 솔바람다리, 남항진해변을 지나는 편도 약 6~7km 해안 코스(한겨레 이재진 작가 추천, 왕복 12~14km). 동해를 바로 옆에 두고 데크길과 해안도로를 달려요. 솔바람다리를 건너온 남항진해변은 한적해 리듬을 찾기 좋고, 안목해변 커피거리에서 마무리하기 좋아요. 바람이 강한 날은 왕복 페이스가 달라져요.', pts: [4,6,10,15,19,15,11,7,4] },
+    { id: 'goseong_hwajinpo', sido: '강원', sigungu: '고성군', dong: '거진읍', region: '강원 고성군 · 거진읍', name: '화진포 둘레길', dist: 10.0, level: '초급', gain: 60, minAlt: 3, maxAlt: 45, surface: '호숫가 산책로·아스팔트', start: '화진포해양박물관 주차장 (고성군 거진읍)', note: '화진포호를 한 바퀴 도는 약 10km 둘레길. 동해와 설악 풍경을 오가는 완만한 호수 코스예요.', purpose: 'lsd', detail: '고성 화진포호를 한 바퀴 도는 약 10km 둘레길(러닝온 기준). 호수와 동해 바다를 번갈아 보며 완만하게 이어져 장거리 입문에 좋아요. 길이 여러 갈래라 표지를 확인하고, 일부 구간은 도로변을 지나니 차량에 주의하세요. 화진포해양박물관 주차장과 화장실을 이용할 수 있어요.', pts: [5,11,21,32,42,33,23,13,5] },
+    { id: 'cheorwon_hantangang', sido: '강원', sigungu: '철원군', dong: '갈말읍', region: '강원 철원군 · 갈말읍', name: '한탄강 주상절리길 (잔도)', dist: 3.6, level: '초급', gain: 60, minAlt: 50, maxAlt: 110, surface: '데크·잔도·흙길', start: '순담매표소 (철원군 갈말읍 순담길 103)', note: '한탄강 현무암 협곡 위 잔도를 잇는 약 3.6km 코스. 계단과 데크가 섞여 있어 경치를 즐기며 가볍게 달리기 좋아요.', purpose: 'allround', detail: '철원 한탄강 주상절리길(잔도)은 순담매표소(강원 철원군 갈말읍 순담길 103)에서 현무암 협곡을 따라 이어지는 약 3.6km 코스(러닝온 기준). 데크 잔도와 계단이 섞여 있어 빠른 페이스보다 경치를 즐기는 조깅에 맞아요. 강바람이 시원해 여름에도 달릴 만하고, 매표소 주차장이 있어요. 계단 구간은 보폭을 줄이고 천천히 내려오세요.', pts: [56,63,71,79,86,81,74,66,56] },
+    { id: 'pyeongchang_samyang', sido: '강원', sigungu: '평창군', dong: '대관령면', region: '강원 평창군 · 대관령면', name: '대관령 삼양목장 (삼양라운드힐)', dist: 4.5, level: '상급', gain: 220, minAlt: 850, maxAlt: 1080, surface: '초원 흙길·목장도로', start: '삼양라운드힐 매표소 (평창군 대관령면)', note: '해발 850~1,100m 고지대 초원을 도는 약 4.5km 목장길. 경사가 있어 업힐 훈련에 좋고 여름에도 시원해요.', purpose: 'uphill', detail: '평창 대관령 삼양목장(삼양라운드힐)은 해발 850~1,100m 고지대 초원을 도는 약 4.5km 코스(러닝온 기준). 흙길과 목장도로가 이어지고 오르막이 있어 고지대 업힐·유산소 훈련에 좋아요. 여름에도 기온이 낮고, 초원 능선 풍경이 탁 트여 있어요. 입장료·운영시간을 확인하고 바람막이와 물을 챙기세요.', pts: [850,878,914,954,988,1025,1052,1071,1080] },
+    { id: 'donghae_chuam', sido: '강원', sigungu: '동해시', dong: '추암동', region: '강원 동해시 · 추암동', name: '추암 해안~촛대바위 왕복 코스', dist: 5.0, level: '중급', gain: 70, minAlt: 3, maxAlt: 60, surface: '해안 산책로·데크·계단', start: '추암해수욕장 주차장 (동해시 추암동)', note: '추암 촛대바위 일대를 왕복 5km. 바다를 옆에 두고 데크와 오르내림이 섞여 있어 짧지만 리듬감 있게 달려요.', purpose: 'allround', detail: '동해 추암해수욕장과 촛대바위 일대를 왕복 약 5km로 달리는 해안 코스(런픽 기준). 해안 데크와 산책로, 짧은 오르내림이 섞여 있어 짧지만 재미있게 달릴 수 있어요. 일출 명소라 해 뜰 무렵에 달리면 멋진 풍경을 볼 수 있어요. 주차장과 화장실이 있고, 데크 위에서는 미끄럼에 주의하세요.', pts: [3,23,43,60,44,29,49,27,3] },
+    { id: 'chungju_tangeumho', sido: '충북', sigungu: '충주시', dong: '중앙탑면', region: '충북 충주시 · 중앙탑면', name: '탄금호 무지개길 (조정경기장~중앙탑)', dist: 4.2, level: '초급', gain: 8, minAlt: 75, maxAlt: 95, surface: '아스팔트·물 위 부유식 도로', start: '탄금호국제조정경기장 (중앙탑면)', note: '조정경기장에서 중앙탑사적공원을 지나 물 위 무지개길(1.4km)까지 이어지는 편도 2.1km 코스. 왕복 약 4.2km로 평탄해요.', purpose: 'allround', detail: '탄금호국제조정경기장에서 중앙탑사적공원 호숫가를 지나 물 위 무지개길 끝까지 가는 편도 약 2.1km 코스(런닝인사이드 기준). 2013년 세계조정선수권 중계용으로 띄운 폭 7m·길이 약 1.4km의 부유식 도로로, 왕복하면 약 4.2km. 평탄하고 계단이 없어 페이스 훈련에 좋아요. 물 위라 그늘이 없으니 더운 날엔 아침·저녁이 좋고, 야간에는 구간별 조명이 켜져요. 무지개길은 자전거와 함께 쓰는 길이에요.', pts: [77,79,82,85,87,85,83,80,77] },
+    { id: 'jecheon_uirimji', sido: '충북', sigungu: '제천시', dong: '모산동', region: '충북 제천시 · 모산동', name: '제천 의림지 둘레길', dist: 1.8, level: '초급', gain: 8, minAlt: 135, maxAlt: 150, surface: '데크·흙길', start: '의림지 주차장 (제천시 모산동)', note: '삼한시대 저수지 의림지 호반을 한 바퀴 도는 약 1.8km 평지 둘레길. 두세 바퀴로 5km를 채우기 좋아요.', purpose: 'allround', detail: '삼한시대에 쌓았다고 전하는 우리나라에서 가장 오래된 저수지 중 하나인 의림지의 호반 둘레 약 1.8km 코스(러닝온·런픽 기준). 데크길과 흙길이 번갈아 나오고 전 구간 평지라 무장애 둘레길로도 쓰여요. 한 바퀴가 짧아 두세 바퀴로 5km를 채우면 페이스를 일정하게 잡기 좋아요. 노송 그늘이 이어지고 상시 개방·무료이며, 주말에는 산책객이 많아 우측 보행을 지키세요.', pts: [136,138,140,142,144,143,141,139,136] },
+    { id: 'cheongju_myeongam', sido: '충북', sigungu: '청주시 상당구', dong: '명암동', region: '충북 청주시 상당구 · 명암동', name: '청주 명암저수지 둘레길', dist: 1.5, level: '초급', gain: 25, minAlt: 105, maxAlt: 140, surface: '흙길·데크', start: '명암저수지 주차장 (청주시 상당구 명암동)', note: '청주 도심 근교 명암저수지 둘레 약 1.5km. 짧아 여러 바퀴 돌며 가볍게 달리기 좋아요.', purpose: 'allround', detail: '청주 도심 근교 명암저수지를 한 바퀴 도는 약 1.5km 둘레길(러닝온 기준). 흙길과 데크가 섞여 있고 짧아 여러 바퀴를 돌며 회복주나 업다운 훈련을 하기 좋아요. 그늘이 많고 주차장이 있으며, 비 온 뒤 흙길은 미끄러워요.', pts: [108,113,117,122,126,123,119,114,108] },
+    { id: 'goesan_sanmaki', sido: '충북', sigungu: '괴산군', dong: '칠성면', region: '충북 괴산군 · 칠성면', name: '괴산 산막이옛길', dist: 4.0, level: '초급', gain: 80, minAlt: 140, maxAlt: 220, surface: '데크·흙길', start: '산막이옛길 매표소 (괴산군 칠성면)', note: '괴산호를 끼고 도는 약 4km 데크·흙길. 물 위 데크가 이어져 경치가 좋고 완만해요.', purpose: 'allround', detail: '괴산호를 끼고 도는 산막이옛길은 약 4km 코스(러닝온 기준). 호수 위 데크와 흙길이 이어져 경치가 좋고 완만해 가볍게 달리기 좋아요. 입장료·주차 정보를 확인하고, 데크 구간은 관광객이 많아 이른 아침이 쾌적해요.', pts: [144,156,174,194,214,198,178,159,144] },
+    { id: 'gongju_geumgang', sido: '충남', sigungu: '공주시', dong: '신관동', region: '충남 공주시 · 신관동', name: '금강신관공원~금강둔치 5km 코스', dist: 5.0, level: '초급', gain: 20, minAlt: 10, maxAlt: 30, surface: '강변 산책로·자전거길', start: '금강신관공원 주차장 (공주시 신관동)', note: '금강신관공원 산책로 3.7km에 강변 보행로를 더한 5km 코스. 그늘이 적으니 모자와 물을 챙기세요.', purpose: 'allround', detail: '공주 금강신관공원 산책로는 3.7km로 안내되며(트립소다), 강변 보행로를 더해 GPS 기준 5km 이상으로 맞추기 좋아요. 금강변 풍경이 좋은 대신 그늘이 적어 모자와 물을 챙기세요. 자전거 대여 정보는 자료마다 달라 현장 확인이 필요하고, 공원 주차장을 이용할 수 있어요.', pts: [12,14,17,20,22,20,18,15,12] },
+    { id: 'dangjin_seongmun', sido: '충남', sigungu: '당진시', dong: '석문면', region: '충남 당진시 · 석문면', name: '석문방조제 해안길', dist: 10.6, level: '초급', gain: 12, minAlt: 3, maxAlt: 18, surface: '방조제 도로변·아스팔트', start: '석문방조제 (당진시 석문면)', note: '서해 바다를 옆에 두고 달리는 10.6km 방조제 직선 코스. 그늘이 없어 아침·저녁과 바람막이가 좋아요.', purpose: 'lsd', detail: '당진 석문방조제는 서해 바다를 오른쪽에 두고 길게 이어지는 10.6km 코스(러닝온 기준). 완전 평지에 차량 통행이 적어 하프 이상의 장거리 LSD를 하기 좋아요. 그늘이 전혀 없고 바람이 강할 수 있어 이른 아침이나 해 지기 전후, 바람막이와 모자를 준비하세요. 화장실·보급 시설이 드물어 출발 전에 정리하고 물을 챙기세요.', pts: [4,6,8,10,12,11,9,7,4] },
+    { id: 'boryeong_daecheon', sido: '충남', sigungu: '보령시', dong: '신흥동', region: '충남 보령시 · 신흥동', name: '대천해수욕장 해변길', dist: 3.5, level: '초급', gain: 5, minAlt: 1, maxAlt: 8, surface: '백사장·해안 산책로', start: '대천해수욕장 분수광장 (보령시 신흥동)', note: '대천해수욕장 백사장을 따라 달리는 약 3.5km. 머드축제 기간에는 인파가 많으니 이른 아침을 권해요.', purpose: 'allround', detail: '보령 대천해수욕장 백사장을 따라 이어지는 약 3.5km 해변 코스(러너온 기준). 모래 위 달리기는 평소보다 발목·종아리에 부담이 있어 짧게 나눠 달리거나 단단한 물가를 이용하세요. 7~8월 머드축제 기간에는 사람이 많으니 이른 아침이나 비수기가 좋아요. 주차장·화장실·샤워장이 있어요.', pts: [2,3,3,4,5,5,4,3,2] },
+    { id: 'cheonan_seongseong', sido: '충남', sigungu: '천안시 서북구', dong: '성성동', region: '충남 천안시 서북구 · 성성동', name: '천안 성성호수공원 둘레길', dist: 4.1, level: '초급', gain: 20, minAlt: 25, maxAlt: 50, surface: '데크·산책로', start: '성성호수공원 주차장 (천안시 서북구 성성동)', note: '천안 성성호수공원을 한 바퀴 도는 약 4.1km. 도심 접근성이 좋고 평탄해요.', purpose: 'allround', detail: '천안 성성호수공원을 한 바퀴 도는 약 4.1km 둘레길(러닝온 기준). 데크와 산책로가 잘 정비돼 있고 평탄해 출퇴근·저녁 러닝에 좋아요. 호수 조망이 좋고 주차장·화장실·음수대가 있어요. 주말에는 산책객이 많으니 보행자를 배려하세요.', pts: [28,30,34,37,40,38,35,32,28] },
+    { id: 'gongju_gongsanseong', sido: '충남', sigungu: '공주시', dong: '웅진동', region: '충남 공주시 · 웅진동', name: '공산성 둘레길', dist: 2.6, level: '중급', gain: 50, minAlt: 25, maxAlt: 90, surface: '성곽길·흙길·데크', start: '공산성 공북루 주차장 (공주시 웅진동)', note: '백제 공산성 성곽을 따라 금강을 내려다보는 약 2.6km. 오르내림이 있어 짧은 업힐 훈련이 돼요.', purpose: 'uphill', detail: '백제 공산성 성곽을 따라 금강을 내려다보며 도는 약 2.6km 둘레길(러닝온 기준). 성곽길과 흙길, 데크가 이어지고 오르내림이 있어 짧지만 업힐·리듬 훈련에 좋아요. 금강과 공주 시내가 한눈에 보이는 전망 포인트가 많고, 공북루 쪽 주차장과 화장실을 이용할 수 있어요. 관람 시간을 확인하세요.', pts: [25,48,70,90,72,54,77,52,25] },
+    { id: 'jeonju_deokjin', sido: '전북', sigungu: '전주시 덕진구', dong: '덕진동', region: '전북 전주시 덕진구 · 덕진동', name: '전주 덕진공원 연못 한 바퀴', dist: 1.4, level: '초급', gain: 5, minAlt: 25, maxAlt: 32, surface: '호반 산책로·데크', start: '덕진공원 연못 입구 (전주시 덕진동)', note: '덕진공원 연못을 한 바퀴 도는 1.4km. 평지이고 그늘이 많아 두세 바퀴 가볍게 달리기 좋아요.', purpose: 'allround', detail: '전주 덕진공원 연못 둘레 약 1.4km 순환 코스(루트핏 기준, 추정 평지 100%·상승 0m). 평지이고 나무 그늘이 많아 더운 날에도 걷거나 달리기 좋아요. 한 바퀴가 짧아 두세 바퀴로 거리를 맞추세요. 연꽃철(7~8월)에는 관람객이 많고 일부 구간은 조명이 약해 야간에는 밝은 길 위주로 도세요.', pts: [26,27,27,28,29,29,28,27,26] },
+    { id: 'jeonju_hanok', sido: '전북', sigungu: '전주시 완산구', dong: '풍남동', region: '전북 전주시 완산구 · 풍남동', name: '전주 한옥마을 루프 (경기전~한벽당~남천교)', dist: 3.8, level: '초급', gain: 25, minAlt: 15, maxAlt: 45, surface: '돌길·아스팔트·하천길', start: '경기전 정문 앞 태조로 (전주시 완산구 풍남동)', note: '경기전→전주향교→한벽당→남천교→경기전으로 돌아오는 3.5~4km 루프. 오전 8~9시 전에는 한적해요.', purpose: 'allround', detail: '경기전 정문 앞 태조로에서 돌담길을 따라 전주향교·한벽당으로 내려가 전주천변 남천교(청연루)를 찍고 한옥마을로 돌아오는 약 3.5~4km 루프(런마일 커뮤니티 현지 러너 기준). 오전 8~9시 전에는 거의 비어 있지만 10시가 넘으면 관광객이 몰려요. 한옥마을 박석 구간은 발목에 부담이 있어 쿠션 있는 러닝화를 신으세요. 오목대 방향으로 올라가면 한옥마을 전경이 보여요.', pts: [16,21,28,35,43,37,29,22,16] },
+    { id: 'wanju_gyeongcheon', sido: '전북', sigungu: '완주군', dong: '경천면', region: '전북 완주군 · 경천면', name: '완주 경천애인 징검다리길', dist: 6.8, level: '중급', gain: 60, minAlt: 90, maxAlt: 140, surface: '수변 산책로·징검다리·데크', start: '경천저수지 (완주군 경천면)', note: '경천저수지와 수변을 잇는 6.8km 순환길. 징검다리와 데크가 이어져 경치가 좋아요.', purpose: 'allround', detail: '완주군 경천면 경천저수지 일대를 도는 경천애인 징검다리길 6.8km 순환 코스(루트핏 기준, 추정 상승 23m). 수변 산책로와 징검다리, 데크가 이어져 심심하지 않고 완만해요. 비 온 뒤에는 수위와 징검다리 미끄럼을 확인하고, 주차장·화장실은 출발 전에 위치를 봐 두세요.', pts: [92,100,111,124,136,126,114,102,92] },
+    { id: 'namwon_yocheon', sido: '전북', sigungu: '남원시', dong: '향교동', region: '전북 남원시 · 향교동', name: '남원 요천 강변길', dist: 8.8, level: '초급', gain: 20, minAlt: 40, maxAlt: 70, surface: '제방 산책로·자전거길', start: '광한루원 인근 요천변 (남원시 향교동)', note: '광한루원 앞을 지나는 요천을 따라 이어지는 약 8.8km 강변길. 평지로 길게 달리기 좋아요.', purpose: 'allround', detail: '남원 광한루원 앞을 지나는 요천을 따라 이어지는 약 8.8km 강변길(러닝온 기준). 제방 산책로와 자전거길이 이어지고 평지라 LSD·템포런에 좋아요. 봄 벚꽃 시즌 풍경이 좋고, 광한루원 주변 상권에서 보급하기 쉬워요. 비 많이 온 뒤에는 둔치 침수를 확인하세요.', pts: [43,47,50,54,58,56,52,48,43] },
+    { id: 'damyang_metasequoia', sido: '전남', sigungu: '담양군', dong: '담양읍', region: '전남 담양군 · 담양읍', name: '담양 메타세쿼이아 가로수길', dist: 2.1, level: '초급', gain: 10, minAlt: 50, maxAlt: 65, surface: '가로수길 아스팔트·보행로', start: '담양 메타세쿼이아길 주차장 (담양군 담양읍)', note: '담양을 대표하는 메타세쿼이아 터널 2.1km 편도. 왕복 4.2km로 그늘이 많고 평탄해요.', purpose: 'allround', detail: '담양을 대표하는 메타세쿼이아 가로수길은 약 2.1km 편도(러닝온 기준). 왕복 4.2km로 그늘이 많고 평탄해 여름에도 달리기 좋아요. 차량 통행이 거의 없지만 일부 농기계·차량이 들어오니 확인하세요. 주차장과 화장실, 카페·식당이 주변에 많아요.', pts: [52,53,55,57,59,58,56,54,52] },
+    { id: 'mokpo_yudalsan', sido: '전남', sigungu: '목포시', dong: '죽교동', region: '전남 목포시 · 죽교동', name: '목포 유달산 둘레길', dist: 6.3, level: '중급', gain: 240, minAlt: 20, maxAlt: 230, surface: '흙길·데크·아스팔트', start: '유달산 노적봉 주차장 (목포시 죽교동)', note: '목포 유달산 자락을 도는 6.3km 둘레길. 바다를 내려다보며 오르내림이 반복돼요.', purpose: 'uphill', detail: '목포 유달산 자락을 도는 6.3km 둘레길(러닝온 기준). 목포 시내와 다도해 바다를 내려다보며 오르내림이 반복돼 짧은 업힐 훈련에 좋아요. 흙길·데크·아스팔트가 섞여 있고, 노적봉·조각공원 쪽 전망이 좋아요. 주차장과 화장실이 있으며 비 온 뒤 흙길은 미끄러워요.', pts: [20,94,167,230,171,114,188,108,20] },
+    { id: 'mokpo_peace', sido: '전남', sigungu: '목포시', dong: '상동', region: '전남 목포시 · 상동', name: '목포 평화광장 해안~삼학도', dist: 5.5, level: '초급', gain: 12, minAlt: 3, maxAlt: 15, surface: '해안 산책로·데크', start: '평화광장 (목포시 상동)', note: '춤추는 바다분수를 지나 삼학도까지 이어지는 약 5.5km 평지 해안 코스. 노을 시간대가 가장 아름다워요.', purpose: 'allround', detail: '목포 평화광장에서 춤추는 바다분수를 지나 삼학도까지 이어지는 약 5.5km 해안 코스(러너온 기준). 바다를 옆에 두고 평탄하게 이어져 노을 시간대에 달리면 서해가 통째로 붉어지는 풍경을 볼 수 있어요. 주차장·화장실·카페가 가까워 출발 전후 준비가 편해요. 바람이 강한 날은 왕복 페이스 조절이 필요해요.', pts: [4,6,7,9,10,9,8,6,4] },
+    { id: 'jangseong_jangseongho', sido: '전남', sigungu: '장성군', dong: '북이면', region: '전남 장성군 · 북이면', name: '장성호 수변길', dist: 8.4, level: '초급', gain: 60, minAlt: 50, maxAlt: 110, surface: '수변 데크·임도', start: '장성호 수변길 (장성군 북이면)', note: '장성호 호반을 따라 달리는 8.4km 수변길. 완만하고 한적해 장거리 훈련에 좋아요.', purpose: 'allround', detail: '장성호 호반을 따라 이어지는 8.4km 수변길(러닝온 기준). 데크와 임도가 이어지고 완만하며 한적해 LSD나 회복주에 좋아요. 물과 호수 풍경이 시원하고, 중간 보급 시설이 드무니 물과 젤을 챙기세요. 일부 구간은 차량 통행이 있으니 주의하세요.', pts: [53,62,75,91,105,93,79,64,53] },
+    { id: 'suncheonman_reed', sido: '전남', sigungu: '순천시', dong: '대대동', region: '전남 순천시 · 대대동', name: '순천만습지 갈대숲 탐방로', dist: 5.0, level: '초급', gain: 15, minAlt: 2, maxAlt: 15, surface: '데크·흙길', start: '순천만습지 탐방안내소 (순천시 대대동)', note: '갈대밭 사이로 이어지는 약 5km 탐방로. 입장권이 필요하고 가을 억새와 겨울 철새가 볼거리예요.', purpose: 'allround', detail: '순천만습지 갈대숲 탐방로는 약 5km 코스(러닝온 기준). 갈대밭 사이로 데크와 흙길이 이어지고 완전 평지예요. 입장권이 필요하고, 가을 억새와 겨울 철새가 장관이에요. 습지 보호를 위해 탐방로를 벗어나지 말고, 주차장·안내소·화장실이 있어요.', pts: [3,5,7,8,10,9,7,5,3] },
+    { id: 'gumi_dongnak', sido: '경북', sigungu: '구미시', dong: '임오동', region: '경북 구미시 · 임오동', name: '구미 동락공원 낙동강변', dist: 9.3, level: '초급', gain: 30, minAlt: 20, maxAlt: 45, surface: '강변 산책로·아스팔트', start: '동락공원 (구미시 임오동)', note: '낙동강변을 따라 이어지는 약 9.3km 강변 코스. 평탄해 LSD에 좋아요.', purpose: 'allround', detail: '구미 동락공원 일대 낙동강변은 약 9.3km 길이로 안내되는 강변 코스(러닝온 기준). 평탄한 산책로와 자전거길이 이어지고 강바람이 시원해 LSD·템포런에 좋아요. 주차장과 화장실, 음수대가 있어요. 비 온 뒤 둔치 침수 여부를 확인하세요.', pts: [22,26,29,32,35,33,30,26,22] },
+    { id: 'munkyeong_saejae', sido: '경북', sigungu: '문경시', dong: '문경읍', region: '경북 문경시 · 문경읍', name: '문경새재 도립공원 (제1관문~조령관)', dist: 6.5, level: '상급', gain: 260, minAlt: 200, maxAlt: 460, surface: '흙길·돌길·임도', start: '문경새재 제1관문 매표소 (문경시 문경읍)', note: '제1관문에서 조령관 방향으로 이어지는 약 6.5km 트레일. 오르막이 이어져 업힐·파워워크 훈련에 좋아요.', purpose: 'uphill', detail: '문경새재 도립공원은 제1관문에서 조령관 방향으로 이어지는 약 6.5km 트레일(러닝온 기준). 흙길·돌길·임도가 이어지고 계속 오르막이 나와 업힐·파워워크 훈련에 좋아요. 입장료와 주차 정보를 확인하고, 중간 보급이 드무니 물과 젤을 챙기세요. 하산 시 돌길에서 미끄러지지 않도록 속도를 줄이세요.', pts: [200,231,273,317,356,398,429,450,460] },
+    { id: 'seongju_seongbaksup', sido: '경북', sigungu: '성주군', dong: '성산리', region: '경북 성주군 · 성산리', name: '성주 성밖숲 산책로', dist: 1.0, level: '초급', gain: 5, minAlt: 40, maxAlt: 48, surface: '흙길·산책로', start: '성주 성밖숲 (성주군 성주읍 성산리)', note: '수백 년 된 왕버들 숲 성밖숲 둘레 약 1km. 짧아 여러 바퀴 가볍게 달리기 좋아요.', purpose: 'allround', detail: '성주 성밖숲은 수백 년 된 왕버들이 이어진 천연기념물 숲으로 둘레 약 1km 코스(러닝온 기준). 그늘이 시원하고 평탄해 여러 바퀴 가볍게 달리기 좋아요. 주차장과 화장실이 있고, 봄·여름 숲 풍경이 좋아요.', pts: [41,42,43,44,45,44,43,42,41] },
+    { id: 'gimcheon_buhang', sido: '경북', sigungu: '김천시', dong: '부항면', region: '경북 김천시 · 부항면', name: '김천 부항댐 수변둘레길', dist: 8.0, level: '중급', gain: 160, minAlt: 120, maxAlt: 230, surface: '데크·임도·흙길', start: '부항댐 물문화관 (김천시 부항면)', note: '부항댐 호반을 도는 약 8km 둘레길. 오르내림이 있고 호수 풍경이 좋아요.', purpose: 'uphill', detail: '김천 부항댐 수변둘레길은 호반을 도는 약 8km 코스(러닝온 기준). 데크와 임도, 흙길이 이어지고 오르내림이 있어 트레일 입문에 좋아요. 호수와 산 풍경이 시원하고, 물문화관 주차장을 이용할 수 있어요. 중간 보급은 드무니 물을 챙기세요.', pts: [120,158,197,230,199,170,208,166,120] },
+    { id: 'yeongdeok_gwaraebul', sido: '경북', sigungu: '영덕군', dong: '병곡면', region: '경북 영덕군 · 병곡면', name: '영덕 고래불해수욕장 백사장', dist: 8.0, level: '중급', gain: 15, minAlt: 2, maxAlt: 15, surface: '백사장 모래·해안 산책로', start: '고래불해수욕장 주차장 (영덕군 병곡면)', note: '길게 펼쳐진 고래불 백사장 약 8km. 모래 위 달리기는 평소보다 힘들어 페이스보다 시간으로 달리세요.', purpose: 'allround', detail: '영덕 고래불해수욕장은 길게 펼쳐진 약 8km 백사장 코스(러닝온 기준). 모래 위 달리기는 평지보다 훨씬 힘들어 페이스보다 시간으로 목표를 잡고, 단단한 물가와 모래를 번갈아 달려 보세요. 만조 때는 달릴 수 있는 폭이 줄어드는 물때를 확인하세요. 주차장·화장실·샤워장이 있어요.', pts: [3,5,7,8,10,9,7,5,3] },
+    { id: 'tongyeong_haan', sido: '경남', sigungu: '통영시', dong: '중앙동', region: '경남 통영시 · 중앙동', name: '통영 강구안~이순신공원 해안길', dist: 6.0, level: '중급', gain: 110, minAlt: 5, maxAlt: 90, surface: '해안 산책로·데크·계단', start: '통영 강구안 거북선 광장 (통영시 중앙동)', note: '강구안에서 이순신공원까지 이어지는 왕복 약 6km 해안 코스. 한산도 앞바다를 보며 오르내림이 반복돼요.', purpose: 'uphill', detail: '통영 강구안 거북선 광장에서 이순신공원까지 이어지는 왕복 약 6km 해안 코스(런픽 공개 러닝 기록 6.05km). 한산도 앞바다를 내려다보며 오르내림과 계단이 반복돼 짧지만 힘든 업힐 코스예요. 강구안 주변에 주차장·화장실·먹거리가 많아요. 미끄러운 데크와 계단에서 속도를 줄이세요.', pts: [5,35,64,90,66,43,73,41,5] },
+    { id: 'geoje_jangseungpo', sido: '경남', sigungu: '거제시', dong: '장승포동', region: '경남 거제시 · 장승포동', name: '거제 장승포~능포 양지암 야경 코스', dist: 5.0, level: '중급', gain: 80, minAlt: 3, maxAlt: 60, surface: '해안도로·산책로', start: '장승포 해안도로 (거제시 장승포동)', note: '장승포에서 능포 양지암까지 왕복 약 5km. 밤이 되면 해안도로 조명이 켜져 야경 러닝으로 좋아요.', purpose: 'allround', detail: '거제 장승포에서 능포 양지암까지 이어지는 왕복 약 5km 해안 코스(런픽 기준). 낮에는 바다 풍경을, 밤에는 해안도로 조명과 야경을 즐길 수 있어요. 오르내림이 약간 있고, 차량 통행이 있으니 길 가장자리에서는 차량에 주의하세요. 주차장과 화장실이 가까워요.', pts: [6,14,27,42,55,44,30,17,6] },
+    { id: 'namhae_sangju', sido: '경남', sigungu: '남해군', dong: '상주면', region: '경남 남해군 · 상주면', name: '남해 상주 은모래비치', dist: 3.0, level: '초급', gain: 15, minAlt: 2, maxAlt: 15, surface: '백사장·방풍림 산책로', start: '상주은모래비치 주차장 (남해군 상주면)', note: '백사장과 방풍림 산책로를 엮은 약 3km. 물때와 바람에 따라 달릴 수 있는 폭이 달라져요.', purpose: 'allround', detail: '남해 상주은모래비치는 백사장과 방풍림 산책로를 엮은 약 3km 코스(런픽 기준). 은빛 모래와 소나무 방풍림이 어우러져 경치가 좋고, 왕복하면 6km를 채울 수 있어요. 만조에는 달릴 수 있는 백사장 폭이 줄고 바람이 강한 날이 많으니 물때와 날씨를 확인하세요. 주차장·화장실·샤워장이 있어요.', pts: [3,5,7,8,10,9,7,5,3] },
+    { id: 'yangsan_hwangsan', sido: '경남', sigungu: '양산시', dong: '물금읍', region: '경남 양산시 · 물금읍', name: '양산 황산공원 낙동강 보행로', dist: 5.0, level: '초급', gain: 18, minAlt: 8, maxAlt: 25, surface: '강변 보행로·데크', start: '양산 황산공원 (양산시 물금읍)', note: '낙동강을 끼고 이어지는 황산공원 보행로 왕복 약 5km. 평지고 조망이 좋아요.', purpose: 'allround', detail: '양산 황산공원은 낙동강을 끼고 이어지는 강변 공원으로, 보행로를 편도 약 2.5km 달렸다 돌아오는 왕복 5km 코스(런픽 기준). 평지이고 강과 산 조망이 좋아 초보 러너에게 알맞아요. 주차장과 화장실이 있어요. 자전거 통행이 있으니 보행로를 지키세요.', pts: [10,12,14,16,18,17,15,12,10] },
+    { id: 'changwon_masan_sea', sido: '경남', sigungu: '창원시 마산합포구', dong: '월영동', region: '경남 창원시 마산합포구 · 월영동', name: '창원 마산해양신도시 해안산책로', dist: 3.7, level: '초급', gain: 12, minAlt: 3, maxAlt: 15, surface: '해안 산책로·보도교', start: '3·15해양누리공원 보도교 (창원시 마산합포구)', note: '보도교를 건너 인공섬 마산해양신도시 해안을 한 바퀴 도는 약 3.7km(섬만 3.22km). 바다를 옆에 두고 평탄해요.', purpose: 'allround', detail: '창원 마산해양신도시 해안산책로는 3·15해양누리공원 쪽 보도교에서 해양신도시 해안을 한 바퀴 돌아 보도교로 돌아오는 약 3.7km 코스, 섬만 한 바퀴면 3.22km예요(런픽·러닝온 기준). 8자 모양 보도교와 바다 풍경이 시원하고 완전 평지라 가볍게 달리기 좋아요. 주차장은 3·15해양누리공원 쪽을 이용하세요.', pts: [4,5,8,11,14,12,9,6,4] },
+    { id: 'sacheon_turtle', sido: '경남', sigungu: '사천시', dong: '용현면', region: '경남 사천시 · 용현면', name: '사천 이순신바닷길 2코스 (선진리성~모충공원)', dist: 12.0, level: '중급', gain: 120, minAlt: 3, maxAlt: 90, surface: '해안 산책로·임도·흙길', start: '선진리성 (사천시 용현면)', note: '선진리성에서 모충공원까지 이어지는 약 12km 해안·산길 코스. 바다와 산이 번갈아 나와요.', purpose: 'lsd', detail: '사천 이순신바닷길 2코스 최초 거북선길은 선진리성에서 모충공원까지 이어지는 약 12km 코스(러닝온 기준). 해안 산책로와 임도, 흙길이 번갈아 나오고 오르내림이 있어 12km 트레일 러닝에 알맞아요. 중간 보급이 드무니 물과 젤을 챙기고, 주차는 선진리성 주차장을 이용하세요.', pts: [3,33,64,90,66,42,73,40,3] },
+    { id: 'jeju_hamdeok', sido: '제주', sigungu: '제주시', dong: '조천읍', region: '제주 제주시 · 조천읍', name: '함덕해수욕장~관곶 해안길', dist: 3.0, level: '초급', gain: 12, minAlt: 2, maxAlt: 12, surface: '해안 산책로·아스팔트', start: '함덕해수욕장 공영주차장 (제주시 조천읍)', note: '쪽빛 함덕 바다를 따라 관곶까지 편도 3km. 왕복 6km로 초보·여행 러닝에 좋아요.', purpose: 'allround', detail: '제주시 조천읍 함덕해수욕장에서 관곶까지 이어지는 편도 약 3km 해안 코스(연합뉴스·제주닷컴 안내). 쪽빛 바다를 옆에 두고 평탄하게 이어져 왕복 6km로 초보 러너나 여행 중 가볍게 달리기 좋아요. 함덕해수욕장 뒤편 공영주차장은 무료예요. 개장 기간이 아니어도 산책로는 열려 있고, 바람이 강한 날은 갈 때와 올 때 바람 방향이 반대가 돼요.', pts: [3,4,6,7,8,7,6,5,3] },
+    { id: 'jeju_sarabong', sido: '제주', sigungu: '제주시', dong: '건입동', region: '제주 제주시 · 건입동', name: '사라봉~별도봉 장수산책로', dist: 4.0, level: '중급', gain: 130, minAlt: 5, maxAlt: 148, surface: '숲길·계단·해안 산책로', start: '사라봉 입구 (제주시 사라봉동길 74)', note: '사라봉에서 별도봉까지 약 2km(왕복 4km). 사라봉 계단은 가파르고 별도봉 장수산책로는 완만해요.', purpose: 'uphill', detail: '제주시 사라봉(해발 148m)에서 별도봉까지 약 2km, 왕복 약 4km 코스(제주닷컴·연합뉴스 안내). 사라봉은 계단 구간이 가파르고 별도봉 장수산책로는 해안 절벽을 따라 완만하게 길게 이어져요. 정상 팔각정 망양정에서는 제주 시내와 바다가 함께 보이고, 사봉낙조가 영주십경에 꼽혀요. 해안 산책로는 폭이 좁고 낙엽이 쌓이면 미끄러우니 속도를 줄이세요.', pts: [5,55,105,148,108,69,119,65,5] },
+    { id: 'jeju_saebyeol', sido: '제주', sigungu: '제주시', dong: '애월읍', region: '제주 제주시 · 애월읍', name: '새별오름 오름 러닝', dist: 3.0, level: '중급', gain: 119, minAlt: 480, maxAlt: 600, surface: '풀밭·계단', start: '새별오름 주차장 (제주시 애월읍 봉성리)', note: '주차장에서 정상까지 표고차 약 119m, 왕복 약 3km. 억새평원 오르막 인터벌에 좋아요.', purpose: 'uphill', detail: '제주시 애월읍 봉성리 새별오름은 주차장에서 정상까지 오르는 높이 약 119m, 편도 20~30분 거리의 오름 코스(제주닷컴 안내). 탐방로가 두 갈래라 완만한 길로 오르고 내려올 때는 속도를 줄이세요. 억새평원 오르막 인터벌 훈련에 좋고, 정상에서 서쪽 바다와 비양도를 볼 수 있어요. 입장료·주차비는 무료이며 비 온 뒤 풀밭은 미끄러워요.', pts: [480,494,514,534,552,571,586,595,600] },
+    { id: 'jeju_bijarim', sido: '제주', sigungu: '제주시', dong: '구좌읍', region: '제주 제주시 · 구좌읍', name: '비자림 천년숲길', dist: 2.2, level: '초급', gain: 25, minAlt: 210, maxAlt: 250, surface: '흙길·데크', start: '비자림 매표소 (제주시 구좌읍)', note: '천년 비자나무 숲을 도는 약 2.2km 완만한 길. 입장료와 주차비를 확인하세요.', purpose: 'allround', detail: '제주시 구좌읍 비자림은 천년 비자나무 숲을 도는 약 2.2km 코스(러너온 기준). 흙길과 데크가 이어지고 완만해 숲길 조깅에 좋아요. 입장료와 주차비가 있고, 관람 시간이 정해져 있어 방문 전 확인하세요. 숲 안에서는 조용히 달리고 산책객을 배려하세요.', pts: [214,219,224,229,234,231,226,220,214] },
+    { id: 'jeju_hallamuseum', sido: '제주', sigungu: '제주시', dong: '노형동', region: '제주 제주시 · 노형동', name: '한라수목원~군부대 입구 왕복 코스', dist: 2.0, level: '초급', gain: 60, minAlt: 80, maxAlt: 160, surface: '포장·흙길', start: '한라수목원 주차장 (제주시 노형동)', note: '한라수목원에서 군부대 앞 입구까지 왕복 약 2km. 안쪽은 오르내림이 있어 가벼운 업힐 훈련에도 좋아요.', purpose: 'allround', detail: '제주시 한라수목원에서 군부대 앞 입구까지는 포장과 흙길이 섞인 왕복 약 2km 코스(연합뉴스 안내). 가벼운 러닝·회복 러닝에 알맞고, 수목원 안쪽은 오르막과 내리막이 고루 있어 강도 높은 훈련에도 쓸 수 있어요. 입장료는 무료이고 주차장·화장실이 있어요. 관람 시간을 확인하세요.', pts: [88,98,108,118,128,122,112,101,88] },
+    { id: 'uiwang_wangsong', sido: '경기', sigungu: '의왕시', dong: '부곡동', region: '경기 의왕시 · 부곡동', name: '의왕 왕송호수 한 바퀴', dist: 4.8, level: '초급', gain: 15, minAlt: 30, maxAlt: 50, surface: '호반 산책로·데크', start: '왕송호수공원 (의왕시 부곡동)', note: '왕송호수를 한 바퀴 도는 약 4.8km. 추정 평지 100%로 철새 탐조대와 레일바이크 선로 옆을 지나요.', purpose: 'allround', detail: '의왕 왕송호수를 한 바퀴 도는 약 4.8km 순환 코스(루트핏 기준, 추정 평지 100%·상승 0m). 철새 탐조대와 레일바이크 선로 옆을 지나고 그늘은 적어 아침·저녁이 좋아요. 일부 구간이 도로 갓길과 겹칠 수 있고 레일바이크 건널목에서는 멈춰 확인하세요. 주차장과 화장실이 있어요.', pts: [31,34,38,44,48,44,40,35,31] },
+    { id: 'siheung_gaetgol', sido: '경기', sigungu: '시흥시', dong: '장곡동', region: '경기 시흥시 · 장곡동', name: '시흥 갯골생태공원 순환 코스', dist: 3.8, level: '초급', gain: 10, minAlt: 2, maxAlt: 12, surface: '데크·흙길·염전길', start: '갯골생태공원 인포센터 (시흥시 장곡동)', note: '옛 소래염전 터를 도는 약 3.8km 순환 코스. 사구식물원과 소금창고를 지나요.', purpose: 'flat', detail: '시흥 갯골생태공원은 옛 소래염전 터를 도는 약 3.8km 순환 코스(런픽 기준). 인포센터~사구식물원~부흥교~갯골습지센터~바라지다리~소금창고를 지나요. 완전 평지이고 데크와 염전길이 섞여 있어 가볍게 달리기 좋아요. 주차장과 화장실이 있고, 일몰 시간대 풍경이 좋아요.', pts: [2,4,6,9,11,9,7,4,2] },
+    { id: 'pocheon_sanjeong', sido: '경기', sigungu: '포천시', dong: '영북면', region: '경기 포천시 · 영북면', name: '포천 산정호수 둘레길', dist: 3.2, level: '초급', gain: 45, minAlt: 170, maxAlt: 230, surface: '호반 산책로·데크', start: '산정호수 주차장 (포천시 영북면)', note: '산정호수를 한 바퀴 도는 약 3.2km. 주변 산과 호수 풍경이 좋아 가볍게 달리기 좋아요.', purpose: 'allround', detail: '포천 산정호수를 한 바퀴 도는 약 3.2km 둘레길(러닝온 기준). 호수와 주변 산 풍경이 좋고 완만해 가볍게 달리기 좋아요. 일부 오르내림이 있고 주말에는 관광객이 많으니 이른 아침이 쾌적해요. 주차장과 화장실, 주변 상가가 있어요.', pts: [173,182,195,211,225,213,199,184,173] },
+    { id: 'bucheon_stadium', sido: '경기', sigungu: '부천시 원미구', dong: '춘의동', region: '경기 부천시 원미구 · 춘의동', name: '부천종합운동장 육상트랙 (2층 800m·1층 400m)', dist: 5.0, level: '초급', gain: 5, minAlt: 15, maxAlt: 25, surface: '우레탄 트랙', start: '부천종합운동장 (부천시 원미구 춘의동)', note: '2층 트랙 한 바퀴 800m(6바퀴+200m=5km), 1층 400m 트랙(12.5바퀴=5km). 무료 개방 시간을 확인하세요.', purpose: 'interval', detail: '부천종합운동장은 2층 육상트랙 한 바퀴 800m, 1층 육상트랙 한 바퀴 400m로 무료 개방되는 트랙이에요(부천도시공사·런픽 안내). 2층은 6바퀴+200m로 5km, 1층은 12.5바퀴로 5km를 맞춰 인터벌·페이스 훈련에 좋아요. 개방 시간과 이용 조건은 시즌마다 다를 수 있어 방문 전 확인하세요. 운동장 주차장을 이용할 수 있어요.', pts: [16,17,18,20,21,20,19,18,16] },
+    { id: 'busan_igidae', sido: '부산', sigungu: '남구', dong: '용호동', region: '부산 남구 · 용호동', name: '이기대 해안산책로', dist: 4.7, level: '중급', gain: 130, minAlt: 5, maxAlt: 110, surface: '해안 데크·흙길·계단', start: '동생말 (이기대 입구, 부산 남구 용호동)', note: '동생말에서 오륙도선착장까지 편도 4.7km 해안 절벽길. 광안대교를 바라보며 오르내림이 반복돼요.', purpose: 'uphill', detail: '부산 남구 이기대 해안산책로는 동생말~어울마당~농바위~오륙도선착장 총 4.7km 편도 코스(부산관광공사 비짓부산 안내). 해안 절벽을 따라 데크와 흙길, 계단이 이어지고 광안대교를 바라보며 오르내림이 반복돼 짧지만 강도 높은 트레일 코스예요. 왕복하면 9.4km로 장거리 훈련도 돼요. 미끄러운 데크와 계단에서 속도를 줄이고, 화장실은 출발 전에 확인하세요.', pts: [5,42,78,110,81,52,89,49,5] },
+    { id: 'busan_taejongdae', sido: '부산', sigungu: '영도구', dong: '동삼동', region: '부산 영도구 · 동삼동', name: '태종대 순환 산책로', dist: 4.3, level: '중급', gain: 110, minAlt: 5, maxAlt: 100, surface: '숲길·해안 산책로·계단', start: '태종대 매표소 (부산 영도구 동삼동)', note: '태종대 해안 절벽을 도는 약 4.3km 순환. 오르내림이 있고 바다 전망이 좋아요.', purpose: 'uphill', detail: '부산 영도 태종대 순환 산책로는 해안 절벽을 도는 약 4.3km 코스(러닝온 기준). 숲길과 해안 산책로, 계단이 섞여 있고 오르내림이 있어 짧은 업힐 훈련에 좋아요. 태종대 바다 전망과 등대, 자갈마당이 볼거리예요. 관람 시간과 입장료를 확인하고, 순환도로에는 차량(태종대 유람선 셔틀)이 다닐 수 있어 산책로를 이용하세요.', pts: [10,24,45,70,92,73,51,28,10] },
+    { id: 'busan_eulsukdo', sido: '부산', sigungu: '사하구', dong: '하단동', region: '부산 사하구 · 하단동', name: '을숙도생태공원 순환 코스', dist: 4.5, level: '초급', gain: 10, minAlt: 3, maxAlt: 15, surface: '데크·산책로', start: '을숙도생태공원 주차장 (부산 사하구 하단동)', note: '낙동강 하구 을숙도를 도는 약 4.5km 평지 코스. 철새와 갈대밭이 볼거리예요.', purpose: 'allround', detail: '부산 사하구 을숙도생태공원은 낙동강 하구의 섬을 도는 약 4.5km 평지 코스(러닝온 기준). 데크와 산책로가 잘 정비돼 있고 철새와 갈대밭이 볼거리예요. 그늘이 적어 모자와 물을 챙기세요. 주차장과 화장실, 음수대가 있어요.', pts: [4,6,7,9,10,9,8,6,4] },
+    { id: 'busan_makdo', sido: '부산', sigungu: '강서구', dong: '대저2동', region: '부산 강서구 · 대저2동', name: '부산 맥도생태공원 코스', dist: 6.9, level: '초급', gain: 15, minAlt: 3, maxAlt: 20, surface: '산책로·데크', start: '맥도생태공원 주차장 (부산 강서구 대저2동)', note: '맥도생태공원 길이 6.9km. 벚꽃길과 메타세쿼이아, 연꽃습지를 지나요.', purpose: 'allround', detail: '부산 강서구 맥도생태공원은 낙동강 관리본부 기준 길이 6.9km의 평지 생태공원 코스. 벚꽃길·메타세쿼이아·연꽃습지를 지나고 그늘이 많아 여름에도 달릴 만해요. 원하는 구간만 골라 왕복해도 좋아요. 주차장과 화장실이 있으며, 자전거 통행이 있으니 보행로를 지키세요.', pts: [5,7,9,11,13,12,10,7,5] },
+    { id: 'daegu_apsan_dulle', sido: '대구', sigungu: '남구', dong: '대명동', region: '대구 남구 · 대명동', name: '앞산 둘레길', dist: 15.0, level: '중급', gain: 320, minAlt: 80, maxAlt: 400, surface: '흙길·임도·계단', start: '앞산공원 안내센터 (대구 남구 대명동)', note: '앞산 자락을 따라 총 15km가 이어지는 6개 구간 자연형 코스. 흙길 중심으로 오르내림이 반복돼요.', purpose: 'lsd', detail: '대구 앞산 둘레길은 앞산 자락을 따라 총 15km가 이어지는 6개 구간 자연형 코스(DEN 기사·대구시 안내). 흙길 중심이고 오르내림이 반복돼 트레일 러닝·파워 워킹에 좋아요. 체력에 맞게 1~2개 구간만 골라 달릴 수도 있어요. 구간마다 화장실과 쉼터가 있고, 물과 젤을 챙기세요.', pts: [128,256,176,336,224,384,256,320,128] },
+    { id: 'daegu_arboretum', sido: '대구', sigungu: '달서구', dong: '대곡동', region: '대구 달서구 · 대곡동', name: '대구수목원 둘레길', dist: 4.0, level: '초급', gain: 70, minAlt: 50, maxAlt: 120, surface: '숲길·산책로·데크', start: '대구수목원 주차장 (대구 달서구 대곡동)', note: '대구수목원 숲을 도는 약 4km 둘레길. 완만한 오르내림과 그늘이 많아요.', purpose: 'allround', detail: '대구 달서구 대곡동 대구수목원 둘레길은 약 3.96km(러닝온 기준)로 4km 남짓이에요. 숲길과 산책로가 이어지고 완만한 오르내림이 있어 가볍게 달리기 좋아요. 입장료가 무료이고 주차장·화장실·음수대가 있어요. 관람 시간을 확인하고 식물원 구역에서는 조용히 달리세요.', pts: [54,64,79,98,114,100,84,67,54] },
+    { id: 'daejeon_mokcheok', sido: '대전', sigungu: '중구', dong: '목동', region: '대전 중구 · 목동', name: '대전천 목척교 순환 코스', dist: 2.6, level: '초급', gain: 15, minAlt: 35, maxAlt: 50, surface: '하천 산책로·아스팔트', start: '목척교 (대전 중구 목동)', note: '대전역·중앙시장 원도심 한복판을 도는 2.6km 하천 루프. 짧아 여러 바퀴 달리기 좋아요.', purpose: 'allround', detail: '대전천 목척교~보문교~목척교를 도는 2.6km 순환 코스(대전시 3대하천 건강걷기 5코스 기준). 대전역·중앙시장 원도심 한복판을 지나 접근성이 좋고 평탄해요. 짧아 여러 바퀴로 거리를 채우고, 도심 하천이라 보행자를 배려하세요. 주차는 인근 공영주차장을 이용하세요.', pts: [36,38,40,42,44,43,41,39,36] },
+    { id: 'daejeon_gyejoksan_hwangto', sido: '대전', sigungu: '대덕구', dong: '장동', region: '대전 대덕구 · 장동', name: '계족산 황톳길', dist: 12.7, level: '상급', gain: 380, minAlt: 90, maxAlt: 430, surface: '황토 임도·숲길', start: '장동산림욕장 (대전 대덕구 장동)', note: '임도에 황토를 깐 숲길로 장동산림욕장에서 임도삼거리·절고개를 거쳐 12.7~14.5km. 오르내림이 반복돼요.', purpose: 'uphill', detail: '대전 계족산 황톳길은 임도에 황토를 깐 숲길로, 무브노트 기준 경로 12.7km·대전관광공사 안내 총 14.5km(장동산림욕장~임도삼거리~절고개~이현동 갈림길). 오르내림이 반복돼 마라톤 근지구력과 업힐 훈련에 쓰여요. 맨발 구간이 있지만 러닝화를 신고 달리는 것이 안전해요. 장동산림욕장 주차장을 이용하고 물·젤을 챙기세요.', pts: [141,277,192,362,243,413,277,345,141] },
+    { id: 'daejeon_jangtaesan', sido: '대전', sigungu: '서구', dong: '장안동', region: '대전 서구 · 장안동', name: '장태산 자연휴양림 메타세쿼이아 숲길', dist: 4.5, level: '중급', gain: 120, minAlt: 200, maxAlt: 330, surface: '흙길·임도', start: '장태산자연휴양림 주차장 (대전 서구 장안동)', note: '메타세쿼이아 숲 사이로 나는 약 4~5km 휴양림 길. 완만한 오르내림이 이어져요.', purpose: 'allround', detail: '대전 장태산 자연휴양림은 6,300여 그루 메타세쿼이아 숲 사이로 난 약 4~5km 휴양림 산책로·임도 코스(런픽·러닝온 기준). 완만한 오르내림이 이어져 숲길 조깅에 좋아요. 입장료·주차 정보와 운영 시간을 확인하고, 휴양림 내 숙박객·가족 방문객을 배려하세요.', pts: [206,226,255,288,320,294,262,231,206] },
+    { id: 'gwangju_suwan_lake', sido: '광주', sigungu: '광산구', dong: '수완동', region: '광주 광산구 · 수완동', name: '광주 수완호수공원·풍영정천 코스', dist: 3.8, level: '초급', gain: 20, minAlt: 25, maxAlt: 45, surface: '호반 산책로·데크', start: '수완호수공원 (광주 광산구 수완동)', note: '호수공원 한 바퀴에 풍영정천 데크길을 붙여 3.8~5km를 맞추는 광산구 코스예요.', purpose: 'allround', detail: '광주 광산구 수완호수공원과 풍영정천을 잇는 코스로 무브노트 기준 3.8km(호수 한 바퀴에 풍영정천 데크길을 붙여 5km). 호반 산책로와 데크가 잘 정비돼 있고 평탄해 가볍게 달리기 좋아요. 주차장과 화장실이 있어요. 주말에는 산책객이 많으니 보행자를 배려하세요.', pts: [26,29,33,39,43,39,35,30,26] },  ];
 
   function getCustomCourses() {
     try {
@@ -2179,8 +2320,8 @@ html, body {
     { min: 25, text: '너무 덥지만 열적응 가자' },
     { min: 20, text: '이런 날씨에 입을라고 싱글렛 샀다' },
     { min: 10, text: '안뛰면 범죄인 날씨' },
-    { min: 0, text: '가장 완벽한 날씨 안나가고 뭐함?' },
-    { min: -5, text: '아직 싱글렛 가능' },
+    { min: 0, text: '가장 완벽한 날씨야,안나가고 뭐함?' },
+    { min: -5, text: '아직 싱글렛 가능,춥다고 안나갈거야?' },
     { min: -10, text: '뛰면 더움' }
   ];
   function weatherComment(temp) {
@@ -3147,6 +3288,8 @@ html, body {
     gpsPaceEl.textContent = distKm >= 0.05 ? fmtPace(elapsed / distKm) + '/km' : '-';
     gpsGainEl.textContent = '+' + Math.round(gps.gainM) + ' m';
     gpsAltNoteEl.classList.toggle('hidden', gps.hasAlt);
+    // 대회준비에서 음성 ON으로 설정한 젤·급수 구간에 도달하면 1회 자동 발화
+    if (typeof prepCheckVoiceTriggers === 'function') prepCheckVoiceTriggers();
   }
   function renderGpsTrack() {
     if (!gps) return;
@@ -4230,21 +4373,21 @@ html, body {
 
   /* ───────────── 러닝기록·도전 엠블럼 ───────────── */
   const EMBLEMS = [
-    { key: 'km5', km: 5, kmText: '5 km', name: '평가 아직 무의미', c1: '#CBD5E1', c2: '#64748B', glow: 'rgba(100,116,139,.35)', symbol: 'step' },
-    { key: 'km10', km: 10, kmText: '10 km', name: '그냥 걷는 사람', c1: '#A7F3D0', c2: '#047857', glow: 'rgba(4,120,87,.38)', symbol: 'bolt' },
-    { key: 'km30', km: 30, kmText: '30 km', name: '그냥 빨리 걷는 사람', c1: '#7DD3FC', c2: '#0369A1', glow: 'rgba(3,105,161,.38)', symbol: 'speed' },
-    { key: 'km50', km: 50, kmText: '50 km', name: '1km가 얼마나 긴지 깨달은 자', c1: '#86EFAC', c2: '#15803D', glow: 'rgba(21,128,61,.38)', symbol: 'road' },
-    { key: 'km100', km: 100, kmText: '100 km', name: '패션러너', c1: '#F0ABFC', c2: '#A21CAF', glow: 'rgba(162,28,175,.4)', symbol: 'hanger' },
-    { key: 'km200', km: 200, kmText: '200 km', name: '첫 부상이 코앞까지 옴', c1: '#FDBA74', c2: '#C2410C', glow: 'rgba(194,65,12,.4)', symbol: 'warning' },
-    { key: 'km300', km: 300, kmText: '300 km', name: '러닝화 이제 사도 됨', c1: '#93C5FD', c2: '#1D4ED8', glow: 'rgba(29,78,216,.4)', symbol: 'shoe' },
-    { key: 'km500', km: 500, kmText: '500 km', name: '워치 이제 사도 됨', c1: '#C4B5FD', c2: '#6D28D9', glow: 'rgba(109,40,217,.4)', symbol: 'watch' },
-    { key: 'km1000', km: 1000, kmText: '1,000 km', name: '취미가 러닝으로 말해도 됨', c1: '#FDE68A', c2: '#B7791F', glow: 'rgba(183,121,31,.42)', symbol: 'medal' },
-    { key: 'km1500', km: 1500, kmText: '1,500 km', name: '동네 고수', c1: '#FCA5A5', c2: '#B91C1C', glow: 'rgba(185,28,28,.42)', symbol: 'flag' },
-    { key: 'km2000', km: 2000, kmText: '2,000 km', name: '마일리지가 깡패', c1: '#FCD34D', c2: '#92400E', glow: 'rgba(146,64,14,.42)', symbol: 'cash' },
-    { key: 'km3000', km: 3000, kmText: '3,000 km', name: '광인', c1: '#F0ABFC', c2: '#86198F', glow: 'rgba(134,25,143,.4)', symbol: 'spiral' },
-    { key: 'km5000', km: 5000, kmText: '5,000 km', name: '부상을 이겨낸자', c1: '#6EE7B7', c2: '#047857', glow: 'rgba(4,120,87,.4)', symbol: 'bandage' },
-    { key: 'km8000', km: 8000, kmText: '8,000 km', name: '알수없는 당신의 직업', c1: '#67E8F9', c2: '#0E7490', glow: 'rgba(14,116,144,.4)', symbol: 'briefcase' },
-    { key: 'km10000', km: 10000, kmText: '10,000 km', name: '뛰어서 저 세상까지', c1: '#D1D5DB', c2: '#111827', glow: 'rgba(17,24,39,.5)', symbol: 'moon' }
+    { key: 'km5', km: 5, kmText: '5 km', name: '평가 아직 무의미', c1: '#E2E8F0', c2: '#475569', c3: '#94A3B8', border: '#94A3B8', tint: 'rgba(148,163,184,.20)', glow: 'rgba(100,116,139,.48)', aura: 'rgba(203,213,225,.75)', fx: 1, symbol: 'step' },
+    { key: 'km10', km: 10, kmText: '10 km', name: '그냥 걷는 사람', c1: '#A7F3D0', c2: '#047857', c3: '#34D399', border: '#34D399', tint: 'rgba(16,185,129,.18)', glow: 'rgba(4,120,87,.50)', aura: 'rgba(52,211,153,.80)', fx: 1, symbol: 'bolt' },
+    { key: 'km30', km: 30, kmText: '30 km', name: '그냥 빨리 걷는 사람', c1: '#BAE6FD', c2: '#0369A1', c3: '#38BDF8', border: '#38BDF8', tint: 'rgba(14,165,233,.18)', glow: 'rgba(3,105,161,.50)', aura: 'rgba(56,189,248,.80)', fx: 2, symbol: 'speed' },
+    { key: 'km50', km: 50, kmText: '50 km', name: '1km가 얼마나 긴지 깨달은 자', c1: '#BBF7D0', c2: '#15803D', c3: '#4ADE80', border: '#4ADE80', tint: 'rgba(34,197,94,.18)', glow: 'rgba(21,128,61,.50)', aura: 'rgba(74,222,128,.80)', fx: 2, symbol: 'road' },
+    { key: 'km100', km: 100, kmText: '100 km', name: '패션러너', c1: '#F5D0FE', c2: '#A21CAF', c3: '#E879F9', border: '#E879F9', tint: 'rgba(192,38,211,.18)', glow: 'rgba(162,28,175,.52)', aura: 'rgba(232,121,249,.80)', fx: 2, symbol: 'hanger' },
+    { key: 'km200', km: 200, kmText: '200 km', name: '첫 부상이 코앞까지 옴', c1: '#FED7AA', c2: '#C2410C', c3: '#FB923C', border: '#FB923C', tint: 'rgba(234,88,12,.18)', glow: 'rgba(194,65,12,.52)', aura: 'rgba(251,146,60,.80)', fx: 3, symbol: 'warning' },
+    { key: 'km300', km: 300, kmText: '300 km', name: '러닝화 이제 사도 됨', c1: '#BFDBFE', c2: '#1D4ED8', c3: '#60A5FA', border: '#60A5FA', tint: 'rgba(37,99,235,.18)', glow: 'rgba(29,78,216,.52)', aura: 'rgba(96,165,250,.80)', fx: 3, symbol: 'shoe' },
+    { key: 'km500', km: 500, kmText: '500 km', name: '워치 이제 사도 됨', c1: '#DDD6FE', c2: '#6D28D9', c3: '#A78BFA', border: '#A78BFA', tint: 'rgba(124,58,237,.19)', glow: 'rgba(109,40,217,.55)', aura: 'rgba(167,139,250,.85)', fx: 3, symbol: 'watch' },
+    { key: 'km1000', km: 1000, kmText: '1,000 km', name: '취미가 러닝으로 말해도 됨', c1: '#FEF3C7', c2: '#B45309', c3: '#FBBF24', border: '#FBBF24', tint: 'rgba(245,158,11,.20)', glow: 'rgba(180,83,9,.58)', aura: 'rgba(251,191,36,.90)', fx: 4, symbol: 'medal' },
+    { key: 'km1500', km: 1500, kmText: '1,500 km', name: '동네 고수', c1: '#FECACA', c2: '#B91C1C', c3: '#F87171', border: '#F87171', tint: 'rgba(220,38,38,.19)', glow: 'rgba(185,28,28,.58)', aura: 'rgba(248,113,113,.90)', fx: 4, symbol: 'flag' },
+    { key: 'km2000', km: 2000, kmText: '2,000 km', name: '마일리지가 깡패', c1: '#FDE68A', c2: '#92400E', c3: '#F59E0B', border: '#F59E0B', tint: 'rgba(180,83,9,.20)', glow: 'rgba(146,64,14,.58)', aura: 'rgba(245,158,11,.90)', fx: 4, symbol: 'cash' },
+    { key: 'km3000', km: 3000, kmText: '3,000 km', name: '광인', c1: '#FBCFE8', c2: '#86198F', c3: '#F472B6', border: '#F472B6', tint: 'rgba(190,24,93,.19)', glow: 'rgba(134,25,143,.58)', aura: 'rgba(244,114,182,.90)', fx: 4, symbol: 'spiral' },
+    { key: 'km5000', km: 5000, kmText: '5,000 km', name: '부상을 이겨낸자', c1: '#99F6E4', c2: '#0F766E', c3: '#2DD4BF', border: '#2DD4BF', tint: 'rgba(13,148,136,.20)', glow: 'rgba(15,118,110,.58)', aura: 'rgba(45,212,191,.92)', fx: 5, symbol: 'bandage' },
+    { key: 'km8000', km: 8000, kmText: '8,000 km', name: '알수없는 당신의 직업', c1: '#A5F3FC', c2: '#0E7490', c3: '#22D3EE', border: '#22D3EE', tint: 'rgba(6,182,212,.20)', glow: 'rgba(14,116,144,.60)', aura: 'rgba(34,211,238,.95)', fx: 5, symbol: 'briefcase' },
+    { key: 'km10000', km: 10000, kmText: '10,000 km', name: '뛰어서 저 세상까지', c1: '#FFFBEB', c2: '#4C1D95', c3: '#C026D3', border: '#FDE047', tint: 'rgba(139,92,246,.24)', glow: 'rgba(168,85,247,.72)', aura: 'rgba(255,255,255,.98)', fx: 5, symbol: 'moon' }
   ];
 
   function fmtKm(n) {
@@ -4280,34 +4423,52 @@ html, body {
     }
   }
 
-  // 커스텀 SVG 엠블럼 배지 (획득 시 컬러·광택, 미획득 시 CSS로 흑백·잠금 처리)
+  // 커스텀 SVG 엠블럼 배지 (획득 시 고유 팔레트·오라 링·스파클, 미획득 시 CSS로 흑백·딤 처리)
   function emblemSvg(e, unlocked) {
+    const c3 = e.c3 || e.c2;
     const dots = [];
     for (let i = 0; i < 16; i++) {
       const a = (i / 16) * Math.PI * 2 - Math.PI / 2;
       dots.push(`<circle cx="${(50 + Math.cos(a) * 34.5).toFixed(1)}" cy="${(45 + Math.sin(a) * 34.5).toFixed(1)}" r="1.5" fill="#fff" opacity=".55"/>`);
     }
+    // 마일리지 티어가 높을수록 오라 링·스파클이 많아짐 (잠긴 엠블럼은 CSS로 숨김)
+    const fx = Math.max(1, Math.min(5, Number(e.fx) || 1));
+    const sparkCount = fx >= 5 ? 12 : fx === 4 ? 10 : fx === 3 ? 8 : fx === 2 ? 6 : 4;
+    const sparks = [];
+    for (let i = 0; i < sparkCount; i++) {
+      const a = (i / sparkCount) * Math.PI * 2 + fx * 0.7;
+      const rad = 43 + (i % 3) * 2.2;
+      const size = 1.2 + (i % 3) * 0.55;
+      sparks.push(`<circle class="emb-spark emb-spark-${i % 3}" cx="${(50 + Math.cos(a) * rad).toFixed(1)}" cy="${(45 + Math.sin(a) * rad).toFixed(1)}" r="${size.toFixed(2)}" fill="${i % 2 ? '#fff' : e.aura}" style="animation-delay:${(i * 0.31).toFixed(2)}s"/>`);
+    }
+    const rings = [];
+    if (fx >= 2) rings.push(`<circle class="emb-aura-ring" cx="50" cy="45" r="42.5" fill="none" stroke="${e.aura}" stroke-width="${fx >= 4 ? 2.6 : 2}" stroke-linecap="round" stroke-dasharray="${fx >= 4 ? '70 16 26 16' : '44 22'}" opacity=".8"/>`);
+    if (fx >= 4) rings.push(`<circle class="emb-aura-ring emb-aura-ring2" cx="50" cy="45" r="47" fill="none" stroke="${e.border}" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="10 12" opacity=".75"/>`);
     return `
       <svg class="emblem-svg" viewBox="0 0 100 100" role="img" aria-label="${esc(e.name)} 엠블럼${unlocked ? ' 획득' : ' 잠김'}">
         <defs>
           <radialGradient id="emb-grad-${e.key}" cx="35%" cy="28%" r="80%">
             <stop offset="0" stop-color="${e.c1}"/>
+            <stop offset=".55" stop-color="${c3}"/>
             <stop offset="1" stop-color="${e.c2}"/>
           </radialGradient>
           <linearGradient id="emb-ribbon-${e.key}" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="${e.c2}"/>
-            <stop offset="1" stop-color="#1F2329"/>
+            <stop offset="1" stop-color="${c3}"/>
           </linearGradient>
         </defs>
+        ${rings.join('')}
         <path d="M37 78 L33 98 L45 92 L50 80 Z" fill="url(#emb-ribbon-${e.key})"/>
         <path d="M63 78 L67 98 L55 92 L50 80 Z" fill="url(#emb-ribbon-${e.key})"/>
         <circle cx="50" cy="45" r="39" fill="url(#emb-grad-${e.key})"/>
-        <circle cx="50" cy="45" r="39" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.4"/>
+        <circle cx="50" cy="45" r="39" fill="none" stroke="${e.border}" stroke-opacity=".85" stroke-width="1.8"/>
+        <circle cx="50" cy="45" r="39" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width=".8"/>
         ${dots.join('')}
         <circle cx="50" cy="45" r="27" fill="#000" fill-opacity=".14"/>
         <circle cx="50" cy="45" r="27" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.4"/>
         ${emblemSymbolSvg(e.symbol)}
         <path d="M18 42 C23 24 39 11 58 12 C41 17 28 29 25 47 Z" fill="#fff" opacity=".28"/>
+        ${sparks.join('')}
       </svg>`;
   }
 
@@ -4378,6 +4539,7 @@ html, body {
       const unlocked = total >= e.km;
       return {
         key: e.key, km: e.km, kmText: e.kmText, name: e.name, symbol: e.symbol, glow: e.glow,
+        c1: e.c1, c2: e.c2, c3: e.c3, border: e.border, tint: e.tint, aura: e.aura, fx: e.fx,
         unlocked,
         achievedDate: unlocked ? (achievedAt[e.key] || null) : null,
         remaining: unlocked ? 0 : round2(e.km - total)
@@ -4509,7 +4671,7 @@ html, body {
     const grid = document.getElementById('emblemGrid');
     if (grid) {
       grid.innerHTML = em.items.map(e => `
-        <div class="emblem-card ${e.unlocked ? 'unlocked' : 'locked'}" data-emblem="${e.key}" data-unlocked="${e.unlocked ? 'true' : 'false'}" style="--emb-glow:${e.glow}">
+        <div class="emblem-card ${e.unlocked ? 'unlocked' : 'locked'} emb-tone-${e.key} emb-fx-${e.fx}${e.key === 'km10000' ? ' emb-legendary' : ''}" data-emblem="${e.key}" data-unlocked="${e.unlocked ? 'true' : 'false'}" data-fx="${e.fx}" style="--emb-glow:${e.glow};--emb-border:${e.border};--emb-tint:${e.tint};--emb-aura:${e.aura};--emb-c1:${e.c1};--emb-c2:${e.c2};--emb-c3:${e.c3}">
           <div class="emblem-badge">
             ${emblemSvg(e, e.unlocked)}
             ${e.unlocked ? '' : '<span class="emblem-lock"><svg class="glyph" aria-hidden="true"><use href="#glyph-lock"></use></svg></span>'}
@@ -5177,6 +5339,214 @@ html, body {
     return list;
   }
 
+  /* ── 보급 음성 안내 (젤·급수 구간별 ON/OFF · 멘트 · 미리듣기 · 러닝 자동 발화) ── */
+  const PREP_VOICE_MASTER_KEY = 'rc_prep_voice_master';
+  const PREP_VOICE_GEL_KEY = 'rc_prep_voice_gel';
+  const PREP_VOICE_DRINK_KEY = 'rc_prep_voice_drink';
+
+  function prepReadVoiceMap(key) {
+    const m = prepReadJson(key);
+    const out = {};
+    if (m && typeof m === 'object' && !Array.isArray(m)) {
+      Object.keys(m).forEach(k => {
+        const it = m[k];
+        if (it && typeof it === 'object') {
+          out[k] = { on: it.on !== false, text: typeof it.text === 'string' ? it.text.slice(0, 80) : '' };
+        }
+      });
+    }
+    return out;
+  }
+  function getPrepVoiceMaster() {
+    try {
+      const raw = localStorage.getItem(PREP_VOICE_MASTER_KEY);
+      if (raw === '0') return false;
+      if (raw === '1') return true;
+    } catch (_) {}
+    return true;
+  }
+  function savePrepVoiceMaster(on) {
+    try { localStorage.setItem(PREP_VOICE_MASTER_KEY, on ? '1' : '0'); } catch (_) {}
+  }
+  function prepFmtVoiceKm(km) {
+    const v = Math.round(((Number(km) || 0) * 10) + 1e-7) / 10;
+    return String(v);
+  }
+  function prepGelDefaultVoiceText(g) {
+    return `${prepFmtVoiceKm(g.km)}킬로미터 지점입니다. 에너지 젤을 섭취하세요.`;
+  }
+  function prepDrinkKindPhrase(s) {
+    const kinds = [];
+    if (s.water) kinds.push('물');
+    if (s.sports) kinds.push('스포츠음료');
+    if (s.elec) kinds.push('전해질');
+    if (!kinds.length) return '수분을 보급하세요.';
+    if (kinds.length === 1) return kinds[0] + (kinds[0] === '물' ? '을' : '를') + ' 보급하세요.';
+    if (kinds.length === 2) {
+      const a = kinds[0] === '스포츠음료' ? '스포츠음료와' : (kinds[0] === '전해질' ? '전해질과' : '물과');
+      const b = kinds[1] === '스포츠음료' ? '스포츠음료를' : (kinds[1] === '전해질' ? '전해질을' : '물을');
+      return a + ' ' + b + ' 보급하세요.';
+    }
+    return '물, 스포츠음료, 전해질을 보급하세요.';
+  }
+  function prepDrinkDefaultVoiceText(s) {
+    return `${prepFmtVoiceKm(s.km)}킬로미터 급수 구간입니다. ${prepDrinkKindPhrase(s)}`;
+  }
+  let prepVoiceMasterOn = getPrepVoiceMaster();
+  let prepVoiceGel = prepReadVoiceMap(PREP_VOICE_GEL_KEY);
+  let prepVoiceDrink = prepReadVoiceMap(PREP_VOICE_DRINK_KEY);
+  let prepVoiceLastText = '';
+
+  function prepVoiceEntry(kind, key) {
+    const map = kind === 'gel' ? prepVoiceGel : prepVoiceDrink;
+    return map && map[key] && typeof map[key] === 'object' ? map[key] : null;
+  }
+  function prepVoiceOn(kind, key) {
+    const e = prepVoiceEntry(kind, key);
+    return !e || e.on !== false;
+  }
+  function prepVoiceSetOn(kind, key, on) {
+    const map = kind === 'gel' ? prepVoiceGel : prepVoiceDrink;
+    const cur = map[key] && typeof map[key] === 'object' ? map[key] : { on: true, text: '' };
+    cur.on = !!on;
+    map[key] = cur;
+    prepWriteJson(kind === 'gel' ? PREP_VOICE_GEL_KEY : PREP_VOICE_DRINK_KEY, map);
+  }
+  function prepVoiceTextFor(kind, item) {
+    const e = prepVoiceEntry(kind, item.key);
+    const custom = e && typeof e.text === 'string' ? e.text.trim() : '';
+    if (custom) return custom;
+    return kind === 'gel' ? prepGelDefaultVoiceText(item) : prepDrinkDefaultVoiceText(item);
+  }
+  function prepVoiceSetText(kind, key, text) {
+    const map = kind === 'gel' ? prepVoiceGel : prepVoiceDrink;
+    const cur = map[key] && typeof map[key] === 'object' ? map[key] : { on: true, text: '' };
+    cur.text = String(text == null ? '' : text).slice(0, 80);
+    map[key] = cur;
+    prepWriteJson(kind === 'gel' ? PREP_VOICE_GEL_KEY : PREP_VOICE_DRINK_KEY, map);
+  }
+  function prepFindGelByKey(key) {
+    return buildPrepGels(prepPlan, prepGels).find(g => g.key === key) || null;
+  }
+  function prepFindDrinkByKey(key) {
+    return buildPrepDrinks(prepPlan, prepDrinks).find(s => String(s.key) === String(key)) || null;
+  }
+  function prepVoiceTextNow(kind, key) {
+    const item = kind === 'gel' ? prepFindGelByKey(key) : prepFindDrinkByKey(key);
+    if (!item) return '';
+    return prepVoiceTextFor(kind, item);
+  }
+
+  function prepNativeVoiceBridge() {
+    try {
+      if (typeof window !== 'undefined' && window.AndroidHealth && typeof window.AndroidHealth.speak === 'function') return window.AndroidHealth;
+    } catch (_) {}
+    return null;
+  }
+  function prepVoiceSpeak(text) {
+    const msg = String(text == null ? '' : text).trim();
+    if (!msg) return 'none';
+    prepVoiceLastText = msg;
+    try { if (window.__rcPrep) window.__rcPrep.lastSpoken = msg; } catch (_) {}
+    const bridge = prepNativeVoiceBridge();
+    if (bridge) {
+      try { bridge.speak(msg); return 'native'; } catch (_) {}
+    }
+    try {
+      if (typeof window !== 'undefined' && window.speechSynthesis && typeof window.SpeechSynthesisUtterance !== 'undefined') {
+        if (typeof window.speechSynthesis.cancel === 'function') window.speechSynthesis.cancel();
+        const u = new window.SpeechSynthesisUtterance(msg);
+        u.lang = 'ko-KR';
+        u.rate = 0.95;
+        u.pitch = 1.0;
+        window.speechSynthesis.speak(u);
+        return 'web';
+      }
+    } catch (_) {}
+    return 'none';
+  }
+  let prepVoiceToastTimer = null;
+  function prepShowToast(html) {
+    const el = document.getElementById('prepVoiceToast');
+    if (!el) return;
+    el.innerHTML = html || '';
+    el.classList.toggle('hidden', !html);
+    if (prepVoiceToastTimer) { try { clearTimeout(prepVoiceToastTimer); } catch (_) {} }
+    if (html && typeof setTimeout === 'function') {
+      prepVoiceToastTimer = setTimeout(() => { el.classList.add('hidden'); }, 2800);
+    }
+  }
+  function prepVoicePreview(kind, key) {
+    const text = prepVoiceTextNow(kind, key);
+    if (!text) return;
+    const mode = prepVoiceSpeak(text);
+    if (mode === 'native') {
+      prepShowToast('🔊 미리듣기: ' + esc(text));
+    } else if (mode === 'web') {
+      prepShowToast('🔊 웹 미리보기 음성으로 미리듣기: ' + esc(text));
+    } else {
+      prepShowToast('이 환경에서는 음성 재생을 지원하지 않아요. Android 앱에서는 한국어 TTS로 읽어 드려요.');
+    }
+  }
+
+  function renderPrepVoiceMaster() {
+    const btn = document.getElementById('prepVoiceMaster');
+    const label = document.getElementById('prepVoiceMasterLabel');
+    const summary = document.getElementById('prepVoiceSummary');
+    if (btn) {
+      btn.classList.toggle('on', prepVoiceMasterOn);
+      btn.setAttribute('aria-checked', prepVoiceMasterOn ? 'true' : 'false');
+    }
+    if (label) label.textContent = prepVoiceMasterOn ? '전체 음성 안내 ON' : '전체 음성 안내 OFF';
+    const card = document.getElementById('prepVoiceCard');
+    if (card) card.classList.toggle('is-off', !prepVoiceMasterOn);
+    if (summary) {
+      const gels = buildPrepGels(prepPlan, prepGels);
+      const drinks = buildPrepDrinks(prepPlan, prepDrinks);
+      const gOn = gels.filter(g => prepVoiceOn('gel', g.key)).length;
+      const dOn = drinks.filter(s => prepVoiceOn('drink', String(s.key))).length;
+      summary.innerHTML = prepVoiceMasterOn
+        ? `러닝 중 <strong>젤 ${gOn}개</strong> · <strong>급수 ${dOn}곳</strong>에서 음성으로 알려 드려요.`
+        : `전체 음성 안내가 꺼져 있어요. 켜면 러닝 중 설정한 구간에서 소리로 알려 드려요.`;
+    }
+  }
+
+  // 러닝 시작(GPS 측정) 중 누적 거리(km) 또는 경과 시간(분)이 음성 ON 구간에 도달하면 1회만 자동 발화
+  function prepCheckVoiceTriggers() {
+    if (typeof gps === 'undefined' || !gps) return [];
+    if (!prepVoiceMasterOn) return [];
+    if (!gps.voiceDone || typeof gps.voiceDone !== 'object') gps.voiceDone = {};
+    const elapsedSec = Math.max(0, Math.floor((Date.now() - gps.startedAt) / 1000));
+    const distKm = Math.max(0, Number(gps.distM) || 0) / 1000;
+    const fired = [];
+    buildPrepGels(prepPlan, prepGels).forEach(g => {
+      const key = 'gel:' + g.key;
+      if (gps.voiceDone[key] || !prepVoiceOn('gel', g.key)) return;
+      const reachedTime = elapsedSec >= Number(g.timeSec);
+      const reachedKm = distKm >= Number(g.km);
+      if (!reachedTime && !reachedKm) return;
+      gps.voiceDone[key] = true;
+      const text = prepVoiceTextFor('gel', g);
+      prepVoiceSpeak(text);
+      prepShowToast('🔊 ' + esc(text));
+      fired.push({ kind: 'gel', key: g.key, km: g.km, timeSec: g.timeSec, text });
+    });
+    buildPrepDrinks(prepPlan, prepDrinks).forEach(s => {
+      const k = String(s.key);
+      const key = 'drink:' + k;
+      if (gps.voiceDone[key] || !prepVoiceOn('drink', k)) return;
+      const reachedTime = elapsedSec >= Number(s.timeSec);
+      const reachedKm = distKm >= Number(s.km);
+      if (!reachedTime && !reachedKm) return;
+      gps.voiceDone[key] = true;
+      const text = prepVoiceTextFor('drink', s);
+      prepVoiceSpeak(text);
+      prepShowToast('🔊 ' + esc(text));
+      fired.push({ kind: 'drink', key: k, km: s.km, timeSec: s.timeSec, text });
+    });
+    return fired;
+  }
+
   function prepDefaultChecklist() {
     return PREP_CHECKLIST_DEFAULT_TEXTS.map((text, i) => ({ id: 'def_' + (i + 1), text, checked: false }));
   }
@@ -5351,14 +5721,27 @@ html, body {
     listEl.innerHTML = list.map(g => {
       const whenMain = prepGels.mode === 'km' ? `${g.km} km` : fmtTime(g.timeSec);
       const whenSub = prepGels.mode === 'km' ? `약 ${fmtTime(g.timeSec)}` : `약 ${g.km.toFixed(1)} km 지점`;
+      const voiceOn = prepVoiceOn('gel', g.key);
+      const voiceText = prepVoiceTextFor('gel', g);
+      const voiceDefault = prepGelDefaultVoiceText(g);
       return `
         <div class="prep-gel-item" data-gel-key="${esc(g.key)}">
-          <span class="prep-gel-num">${g.index}</span>
-          <div class="prep-gel-when">
-            <strong>${esc(whenMain)}</strong>
-            <span class="quiet">${esc(whenSub)}</span>
+          <div class="prep-gel-main">
+            <span class="prep-gel-num">${g.index}</span>
+            <div class="prep-gel-when">
+              <strong>${esc(whenMain)}</strong>
+              <span class="quiet">${esc(whenSub)}</span>
+            </div>
+            <input class="input prep-gel-memo" type="text" maxlength="30" data-gel-memo="${esc(g.key)}" value="${esc(g.memo)}" placeholder="메모 (예: 카페인 젤)" aria-label="젤 ${g.index} 메모">
           </div>
-          <input class="input prep-gel-memo" type="text" maxlength="30" data-gel-memo="${esc(g.key)}" value="${esc(g.memo)}" placeholder="메모 (예: 카페인 젤)" aria-label="젤 ${g.index} 메모">
+          <div class="prep-voice-row" data-voice-kind="gel" data-voice-key="${esc(g.key)}">
+            <button type="button" class="prep-voice-toggle${voiceOn ? ' on' : ''}" role="switch" aria-checked="${voiceOn ? 'true' : 'false'}" data-voice-toggle="gel" data-voice-key="${esc(g.key)}" aria-label="젤 ${g.index} 음성 안내 ${voiceOn ? '끄기' : '켜기'}">
+              <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"></path></svg>
+              <span>${voiceOn ? '음성 ON' : '음성 OFF'}</span>
+            </button>
+            <button type="button" class="prep-voice-test" data-voice-test="gel" data-voice-key="${esc(g.key)}" aria-label="젤 ${g.index} 음성 미리듣기">🔊 테스트</button>
+            <input class="input prep-voice-text" type="text" maxlength="80" data-voice-text-kind="gel" data-voice-text-key="${esc(g.key)}" value="${esc(voiceText)}" placeholder="${esc(voiceDefault)}" aria-label="젤 ${g.index} 음성 멘트">
+          </div>
         </div>`;
     }).join('');
   }
@@ -5384,21 +5767,37 @@ html, body {
       listEl.innerHTML = `<div class="prep-empty">이번 종목·간격에서는 급수 포인트가 없어요. 간격을 2.5km나 1km로 바꿔 보세요.</div>`;
       return;
     }
-    listEl.innerHTML = st.map(s => `
+    listEl.innerHTML = st.map(s => {
+      const sk = String(s.key);
+      const vOn = prepVoiceOn('drink', sk);
+      const vText = prepVoiceTextFor('drink', s);
+      const vDefault = prepDrinkDefaultVoiceText(s);
+      return `
       <div class="prep-drink-item" data-drink-km="${s.key}">
-        <div class="prep-drink-when">
-          <strong>${s.km} km</strong>
-          <span class="quiet">${fmtTime(s.timeSec)}</span>
+        <div class="prep-drink-top">
+          <div class="prep-drink-when">
+            <strong>${s.km} km</strong>
+            <span class="quiet">${fmtTime(s.timeSec)}</span>
+          </div>
+          <div class="prep-drink-toggles">
+            ${DRINK_KIND_DEFS.map(k => {
+              const on = !!s[k.key];
+              return `<button type="button" class="prep-toggle${on ? ' on' : ''}" data-drink-km="${s.key}" data-drink-kind="${k.key}" aria-pressed="${on ? 'true' : 'false'}">
+                <svg class="glyph" aria-hidden="true"><use href="#glyph-${k.glyph}"></use></svg><span>${k.label}</span>
+              </button>`;
+            }).join('')}
+          </div>
         </div>
-        <div class="prep-drink-toggles">
-          ${DRINK_KIND_DEFS.map(k => {
-            const on = !!s[k.key];
-            return `<button type="button" class="prep-toggle${on ? ' on' : ''}" data-drink-km="${s.key}" data-drink-kind="${k.key}" aria-pressed="${on ? 'true' : 'false'}">
-              <svg class="glyph" aria-hidden="true"><use href="#glyph-${k.glyph}"></use></svg><span>${k.label}</span>
-            </button>`;
-          }).join('')}
+        <div class="prep-voice-row" data-voice-kind="drink" data-voice-key="${sk}">
+          <button type="button" class="prep-voice-toggle${vOn ? ' on' : ''}" role="switch" aria-checked="${vOn ? 'true' : 'false'}" data-voice-toggle="drink" data-voice-key="${sk}" aria-label="${s.km}킬로미터 급수 음성 안내 ${vOn ? '끄기' : '켜기'}">
+            <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"></path></svg>
+            <span>${vOn ? '음성 ON' : '음성 OFF'}</span>
+          </button>
+          <button type="button" class="prep-voice-test" data-voice-test="drink" data-voice-key="${sk}" aria-label="${s.km}킬로미터 급수 음성 미리듣기">🔊 테스트</button>
+          <input class="input prep-voice-text" type="text" maxlength="80" data-voice-text-kind="drink" data-voice-text-key="${sk}" value="${esc(vText)}" placeholder="${esc(vDefault)}" aria-label="${s.km}킬로미터 급수 음성 멘트">
         </div>
-      </div>`).join('');
+      </div>`;
+    }).join('');
   }
   function renderPrepChecklist() {
     const total = prepChecklist.length;
@@ -5504,6 +5903,7 @@ html, body {
     renderPrepPlan(true);
     renderPrepGels();
     renderPrepDrinks();
+    renderPrepVoiceMaster();
     renderPrepChecklist();
     renderPrepLong();
   }
@@ -5511,6 +5911,7 @@ html, body {
     renderPrepPlan(false);
     renderPrepGels();
     renderPrepDrinks();
+    renderPrepVoiceMaster();
   }
 
   const prepEventBox = document.getElementById('prepEventChips');
@@ -5613,6 +6014,42 @@ html, body {
     savePrepGels(prepGels);
   });
 
+  if (prepGelList) {
+    prepGelList.addEventListener('click', (e) => {
+      const tgl = e.target && e.target.closest ? e.target.closest('button[data-voice-toggle]') : null;
+      if (tgl) {
+        const kind = tgl.getAttribute('data-voice-toggle');
+        const key = tgl.getAttribute('data-voice-key');
+        if (kind !== 'gel' || !key) return;
+        prepVoiceSetOn('gel', key, !prepVoiceOn('gel', key));
+        renderPrepGels();
+        renderPrepVoiceMaster();
+        return;
+      }
+      const tst = e.target && e.target.closest ? e.target.closest('button[data-voice-test]') : null;
+      if (tst) {
+        const kind = tst.getAttribute('data-voice-test');
+        const key = tst.getAttribute('data-voice-key');
+        if (kind === 'gel' && key) prepVoicePreview('gel', key);
+      }
+    });
+    prepGelList.addEventListener('input', (e) => {
+      const input = e.target && e.target.closest ? e.target.closest('.prep-voice-text') : null;
+      if (!input) return;
+      const kind = input.getAttribute('data-voice-text-kind');
+      const key = input.getAttribute('data-voice-text-key');
+      if (kind !== 'gel' || !key) return;
+      prepVoiceSetText('gel', key, input.value);
+    });
+  }
+
+  const prepVoiceMasterBtn = document.getElementById('prepVoiceMaster');
+  if (prepVoiceMasterBtn) prepVoiceMasterBtn.addEventListener('click', () => {
+    prepVoiceMasterOn = !prepVoiceMasterOn;
+    savePrepVoiceMaster(prepVoiceMasterOn);
+    renderPrepVoiceMaster();
+  });
+
   const prepDrinkStepBox = document.getElementById('prepDrinkStepChips');
   if (prepDrinkStepBox) prepDrinkStepBox.addEventListener('click', (e) => {
     const btn = e.target.closest('button[data-drink-step]');
@@ -5638,6 +6075,35 @@ html, body {
     savePrepDrinks(prepDrinks);
     renderPrepDrinks();
   });
+
+  if (prepDrinkList) {
+    prepDrinkList.addEventListener('click', (e) => {
+      const tgl = e.target && e.target.closest ? e.target.closest('button[data-voice-toggle]') : null;
+      if (tgl) {
+        const kind = tgl.getAttribute('data-voice-toggle');
+        const key = tgl.getAttribute('data-voice-key');
+        if (kind !== 'drink' || !key) return;
+        prepVoiceSetOn('drink', key, !prepVoiceOn('drink', key));
+        renderPrepDrinks();
+        renderPrepVoiceMaster();
+        return;
+      }
+      const tst = e.target && e.target.closest ? e.target.closest('button[data-voice-test]') : null;
+      if (tst) {
+        const kind = tst.getAttribute('data-voice-test');
+        const key = tst.getAttribute('data-voice-key');
+        if (kind === 'drink' && key) prepVoicePreview('drink', key);
+      }
+    });
+    prepDrinkList.addEventListener('input', (e) => {
+      const input = e.target && e.target.closest ? e.target.closest('.prep-voice-text') : null;
+      if (!input) return;
+      const kind = input.getAttribute('data-voice-text-kind');
+      const key = input.getAttribute('data-voice-text-key');
+      if (kind !== 'drink' || !key) return;
+      prepVoiceSetText('drink', key, input.value);
+    });
+  }
 
   const prepCheckList = document.getElementById('prepCheckList');
   if (prepCheckList) prepCheckList.addEventListener('click', (e) => {
@@ -6197,7 +6663,22 @@ html, body {
     buildDrinks: buildPrepDrinks,
     defaultChecklist: prepDefaultChecklist,
     allRuns: prepGetRuns,
-    longSummary: computePrepLongSummary
+    longSummary: computePrepLongSummary,
+    voiceMaster: function () { return prepVoiceMasterOn; },
+    voiceOn: prepVoiceOn,
+    voiceText: prepVoiceTextNow,
+    gelDefaultText: prepGelDefaultVoiceText,
+    drinkDefaultText: prepDrinkDefaultVoiceText,
+    voiceSpeak: prepVoiceSpeak,
+    checkVoiceTriggers: prepCheckVoiceTriggers,
+    lastSpoken: ''
+  };
+  window.__rcGps = {
+    start: startGps,
+    stop: stopGps,
+    tick: updateGpsClock,
+    fix: typeof handleGpsFix === 'function' ? handleGpsFix : null,
+    state: function () { return gps; }
   };
 
   setActiveTab('explore');

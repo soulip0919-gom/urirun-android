@@ -8,11 +8,13 @@ import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.graphics.Color
+import android.media.AudioAttributes
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
 import android.provider.MediaStore
+import android.speech.tts.TextToSpeech
 import android.util.Base64
 import android.util.Log
 import android.view.View
@@ -44,6 +46,7 @@ import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
+import java.util.Locale
 
 /**
  * WebView 로 assets/www/index.html(저스트 런)을 띄우고,
@@ -66,6 +69,11 @@ class MainActivity : AppCompatActivity() {
     private var healthStatusChecked: Boolean = false
 
     private var pageReady: Boolean = false
+
+    // 한국어 TTS (보급 음성 안내 — AndroidBridge.speak)
+    private var tts: TextToSpeech? = null
+    private var ttsReady: Boolean = false
+    private var pendingTtsText: String? = null
 
     // 런타임 권한 처리 상태
     private var pendingGeoCallback: GeolocationPermissions.Callback? = null
@@ -171,6 +179,7 @@ class MainActivity : AppCompatActivity() {
         webView = findViewById(R.id.webView)
         progressBar = findViewById(R.id.progressBar)
         healthManager = HealthConnectManager(applicationContext)
+        initTts()
 
         RunningForegroundService.onLocation = { payload ->
             callJs("window.__urirunNative && window.__urirunNative.onLocation($payload)")
@@ -199,6 +208,67 @@ class MainActivity : AppCompatActivity() {
         )
     }
 
+    /* ───────────── 한국어 TTS (보급 음성 안내) ───────────── */
+
+    /** TextToSpeech 엔진을 초기화하고 한국어(Locale.KOREA)를 설정합니다. */
+    private fun initTts() {
+        if (tts != null) return
+        try {
+            tts = TextToSpeech(this) { status ->
+                if (status == TextToSpeech.SUCCESS) {
+                    val engine = tts
+                    val langResult = engine?.setLanguage(Locale.KOREA) ?: TextToSpeech.LANG_NOT_SUPPORTED
+                    ttsReady = langResult != TextToSpeech.LANG_MISSING_DATA &&
+                        langResult != TextToSpeech.LANG_NOT_SUPPORTED
+                    if (ttsReady) {
+                        engine?.setSpeechRate(0.95f)
+                        engine?.setPitch(1.0f)
+                        try {
+                            engine?.setAudioAttributes(
+                                AudioAttributes.Builder()
+                                    .setUsage(AudioAttributes.USAGE_MEDIA)
+                                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                                    .build()
+                            )
+                        } catch (_: Exception) {
+                        }
+                        val pending = pendingTtsText
+                        pendingTtsText = null
+                        if (!pending.isNullOrBlank()) speakNow(pending)
+                    } else {
+                        Log.w(TAG, "Korean TTS language is not available: $langResult")
+                    }
+                } else {
+                    Log.w(TAG, "TextToSpeech initialization failed: $status")
+                }
+            }
+        } catch (e: Exception) {
+            Log.w(TAG, "TextToSpeech init error", e)
+            tts = null
+        }
+    }
+
+    /** TTS 엔진으로 문장을 읽어 줍니다. 엔진이 준비 중이면 준비되는 대로 읽습니다. */
+    private fun speakWithTts(text: String) {
+        val msg = text.trim()
+        if (msg.isEmpty()) return
+        if (tts == null) initTts()
+        val engine = tts
+        if (engine != null && ttsReady) {
+            speakNow(msg)
+        } else {
+            pendingTtsText = msg
+        }
+    }
+
+    private fun speakNow(text: String) {
+        try {
+            tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "urirun_tts_${System.currentTimeMillis()}")
+        } catch (e: Exception) {
+            Log.w(TAG, "TextToSpeech speak failed", e)
+        }
+    }
+
     override fun onDestroy() {
         // 앱이 완전히 종료될 때는 측정 중인 서비스도 함께 정리합니다.
         if (RunningForegroundService.isRunning) {
@@ -209,6 +279,14 @@ class MainActivity : AppCompatActivity() {
         }
         RunningForegroundService.onLocation = null
         RunningForegroundService.onServiceStateChanged = null
+        try {
+            tts?.stop()
+            tts?.shutdown()
+        } catch (_: Exception) {
+        }
+        tts = null
+        ttsReady = false
+        pendingTtsText = null
         try {
             webView.removeJavascriptInterface("AndroidHealth")
         } catch (_: Exception) {
@@ -663,6 +741,12 @@ class MainActivity : AppCompatActivity() {
             runOnUiThread {
                 Toast.makeText(this@MainActivity, message, Toast.LENGTH_SHORT).show()
             }
+        }
+
+        /** 보급 음성 안내 문장을 한국어 TTS로 또박또박 읽어 줌 */
+        @JavascriptInterface
+        fun speak(text: String) {
+            runOnUiThread { speakWithTts(text) }
         }
     }
 
