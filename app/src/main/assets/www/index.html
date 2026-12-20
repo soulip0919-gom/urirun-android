@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>우리동네 러닝코스</title>
+<title>저스트 런 · JUST RUN</title>
 <style>
 :root {
   --ground: #F2F3F0;
@@ -989,6 +989,87 @@ html, body {
   .hc-toggle input:checked + .hc-toggle-track .hc-toggle-thumb { transform: translateX(18px); background: var(--accent); }
   .hc-toggle input:focus-visible + .hc-toggle-track { box-shadow: 0 0 0 2px var(--key); }
   .hc-badge { background: var(--accent); color: var(--accent-ink); }
+
+  /* ══════════ 저스트 런 개편 UI ══════════ */
+  /* 공통: 조금 더 정돈된 카드 여백 · 선명한 타이포 */
+  .card { border-radius: 20px; padding: 16px; }
+  .wrap { gap: 10px; }
+  @media (prefers-color-scheme: light) {
+    .card { box-shadow: 0 1px 2px rgb(14 17 22 / .05); }
+  }
+  .hero { border-radius: 24px; padding: 18px 20px 20px; }
+  .hero-brand { font-size: 14px; font-weight: 800; letter-spacing: -0.02em; color: #fff; overflow: hidden; text-overflow: ellipsis; }
+  .hero-brand-name { display: inline-flex; align-items: baseline; gap: 4px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .hero-brand .brand-en { color: var(--accent); font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; }
+  .hero-title { margin-top: 14px; font-size: 28px; letter-spacing: -0.045em; }
+  .hero-sub { margin-top: 8px; font-size: 12.5px; }
+  @media (max-width: 380px) {
+    .hero { padding: 16px 18px 18px; }
+    .hero-title { font-size: 24px; }
+    .hero-brand .brand-en { font-size: 9.5px; }
+  }
+
+  /* ── 실시간 날씨 위젯 (헤더 바로 아래 컴팩트) ── */
+  .weather-widget { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 12px 14px; display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+  .weather-top { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .weather-icon { width: 40px; height: 40px; border-radius: 13px; background: var(--hero-bg); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .weather-icon svg { width: 23px; height: 23px; display: block; }
+  .weather-info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .weather-line { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; min-width: 0; }
+  .weather-temp { font-size: 25px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; white-space: nowrap; }
+  .weather-state { font-size: 13px; font-weight: 700; color: var(--text); white-space: nowrap; }
+  .weather-meta { font-size: 11.5px; font-weight: 600; color: var(--quiet); line-height: 1.35; }
+  .weather-refresh { appearance: none; border: 0; min-height: 44px; padding: 0 11px; border-radius: 13px; background: var(--fill); color: var(--text); font-family: inherit; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 5px; cursor: pointer; flex-shrink: 0; white-space: nowrap; transition: transform 120ms ease-out; }
+  .weather-refresh .glyph { width: 14px; height: 14px; }
+  .weather-refresh:active { transform: scale(.97); }
+  .weather-bottom { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+  .weather-comment { flex: 1 1 auto; min-width: 0; background: var(--accent); color: var(--accent-ink); border-radius: 12px; padding: 8px 12px; font-size: 13px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.4; word-break: keep-all; }
+  .weather-loc { font-size: 11px; font-weight: 600; color: var(--quiet); white-space: nowrap; }
+  .weather-widget.is-error .weather-comment { background: var(--fill); color: var(--quiet); }
+  @media (max-width: 380px) {
+    .weather-refresh span { display: none; }
+    .weather-refresh { padding: 0 10px; }
+  }
+
+  /* ── 8탭: 가로 스크롤 · 최소 44px 터치 영역 ── */
+  .tabbar { display: flex; flex-wrap: nowrap; gap: 3px; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 3px; border-radius: 20px; min-height: 44px; min-width: 0; scroll-snap-type: x proximity; }
+  .tabbar::-webkit-scrollbar { display: none; }
+  .tab-btn { flex: 1 0 auto; min-width: 74px; min-height: 54px; padding: 6px 10px 5px; border-radius: 16px; font-size: 11.5px; font-weight: 700; white-space: nowrap; scroll-snap-align: center; }
+  .tab-btn .tab-ico, .tab-btn .tab-ico-wrap { flex-shrink: 0; }
+  .tab-btn .tab-label { white-space: nowrap; }
+  @media (max-width: 480px) {
+    .tabbar { gap: 2px; }
+    .tab-btn { min-width: 72px; min-height: 52px; font-size: 11px; padding: 6px 8px 5px; }
+  }
+
+  /* ── 삼성헬스 고정 탭 ── */
+  .hc-card { display: flex; flex-direction: column; gap: 12px; }
+  .hc-card .gps-head { align-items: flex-start; }
+  .hc-card .hc-status { flex-shrink: 0; }
+  .hc-card .hc-panel { margin-top: 0; background: var(--fill); }
+  .hc-web-note { font-size: 12.5px; line-height: 1.55; color: var(--quiet); background: var(--fill); border-radius: 14px; padding: 10px 12px; }
+  .hc-web-note strong { color: var(--text); font-weight: 700; }
+  .hc-mini-link { appearance: none; border: 0; width: 100%; min-height: 46px; background: var(--fill); color: var(--text); border-radius: 14px; padding: 6px 12px; display: flex; align-items: center; gap: 8px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; text-align: left; min-width: 0; transition: transform 120ms ease-out; }
+  .hc-mini-link:active { transform: scale(.98); }
+  .hc-mini-link .glyph { width: 16px; height: 16px; flex-shrink: 0; }
+  .hc-mini-link .hc-mini-label { flex: 1 1 auto; min-width: 0; }
+  .hc-mini-state { font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 11px; font-weight: 800; border-radius: 999px; padding: 4px 10px; background: var(--track); color: var(--quiet); flex-shrink: 0; }
+  .hc-mini-state.on { background: var(--accent); color: var(--accent-ink); }
+
+  /* ── 탭 순서 설정 카드 ── */
+  .tab-order-card { display: flex; flex-direction: column; gap: 10px; }
+  .tab-order-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .tab-order-head strong { font-size: 15px; letter-spacing: -0.02em; }
+  .tab-order-list { display: flex; flex-direction: column; gap: 6px; }
+  .tab-order-item { display: flex; align-items: center; gap: 6px; background: var(--fill); border-radius: 14px; padding: 4px 6px 4px 12px; min-width: 0; }
+  .tab-order-num { font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 11px; font-weight: 700; color: var(--quiet); width: 14px; flex-shrink: 0; }
+  .tab-order-name { flex: 1 1 auto; min-width: 0; font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tab-order-move { appearance: none; border: 0; width: 44px; height: 44px; border-radius: 12px; background: var(--card); color: var(--text); font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; transition: transform 120ms ease-out; }
+  .tab-order-move:disabled { opacity: .28; cursor: default; }
+  .tab-order-move:active:not(:disabled) { transform: scale(.94); }
+  .tab-order-fixed { display: flex; align-items: center; gap: 8px; background: var(--fill); border-radius: 14px; padding: 4px 12px 4px 12px; min-height: 44px; font-size: 13.5px; font-weight: 700; min-width: 0; }
+  .tab-order-lock { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: var(--quiet); white-space: nowrap; flex-shrink: 0; }
+  .tab-order-lock .glyph { width: 13px; height: 13px; }
 </style>
 </head>
 <body>
@@ -1004,6 +1085,7 @@ html, body {
   <symbol id="glyph-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></symbol>
   <symbol id="glyph-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></symbol>
   <symbol id="glyph-droplet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
+  <symbol id="glyph-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></symbol>
   <symbol id="glyph-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/></symbol>
   <symbol id="glyph-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3 0-5 1-8.5z"/></symbol>
   <symbol id="glyph-glass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12l-1.5 15a2 2 0 0 1-2 1.8h-5A2 2 0 0 1 7.5 19z"/><path d="M6.5 9h11"/></symbol>
@@ -1031,37 +1113,58 @@ html, body {
     <div class="hero-head">
       <span class="hero-brand">
         <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#glyph-map-pin"></use></svg>
-        <span>우리동네 러닝코스</span>
+        <span class="hero-brand-name">저스트 런 <span class="brand-en">· JUST RUN</span></span>
       </span>
       <span class="hero-date" id="heroDate">2026.12.20 · 일</span>
     </div>
     <h1 class="hero-title">오늘은 <em>어디로</em><br>달릴까.</h1>
-    <p class="hero-sub">동네 코스부터 마라톤 대회 일정까지,<br>러너의 하루를 한 곳에.</p>
+    <p class="hero-sub">동네 코스부터 대회 소식, 러닝 기록까지.<br>러너의 하루를 한 곳에.</p>
   </header>
 
-  <nav class="tabbar" id="tabbar" role="tablist" aria-label="우리동네 러닝코스 화면 전환">
-    <button class="tab-btn active" id="tabBtnExplore" data-tab="explore" role="tab" aria-selected="true" aria-controls="panelExplore" aria-label="코스 탐색" type="button">
+  <section class="weather-widget" id="weatherWidget" aria-label="실시간 날씨">
+    <div class="weather-top">
+      <span class="weather-icon" id="weatherIcon" aria-hidden="true"></span>
+      <div class="weather-info">
+        <div class="weather-line">
+          <span class="weather-temp" id="weatherTemp">--°C</span>
+          <span class="weather-state" id="weatherState">날씨 확인 중</span>
+        </div>
+        <div class="weather-meta" id="weatherMeta">체감 --°C · 바람 -- km/h</div>
+      </div>
+      <button class="weather-refresh" id="weatherRefreshBtn" type="button" aria-label="현재 위치로 날씨 갱신">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-refresh"></use></svg>
+        <span>위치 갱신</span>
+      </button>
+    </div>
+    <div class="weather-bottom">
+      <div class="weather-comment" id="weatherComment">오늘 날씨를 불러오는 중이에요</div>
+      <span class="weather-loc" id="weatherLoc">인천 기본 위치</span>
+    </div>
+  </section>
+
+  <nav class="tabbar" id="tabbar" role="tablist" aria-label="저스트 런 화면 전환">
+    <button class="tab-btn active" id="tabBtnExplore" data-tab="explore" role="tab" aria-selected="true" aria-controls="panelExplore" aria-label="코스추천" type="button">
       <svg class="glyph tab-ico" aria-hidden="true"><use href="#glyph-map-pin"></use></svg>
-      <span class="tab-label">코스</span>
+      <span class="tab-label">코스추천</span>
     </button>
-    <button class="tab-btn" id="tabBtnRaces" data-tab="races" role="tab" aria-selected="false" aria-controls="panelRaces" aria-label="마라톤 대회" type="button">
+    <button class="tab-btn" id="tabBtnRaces" data-tab="races" role="tab" aria-selected="false" aria-controls="panelRaces" aria-label="대회소식" type="button">
       <svg class="glyph tab-ico" aria-hidden="true"><use href="#glyph-flag"></use></svg>
-      <span class="tab-label">대회</span>
+      <span class="tab-label">대회소식</span>
     </button>
-    <button class="tab-btn" id="tabBtnPrep" data-tab="prep" role="tab" aria-selected="false" aria-controls="panelPrep" aria-label="대회 준비" type="button">
+    <button class="tab-btn" id="tabBtnPrep" data-tab="prep" role="tab" aria-selected="false" aria-controls="panelPrep" aria-label="대회준비" type="button">
       <svg class="glyph tab-ico" aria-hidden="true"><use href="#glyph-calendar"></use></svg>
-      <span class="tab-label">준비</span>
+      <span class="tab-label">대회준비</span>
     </button>
-    <button class="tab-btn" id="tabBtnRecords" data-tab="records" role="tab" aria-selected="false" aria-controls="panelRecords" aria-label="러닝기록" type="button">
+    <button class="tab-btn" id="tabBtnRecords" data-tab="records" role="tab" aria-selected="false" aria-controls="panelRecords" aria-label="나의기록" type="button">
       <svg class="glyph tab-ico" aria-hidden="true"><use href="#glyph-chart-bar"></use></svg>
-      <span class="tab-label">기록</span>
+      <span class="tab-label">나의기록</span>
     </button>
     <button class="tab-btn" id="tabBtnShoes" data-tab="shoes" role="tab" aria-selected="false" aria-controls="panelShoes" aria-label="러닝화 마일리지" type="button">
       <span class="tab-ico-wrap">
         <svg class="glyph tab-ico" aria-hidden="true"><use href="#glyph-target"></use></svg>
         <span class="tab-count" id="tabShoesCount">0</span>
       </span>
-      <span class="tab-label">러닝화</span>
+      <span class="tab-label">러닝화 마일리지</span>
     </button>
     <button class="tab-btn" id="tabBtnInsta" data-tab="insta" role="tab" aria-selected="false" aria-controls="panelInsta" aria-label="오운완 인증샷" type="button">
       <span class="tab-ico-wrap">
@@ -1070,13 +1173,17 @@ html, body {
       </span>
       <span class="tab-label">인증샷</span>
     </button>
-    <button class="tab-btn" id="tabBtnGps" data-tab="gps" data-live="false" role="tab" aria-selected="false" aria-controls="panelGps" aria-label="GPS 러닝" type="button">
+    <button class="tab-btn" id="tabBtnGps" data-tab="gps" data-live="false" role="tab" aria-selected="false" aria-controls="panelGps" aria-label="러닝 시작" type="button">
       <span class="tab-ico-wrap">
         <svg class="glyph tab-ico" aria-hidden="true"><use href="#glyph-timer"></use></svg>
         <span class="tab-live hidden" id="tabGpsLiveDot" aria-hidden="true"></span>
         <span class="tab-count" id="tabGpsCount">0</span>
       </span>
-      <span class="tab-label">GPS</span>
+      <span class="tab-label">러닝 시작</span>
+    </button>
+    <button class="tab-btn" id="tabBtnHealth" data-tab="health" role="tab" aria-selected="false" aria-controls="panelHealth" aria-label="삼성헬스" type="button">
+      <svg class="glyph tab-ico" aria-hidden="true"><use href="#glyph-heart"></use></svg>
+      <span class="tab-label">삼성헬스</span>
     </button>
   </nav>
 
@@ -1422,31 +1529,6 @@ html, body {
         <span>기록 직접 추가</span>
       </button>
     </div>
-    <div class="hc-panel" id="hcPanelRec">
-      <div class="hc-head">
-        <div class="hc-title">
-          <svg class="glyph" aria-hidden="true"><use href="#glyph-heart"></use></svg>
-          <span>삼성헬스 · Health Connect</span>
-        </div>
-        <span class="hc-status" id="hcStatusRec">연결 상태를 확인하는 중…</span>
-      </div>
-      <div class="hc-desc">삼성헬스 앱의 운동 기록을 Health Connect로 주고받아요. GPS 러닝 기록을 보내거나 삼성헬스에 저장된 최근 러닝을 이 앱의 기록으로 불러올 수 있어요.</div>
-      <div class="hc-actions">
-        <button class="btn key-btn" id="hcConnectRec" type="button">
-          <svg class="glyph" aria-hidden="true"><use href="#glyph-check-circle"></use></svg>
-          <span>삼성헬스(Health Connect) 연결 상태 확인 / 권한 허용</span>
-        </button>
-        <button class="btn fill-btn" id="hcReadBtn" type="button">
-          <svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg>
-          <span>삼성헬스(Health Connect) 최근 러닝 불러오기</span>
-        </button>
-        <button class="btn fill-btn" id="hcSettingsBtn" type="button">
-          <svg class="glyph" aria-hidden="true"><use href="#glyph-settings"></use></svg>
-          <span>Health Connect 설정 열기</span>
-        </button>
-      </div>
-      <div class="notice hc-notice hidden" id="hcNotice"></div>
-    </div>
     <div class="rec-form-wrap hidden" id="recordFormWrap">
       <form id="recordForm" novalidate>
         <div class="form-grid">
@@ -1664,13 +1746,13 @@ html, body {
       <div>
         <div class="gps-title">
           <svg class="glyph" aria-hidden="true"><use href="#glyph-map-pin"></use></svg>
-          <span>GPS 러닝 기록</span>
+          <span>러닝 시작</span>
         </div>
-        <div class="gps-sub">'GPS 러닝 시작'을 누르면 실제 이동 거리·평균 페이스·고도·경로를 측정해 내 기록으로 남겨요. 위치는 기록 중일 때만 사용해요.</div>
+        <div class="gps-sub">'START'를 누르면 실제 이동 거리·평균 페이스·고도·경로를 측정해 내 기록으로 남겨요. 위치는 기록 중일 때만 사용해요.</div>
       </div>
       <button class="btn key-btn" id="gpsStartBtn" type="button">
         <svg class="glyph" aria-hidden="true"><use id="gpsStartIcon" href="#glyph-play"></use></svg>
-        <span id="gpsStartLabel">GPS 러닝 시작</span>
+        <span id="gpsStartLabel">START</span>
       </button>
     </div>
     <div class="shoe-pick">
@@ -1678,27 +1760,13 @@ html, body {
       <select class="select" id="gpsShoeSelect" aria-label="착용한 러닝화 선택"></select>
       <div class="quiet shoe-pick-hint hidden" id="gpsShoeHint"></div>
     </div>
-    <div class="hc-panel hc-panel-gps" id="hcPanelGps">
-      <div class="hc-head">
-        <div class="hc-title">
-          <svg class="glyph" aria-hidden="true"><use href="#glyph-heart"></use></svg>
-          <span>삼성헬스 · Health Connect</span>
-        </div>
-        <span class="hc-status" id="hcStatusGps">연결 상태를 확인하는 중…</span>
-      </div>
-      <label class="hc-toggle" for="hcAutoSendToggle">
-        <input type="checkbox" id="hcAutoSendToggle" checked>
-        <span class="hc-toggle-track" aria-hidden="true"><span class="hc-toggle-thumb"></span></span>
-        <span class="hc-toggle-text">GPS 러닝 저장 시 삼성헬스(Health Connect)로 기록 보내기</span>
-      </label>
-      <div class="hc-actions">
-        <button class="btn fill-btn" id="hcConnectGps" type="button">
-          <svg class="glyph" aria-hidden="true"><use href="#glyph-check-circle"></use></svg>
-          <span>삼성헬스(Health Connect) 연결 상태 확인 / 권한 허용</span>
-        </button>
-      </div>
-      <div class="notice hc-notice hidden" id="hcGpsNotice"></div>
-    </div>
+    <button class="hc-mini-link" id="gpsHcJump" type="button" aria-label="삼성헬스 탭으로 이동">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-heart"></use></svg>
+      <span class="hc-mini-label">삼성헬스 자동 전송</span>
+      <span class="hc-mini-state on" id="gpsHcAutoState">ON</span>
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+    </button>
+    <div class="notice hc-notice hidden" id="hcGpsNotice"></div>
     <div class="gps-metrics">
       <div class="gps-metric">
         <div class="metric-label">경과 시간</div>
@@ -1723,11 +1791,60 @@ html, body {
         <span>실시간 GPS 경로</span>
         <span id="gpsPointCount">0개 지점</span>
       </div>
-      <div class="gps-track-empty" id="gpsTrackEmpty">'GPS 러닝 시작'을 누르면 여기에 내가 뛴 경로가 그려져요.</div>
+      <div class="gps-track-empty" id="gpsTrackEmpty">'START'를 누르면 여기에 내가 뛴 경로가 그려져요.</div>
       <svg class="gps-track-svg hidden" id="gpsTrackSvg" viewBox="0 0 300 132" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
     </div>
     <div class="notice hidden" id="gpsNotice"></div>
     <div class="run-list hidden" id="gpsRunList"></div>
+  </div>
+  </section>
+
+  <section class="tab-panel hidden" id="panelHealth" role="tabpanel" aria-labelledby="tabBtnHealth">
+  <div class="card hc-card" id="healthCard">
+    <div class="gps-head">
+      <div>
+        <div class="gps-title">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-heart"></use></svg>
+          <span>삼성헬스 · Health Connect</span>
+        </div>
+        <div class="gps-sub">삼성헬스 앱의 운동 기록을 Health Connect로 주고받아요. 저스트 런의 GPS 러닝 기록을 삼성헬스로 보내거나, 삼성헬스에 저장된 최근 러닝을 이 앱의 기록으로 불러올 수 있어요.</div>
+      </div>
+      <span class="hc-status" id="hcStatusHealth">연결 상태를 확인하는 중…</span>
+    </div>
+    <div class="hc-web-note" id="hcAndroidOnlyNote">삼성헬스(Health Connect) 연동은 <strong>저스트 런 Android 앱</strong>에서 사용할 수 있어요. 폰에 설치한 앱에서 연결 상태 확인과 기록 동기화를 이용해 주세요.</div>
+    <div class="hc-panel" id="hcPanelHealth">
+      <label class="hc-toggle" for="hcAutoSendToggle">
+        <input type="checkbox" id="hcAutoSendToggle" checked>
+        <span class="hc-toggle-track" aria-hidden="true"><span class="hc-toggle-thumb"></span></span>
+        <span class="hc-toggle-text">GPS 러닝 저장 시 삼성헬스(Health Connect)로 기록 보내기</span>
+      </label>
+      <div class="hc-actions">
+        <button class="btn key-btn" id="hcConnectHealth" type="button">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-check-circle"></use></svg>
+          <span>삼성헬스(Health Connect) 연결 상태 확인 / 권한 허용</span>
+        </button>
+        <button class="btn fill-btn" id="hcReadBtn" type="button">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg>
+          <span>삼성헬스(Health Connect) 최근 러닝 불러오기</span>
+        </button>
+        <button class="btn fill-btn" id="hcSettingsBtn" type="button">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-settings"></use></svg>
+          <span>Health Connect 설정 열기</span>
+        </button>
+      </div>
+      <div class="notice hc-notice hidden" id="hcNoticeHealth"></div>
+    </div>
+  </div>
+  <div class="card tab-order-card" id="tabOrderCard">
+    <div class="tab-order-head">
+      <strong>탭 순서 설정</strong>
+      <button class="btn fill-btn" id="tabOrderResetBtn" type="button">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-refresh"></use></svg>
+        <span>기본 순서로</span>
+      </button>
+    </div>
+    <div class="gps-sub">앞의 7개 탭 순서를 바꿀 수 있어요. <strong>삼성헬스</strong> 탭은 항상 마지막에 고정돼요.</div>
+    <div class="tab-order-list" id="tabOrderList"></div>
   </div>
   </section>
 </div>
@@ -2053,8 +2170,165 @@ html, body {
   let gpsShoeChoice = null;
   const regionState = { sido: '', sigungu: '', dong: '' };
 
-  /* ───────────── 7단 탭 (코스 / 대회 / 준비 / 기록 / 러닝화 / 인증샷 / GPS 러닝) ───────────── */
-  const TAB_ORDER = ['explore', 'races', 'prep', 'records', 'shoes', 'insta', 'gps'];
+  /* ───────────── 메인 화면 실시간 날씨 (Open-Meteo) ───────────── */
+  const WEATHER_DEFAULT_LOC = { lat: 37.4563, lng: 126.7052, label: '인천 기본 위치' };
+  const WEATHER_API_BASE = 'https://api.open-meteo.com/v1/forecast';
+  const WEATHER_STATE = { lat: WEATHER_DEFAULT_LOC.lat, lng: WEATHER_DEFAULT_LOC.lng, label: WEATHER_DEFAULT_LOC.label };
+  const WEATHER_COMMENTS = [
+    { min: 30, text: '열적응은 포기' },
+    { min: 25, text: '너무 덥지만 열적응 가자' },
+    { min: 20, text: '이런 날씨에 입을라고 싱글렛 샀다' },
+    { min: 10, text: '안뛰면 범죄인 날씨' },
+    { min: 0, text: '가장 완벽한 날씨 안나가고 뭐함?' },
+    { min: -5, text: '아직 싱글렛 가능' },
+    { min: -10, text: '뛰면 더움' }
+  ];
+  function weatherComment(temp) {
+    const t = Number(temp);
+    if (!Number.isFinite(t)) return '';
+    for (let i = 0; i < WEATHER_COMMENTS.length; i++) {
+      if (t >= WEATHER_COMMENTS[i].min) return WEATHER_COMMENTS[i].text;
+    }
+    return '손과 귀만 보호하면 한 여름';
+  }
+  function weatherCodeInfo(code) {
+    const c = Number(code);
+    if (c === 0) return { label: '맑음', kind: 'sun' };
+    if (c === 1) return { label: '대체로 맑음', kind: 'partly' };
+    if (c === 2) return { label: '구름 조금', kind: 'partly' };
+    if (c === 3) return { label: '흐림', kind: 'cloud' };
+    if (c === 45 || c === 48) return { label: '안개', kind: 'fog' };
+    if (c >= 51 && c <= 57) return { label: '이슬비', kind: 'rain' };
+    if (c >= 61 && c <= 67) return { label: '비', kind: 'rain' };
+    if (c >= 71 && c <= 77) return { label: '눈', kind: 'snow' };
+    if (c >= 80 && c <= 82) return { label: '소나기', kind: 'rain' };
+    if (c === 85 || c === 86) return { label: '소낙눈', kind: 'snow' };
+    if (c >= 95) return { label: '뇌우', kind: 'storm' };
+    return { label: '날씨 정보', kind: 'cloud' };
+  }
+  function weatherIconSvg(kind) {
+    switch (kind) {
+      case 'sun': return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
+      case 'partly': return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8" r="3"/><path d="M8.5 2.5V4M3 8H1.5M4.2 3.7l1 1M12.8 3.7l-1 1"/><path d="M16.5 20H8.8a3 3 0 1 1 .4-6 3.6 3.6 0 0 1 7 1.1A2.45 2.45 0 0 1 16.5 20z"/></svg>';
+      case 'rain': return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 15.5H7.8a3.3 3.3 0 1 1 .4-6.6 4 4 0 0 1 7.8 1.2 2.7 2.7 0 0 1 1.5 5.4z"/><path d="M8 18.5l-1 2.5M12 18.5l-1 2.5M16 18.5l-1 2.5"/></svg>';
+      case 'snow': return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 15.5H7.8a3.3 3.3 0 1 1 .4-6.6 4 4 0 0 1 7.8 1.2 2.7 2.7 0 0 1 1.5 5.4z"/><path d="M8 19h.01M12 20.5h.01M16 19h.01M10 21.5h.01M14 21.5h.01"/></svg>';
+      case 'storm': return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 15H7.8a3.3 3.3 0 1 1 .4-6.6 4 4 0 0 1 7.8 1.2 2.7 2.7 0 0 1 1.5 5.4z"/><path d="M12.5 16l-2 3.5h3l-2 3"/></svg>';
+      case 'fog': return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h16M3 13h18M5 17h14"/></svg>';
+      default: return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 18H7.8a4 4 0 1 1 .6-7.9 5 5 0 0 1 9.6 1.4A3.3 3.3 0 0 1 17.5 18z"/></svg>';
+    }
+  }
+  function weatherSetText(id, text) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = text;
+  }
+  function renderWeather(data, locLabel) {
+    const cur = data && data.current ? data.current : null;
+    const temp = cur ? Number(cur.temperature_2m) : NaN;
+    if (!cur || !Number.isFinite(temp)) { weatherShowError(); return; }
+    const info = weatherCodeInfo(cur.weather_code);
+    const feels = Number(cur.apparent_temperature);
+    const wind = Number(cur.wind_speed_10m);
+    const widget = document.getElementById('weatherWidget');
+    if (widget) widget.classList.remove('is-error');
+    const icon = document.getElementById('weatherIcon');
+    if (icon) icon.innerHTML = weatherIconSvg(info.kind);
+    weatherSetText('weatherTemp', Math.round(temp) + '°C');
+    weatherSetText('weatherState', info.label);
+    weatherSetText('weatherMeta', '체감 ' + (Number.isFinite(feels) ? Math.round(feels) + '°C' : '-') + ' · 바람 ' + (Number.isFinite(wind) ? Math.round(wind) + ' km/h' : '-'));
+    weatherSetText('weatherComment', weatherComment(temp));
+    weatherSetText('weatherLoc', locLabel || WEATHER_STATE.label);
+  }
+  function weatherShowError(msg) {
+    const widget = document.getElementById('weatherWidget');
+    if (widget) widget.classList.add('is-error');
+    const icon = document.getElementById('weatherIcon');
+    if (icon) icon.innerHTML = weatherIconSvg('cloud');
+    weatherSetText('weatherState', '날씨 정보 없음');
+    weatherSetText('weatherMeta', '체감 --°C · 바람 -- km/h');
+    weatherSetText('weatherComment', msg || '날씨를 불러오지 못했어요. 위치 갱신을 눌러 다시 시도해 주세요.');
+  }
+  function fetchWeather(lat, lng, locLabel) {
+    const la = Number(lat), lo = Number(lng);
+    WEATHER_STATE.lat = Number.isFinite(la) ? la : WEATHER_DEFAULT_LOC.lat;
+    WEATHER_STATE.lng = Number.isFinite(lo) ? lo : WEATHER_DEFAULT_LOC.lng;
+    WEATHER_STATE.label = locLabel || WEATHER_STATE.label;
+    const widget = document.getElementById('weatherWidget');
+    if (widget) widget.classList.remove('is-error');
+    weatherSetText('weatherState', '확인 중');
+    weatherSetText('weatherComment', '오늘 날씨를 불러오는 중이에요');
+    if (typeof fetch !== 'function') { weatherShowError(); return Promise.resolve(null); }
+    const url = WEATHER_API_BASE
+      + '?latitude=' + encodeURIComponent(WEATHER_STATE.lat)
+      + '&longitude=' + encodeURIComponent(WEATHER_STATE.lng)
+      + '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m'
+      + '&timezone=auto';
+    return fetch(url).then(res => (res && typeof res.json === 'function' ? res.json() : null)).then(data => {
+      if (!data || !data.current) throw new Error('empty weather');
+      renderWeather(data, WEATHER_STATE.label);
+      return data;
+    }).catch(() => { weatherShowError(); return null; });
+  }
+  function weatherRequestLocation() {
+    const geo = (typeof navigator !== 'undefined' && navigator.geolocation) ? navigator.geolocation : null;
+    if (!geo || typeof geo.getCurrentPosition !== 'function') {
+      return fetchWeather(WEATHER_DEFAULT_LOC.lat, WEATHER_DEFAULT_LOC.lng, WEATHER_DEFAULT_LOC.label);
+    }
+    weatherSetText('weatherState', '위치 확인 중');
+    try {
+      geo.getCurrentPosition(
+        pos => {
+          const c = pos && pos.coords ? pos.coords : null;
+          if (!c || !Number.isFinite(Number(c.latitude)) || !Number.isFinite(Number(c.longitude))) {
+            fetchWeather(WEATHER_DEFAULT_LOC.lat, WEATHER_DEFAULT_LOC.lng, WEATHER_DEFAULT_LOC.label);
+            return;
+          }
+          fetchWeather(Number(c.latitude), Number(c.longitude), '현재 위치');
+        },
+        () => { fetchWeather(WEATHER_DEFAULT_LOC.lat, WEATHER_DEFAULT_LOC.lng, WEATHER_DEFAULT_LOC.label); },
+        { enableHighAccuracy: false, timeout: 8000, maximumAge: 600000 }
+      );
+    } catch (_) {
+      fetchWeather(WEATHER_DEFAULT_LOC.lat, WEATHER_DEFAULT_LOC.lng, WEATHER_DEFAULT_LOC.label);
+    }
+  }
+  function weatherInit() {
+    const btn = document.getElementById('weatherRefreshBtn');
+    if (btn) btn.addEventListener('click', weatherRequestLocation);
+    let started = false;
+    const startDefault = () => { if (started) return; started = true; fetchWeather(WEATHER_DEFAULT_LOC.lat, WEATHER_DEFAULT_LOC.lng, WEATHER_DEFAULT_LOC.label); };
+    try {
+      if (typeof navigator !== 'undefined' && navigator.permissions && typeof navigator.permissions.query === 'function' && navigator.geolocation) {
+        navigator.permissions.query({ name: 'geolocation' }).then(st => {
+          if (st && st.state === 'granted') {
+            started = true;
+            navigator.geolocation.getCurrentPosition(
+              pos => { const c = pos && pos.coords; if (c && Number.isFinite(Number(c.latitude)) && Number.isFinite(Number(c.longitude))) fetchWeather(Number(c.latitude), Number(c.longitude), '현재 위치'); else startDefault(); },
+              () => { started = false; startDefault(); },
+              { enableHighAccuracy: false, timeout: 8000, maximumAge: 600000 }
+            );
+          } else startDefault();
+        }).catch(startDefault);
+        return;
+      }
+    } catch (_) {}
+    startDefault();
+  }
+
+  /* ───────────── 8탭 (앞 7개 순서 변경 가능 · 삼성헬스는 항상 마지막 고정) ───────────── */
+  const MOVABLE_TABS = ['explore', 'races', 'prep', 'records', 'shoes', 'insta', 'gps'];
+  const FIXED_LAST_TAB = 'health';
+  const TAB_ORDER_STORAGE_KEY = 'rc_tab_order';
+  const TAB_LABELS = {
+    explore: '코스추천',
+    races: '대회소식',
+    prep: '대회준비',
+    records: '나의기록',
+    shoes: '러닝화 마일리지',
+    insta: '인증샷',
+    gps: '러닝 시작',
+    health: '삼성헬스'
+  };
+  let TAB_ORDER = MOVABLE_TABS.concat([FIXED_LAST_TAB]);
   const tabBtns = {
     explore: document.getElementById('tabBtnExplore'),
     races: document.getElementById('tabBtnRaces'),
@@ -2062,7 +2336,8 @@ html, body {
     records: document.getElementById('tabBtnRecords'),
     shoes: document.getElementById('tabBtnShoes'),
     insta: document.getElementById('tabBtnInsta'),
-    gps: document.getElementById('tabBtnGps')
+    gps: document.getElementById('tabBtnGps'),
+    health: document.getElementById('tabBtnHealth')
   };
   const tabPanels = {
     explore: document.getElementById('panelExplore'),
@@ -2071,15 +2346,81 @@ html, body {
     records: document.getElementById('panelRecords'),
     shoes: document.getElementById('panelShoes'),
     insta: document.getElementById('panelInsta'),
-    gps: document.getElementById('panelGps')
+    gps: document.getElementById('panelGps'),
+    health: document.getElementById('panelHealth')
   };
   let activeTab = 'explore';
+
+  function normalizeTabOrder(input) {
+    const seen = {};
+    const out = [];
+    (Array.isArray(input) ? input : []).forEach(k => {
+      if (MOVABLE_TABS.indexOf(k) >= 0 && !seen[k]) { seen[k] = true; out.push(k); }
+    });
+    MOVABLE_TABS.forEach(k => { if (!seen[k]) out.push(k); });
+    return out;
+  }
+  function getSavedTabOrder() {
+    try {
+      const raw = localStorage.getItem(TAB_ORDER_STORAGE_KEY);
+      if (!raw) return MOVABLE_TABS.slice();
+      return normalizeTabOrder(JSON.parse(raw));
+    } catch (_) { return MOVABLE_TABS.slice(); }
+  }
+  function renderTabOrderSettings() {
+    const list = document.getElementById('tabOrderList');
+    if (!list) return;
+    const movable = TAB_ORDER.filter(t => t !== FIXED_LAST_TAB);
+    let html = movable.map((t, i) => `
+      <div class="tab-order-item" data-order-tab="${t}">
+        <span class="tab-order-num">${i + 1}</span>
+        <span class="tab-order-name">${esc(TAB_LABELS[t] || t)}</span>
+        <button class="tab-order-move" type="button" data-move-tab="${t}" data-dir="-1" aria-label="${esc(TAB_LABELS[t] || t)} 위로 이동"${i === 0 ? ' disabled' : ''}>▲</button>
+        <button class="tab-order-move" type="button" data-move-tab="${t}" data-dir="1" aria-label="${esc(TAB_LABELS[t] || t)} 아래로 이동"${i === movable.length - 1 ? ' disabled' : ''}>▼</button>
+      </div>`).join('');
+    html += `
+      <div class="tab-order-fixed" data-order-tab="health">
+        <span class="tab-order-num">${movable.length + 1}</span>
+        <span class="tab-order-name">${esc(TAB_LABELS.health)}</span>
+        <span class="tab-order-lock"><svg class="glyph" aria-hidden="true"><use href="#glyph-lock"></use></svg>항상 마지막 고정</span>
+      </div>`;
+    list.innerHTML = html;
+  }
+  function applyTabOrder(movableOrder) {
+    TAB_ORDER = normalizeTabOrder(movableOrder).concat([FIXED_LAST_TAB]);
+    const bar = document.getElementById('tabbar');
+    if (bar) {
+      TAB_ORDER.forEach(t => { if (tabBtns[t]) bar.appendChild(tabBtns[t]); });
+    }
+    renderTabOrderSettings();
+    return TAB_ORDER.slice();
+  }
+  function setTabOrder(movableOrder) {
+    const normalized = normalizeTabOrder(movableOrder);
+    try { localStorage.setItem(TAB_ORDER_STORAGE_KEY, JSON.stringify(normalized)); } catch (_) {}
+    return applyTabOrder(normalized);
+  }
+  function moveTab(tab, dir) {
+    if (tab === FIXED_LAST_TAB || MOVABLE_TABS.indexOf(tab) < 0) return false;
+    const movable = TAB_ORDER.filter(t => t !== FIXED_LAST_TAB);
+    const i = movable.indexOf(tab);
+    const j = i + dir;
+    if (i < 0 || j < 0 || j >= movable.length) return false;
+    const tmp = movable[i]; movable[i] = movable[j]; movable[j] = tmp;
+    setTabOrder(movable);
+    return true;
+  }
+  function resetTabOrder() {
+    try { localStorage.removeItem(TAB_ORDER_STORAGE_KEY); } catch (_) {}
+    return applyTabOrder(MOVABLE_TABS.slice());
+  }
 
   function setActiveTab(name, opts) {
     if (TAB_ORDER.indexOf(name) < 0) return;
     activeTab = name;
     TAB_ORDER.forEach(t => {
       const on = t === name;
+      if (!tabBtns[t] || !tabPanels[t]) return;
       tabBtns[t].classList.toggle('active', on);
       tabBtns[t].setAttribute('aria-selected', on ? 'true' : 'false');
       tabBtns[t].setAttribute('tabindex', on ? '0' : '-1');
@@ -2091,9 +2432,10 @@ html, body {
     if (name === 'records' && typeof renderRecords === 'function') renderRecords();
     if (name === 'races' && typeof renderRaces === 'function') renderRaces();
     if (name === 'prep' && typeof renderPrep === 'function') renderPrep();
+    if (name === 'health' && typeof hcRefreshStatus === 'function') hcRefreshStatus();
   }
-  TAB_ORDER.forEach(t => {
-    tabBtns[t].addEventListener('click', () => setActiveTab(t));
+  MOVABLE_TABS.concat([FIXED_LAST_TAB]).forEach(t => {
+    if (tabBtns[t]) tabBtns[t].addEventListener('click', () => setActiveTab(t));
   });
   document.getElementById('tabbar').addEventListener('keydown', (e) => {
     const key = e && e.key;
@@ -2101,8 +2443,19 @@ html, body {
     const i = TAB_ORDER.indexOf(activeTab);
     const next = TAB_ORDER[(i + (key === 'ArrowRight' ? 1 : TAB_ORDER.length - 1)) % TAB_ORDER.length];
     setActiveTab(next);
-    if (tabBtns[next].focus) tabBtns[next].focus();
+    if (tabBtns[next] && tabBtns[next].focus) tabBtns[next].focus();
   });
+  const tabOrderListEl = document.getElementById('tabOrderList');
+  if (tabOrderListEl) {
+    tabOrderListEl.addEventListener('click', (e) => {
+      const btn = e && e.target && e.target.closest ? e.target.closest('button[data-move-tab]') : null;
+      if (!btn || btn.disabled || btn.hasAttribute('disabled')) return;
+      moveTab(btn.getAttribute('data-move-tab'), Number(btn.getAttribute('data-dir')) || 0);
+    });
+  }
+  const tabOrderResetBtn = document.getElementById('tabOrderResetBtn');
+  if (tabOrderResetBtn) tabOrderResetBtn.addEventListener('click', resetTabOrder);
+  applyTabOrder(getSavedTabOrder());
 
   function makeElevSvg(pts) {
     const min = Math.min(...pts);
@@ -2768,11 +3121,11 @@ html, body {
     gpsTrackSvg.classList.add('hidden');
     gpsTrackSvg.innerHTML = '';
     gpsTrackEmpty.classList.remove('hidden');
-    gpsTrackEmpty.textContent = "'GPS 러닝 시작'을 누르면 여기에 내가 뛴 경로가 그려져요.";
+    gpsTrackEmpty.textContent = "'START'를 누르면 여기에 내가 뛴 경로가 그려져요.";
     gpsPointCountEl.textContent = '0개 지점';
   }
   function setGpsRunningUi(running) {
-    gpsStartLabel.textContent = running ? '기록 종료' : 'GPS 러닝 시작';
+    gpsStartLabel.textContent = running ? '기록 종료' : 'START';
     gpsStartIcon.setAttribute('href', running ? '#glyph-flag' : '#glyph-play');
     // 다른 탭을 보고 있어도 GPS 러닝 탭 버튼에 측정 중 표시를 남긴다
     const liveDot = document.getElementById('tabGpsLiveDot');
@@ -2780,8 +3133,8 @@ html, body {
     const gpsTabBtn = document.getElementById('tabBtnGps');
     if (gpsTabBtn) {
       gpsTabBtn.setAttribute('data-live', running ? 'true' : 'false');
-      if (running) gpsTabBtn.setAttribute('aria-label', 'GPS 러닝, 측정 중');
-      else gpsTabBtn.setAttribute('aria-label', 'GPS 러닝');
+      if (running) gpsTabBtn.setAttribute('aria-label', '러닝 시작, 측정 중');
+      else gpsTabBtn.setAttribute('aria-label', '러닝 시작');
     }
   }
   function updateGpsClock() {
@@ -2909,7 +3262,7 @@ html, body {
     }
     // 웹 브라우저(미리보기): 브라우저 Geolocation 사용
     setGpsNotice('위치 신호를 잡는 중이에요. 위치 권한을 허용해 주세요.');
-    // 페이지 로드 때는 호출하지 않고, 사용자가 'GPS 러닝 시작'을 눌렀을 때만 위치를 요청
+    // 페이지 로드 때는 호출하지 않고, 사용자가 'START'를 눌렀을 때만 위치를 요청
     try {
       gps.watchId = navigator.geolocation.watchPosition(onGpsPosition, onGpsError, { enableHighAccuracy: true, maximumAge: 3000, timeout: 10000 });
     } catch (err) {
@@ -2920,7 +3273,7 @@ html, body {
   function onGpsError(err) {
     const code = err && err.code;
     if (code === 1) {
-      setGpsNotice('<strong>위치 권한이 거부되어 있어요.</strong> 앱의 위치 권한을 허용한 뒤 다시 \'GPS 러닝 시작\'을 눌러 주세요.');
+      setGpsNotice('<strong>위치 권한이 거부되어 있어요.</strong> 앱의 위치 권한을 허용한 뒤 다시 \'START\'를 눌러 주세요.');
       abortGps();
     } else if (code === 3) {
       setGpsNotice('<strong>위치 신호를 잡지 못했어요.</strong> 하늘이 가려지지 않은 실외에서 잠시 후 다시 시도해 주세요.');
@@ -3877,19 +4230,21 @@ html, body {
 
   /* ───────────── 러닝기록·도전 엠블럼 ───────────── */
   const EMBLEMS = [
-    { key: 'first_step', km: 5, kmText: '5 km', name: '첫 발걸음', c1: '#F5C08B', c2: '#B45309', glow: 'rgba(180,83,9,.38)', symbol: 'step' },
-    { key: 'runner10', km: 10, kmText: '10 km', name: '러너', c1: '#E2E8F0', c2: '#64748B', glow: 'rgba(100,116,139,.38)', symbol: 'bolt' },
-    { key: 'half_challenger', km: 21.1, kmText: '21.1 km', name: '하프 챌린저', c1: '#7EE8D8', c2: '#0F766E', glow: 'rgba(15,118,110,.38)', symbol: 'half' },
-    { key: 'full_master', km: 42.2, kmText: '42.2 km', name: '풀코스 마스터', c1: '#FDE68A', c2: '#B7791F', glow: 'rgba(183,121,31,.42)', symbol: 'crown' },
-    { key: 'century_club', km: 100, kmText: '100 km', name: '센추리 클럽', c1: '#93C5FD', c2: '#1D4ED8', glow: 'rgba(29,78,216,.38)', symbol: 'star' },
-    { key: 'road_warrior', km: 300, kmText: '300 km', name: '로드 워리어', c1: '#C4B5FD', c2: '#6D28D9', glow: 'rgba(109,40,217,.38)', symbol: 'road' },
-    { key: 'veteran500', km: 500, kmText: '500 km', name: '베테랑', c1: '#FDBA74', c2: '#C2410C', glow: 'rgba(194,65,12,.38)', symbol: 'wings' },
-    { key: 'legend1000', km: 1000, kmText: '1,000 km', name: '레전드', c1: '#FCA5A5', c2: '#B91C1C', glow: 'rgba(185,28,28,.42)', symbol: 'trophy' },
-    { key: 'mileage2000', km: 2000, kmText: '2,000 km', name: '마일리지가 깡패', c1: '#FCD34D', c2: '#92400E', glow: 'rgba(146,64,14,.42)', symbol: 'cash' },
-    { key: 'madman3000', km: 3000, kmText: '3,000 km', name: '광인', c1: '#F0ABFC', c2: '#86198F', glow: 'rgba(134,25,143,.4)', symbol: 'spiral' },
-    { key: 'healer5000', km: 5000, kmText: '5,000 km', name: '부상을 이겨낸자', c1: '#6EE7B7', c2: '#047857', glow: 'rgba(4,120,87,.4)', symbol: 'bandage' },
-    { key: 'mystery8000', km: 8000, kmText: '8,000 km', name: '알수없는 당신의 직업', c1: '#67E8F9', c2: '#0E7490', glow: 'rgba(14,116,144,.4)', symbol: 'briefcase' },
-    { key: 'afterlife10000', km: 10000, kmText: '10,000 km', name: '뛰어서 저 세상까지', c1: '#D1D5DB', c2: '#111827', glow: 'rgba(17,24,39,.5)', symbol: 'moon' }
+    { key: 'km5', km: 5, kmText: '5 km', name: '평가 아직 무의미', c1: '#CBD5E1', c2: '#64748B', glow: 'rgba(100,116,139,.35)', symbol: 'step' },
+    { key: 'km10', km: 10, kmText: '10 km', name: '그냥 걷는 사람', c1: '#A7F3D0', c2: '#047857', glow: 'rgba(4,120,87,.38)', symbol: 'bolt' },
+    { key: 'km30', km: 30, kmText: '30 km', name: '그냥 빨리 걷는 사람', c1: '#7DD3FC', c2: '#0369A1', glow: 'rgba(3,105,161,.38)', symbol: 'speed' },
+    { key: 'km50', km: 50, kmText: '50 km', name: '1km가 얼마나 긴지 깨달은 자', c1: '#86EFAC', c2: '#15803D', glow: 'rgba(21,128,61,.38)', symbol: 'road' },
+    { key: 'km100', km: 100, kmText: '100 km', name: '패션러너', c1: '#F0ABFC', c2: '#A21CAF', glow: 'rgba(162,28,175,.4)', symbol: 'hanger' },
+    { key: 'km200', km: 200, kmText: '200 km', name: '첫 부상이 코앞까지 옴', c1: '#FDBA74', c2: '#C2410C', glow: 'rgba(194,65,12,.4)', symbol: 'warning' },
+    { key: 'km300', km: 300, kmText: '300 km', name: '러닝화 이제 사도 됨', c1: '#93C5FD', c2: '#1D4ED8', glow: 'rgba(29,78,216,.4)', symbol: 'shoe' },
+    { key: 'km500', km: 500, kmText: '500 km', name: '워치 이제 사도 됨', c1: '#C4B5FD', c2: '#6D28D9', glow: 'rgba(109,40,217,.4)', symbol: 'watch' },
+    { key: 'km1000', km: 1000, kmText: '1,000 km', name: '취미가 러닝으로 말해도 됨', c1: '#FDE68A', c2: '#B7791F', glow: 'rgba(183,121,31,.42)', symbol: 'medal' },
+    { key: 'km1500', km: 1500, kmText: '1,500 km', name: '동네 고수', c1: '#FCA5A5', c2: '#B91C1C', glow: 'rgba(185,28,28,.42)', symbol: 'flag' },
+    { key: 'km2000', km: 2000, kmText: '2,000 km', name: '마일리지가 깡패', c1: '#FCD34D', c2: '#92400E', glow: 'rgba(146,64,14,.42)', symbol: 'cash' },
+    { key: 'km3000', km: 3000, kmText: '3,000 km', name: '광인', c1: '#F0ABFC', c2: '#86198F', glow: 'rgba(134,25,143,.4)', symbol: 'spiral' },
+    { key: 'km5000', km: 5000, kmText: '5,000 km', name: '부상을 이겨낸자', c1: '#6EE7B7', c2: '#047857', glow: 'rgba(4,120,87,.4)', symbol: 'bandage' },
+    { key: 'km8000', km: 8000, kmText: '8,000 km', name: '알수없는 당신의 직업', c1: '#67E8F9', c2: '#0E7490', glow: 'rgba(14,116,144,.4)', symbol: 'briefcase' },
+    { key: 'km10000', km: 10000, kmText: '10,000 km', name: '뛰어서 저 세상까지', c1: '#D1D5DB', c2: '#111827', glow: 'rgba(17,24,39,.5)', symbol: 'moon' }
   ];
 
   function fmtKm(n) {
@@ -3914,6 +4269,13 @@ html, body {
       case 'bandage': return '<g transform="rotate(-32 50 45)"><rect x="24" y="36" width="52" height="18" rx="9" fill="#fff"/><rect x="41" y="36" width="18" height="18" fill="#000" fill-opacity=".2"/><circle cx="31" cy="42" r="1.5" fill="#000" fill-opacity=".25"/><circle cx="31" cy="48" r="1.5" fill="#000" fill-opacity=".25"/><circle cx="69" cy="42" r="1.5" fill="#000" fill-opacity=".25"/><circle cx="69" cy="48" r="1.5" fill="#000" fill-opacity=".25"/><path d="M50 40 v10 M45 45 h10" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></g>';
       case 'briefcase': return '<g fill="#fff"><rect x="27" y="39" width="46" height="27" rx="5"/><path d="M42 39 V34 C42 32 43.5 30.5 45.5 30.5 H54.5 C56.5 30.5 58 32 58 34 V39" fill="none" stroke="#fff" stroke-width="4"/><rect x="27" y="47" width="46" height="2.6" fill="#000" fill-opacity=".22"/><rect x="46" y="44.5" width="8" height="8" rx="2" fill="#000" fill-opacity=".3"/></g>';
       case 'moon': return '<g fill="#fff"><path d="M60 28 C47 30 38 40 39 52 C40 61 47 66 56 65 C49 60 46 51 49 43 C51 37 55 32 60 28 Z"/><path d="M64 36 L66.4 41.6 L72.5 42.4 L67.8 46.4 L69.2 52.4 L64 49.2 L58.8 52.4 L60.2 46.4 L55.5 42.4 L61.6 41.6 Z"/></g>';
+      case 'speed': return '<path d="M30 36 L48 50 L30 64" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 36 L70 50 L52 64" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>';
+      case 'hanger': return '<path d="M50 27 a5 5 0 1 1 5 5 c-3 1-5 2-5 6 v3 M50 41 L22 59 c-3 2-2 7 2 7 h52 c4 0 5-5 2-7 Z" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>';
+      case 'warning': return '<path d="M50 25 L78 71 H22 Z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><path d="M50 42 v12" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="62" r="3.2" fill="#fff"/>';
+      case 'shoe': return '<g fill="#fff"><path d="M22 60 v-14 l12-3 9 9 13 3 c8 2 13 4 15 8 v6 H22 Z"/><rect x="22" y="69" width="56" height="5" rx="2.5"/></g><path d="M35 50 l4 4 M43 51 l4 4" stroke="#000" stroke-opacity=".25" stroke-width="3" stroke-linecap="round"/>';
+      case 'watch': return '<g fill="#fff"><rect x="36" y="32" width="28" height="30" rx="9"/><rect x="42" y="19" width="16" height="13" rx="3"/><rect x="42" y="62" width="16" height="13" rx="3"/></g><circle cx="50" cy="47" r="9" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="3"/><path d="M50 41 v7 l5 3" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+      case 'medal': return '<path d="M37 23 L50 46 L63 23" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><circle cx="50" cy="57" r="16" fill="#fff"/><path d="M50 47 l3 6.2 6.8 1 -4.9 4.8 1.2 6.8 -6.1-3.3 -6.1 3.3 1.2-6.8 -4.9-4.8 6.8-1 Z" fill="#000" fill-opacity=".3"/>';
+      case 'flag': return '<path d="M32 24 V80" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M35 28 h37 l-7 11 7 11 H35 Z" fill="#fff"/>';
       default: return '';
     }
   }
@@ -4037,7 +4399,7 @@ html, body {
 
   function buildCoachComment(stats, em) {
     if (!stats.count) {
-      return `아직 러닝 기록이 없어요. 오늘 첫 러닝을 시작해 볼까요? <strong>5 km</strong>를 달리면 첫 엠블럼 <strong>첫 발걸음</strong>이 열려요. 트레드밀·삼성헬스 기록도 '기록 직접 추가'로 남길 수 있어요.`;
+      return `아직 러닝 기록이 없어요. 오늘 첫 러닝을 시작해 볼까요? <strong>5 km</strong>를 달리면 첫 엠블럼 <strong>평가 아직 무의미</strong>가 열려요. 트레드밀·삼성헬스 기록도 '기록 직접 추가'로 남길 수 있어요.`;
     }
     const parts = [];
     const latest = stats.latest;
@@ -4340,18 +4702,25 @@ html, body {
       ? hcStatusLabel(status)
       : '웹 미리보기 · 삼성헬스 연동은 Android 앱에서만 사용할 수 있어요';
     const connected = !!(bridge && status && status.available && status.hasPermissions);
-    ['hcStatusRec', 'hcStatusGps'].forEach(id => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.textContent = label;
-      el.classList.toggle('hc-on', connected);
-    });
+    const statusEl = document.getElementById('hcStatusHealth');
+    if (statusEl) {
+      statusEl.textContent = label;
+      statusEl.classList.toggle('hc-on', connected);
+    }
+    const webNote = document.getElementById('hcAndroidOnlyNote');
+    if (webNote) webNote.classList.toggle('hidden', !!bridge);
     const toggle = document.getElementById('hcAutoSendToggle');
     if (toggle) toggle.checked = hcSendEnabled();
+    const autoOn = hcSendEnabled();
+    const badge = document.getElementById('gpsHcAutoState');
+    if (badge) {
+      badge.textContent = autoOn ? 'ON' : 'OFF';
+      badge.classList.toggle('on', autoOn);
+    }
   }
 
   function hcSetNotice(target, html) {
-    const ids = target === 'both' ? ['hcNotice', 'hcGpsNotice'] : (target === 'gps' ? ['hcGpsNotice'] : ['hcNotice']);
+    const ids = target === 'both' ? ['hcNoticeHealth', 'hcGpsNotice'] : (target === 'gps' ? ['hcGpsNotice'] : ['hcNoticeHealth']);
     ids.forEach(id => {
       const el = document.getElementById(id);
       if (!el) return;
@@ -4512,7 +4881,7 @@ html, body {
     if (record.shoeName) notes.push('러닝화: ' + record.shoeName);
     if (record.note) notes.push(record.note);
     if (Number(record.pace) > 0) notes.push('평균 페이스 ' + fmtPace(Number(record.pace)) + '/km');
-    notes.push('우리동네 러닝코스 앱 GPS 기록 · 칼로리는 체중 70kg 기준 추정');
+    notes.push('저스트 런 앱 GPS 기록 · 칼로리는 체중 70kg 기준 추정');
     return {
       clientId: String(record.id || ('run_' + Date.now())),
       startTime: startMs,
@@ -4520,7 +4889,7 @@ html, body {
       distanceMeters: Math.max(0, distKm * 1000),
       durationSec: durationSec,
       caloriesKcal: Math.max(0, Math.round(distKm * 70)),
-      title: '우리동네 러닝코스 · ' + distKm.toFixed(2) + 'km 러닝',
+      title: '저스트 런 · ' + distKm.toFixed(2) + 'km 러닝',
       notes: notes.join(' · ')
     };
   }
@@ -4552,7 +4921,7 @@ html, body {
     if (result.ok) {
       hcSetNotice('gps', '<strong>삼성헬스(Health Connect)로 기록을 보냈어요.</strong> 삼성헬스 앱의 운동 기록에서 확인할 수 있어요.');
     } else if (result.errorCode === 'permission_denied') {
-      hcSetNotice('gps', '<strong>Health Connect 권한이 필요해요.</strong> 기록 탭의 <b>삼성헬스(Health Connect) 연결 상태 확인 / 권한 허용</b> 버튼을 눌러 권한을 허용해 주세요.');
+      hcSetNotice('gps', '<strong>Health Connect 권한이 필요해요.</strong> 삼성헬스 탭의 <b>삼성헬스(Health Connect) 연결 상태 확인 / 권한 허용</b> 버튼을 눌러 권한을 허용해 주세요.');
     } else if (result.errorCode === 'unavailable') {
       hcSetNotice('gps', '<strong>Health Connect를 사용할 수 없어요.</strong> ' + esc(result.message || ''));
     } else {
@@ -4590,7 +4959,7 @@ html, body {
   };
   window.__urirunNative.onImageSaved = function (res) {
     if (!res) return;
-    if (res.ok) setInstaMsg('<strong>인증샷을 저장했어요.</strong> ' + esc(res.message || 'Pictures/우리동네 러닝코스 폴더에서 확인할 수 있어요.'));
+    if (res.ok) setInstaMsg('<strong>인증샷을 저장했어요.</strong> ' + esc(res.message || 'Pictures/저스트 런 폴더에서 확인할 수 있어요.'));
     else setInstaMsg('<strong>이미지 저장에 실패했어요.</strong> ' + esc(res.message || ''));
   };
 
@@ -4600,10 +4969,8 @@ html, body {
   };
 
   function hcInit() {
-    const connectRec = document.getElementById('hcConnectRec');
-    if (connectRec) connectRec.addEventListener('click', hcConnectClick);
-    const connectGps = document.getElementById('hcConnectGps');
-    if (connectGps) connectGps.addEventListener('click', hcConnectClick);
+    const connectHealth = document.getElementById('hcConnectHealth');
+    if (connectHealth) connectHealth.addEventListener('click', hcConnectClick);
     const readBtn = document.getElementById('hcReadBtn');
     if (readBtn) readBtn.addEventListener('click', hcReadRecentClick);
     const settingsBtn = document.getElementById('hcSettingsBtn');
@@ -4613,6 +4980,8 @@ html, body {
       toggle.checked = hcSendEnabled();
       toggle.addEventListener('change', () => hcSetSendEnabled(!!toggle.checked));
     }
+    const gpsJump = document.getElementById('gpsHcJump');
+    if (gpsJump) gpsJump.addEventListener('click', () => setActiveTab('health'));
     hcRefreshStatus();
   }
 
@@ -5759,6 +6128,27 @@ html, body {
   }
 
   // 테스트·점검용 작은 공개 API (화면 동작은 모두 DOM으로도 가능)
+  window.__rcWeather = {
+    comment: weatherComment,
+    codeInfo: weatherCodeInfo,
+    defaultLocation: WEATHER_DEFAULT_LOC,
+    fetchWeather: fetchWeather,
+    renderWeather: renderWeather,
+    requestLocation: weatherRequestLocation,
+    state: WEATHER_STATE
+  };
+  window.__rcTabs = {
+    movable: MOVABLE_TABS.slice(),
+    fixedLast: FIXED_LAST_TAB,
+    labels: TAB_LABELS,
+    storageKey: TAB_ORDER_STORAGE_KEY,
+    getOrder: function () { return TAB_ORDER.slice(); },
+    setOrder: setTabOrder,
+    move: moveTab,
+    reset: resetTabOrder,
+    apply: applyTabOrder,
+    active: function () { return activeTab; }
+  };
   window.__rcRecords = {
     computeStats: computeRunStats,
     buildCoach: buildCoachComment,
@@ -5822,6 +6212,7 @@ html, body {
   renderInstaFeed();
   drawInsta();
   renderHeroDate();
+  weatherInit();
   renderRaceFilters();
   renderRaces();
   renderRaceNews();

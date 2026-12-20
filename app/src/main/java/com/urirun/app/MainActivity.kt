@@ -46,7 +46,7 @@ import org.json.JSONObject
 import java.io.File
 
 /**
- * WebView 로 assets/www/index.html(우리동네 러닝코스)을 띄우고,
+ * WebView 로 assets/www/index.html(저스트 런)을 띄우고,
  * - 녹음/측정용 포그라운드 GPS 서비스
  * - Health Connect(삼성헬스) 권한/읽기/쓰기
  * - 런타임 권한(위치·알림·카메라), 파일 선택(카메라/앨범), 인증샷 저장
@@ -476,7 +476,7 @@ class MainActivity : AppCompatActivity() {
                 val values = ContentValues().apply {
                     put(MediaStore.Images.Media.DISPLAY_NAME, safeName)
                     put(MediaStore.Images.Media.MIME_TYPE, mime)
-                    put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/우리동네 러닝코스")
+                    put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/저스트 런")
                     put(MediaStore.Images.Media.IS_PENDING, 1)
                 }
                 val resolver = contentResolver
@@ -496,7 +496,7 @@ class MainActivity : AppCompatActivity() {
             JSONObject()
                 .put("ok", true)
                 .put("uri", uri.toString())
-                .put("message", "인증샷을 Pictures/우리동네 러닝코스 폴더에 저장했어요.")
+                .put("message", "인증샷을 Pictures/저스트 런 폴더에 저장했어요.")
         } catch (e: Exception) {
             JSONObject()
                 .put("ok", false)

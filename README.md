@@ -1,9 +1,9 @@
-# 우리동네 러닝코스 — Android 앱 (플레이스토어 준비 프로젝트)
+# 저스트 런 — Android 앱 (플레이스토어 준비 프로젝트)
 
-`우리동네 러닝코스` 웹 미니앱(`app/src/main/assets/www/index.html`)을 **WebView 앱**으로 감싸고, 실제 폰에서 테스트하고 플레이스토어 출시까지 이어 갈 수 있도록 네이티브 기능을 붙인 Android Studio 프로젝트입니다.
+`저스트 런` 웹 미니앱(`app/src/main/assets/www/index.html`)을 **WebView 앱**으로 감싸고, 실제 폰에서 테스트하고 플레이스토어 출시까지 이어 갈 수 있도록 네이티브 기능을 붙인 Android Studio 프로젝트입니다.
 
 - 패키지: `com.urirun.app`
-- 앱 이름: `우리동네 러닝코스`
+- 앱 이름: `저스트 런`
 - `compileSdk = 35`, `targetSdk = 35`, `minSdk = 26` (Android 8.0 Oreo 이상)
 - Gradle 8.9 · Android Gradle Plugin 8.7.3 · Kotlin 2.0.21 · JDK 17
 - Health Connect: `androidx.health.connect:connect-client:1.1.0-beta01` (compileSdk 35 · AGP 8.7.3과 호환되는 최신 1.1.0 계열. 1.1.0 정식은 compileSdk 36·AGP 8.9.1 이상 필요)
@@ -47,7 +47,7 @@
 | GPS 러닝 | 위치(정확한 위치 + 대략적인 위치) | **GPS 러닝 시작**을 처음 누를 때 |
 | 측정 알림 | 알림(Android 13+) | GPS 러닝 시작 시 위치와 함께 |
 | 인증샷 카메라 | 카메라 | 인증샷 탭에서 "카메라로 찍기"를 누를 때 |
-| 삼성헬스 | Health Connect 권한(운동·거리·총 칼로리 읽기/쓰기) | **기록** 탭의 "삼성헬스(Health Connect) 연결 상태 확인 / 권한 허용"을 누를 때 |
+| 삼성헬스 | Health Connect 권한(운동·거리·총 칼로리 읽기/쓰기) | **삼성헬스** 탭의 "삼성헬스(Health Connect) 연결 상태 확인 / 권한 허용"을 누를 때 |
 
 - 위치 권한은 **"앱 사용 중 허용"** 을 고르면 됩니다. GPS 러닝을 시작한 동안에는 화면을 꺼도 **포그라운드 서비스**가 측정을 이어 가며, 알림 창에 "GPS 러닝 측정 중" 알림이 표시됩니다.
 - `ACCESS_BACKGROUND_LOCATION`은 매니페스트에 안내용으로 선언되어 있지만 앱이 런타임에 요청하지는 않습니다. (아래 "위치 권한 참고" 참고)
@@ -66,25 +66,25 @@
 ### 삼성헬스 → Health Connect 데이터 권한 켜기
 
 1. **삼성헬스 앱 → 오른쪽 위 ≡ (설정) → Health Connect** (표시 이름이 "Health Connect에서 데이터 액세스"일 수 있음)
-2. **우리동네 러닝코스**를 찾아 **허용/켜기**하고, 삼성헬스가 내보내는 항목에서 **운동(운동 세션)·거리·칼로리**가 허용되어 있는지 확인합니다.
+2. **저스트 런**를 찾아 **허용/켜기**하고, 삼성헬스가 내보내는 항목에서 **운동(운동 세션)·거리·칼로리**가 허용되어 있는지 확인합니다.
    - 경로를 찾기 어려우면: 삼성헬스 설정 검색창에 `Health Connect` 검색, 또는 휴대전화 **설정 → 보안 및 개인정보 보호 → 개인정보 보호 대시보드 → Health Connect → 앱 권한** (제조사·버전에 따라 "설정 → 앱 → Health Connect"일 수 있음).
 
 ### 앱에서 연결·권한 허용
 
-1. 앱 실행 → **기록** 탭 → **"삼성헬스(Health Connect) 연결 상태 확인 / 권한 허용"** 버튼
+1. 앱 실행 → **삼성헬스** 탭(맨 마지막 고정 탭) → **"삼성헬스(Health Connect) 연결 상태 확인 / 권한 허용"** 버튼
 2. Health Connect 권한 화면이 뜨면 **운동(세션)·거리·총 칼로리**의 읽기/쓰기 권한을 모두 허용합니다.
 3. 상태가 **"연결됨 · 권한 허용 완료 (6/6)"** 로 바뀌면 준비 완료입니다.
 
 ### 앱 → 삼성헬스로 기록 보내기
 
-1. **GPS** 탭 → **"GPS 러닝 저장 시 삼성헬스(Health Connect)로 기록 보내기"** 토글이 켜져 있는지 확인합니다(기본 켜짐).
-2. **GPS 러닝 시작** → 실제로 달리기 → **기록 종료**.
-3. 저장되면 자동으로 Health Connect에 `운동 세션(달리기) + 거리 + 총 소모 칼로리` 레코드가 기록됩니다. GPS 탭 아래에 **"삼성헬스(Health Connect)로 기록을 보냈어요"** 안내가 뜨고, 목록에 **삼성헬스 전송됨** 배지가 붙습니다.
+1. **삼성헬스** 탭 → **"GPS 러닝 저장 시 삼성헬스(Health Connect)로 기록 보내기"** 토글이 켜져 있는지 확인합니다(기본 켜짐). **러닝 시작** 탭의 삼성헬스 상태 배지에서도 ON/OFF를 확인할 수 있어요.
+2. **러닝 시작** 탭 → **START** → 실제로 달리기 → **기록 종료**.
+3. 저장되면 자동으로 Health Connect에 `운동 세션(달리기) + 거리 + 총 소모 칼로리` 레코드가 기록됩니다. **러닝 시작** 탭 아래에 **"삼성헬스(Health Connect)로 기록을 보냈어요"** 안내가 뜨고, 목록에 **삼성헬스 전송됨** 배지가 붙습니다.
 4. 삼성헬스 앱 → **운동** 탭에서 기록을 확인합니다. (동기화에 수십 초~수 분이 걸릴 수 있습니다.)
 
 ### 삼성헬스 → 앱으로 최근 러닝 불러오기
 
-1. **기록** 탭 → **"삼성헬스(Health Connect) 최근 러닝 불러오기"** 버튼
+1. **삼성헬스** 탭 → **"삼성헬스(Health Connect) 최근 러닝 불러오기"** 버튼
 2. 최근 30일 안에 Health Connect에 저장된 **달리기/트레드밀** 세션 중 거리 정보가 있는 것을 앱의 러닝기록으로 추가합니다. 이미 불러온 기록은 자동으로 건너뜁니다. (출처 배지: 삼성헬스)
 
 ### 이런 경우에는
@@ -92,8 +92,8 @@
 | 증상 | 확인할 것 |
 |---|---|
 | "Health Connect 앱 설치/업데이트 필요" | Android 13 이하에서 Play 스토어의 **Health Connect** 앱 설치/업데이트. 앱의 **"Health Connect 설정 열기"** 버튼이 스토어로 이동합니다. |
-| 권한 화면이 뜨지 않음 | 휴대전화 설정 → 앱 → **Health Connect** → 권한에서 우리동네 러닝코스를 확인하거나, 앱을 껐다가 다시 열어 "연결 상태 확인"을 누릅니다. |
-| 삼성헬스에 기록이 안 보임 | 삼성헬스 → 설정 → Health Connect → **데이터 권한**에서 우리동네 러닝코스가 켜져 있는지 확인하고, 몇 분 뒤 삼성헬스 운동 탭을 새로고침합니다. |
+| 권한 화면이 뜨지 않음 | 휴대전화 설정 → 앱 → **Health Connect** → 권한에서 저스트 런을 확인하거나, 앱을 껐다가 다시 열어 "연결 상태 확인"을 누릅니다. |
+| 삼성헬스에 기록이 안 보임 | 삼성헬스 → 설정 → Health Connect → **데이터 권한**에서 저스트 런이 켜져 있는지 확인하고, 몇 분 뒤 삼성헬스 운동 탭을 새로고침합니다. |
 | 불러오기에 삼성헬스 기록이 없음 | 삼성헬스가 Health Connect로 공유하도록 설정되어 있는지, **최근 30일** 안의 달리기 세션인지 확인합니다. (Health Connect는 기본적으로 최근 30일 데이터만 읽을 수 있습니다.) |
 | 칼로리가 삼성헬스와 다름 | 앱이 보내는 칼로리는 **체중 70kg 기준 추정치(1km당 약 70kcal)** 입니다. 실제 체중·심박 기반 삼성헬스 값과 다를 수 있습니다. |
 
@@ -121,7 +121,7 @@ urirun-android/
         │   ├── HealthConnectManager.kt  # Health Connect 가용성·권한·쓰기·읽기
         │   ├── RunningForegroundService.kt  # 화면 꺼짐에도 GPS 측정 유지(포그라운드 서비스 + 알림)
         │   └── PermissionsRationaleActivity.kt  # Health Connect 권한 사유(개인정보 안내) 화면
-        ├── assets/www/index.html        # 우리동네 러닝코스 (Health Connect UI 포함, 독립 웹앱용으로 정리)
+        ├── assets/www/index.html        # 저스트 런 (Health Connect UI 포함, 독립 웹앱용으로 정리)
         └── res/
             ├── drawable/ic_launcher_foreground.xml  # 적응형 아이콘 전경(다크 #0E1116 + 라임 #D8FF3E 러너)
             ├── drawable/ic_notification_run.xml     # 알림 아이콘
@@ -143,7 +143,7 @@ urirun-android/
 | `readRecentRuns(days)` | 최근 N일(최대 30) 달리기 세션 읽기 → `onHealthRecentRuns(result)` |
 | `openHealthConnectSettings()` | Health Connect 설정 화면(또는 미설치 시 Play 스토어) 열기 |
 | `startTracking()` / `stopTracking()` / `isTracking()` | 포그라운드 GPS 서비스 시작/중지/상태 |
-| `saveImage(fileName, dataUrl)` | 인증샷 데이터 URL을 갤러리(`Pictures/우리동네 러닝코스`)에 저장 → `onImageSaved(result)` |
+| `saveImage(fileName, dataUrl)` | 인증샷 데이터 URL을 갤러리(`Pictures/저스트 런`)에 저장 → `onImageSaved(result)` |
 | `toast(message)` | 네이티브 토스트 표시 |
 
 네이티브 → 웹 콜백 (`window.__urirunNative.*`): `onHealthStatus`, `onHealthPermissions`, `onHealthWriteResult`, `onHealthRecentRuns`, `onTrackingState`, `onLocation`, `onImageSaved`.
@@ -153,7 +153,7 @@ urirun-android/
 ### Health Connect 레코드 구성
 
 - **쓰기**: GPS 러닝 종료 시
-  - `ExerciseSessionRecord` — `EXERCISE_TYPE_RUNNING`, 제목 `우리동네 러닝코스 · N.NNkm 러닝`, 메모(러닝화·평균 페이스 등)
+  - `ExerciseSessionRecord` — `EXERCISE_TYPE_RUNNING`, 제목 `저스트 런 · N.NNkm 러닝`, 메모(러닝화·평균 페이스 등)
   - `DistanceRecord` — 이동 거리(m)
   - `TotalCaloriesBurnedRecord` — 체중 70kg 기준 추정 칼로리(kcal)
   - `clientRecordId` = `urirun_<로컬 기록 id>` (다시 보내도 중복 대신 덮어쓰기)
@@ -174,7 +174,7 @@ urirun-android/
   - Pickle 미니앱 전용 `_platform/pictures/*.png` 제거 → 인라인 SVG 아이콘으로 교체
   - `prompt:` 링크 제거
   - Pickle 런타임이 주입하던 SVG 아이콘 심볼을 파일 안에 직접 포함(오프라인에서도 아이콘 표시)
-  - **삼성헬스(Health Connect) UI**를 기록 탭·GPS 탭에 추가(웹 미리보기에서는 안내 메시지, Android 앱에서는 `window.AndroidHealth` 호출)
+  - **삼성헬스(Health Connect) UI**를 맨 마지막 **삼성헬스** 고정 탭으로 통합(웹 미리보기에서는 안내 메시지, Android 앱에서는 `window.AndroidHealth` 호출)
   - GPS 측정을 Android 앱에서는 `RunningForegroundService`(네이티브), 브라우저 미리보기에서는 `navigator.geolocation`으로 분기
 - 브라우저에서 `app/src/main/assets/www/index.html`을 그대로 열어 UI를 미리 볼 수 있습니다(Health Connect 버튼은 "웹 미리보기 모드" 안내가 표시됩니다).
 - 미니앱 원본을 수정한 뒤에는 `app/src/main/assets/www/index.html`에도 반영해야 합니다. 이때 `_platform`·`prompt:`·아이콘 심볼·`window.__urirunNative` 콜백을 유지해 주세요.

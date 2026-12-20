@@ -96,7 +96,7 @@ class HealthConnectManager(private val context: Context) {
             }
             val caloriesKcal = payload.optDouble("caloriesKcal", 0.0)
             val rawTitle = payload.optString("title", "").trim()
-            val titleText = (if (rawTitle.isEmpty()) "우리동네 러닝코스 러닝" else rawTitle).take(80)
+            val titleText = (if (rawTitle.isEmpty()) "저스트 런 러닝" else rawTitle).take(80)
             val rawNotes = payload.optString("notes", "").trim()
             val notesText = rawNotes.takeIf { it.isNotEmpty() }?.take(300)
 
@@ -293,7 +293,7 @@ class HealthConnectManager(private val context: Context) {
         "com.sec.android.app.shealth" -> "삼성헬스"
         "com.google.android.apps.fitness" -> "Google Fit"
         HEALTH_CONNECT_PACKAGE -> "Health Connect"
-        context.packageName -> "우리동네 러닝코스"
+        context.packageName -> "저스트 런"
         else -> if (packageName.isBlank()) "Health Connect" else packageName
     }
 
