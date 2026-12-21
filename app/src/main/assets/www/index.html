@@ -1128,6 +1128,52 @@ html, body {
   .tab-order-fixed { display: flex; align-items: center; gap: 8px; background: var(--fill); border-radius: 14px; padding: 4px 12px 4px 12px; min-height: 44px; font-size: 13.5px; font-weight: 700; min-width: 0; }
   .tab-order-lock { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: var(--quiet); white-space: nowrap; flex-shrink: 0; }
   .tab-order-lock .glyph { width: 13px; height: 13px; }
+  /* ── v1.0.5: 대표 칭호 · 히든 엠블럼 · 대회 D-Day · 백업/복원 · 축하 모달 ── */
+  .hero-rep { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 5px 11px 5px 8px; border-radius: 999px; background: rgba(255,255,255,.10); border: 1px solid var(--rep-border, var(--accent)); color: #fff; font-size: 11.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; max-width: 100%; }
+  .hero-rep-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--rep-c2, var(--accent)); box-shadow: 0 0 0 2px var(--rep-border, var(--accent)); flex-shrink: 0; }
+  .hero-rep-kicker { font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 9.5px; font-weight: 700; letter-spacing: .06em; color: var(--accent); white-space: nowrap; }
+  .hero-rep-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hero-dday { appearance: none; width: 100%; margin-top: 14px; display: flex; align-items: center; gap: 10px; text-align: left; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 16px; padding: 10px 14px; font-family: inherit; cursor: pointer; min-width: 0; transition: transform 120ms ease-out; }
+  .hero-dday:active { transform: scale(.985); }
+  .hero-dday-badge { font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; flex-shrink: 0; }
+  .hero-dday-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .hero-dday-name { font-size: 13px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hero-dday-date { font-size: 11px; font-weight: 600; opacity: .78; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hero-dday .glyph { width: 16px; height: 16px; flex-shrink: 0; }
+  .split-tts-toggle { margin-top: 2px; padding: 2px; }
+  .record-weather-row { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+  .record-weather-row .field-wrap { flex: 1 1 130px; }
+  .record-weather-row .check-wrap { align-items: center; }
+  .insta-sticker-opts { display: flex; gap: 8px 14px; flex-wrap: wrap; margin-top: 10px; }
+  .insta-sticker-opts .check-wrap { align-items: center; font-size: 12.5px; }
+  .emblem-subhead { margin: 18px 0 8px; }
+  .emblem-hidden-tag { font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 9.5px; font-weight: 800; letter-spacing: .06em; background: var(--fill); color: var(--quiet); border-radius: 999px; padding: 3px 8px; vertical-align: middle; }
+  .emblem-card { position: relative; }
+  .emblem-card.unlocked { cursor: pointer; }
+  .emblem-card.is-rep { box-shadow: 0 0 0 2px var(--accent), 0 0 0 5px var(--emb-glow); }
+  .emblem-card .emblem-rep-badge { position: absolute; top: -7px; left: 50%; transform: translateX(-50%); background: var(--accent); color: var(--accent-ink); font-size: 9.5px; font-weight: 800; border-radius: 999px; padding: 2px 7px; white-space: nowrap; letter-spacing: -0.01em; z-index: 2; }
+  .emblem-card.emb-hidden-locked .emblem-name, .emblem-card.emb-hidden-locked .emblem-req { color: var(--quiet); letter-spacing: .08em; }
+  .emblem-hint { font-size: 11.5px; color: var(--quiet); line-height: 1.5; margin: 0 0 10px; }
+  .emblem-modal { position: fixed; inset: 0; z-index: 90; background: rgba(8, 10, 14, .62); display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .emblem-modal-card { width: 100%; max-width: 360px; background: var(--card); border-radius: 26px; padding: 22px 20px 18px; box-shadow: 0 24px 60px rgba(0,0,0,.35); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .emblem-modal-kicker { font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; color: var(--quiet); }
+  .emblem-modal-title { font-size: 20px; font-weight: 800; letter-spacing: -0.03em; }
+  .emblem-modal-list { display: flex; flex-direction: column; gap: 12px; width: 100%; max-height: 52vh; overflow: auto; }
+  .emblem-modal-item { display: flex; align-items: center; gap: 12px; text-align: left; background: var(--fill); border-radius: 18px; padding: 10px 12px; }
+  .emblem-modal-item .emblem-badge { width: 64px; height: 64px; flex-shrink: 0; }
+  .emblem-modal-item.is-hidden { background: linear-gradient(135deg, var(--emb-tint), var(--fill)); }
+  .emblem-modal-name { font-size: 14px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; }
+  .emblem-modal-meta { font-size: 11.5px; font-weight: 600; color: var(--quiet); margin-top: 3px; }
+  .emblem-modal-tag { display: inline-block; font-size: 10px; font-weight: 800; border-radius: 999px; padding: 2px 7px; margin-left: 5px; background: var(--accent); color: var(--accent-ink); vertical-align: middle; }
+  .emblem-modal .btn { width: 100%; }
+  .backup-card { display: flex; flex-direction: column; gap: 10px; }
+  .backup-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .backup-actions .btn { flex: 1 1 150px; }
+  .backup-confirm { background: var(--fill); border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .backup-confirm-text { font-size: 12.5px; font-weight: 600; line-height: 1.55; }
+  .backup-confirm-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .backup-confirm-actions .btn { flex: 1 1 120px; }
+  .backup-file-input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; pointer-events: none; }
 </style>
 </head>
 <body>
@@ -1177,6 +1223,15 @@ html, body {
     </div>
     <h1 class="hero-title">오늘은 <em>어디로</em><br>달릴까.</h1>
     <p class="hero-sub">동네 코스부터 대회 소식, 러닝 기록까지.<br>러너의 하루를 한 곳에.</p>
+    <span class="hero-rep hidden" id="heroRepTitle" aria-live="polite"></span>
+    <button class="hero-dday hidden" id="heroDdayCard" type="button" aria-label="찜한 다가오는 대회 보기">
+      <span class="hero-dday-badge" id="heroDdayBadge"></span>
+      <span class="hero-dday-body">
+        <span class="hero-dday-name" id="heroDdayName"></span>
+        <span class="hero-dday-date" id="heroDdayDate"></span>
+      </span>
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+    </button>
   </header>
 
   <section class="weather-widget" id="weatherWidget" aria-label="실시간 날씨">
@@ -1627,6 +1682,16 @@ html, body {
             <label class="field-label" for="recordCourse">코스·메모 (선택)</label>
             <input class="input" id="recordCourse" type="text" maxlength="40" placeholder="예: 트레드밀 6.5km, 삼성헬스 기록">
           </div>
+          <div class="field-wrap">
+            <label class="field-label" for="recordTemp">그날 기온 (°C, 선택)</label>
+            <input class="input" id="recordTemp" type="number" inputmode="decimal" step="0.1" min="-40" max="50" placeholder="예: 3">
+          </div>
+          <div class="field-wrap">
+            <label class="check-wrap" for="recordRain">
+              <input type="checkbox" id="recordRain">
+              <span>비 오는 날이었어요</span>
+            </label>
+          </div>
         </div>
         <div class="quiet rec-pace-preview" id="recordPacePreview">거리와 시간을 입력하면 평균 페이스가 자동 계산돼요.</div>
         <div style="margin-top: 12px;">
@@ -1649,7 +1714,13 @@ html, body {
       <strong>도전 엠블럼</strong>
       <span class="quiet" id="emblemCount"></span>
     </div>
+    <div class="emblem-hint">획득한 엠블럼을 탭하면 <strong>대표 칭호</strong>로 장착돼요. 대표 칭호는 메인 화면 상단에 표시돼요.</div>
     <div class="emblem-grid" id="emblemGrid"></div>
+    <div class="emblem-head emblem-subhead">
+      <strong>히든 엠블럼 <span class="emblem-hidden-tag">HIDDEN</span></strong>
+      <span class="quiet" id="hiddenEmblemCount"></span>
+    </div>
+    <div class="emblem-grid" id="hiddenEmblemGrid"></div>
   </div>
   </section>
 
@@ -1787,6 +1858,16 @@ html, body {
         <button class="chip" data-ratio="1:1" type="button" aria-pressed="false">1:1 정방형</button>
         <button class="chip" data-ratio="9:16" type="button" aria-pressed="false">9:16 스토리</button>
       </div>
+      <div class="insta-sticker-opts">
+        <label class="check-wrap" for="instaStickerWeather">
+          <input type="checkbox" id="instaStickerWeather" checked>
+          <span>날씨 스티커 (기온·아이콘)</span>
+        </label>
+        <label class="check-wrap" for="instaStickerEmblem">
+          <input type="checkbox" id="instaStickerEmblem" checked>
+          <span>엠블럼 배지 도장</span>
+        </label>
+      </div>
     </div>
     <div class="insta-preview-wrap">
       <div class="gps-track-head">
@@ -1835,6 +1916,11 @@ html, body {
       <select class="select" id="gpsShoeSelect" aria-label="착용한 러닝화 선택"></select>
       <div class="quiet shoe-pick-hint hidden" id="gpsShoeHint"></div>
     </div>
+    <label class="hc-toggle split-tts-toggle" for="gpsSplitTtsToggle">
+      <input type="checkbox" id="gpsSplitTtsToggle" checked>
+      <span class="hc-toggle-track" aria-hidden="true"><span class="hc-toggle-thumb"></span></span>
+      <span class="hc-toggle-text">1km 구간마다 거리·평균 페이스 음성 안내</span>
+    </label>
     <button class="hc-mini-link" id="gpsHcJump" type="button" aria-label="설정 탭으로 이동">
       <svg class="glyph" aria-hidden="true"><use href="#glyph-settings"></use></svg>
       <span class="hc-mini-label">설정 · 자동 전송</span>
@@ -1921,9 +2007,47 @@ html, body {
     <div class="gps-sub">앞의 7개 탭 순서를 바꿀 수 있어요. <strong>설정</strong> 탭은 항상 마지막에 고정돼요.</div>
     <div class="tab-order-list" id="tabOrderList"></div>
   </div>
+  <div class="card backup-card" id="backupCard">
+    <div class="gps-head">
+      <div>
+        <div class="gps-title">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg>
+          <span>데이터 백업 / 복원</span>
+        </div>
+        <div class="gps-sub">저스트 런에 저장된 기록·코스·대회 찜·설정(rc_* 데이터)을 JSON 파일로 내보내거나, 백업 파일로 되돌릴 수 있어요.</div>
+      </div>
+    </div>
+    <div class="backup-actions">
+      <button class="btn key-btn" id="backupExportBtn" type="button">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg>
+        <span>JSON으로 내보내기</span>
+      </button>
+      <button class="btn fill-btn" id="backupImportBtn" type="button">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-upload"></use></svg>
+        <span>백업 파일 불러오기</span>
+      </button>
+      <input class="backup-file-input" id="backupFileInput" type="file" accept="application/json,.json">
+    </div>
+    <div class="backup-confirm hidden" id="backupConfirm" role="alertdialog" aria-labelledby="backupConfirmText">
+      <div class="backup-confirm-text" id="backupConfirmText"></div>
+      <div class="backup-confirm-actions">
+        <button class="btn key-btn" id="backupConfirmApply" type="button">덮어쓰고 복원</button>
+        <button class="btn fill-btn" id="backupConfirmCancel" type="button">취소</button>
+      </div>
+    </div>
+    <div class="notice hidden" id="backupNotice"></div>
+  </div>
   </section>
 </div>
 <div class="prep-voice-toast hidden" id="prepVoiceToast" role="status" aria-live="polite"></div>
+<div class="emblem-modal hidden" id="emblemModal" role="dialog" aria-modal="true" aria-labelledby="emblemModalTitle">
+  <div class="emblem-modal-card">
+    <div class="emblem-modal-kicker">NEW EMBLEM</div>
+    <div class="emblem-modal-title" id="emblemModalTitle">새 엠블럼 획득!</div>
+    <div class="emblem-modal-list" id="emblemModalList"></div>
+    <button class="btn key-btn" id="emblemModalClose" type="button">확인</button>
+  </div>
+</div>
 
 <script>
 (function() {
@@ -2620,15 +2744,46 @@ html, body {
   /* ───────────── 메인 화면 실시간 날씨 (Open-Meteo) ───────────── */
   const WEATHER_DEFAULT_LOC = { lat: 37.4563, lng: 126.7052, label: '인천 기본 위치' };
   const WEATHER_API_BASE = 'https://api.open-meteo.com/v1/forecast';
-  const WEATHER_STATE = { lat: WEATHER_DEFAULT_LOC.lat, lng: WEATHER_DEFAULT_LOC.lng, label: WEATHER_DEFAULT_LOC.label };
+  const WEATHER_STATE = { lat: WEATHER_DEFAULT_LOC.lat, lng: WEATHER_DEFAULT_LOC.lng, label: WEATHER_DEFAULT_LOC.label, last: null };
+  const WEATHER_LAST_KEY = 'rc_last_weather';
+  function weatherIsRain(code) {
+    const c = Number(code);
+    return (c >= 51 && c <= 67) || (c >= 80 && c <= 82) || (c >= 95);
+  }
+  function weatherStoreLast(w) {
+    if (!w || !Number.isFinite(Number(w.temp))) return;
+    const rec = {
+      temp: Number(w.temp),
+      code: Number(w.code) || 0,
+      kind: w.kind || 'cloud',
+      label: w.label || '',
+      rain: !!w.rain,
+      at: w.at || new Date().toISOString()
+    };
+    WEATHER_STATE.last = rec;
+    try { localStorage.setItem(WEATHER_LAST_KEY, JSON.stringify(rec)); } catch (_) {}
+  }
+  function weatherLast() {
+    if (WEATHER_STATE.last) return WEATHER_STATE.last;
+    try {
+      const raw = localStorage.getItem(WEATHER_LAST_KEY);
+      const w = raw ? JSON.parse(raw) : null;
+      if (w && typeof w === 'object' && Number.isFinite(Number(w.temp))) {
+        WEATHER_STATE.last = w;
+        return w;
+      }
+    } catch (_) {}
+    return null;
+  }
   const WEATHER_COMMENTS = [
-    { min: 30, text: '열적응은 포기' },
+    { min: 30, text: '열적응은 포기,뇌가 녹는중 그래도 달리자' },
     { min: 25, text: '너무 덥지만 열적응 가자' },
-    { min: 20, text: '이런 날씨에 입을라고 싱글렛 샀다' },
-    { min: 10, text: '안뛰면 범죄인 날씨' },
+    { min: 20, text: '이런 날씨에 입을라고 싱글렛 샀잖아' },
+    { min: 10, text: '안뛰면 범죄인 날씨,뭐해 안나가고' },
     { min: 0, text: '가장 완벽한 날씨야,안나가고 뭐함?' },
-    { min: -5, text: '아직 싱글렛 가능,춥다고 안나갈거야?' },
-    { min: -10, text: '뛰면 더움' }
+    { min: -5, text: '아직 싱글렛도 가능해,춥다고 안나갈거야?' },
+    { min: -10, text: '뛰면 더움,심박도 낮출수 있어' },
+    { min: -Infinity, text: '손과 귀만 보호하면 한 여름' }
   ];
   function weatherComment(temp) {
     const t = Number(temp);
@@ -2684,6 +2839,7 @@ html, body {
     weatherSetText('weatherMeta', '체감 ' + (Number.isFinite(feels) ? Math.round(feels) + '°C' : '-') + ' · 바람 ' + (Number.isFinite(wind) ? Math.round(wind) + ' km/h' : '-'));
     weatherSetText('weatherComment', weatherComment(temp));
     weatherSetText('weatherLoc', locLabel || WEATHER_STATE.label);
+    weatherStoreLast({ temp: Math.round(temp * 10) / 10, code: cur.weather_code, kind: info.kind, label: info.label, rain: weatherIsRain(cur.weather_code), at: new Date().toISOString() });
   }
   function weatherShowError(msg) {
     const widget = document.getElementById('weatherWidget');
@@ -3554,6 +3710,59 @@ html, body {
 
   let gps = null;
   let gpsTimer = null;
+  const SPLIT_TTS_KEY = 'rc_split_tts';
+  function splitTtsEnabled() {
+    try { return localStorage.getItem(SPLIT_TTS_KEY) !== '0'; } catch (_) { return true; }
+  }
+  function renderGpsSplitToggle() {
+    const el = document.getElementById('gpsSplitTtsToggle');
+    if (el) el.checked = splitTtsEnabled();
+  }
+  function splitPaceSpeech(sec) {
+    const s = Math.max(1, Math.round(Number(sec) || 0));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return r ? `${m}분 ${r}초` : `${m}분`;
+  }
+  function splitTtsSpeak(text) {
+    const msg = String(text || '');
+    if (!msg) return 'none';
+    if (window.__rcGps) window.__rcGps.lastSpoken = msg;
+    let bridge = null;
+    try {
+      if (typeof window !== 'undefined' && window.AndroidHealth && typeof window.AndroidHealth.speak === 'function') bridge = window.AndroidHealth;
+    } catch (_) { bridge = null; }
+    if (bridge) {
+      try { bridge.speak(msg); return 'native'; } catch (_) {}
+    }
+    try {
+      if (typeof speechSynthesis !== 'undefined' && speechSynthesis && typeof speechSynthesis.speak === 'function' && typeof SpeechSynthesisUtterance !== 'undefined') {
+        const u = new SpeechSynthesisUtterance(msg);
+        u.lang = 'ko-KR';
+        u.rate = 1;
+        speechSynthesis.speak(u);
+        return 'web';
+      }
+    } catch (_) {}
+    return 'none';
+  }
+  function gpsCheckSplitTts() {
+    if (!gps) return;
+    const km = Math.floor(gps.distM / 1000);
+    if (km <= (gps.lastSplitKm || 0)) return;
+    if (!splitTtsEnabled()) { gps.lastSplitKm = km; return; }
+    while ((gps.lastSplitKm || 0) < km) {
+      gps.lastSplitKm = (gps.lastSplitKm || 0) + 1;
+      const elapsed = Math.max(1, (Date.now() - gps.startedAt) / 1000);
+      const paceSec = elapsed / (gps.distM / 1000);
+      splitTtsSpeak(`${gps.lastSplitKm}킬로미터. 현재 평균 페이스는 ${splitPaceSpeech(paceSec)}입니다.`);
+    }
+  }
+  function weatherMetaForRun() {
+    const w = (typeof weatherLast === 'function') ? weatherLast() : null;
+    if (!w || !Number.isFinite(Number(w.temp))) return null;
+    return { temp: Number(w.temp), rain: !!w.rain, code: Number(w.code) || 0 };
+  }
 
   function setGpsNotice(html) {
     gpsNoticeEl.innerHTML = html || '';
@@ -3636,6 +3845,7 @@ html, body {
         gps.lastLat = lat; gps.lastLng = lng; gps.lastFixAt = now; // 비정상 점프는 거리에 더하지 않음
       } else {
         gps.distM += step;
+        gpsCheckSplitTts();
         gps.track.push([lat, lng]);
         gps.lastLat = lat; gps.lastLng = lng; gps.lastFixAt = now;
       }
@@ -3691,7 +3901,8 @@ html, body {
       lastFixAt: 0,
       lastAlt: null,
       track: [],
-      alts: []
+      alts: [],
+      lastSplitKm: 0
     };
     setGpsRunningUi(true);
     resetGpsLiveUi();
@@ -3777,6 +3988,8 @@ html, body {
       path: simplifyPath(run.track, 120),
       pointCount: run.track.length
     };
+    const weatherMeta = weatherMetaForRun();
+    if (weatherMeta) record.weather = weatherMeta;
     // GPS 기록 저장 시 착용한 러닝화 마일리지에 방금 달린 거리 자동 누적
     const chosenShoeId = gpsShoeSelect && gpsShoeSelect.value ? gpsShoeSelect.value : '';
     if (chosenShoeId) {
@@ -3799,6 +4012,7 @@ html, body {
     renderGpsShoeSelect();
     renderInstaRunSelect();
     renderRecords();
+    notifyNewEmblems();
     hcOnRunSaved(record);
   }
 
@@ -3886,6 +4100,11 @@ html, body {
   gpsShoeSelect.addEventListener('change', () => {
     gpsShoeChoice = gpsShoeSelect.value;
   });
+  const gpsSplitTtsToggleEl = document.getElementById('gpsSplitTtsToggle');
+  if (gpsSplitTtsToggleEl) gpsSplitTtsToggleEl.addEventListener('change', () => {
+    try { localStorage.setItem(SPLIT_TTS_KEY, gpsSplitTtsToggleEl.checked ? '1' : '0'); } catch (_) {}
+  });
+  renderGpsSplitToggle();
   renderGpsRuns();
 
   /* ───────────── 러닝화 마일리지 ───────────── */
@@ -4134,7 +4353,7 @@ html, body {
     gradient: { label: '하단 그라데이션', accent: '#FFFFFF', text: '#FFFFFF', sub: 'rgba(255,255,255,0.88)', panel: 'none', panelBorder: 'rgba(0,0,0,0)', pathPanel: 'rgba(0,0,0,0.32)', path: '#FFFFFF', glow: false }
   };
   const INSTA_DAYS = ['일', '월', '화', '수', '목', '금', '토'];
-  const instaState = { photoDataUrl: '', photoImg: null, style: 'clean', ratio: '4:5' };
+  const instaState = { photoDataUrl: '', photoImg: null, style: 'clean', ratio: '4:5', stickerWeather: true, stickerEmblem: true };
   let instaPaceManual = false;
 
   function getInstaPosts() {
@@ -4431,6 +4650,98 @@ html, body {
     ctx.font = `700 ${46 * s}px Pretendard, sans-serif`;
     ctx.fillText(spec.unit, left + tw + 18 * s, bigBaseline);
     ctx.restore();
+    drawInstaStickers(ctx, spec, W, H, s);
+  }
+  function instaWeatherSticker() {
+    const w = (typeof weatherLast === 'function') ? weatherLast() : null;
+    if (w && Number.isFinite(Number(w.temp))) {
+      return { temp: Math.round(Number(w.temp)) + '°C', label: w.label || '', kind: w.kind || 'cloud' };
+    }
+    const runs = getGpsRuns();
+    for (let i = 0; i < runs.length; i++) {
+      const rw = runs[i] && runs[i].weather;
+      if (rw && Number.isFinite(Number(rw.temp))) {
+        const info = weatherCodeInfo(rw.code);
+        return { temp: Math.round(Number(rw.temp)) + '°C', label: info.label || '', kind: info.kind || 'cloud' };
+      }
+    }
+    return null;
+  }
+  function instaEmblemSticker() {
+    const runs = getGpsRuns();
+    const rep = typeof resolveRepEmblem === 'function' ? resolveRepEmblem(runs) : null;
+    if (rep) return rep;
+    const list = unlockedEmblemObjects(runs);
+    if (!list.length) return null;
+    list.sort((a, b) => {
+      const dt = new Date(b.achievedDate || 0).getTime() - new Date(a.achievedDate || 0).getTime();
+      if (dt) return dt;
+      if ((b.hidden ? 1 : 0) !== (a.hidden ? 1 : 0)) return (b.hidden ? 1 : 0) - (a.hidden ? 1 : 0);
+      return (Number(b.km) || 0) - (Number(a.km) || 0);
+    });
+    return list[0];
+  }
+  function drawInstaStickers(ctx, spec, W, H, s) {
+    const pal = spec.palette;
+    let y = 138 * s;
+    if (instaState.stickerWeather !== false) {
+      const w = instaWeatherSticker();
+      if (w) {
+        const text = `${w.temp}${w.label ? ' · ' + w.label : ''}`;
+        ctx.save();
+        ctx.font = `700 ${30 * s}px Pretendard, sans-serif`;
+        const ww = Math.min(W - 112 * s, ctx.measureText(text).width + 56 * s);
+        roundRectPath(ctx, 56 * s, y, ww, 62 * s, 31 * s);
+        ctx.fillStyle = pal.pathPanel;
+        ctx.fill();
+        ctx.strokeStyle = pal.panelBorder;
+        ctx.lineWidth = 2 * s;
+        ctx.stroke();
+        ctx.fillStyle = spec.style === 'clean' ? '#111214' : '#FFFFFF';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(fitCanvasText(ctx, text, ww - 44 * s), 56 * s + 24 * s, y + 32 * s);
+        ctx.restore();
+        ctx.textBaseline = 'alphabetic';
+        y += 78 * s;
+      }
+    }
+    if (instaState.stickerEmblem !== false) {
+      const em = instaEmblemSticker();
+      if (em) {
+        const cx = 148 * s, cy = y + 82 * s, rad = 74 * s;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(-0.14);
+        ctx.beginPath();
+        ctx.arc(0, 0, rad, 0, Math.PI * 2);
+        ctx.fillStyle = em.c2;
+        ctx.fill();
+        ctx.shadowColor = em.glow || 'rgba(0,0,0,.3)';
+        ctx.shadowBlur = 18 * s;
+        ctx.lineWidth = 7 * s;
+        ctx.strokeStyle = em.border;
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+        ctx.beginPath();
+        ctx.arc(0, 0, rad - 13 * s, 0, Math.PI * 2);
+        ctx.lineWidth = 2.5 * s;
+        ctx.strokeStyle = em.c3 || '#fff';
+        ctx.stroke();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = `800 ${15 * s}px Pretendard, sans-serif`;
+        ctx.fillText('EMBLEM', 0, -rad * 0.46);
+        const nm = String(em.name || '');
+        const words = nm.split(' ').filter(Boolean);
+        const lines = words.length >= 2 ? [words.slice(0, Math.ceil(words.length / 2)).join(' '), words.slice(Math.ceil(words.length / 2)).join(' ')] : [nm];
+        ctx.font = `800 ${21 * s}px Pretendard, sans-serif`;
+        lines.slice(0, 2).forEach((ln, i) => {
+          ctx.fillText(fitCanvasText(ctx, ln, rad * 1.5), 0, (lines.length > 1 ? (i === 0 ? -12 : 14) : 8) * s);
+        });
+        ctx.restore();
+      }
+    }
   }
   function updateInstaPreview() { drawInsta(); }
 
@@ -4664,6 +4975,16 @@ html, body {
   }
   bindInstaChipGroup('instaStyle', 'data-style', v => { if (INSTA_STYLES[v]) instaState.style = v; });
   bindInstaChipGroup('instaRatio', 'data-ratio', v => { if (INSTA_RATIOS[v]) instaState.ratio = v; });
+  const instaStickerWeatherEl = document.getElementById('instaStickerWeather');
+  if (instaStickerWeatherEl) {
+    instaStickerWeatherEl.checked = instaState.stickerWeather !== false;
+    instaStickerWeatherEl.addEventListener('change', () => { instaState.stickerWeather = !!instaStickerWeatherEl.checked; updateInstaPreview(); });
+  }
+  const instaStickerEmblemEl = document.getElementById('instaStickerEmblem');
+  if (instaStickerEmblemEl) {
+    instaStickerEmblemEl.checked = instaState.stickerEmblem !== false;
+    instaStickerEmblemEl.addEventListener('change', () => { instaState.stickerEmblem = !!instaStickerEmblemEl.checked; updateInstaPreview(); });
+  }
   const instaDownloadBtn = document.getElementById('instaDownloadBtn');
   if (instaDownloadBtn) {
     instaDownloadBtn.addEventListener('click', () => {
@@ -4679,6 +5000,7 @@ html, body {
 
   /* ───────────── 러닝기록·도전 엠블럼 ───────────── */
   const EMBLEMS = [
+    { key: 'km1', km: 1, kmText: '1 km', name: '일단 현관문은 열었다', c1: '#F8FAFC', c2: '#334155', c3: '#64748B', border: '#64748B', tint: 'rgba(51,65,85,.16)', glow: 'rgba(30,41,59,.45)', aura: 'rgba(241,245,249,.85)', fx: 1, symbol: 'door' },
     { key: 'km5', km: 5, kmText: '5 km', name: '평가 아직 무의미', c1: '#E2E8F0', c2: '#475569', c3: '#94A3B8', border: '#94A3B8', tint: 'rgba(148,163,184,.20)', glow: 'rgba(100,116,139,.48)', aura: 'rgba(203,213,225,.75)', fx: 1, symbol: 'step' },
     { key: 'km10', km: 10, kmText: '10 km', name: '그냥 걷는 사람', c1: '#A7F3D0', c2: '#047857', c3: '#34D399', border: '#34D399', tint: 'rgba(16,185,129,.18)', glow: 'rgba(4,120,87,.50)', aura: 'rgba(52,211,153,.80)', fx: 1, symbol: 'bolt' },
     { key: 'km30', km: 30, kmText: '30 km', name: '그냥 빨리 걷는 사람', c1: '#BAE6FD', c2: '#0369A1', c3: '#38BDF8', border: '#38BDF8', tint: 'rgba(14,165,233,.18)', glow: 'rgba(3,105,161,.50)', aura: 'rgba(56,189,248,.80)', fx: 2, symbol: 'speed' },
@@ -4693,7 +5015,10 @@ html, body {
     { key: 'km3000', km: 3000, kmText: '3,000 km', name: '광인', c1: '#FBCFE8', c2: '#86198F', c3: '#F472B6', border: '#F472B6', tint: 'rgba(190,24,93,.19)', glow: 'rgba(134,25,143,.58)', aura: 'rgba(244,114,182,.90)', fx: 4, symbol: 'spiral' },
     { key: 'km5000', km: 5000, kmText: '5,000 km', name: '부상을 이겨낸자', c1: '#99F6E4', c2: '#0F766E', c3: '#2DD4BF', border: '#2DD4BF', tint: 'rgba(13,148,136,.20)', glow: 'rgba(15,118,110,.58)', aura: 'rgba(45,212,191,.92)', fx: 5, symbol: 'bandage' },
     { key: 'km8000', km: 8000, kmText: '8,000 km', name: '알수없는 당신의 직업', c1: '#A5F3FC', c2: '#0E7490', c3: '#22D3EE', border: '#22D3EE', tint: 'rgba(6,182,212,.20)', glow: 'rgba(14,116,144,.60)', aura: 'rgba(34,211,238,.95)', fx: 5, symbol: 'briefcase' },
-    { key: 'km10000', km: 10000, kmText: '10,000 km', name: '뛰어서 저 세상까지', c1: '#FFFBEB', c2: '#4C1D95', c3: '#C026D3', border: '#FDE047', tint: 'rgba(139,92,246,.24)', glow: 'rgba(168,85,247,.72)', aura: 'rgba(255,255,255,.98)', fx: 5, symbol: 'moon' }
+    { key: 'km10000', km: 10000, kmText: '10,000 km', name: '뛰어서 저 세상까지', c1: '#FFFBEB', c2: '#4C1D95', c3: '#C026D3', border: '#FDE047', tint: 'rgba(139,92,246,.24)', glow: 'rgba(168,85,247,.72)', aura: 'rgba(255,255,255,.98)', fx: 5, symbol: 'moon' },
+    { key: 'km15000', km: 15000, kmText: '15,000 km', name: '저 세상에서도 뛰는 중', c1: '#D1FAE5', c2: '#065F46', c3: '#10B981', border: '#10B981', tint: 'rgba(16,185,129,.22)', glow: 'rgba(6,95,70,.62)', aura: 'rgba(209,250,229,.95)', fx: 5, symbol: 'spirit' },
+    { key: 'km20000', km: 20000, kmText: '20,000 km', name: '발바닥이 아스팔트', c1: '#FFEDD5', c2: '#9A3412', c3: '#F97316', border: '#F97316', tint: 'rgba(249,115,22,.20)', glow: 'rgba(154,52,18,.60)', aura: 'rgba(255,237,213,.95)', fx: 5, symbol: 'sole' },
+    { key: 'km40075', km: 40075, kmText: '40,075 km', name: '지구 한 바퀴 완주', c1: '#E0F2FE', c2: '#1E3A8A', c3: '#3B82F6', border: '#3B82F6', tint: 'rgba(59,130,246,.20)', glow: 'rgba(30,58,138,.62)', aura: 'rgba(224,242,254,.98)', fx: 5, symbol: 'earth' }
   ];
 
   function fmtKm(n) {
@@ -4725,12 +5050,36 @@ html, body {
       case 'watch': return '<g fill="#fff"><rect x="36" y="32" width="28" height="30" rx="9"/><rect x="42" y="19" width="16" height="13" rx="3"/><rect x="42" y="62" width="16" height="13" rx="3"/></g><circle cx="50" cy="47" r="9" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="3"/><path d="M50 41 v7 l5 3" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
       case 'medal': return '<path d="M37 23 L50 46 L63 23" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><circle cx="50" cy="57" r="16" fill="#fff"/><path d="M50 47 l3 6.2 6.8 1 -4.9 4.8 1.2 6.8 -6.1-3.3 -6.1 3.3 1.2-6.8 -4.9-4.8 6.8-1 Z" fill="#000" fill-opacity=".3"/>';
       case 'flag': return '<path d="M32 24 V80" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M35 28 h37 l-7 11 7 11 H35 Z" fill="#fff"/>';
+      case 'door': return '<g fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"><path d="M34 26 H62 V74 H34 Z"/><path d="M62 26 L72 35 V74 H62 Z" fill="#fff" fill-opacity=".45"/></g><circle cx="57" cy="50" r="2.8" fill="#fff"/>';
+      case 'spirit': return '<path d="M50 24 C64 24 72 36 72 50 V71 L64 64 L56 71 L50 65 L44 71 L36 64 L28 71 V50 C28 36 36 24 50 24 Z" fill="#fff"/><circle cx="42" cy="46" r="3.4" fill="#000" fill-opacity=".35"/><circle cx="58" cy="46" r="3.4" fill="#000" fill-opacity=".35"/>';
+      case 'sole': return '<path d="M52 22 C62 22 67 31 66 43 C65 51 61 55 61 62 C61 70 58 76 52 78 C46 78 42 73 42 65 C42 57 38 53 38 44 C38 32 43 22 52 22 Z" fill="#fff"/><circle cx="47" cy="86" r="4" fill="#fff"/><circle cx="56" cy="86" r="3.2" fill="#fff"/>';
+      case 'earth': return '<circle cx="50" cy="48" r="23" fill="none" stroke="#fff" stroke-width="5"/><path d="M27 48 H73 M50 25 C60 34 60 62 50 71 M50 25 C40 34 40 62 50 71" fill="none" stroke="#fff" stroke-width="4"/>';
+      case 'chain': return '<g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"><rect x="25" y="37" width="27" height="19" rx="9.5"/><rect x="48" y="42" width="27" height="19" rx="9.5"/></g>';
+      case 'flame': return '<path d="M50 22 C54 34 68 38 68 54 A18 18 0 0 1 32 54 C32 46 36 40 40 36 C41 42 44 44 46 44 C44 36 46 28 50 22 Z" fill="#fff"/>';
+      case 'crown': return '<path d="M30 64 L27 38 L42 49 L50 30 L58 49 L73 38 L70 64 Z" fill="#fff"/><rect x="30" y="67" width="40" height="5" rx="2.5" fill="#fff"/>';
+      case 'sunrise': return '<path d="M26 62 H74" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M34 62 A16 16 0 0 1 66 62 Z" fill="#fff"/><path d="M50 28 V36 M32 36 L37 41 M68 36 L63 41" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>';
+      case 'owl': return '<ellipse cx="50" cy="52" rx="24" ry="21" fill="#fff"/><circle cx="41" cy="48" r="7" fill="#000" fill-opacity=".3"/><circle cx="59" cy="48" r="7" fill="#000" fill-opacity=".3"/><circle cx="41" cy="48" r="3" fill="#fff"/><circle cx="59" cy="48" r="3" fill="#fff"/><path d="M50 55 L45 61 H55 Z" fill="#000" fill-opacity=".3"/>';
+      case 'ice': return '<g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M50 24 V72 M27 36 L73 60 M73 36 L27 60"/><path d="M50 32 L44 26 M50 32 L56 26 M50 64 L44 70 M50 64 L56 70"/></g>';
+      case 'icemax': return '<g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M50 22 V74 M26 34 L74 62 M74 34 L26 62"/><path d="M40 26 L50 34 L60 26 M40 70 L50 62 L60 70 M30 44 L40 46 M30 62 L40 60 M70 44 L60 46 M70 62 L60 60"/></g>';
+      case 'sun': return '<circle cx="50" cy="48" r="13" fill="#fff"/><path d="M50 22 V29 M50 67 V74 M24 48 H31 M69 48 H76 M32 30 L37 35 M63 61 L68 66 M68 30 L63 35 M37 61 L32 66" stroke="#fff" stroke-width="5" stroke-linecap="round"/>';
+      case 'fire': return '<path d="M50 20 C55 32 70 38 68 56 A19 19 0 0 1 31 58 C30 46 40 41 42 30 C46 36 48 36 50 20 Z" fill="#fff"/><path d="M50 46 C54 52 58 55 57 62 A8 8 0 0 1 43 63 C42 57 46 53 50 46 Z" fill="#000" fill-opacity=".22"/>';
+      case 'umbrella': return '<path d="M26 52 A24 24 0 0 1 74 52 Z" fill="#fff"/><path d="M50 52 V68 C50 74 42 74 42 68" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M50 26 V31" stroke="#fff" stroke-width="5" stroke-linecap="round"/>';
+      case 'runner': return '<circle cx="55" cy="29" r="6.5" fill="#fff"/><path d="M53 38 L44 52 L34 58 M44 52 L54 58 L60 70 M54 58 L44 70 M52 42 L66 40 L74 48" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>';
+      case 'calendar': return '<rect x="28" y="32" width="44" height="40" rx="6" fill="none" stroke="#fff" stroke-width="5"/><path d="M28 44 H72 M40 26 V36 M60 26 V36" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M40 56 h6 M54 56 h6 M40 64 h6" stroke="#fff" stroke-width="5" stroke-linecap="round"/>';
       default: return '';
     }
   }
 
   // 커스텀 SVG 엠블럼 배지 (획득 시 고유 팔레트·오라 링·스파클, 미획득 시 CSS로 흑백·딤 처리)
   function emblemSvg(e, unlocked) {
+    if (e.hidden && !unlocked) {
+      return `<svg class="emblem-svg" viewBox="0 0 100 100" role="img" aria-label="히든 엠블럼 잠김">
+        <circle cx="50" cy="45" r="39" fill="#1F2430"/>
+        <circle cx="50" cy="45" r="39" fill="none" stroke="#4B5563" stroke-width="2"/>
+        <circle cx="50" cy="45" r="27" fill="none" stroke="#6B7280" stroke-opacity=".55" stroke-width="1.6" stroke-dasharray="5 5"/>
+        <text x="50" y="60" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="40" font-weight="800" fill="#9CA3AF">?</text>
+      </svg>`;
+    }
     const c3 = e.c3 || e.c2;
     const dots = [];
     for (let i = 0; i < 16; i++) {
@@ -4862,12 +5211,256 @@ html, body {
         break;
       }
     }
-    return { total, unlockedCount, items, next, allDone: !next };
+    const hid = computeHiddenState(list);
+    return {
+      total, unlockedCount, items, next, allDone: !next,
+      hiddenItems: hid.items,
+      hiddenUnlockedCount: hid.unlockedCount,
+      totalUnlockedCount: unlockedCount + hid.unlockedCount,
+      totalCount: items.length + hid.items.length
+    };
   }
+
+  /* ── 히든 엠블럼 16종 (달성 전에는 이름·조건을 '???'로 숨김) ── */
+  const HIDDEN_EMBLEMS = [
+    { key: 'h_streak3', group: 'streak', name: '작심삼일 돌파', reqText: '3일 연속 러닝', c1: '#FFF1F2', c2: '#9F1239', c3: '#FB7185', border: '#FB7185', tint: 'rgba(251,113,133,.18)', glow: 'rgba(159,18,57,.56)', aura: 'rgba(255,228,230,.92)', fx: 3, symbol: 'chain' },
+    { key: 'h_streak7', group: 'streak', name: '일주일 개근, 일단 습관 됨', reqText: '7일 연속 러닝', c1: '#FFE4E6', c2: '#BE123C', c3: '#F43F5E', border: '#F43F5E', tint: 'rgba(244,63,94,.18)', glow: 'rgba(190,18,60,.58)', aura: 'rgba(255,228,230,.95)', fx: 4, symbol: 'flame' },
+    { key: 'h_streak30', group: 'streak', name: '달리기 중독 의심', reqText: '30일 연속 러닝', c1: '#FFF7ED', c2: '#7C2D12', c3: '#EA580C', border: '#EA580C', tint: 'rgba(234,88,12,.22)', glow: 'rgba(124,45,18,.64)', aura: 'rgba(255,237,213,.98)', fx: 5, symbol: 'crown' },
+    { key: 'h_dawn', group: 'time', name: '잠은 죽어서 자는 타입', reqText: '새벽 4~6시 러닝', c1: '#FEF9C3', c2: '#A16207', c3: '#FACC15', border: '#FACC15', tint: 'rgba(250,204,21,.18)', glow: 'rgba(161,98,7,.55)', aura: 'rgba(254,249,195,.92)', fx: 3, symbol: 'sunrise' },
+    { key: 'h_night', group: 'time', name: '야행성 올빼미 러너', reqText: '밤 10시 이후 러닝', c1: '#E0E7FF', c2: '#312E81', c3: '#6366F1', border: '#6366F1', tint: 'rgba(99,102,241,.20)', glow: 'rgba(49,46,129,.62)', aura: 'rgba(224,231,255,.95)', fx: 3, symbol: 'owl' },
+    { key: 'h_cold5', group: 'weather', name: '이 정도면 냉동 인간', reqText: '-5°C 이하 러닝', c1: '#ECFEFF', c2: '#155E75', c3: '#06B6D4', border: '#06B6D4', tint: 'rgba(6,182,212,.18)', glow: 'rgba(21,94,117,.58)', aura: 'rgba(236,254,255,.95)', fx: 3, symbol: 'ice' },
+    { key: 'h_cold10', group: 'weather', name: '냉기 저항력 강화', reqText: '-10°C 이하 러닝', c1: '#F0F9FF', c2: '#075985', c3: '#0EA5E9', border: '#0EA5E9', tint: 'rgba(14,165,233,.20)', glow: 'rgba(7,89,133,.60)', aura: 'rgba(240,249,255,.98)', fx: 4, symbol: 'icemax' },
+    { key: 'h_hot25', group: 'weather', name: '화염 저항력 강화', reqText: '25°C 이상 러닝', c1: '#FEF2F2', c2: '#991B1B', c3: '#EF4444', border: '#EF4444', tint: 'rgba(239,68,68,.18)', glow: 'rgba(153,27,27,.58)', aura: 'rgba(254,226,226,.92)', fx: 3, symbol: 'sun' },
+    { key: 'h_hot30', group: 'weather', name: '아스팔트 프라이팬 위를 달림', reqText: '30°C 이상 러닝', c1: '#FFE4D6', c2: '#7F1D1D', c3: '#FF7849', border: '#F9511A', tint: 'rgba(127,29,29,.20)', glow: 'rgba(127,29,29,.66)', aura: 'rgba(255,228,214,.98)', fx: 4, symbol: 'fire' },
+    { key: 'h_rain', group: 'weather', name: '우중런 낭만러', reqText: '비 오는 날 러닝', c1: '#EFF6FF', c2: '#1E40AF', c3: '#93C5FD', border: '#2563EB', tint: 'rgba(37,99,235,.24)', glow: 'rgba(30,64,175,.58)', aura: 'rgba(219,234,254,.95)', fx: 3, symbol: 'umbrella' },
+    { key: 'h_single10', group: 'single', name: '이제 러너 행세 가능', reqText: '한 번에 10 km', c1: '#F0FDF4', c2: '#166534', c3: '#22C55E', border: '#22C55E', tint: 'rgba(34,197,94,.24)', glow: 'rgba(22,101,52,.58)', aura: 'rgba(220,252,231,.95)', fx: 3, symbol: 'runner' },
+    { key: 'h_single21', group: 'single', name: '하프 완주, 무릎 안녕?', reqText: '한 번에 21.1 km', c1: '#FAF5FF', c2: '#6B21A8', c3: '#A855F7', border: '#A855F7', tint: 'rgba(168,85,247,.18)', glow: 'rgba(107,33,168,.60)', aura: 'rgba(243,232,255,.95)', fx: 4, symbol: 'half' },
+    { key: 'h_single42', group: 'single', name: '풀코스 완주자', reqText: '한 번에 42.195 km', c1: '#FEFCE8', c2: '#854D0E', c3: '#EAB308', border: '#EAB308', tint: 'rgba(234,179,8,.20)', glow: 'rgba(133,77,14,.62)', aura: 'rgba(254,252,232,.98)', fx: 5, symbol: 'trophy' },
+    { key: 'h_month100', group: 'month', name: '러닝화 파괴자', reqText: '월간 100 km', c1: '#FDF2F8', c2: '#9D174D', c3: '#EC4899', border: '#EC4899', tint: 'rgba(236,72,153,.18)', glow: 'rgba(157,23,77,.58)', aura: 'rgba(252,231,243,.95)', fx: 3, symbol: 'calendar' },
+    { key: 'h_month200', group: 'month', name: '무릎 파괴자', reqText: '월간 200 km', c1: '#F5F3FF', c2: '#5B21B6', c3: '#8B5CF6', border: '#8B5CF6', tint: 'rgba(139,92,246,.18)', glow: 'rgba(91,33,182,.60)', aura: 'rgba(237,233,254,.95)', fx: 4, symbol: 'shoe' },
+    { key: 'h_month300', group: 'month', name: '러너', reqText: '월간 300 km', c1: '#FFF8E1', c2: '#78350F', c3: '#D97706', border: '#D97706', tint: 'rgba(217,119,6,.20)', glow: 'rgba(120,53,15,.62)', aura: 'rgba(255,248,225,.98)', fx: 5, symbol: 'medal' }
+  ];
+
+  /* 한국 표준시(UTC+9) 기준 날짜·시각 조각 */
+  function runKstParts(msInput) {
+    const ms = typeof msInput === 'number' ? msInput : new Date(msInput).getTime();
+    if (!Number.isFinite(ms)) return null;
+    const d = new Date(ms + 9 * 3600 * 1000);
+    const year = d.getUTCFullYear(), month = d.getUTCMonth() + 1, day = d.getUTCDate(), hour = d.getUTCHours();
+    const mm = pad2(month), dd = pad2(day);
+    return { year, month, day, hour, dayKey: `${year}-${mm}-${dd}`, monthKey: `${year}-${mm}` };
+  }
+  function computeHiddenState(runs) {
+    const list = (Array.isArray(runs) ? runs : [])
+      .filter(r => r && typeof r === 'object' && Number(r.dist) > 0 && Number.isFinite(new Date(r.date).getTime()))
+      .slice()
+      .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+    const achievedAt = {};
+    const mark = (key, dateIso) => { if (key && achievedAt[key] == null) achievedAt[key] = dateIso; };
+    const dayIso = {};
+    const monthSum = {};
+    list.forEach(r => {
+      const p = runKstParts(r.date);
+      if (!p) return;
+      if (!dayIso[p.dayKey]) dayIso[p.dayKey] = r.date;
+      // 시간대: 새벽 04:00~05:59 / 밤 22:00~03:59
+      if (p.hour >= 4 && p.hour < 6) mark('h_dawn', r.date);
+      if (p.hour >= 22 || p.hour < 4) mark('h_night', r.date);
+      // 날씨·기온: 기록에 저장된 weather{temp, rain} (또는 최상위 temp/rain)
+      const w = (r.weather && typeof r.weather === 'object') ? r.weather : r;
+      const tempRaw = (w && w.temp != null && w.temp !== '') ? Number(w.temp) : NaN;
+      if (Number.isFinite(tempRaw)) {
+        if (tempRaw <= -5) mark('h_cold5', r.date);
+        if (tempRaw <= -10) mark('h_cold10', r.date);
+        if (tempRaw >= 25) mark('h_hot25', r.date);
+        if (tempRaw >= 30) mark('h_hot30', r.date);
+      }
+      const rainVal = !!(w && (w.rain === true || w.rain === 'true' || w.rain === 1 || w.rain === '1'));
+      if (rainVal || (w && w.code != null && w.code !== '' && weatherIsRain(w.code))) mark('h_rain', r.date);
+      // 단일 거리
+      const dist = Number(r.dist) || 0;
+      if (dist >= 10) mark('h_single10', r.date);
+      if (dist >= 21.1) mark('h_single21', r.date);
+      if (dist >= 42.195) mark('h_single42', r.date);
+      // 월간 누적 거리
+      monthSum[p.monthKey] = round2((monthSum[p.monthKey] || 0) + dist);
+      if (monthSum[p.monthKey] >= 100) mark('h_month100', r.date);
+      if (monthSum[p.monthKey] >= 200) mark('h_month200', r.date);
+      if (monthSum[p.monthKey] >= 300) mark('h_month300', r.date);
+    });
+    // 연속 출석(스트릭): 한국 날짜 기준 가장 길었던 연속 일수
+    const days = Object.keys(dayIso).sort();
+    let streak = 0, prevDayMs = null;
+    days.forEach(dk => {
+      const seg = dk.split('-').map(Number);
+      const dayMs = Date.UTC(seg[0], seg[1] - 1, seg[2]);
+      streak = (prevDayMs != null && dayMs - prevDayMs === 86400000) ? streak + 1 : 1;
+      prevDayMs = dayMs;
+      if (streak >= 3) mark('h_streak3', dayIso[dk]);
+      if (streak >= 7) mark('h_streak7', dayIso[dk]);
+      if (streak >= 30) mark('h_streak30', dayIso[dk]);
+    });
+    const items = HIDDEN_EMBLEMS.map(h => {
+      const unlocked = achievedAt[h.key] != null;
+      return Object.assign({}, h, {
+        hidden: true, unlocked,
+        achievedDate: unlocked ? achievedAt[h.key] : null,
+        remaining: 0,
+        label: unlocked ? h.name : '???',
+        reqLabel: unlocked ? h.reqText : '???'
+      });
+    });
+    return { items, unlockedCount: items.filter(x => x.unlocked).length, achievedAt };
+  }
+
+  /* 대표 칭호 · 새 엠블럼 축하 모달 */
+  const REP_EMBLEM_KEY = 'rc_rep_emblem';
+  const EMBLEM_NOTIFIED_KEY = 'rc_emblem_alreadyNotified';
+  function getRepEmblemKey() {
+    try { return String(localStorage.getItem(REP_EMBLEM_KEY) || ''); } catch (_) { return ''; }
+  }
+  function resolveRepEmblem(runs) {
+    const key = getRepEmblemKey();
+    if (!key) return null;
+    const list = Array.isArray(runs) ? runs : getGpsRuns();
+    const total = round2((list || []).reduce((s, r) => s + ((r && Number.isFinite(new Date(r.date).getTime())) ? (Number(r.dist) || 0) : 0), 0));
+    const normal = EMBLEMS.find(e => e.key === key);
+    if (normal) return total >= normal.km ? Object.assign({}, normal, { hidden: false, unlocked: true, reqText: normal.kmText }) : null;
+    const hid = HIDDEN_EMBLEMS.find(h => h.key === key);
+    if (hid) {
+      const st = computeHiddenState(list);
+      const it = st.items.find(x => x.key === key);
+      return it && it.unlocked ? it : null;
+    }
+    return null;
+  }
+  function renderRepTitle() {
+    const el = document.getElementById('heroRepTitle');
+    if (!el) return;
+    const em = resolveRepEmblem();
+    if (!em) { el.classList.add('hidden'); el.innerHTML = ''; el.removeAttribute('data-emblem'); return; }
+    el.classList.remove('hidden');
+    el.setAttribute('data-emblem', em.key);
+    if (el.style && el.style.setProperty) {
+      el.style.setProperty('--rep-border', em.border);
+      el.style.setProperty('--rep-c2', em.c2);
+    }
+    el.innerHTML = `<span class="hero-rep-dot" aria-hidden="true"></span><span class="hero-rep-kicker">대표 칭호</span><span class="hero-rep-name">${esc(em.name)}</span>`;
+  }
+  function toggleRepEmblem(key) {
+    if (!key) return false;
+    const cur = getRepEmblemKey();
+    try {
+      if (cur === key) localStorage.removeItem(REP_EMBLEM_KEY);
+      else localStorage.setItem(REP_EMBLEM_KEY, key);
+    } catch (_) {}
+    renderRepTitle();
+    return getRepEmblemKey() === key;
+  }
+  function loadEmblemNotified() {
+    try {
+      const raw = localStorage.getItem(EMBLEM_NOTIFIED_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr.filter(k => typeof k === 'string') : [];
+    } catch (_) { return []; }
+  }
+  function saveEmblemNotified(keys) {
+    try { localStorage.setItem(EMBLEM_NOTIFIED_KEY, JSON.stringify(Array.from(new Set(keys)))); } catch (_) {}
+  }
+  function unlockedEmblemObjects(runs) {
+    const list = Array.isArray(runs) ? runs : getGpsRuns();
+    const stats = computeRunStats(list);
+    const em = computeEmblemState(list, stats.total.km);
+    const out = [];
+    em.items.forEach(e => { if (e.unlocked) out.push(Object.assign({}, e, { hidden: false, reqText: e.kmText })); });
+    em.hiddenItems.forEach(e => { if (e.unlocked) out.push(e); });
+    return out;
+  }
+  function seedEmblemNotified() {
+    const keys = unlockedEmblemObjects().map(e => e.key);
+    if (!keys.length) return;
+    saveEmblemNotified(loadEmblemNotified().concat(keys));
+  }
+  function notifyNewEmblems(runsOpt) {
+    const list = Array.isArray(runsOpt) ? runsOpt : getGpsRuns();
+    const unlocked = unlockedEmblemObjects(list);
+    const notified = loadEmblemNotified();
+    const fresh = unlocked.filter(e => notified.indexOf(e.key) < 0);
+    if (!fresh.length) return [];
+    saveEmblemNotified(notified.concat(fresh.map(e => e.key)));
+    showEmblemModal(fresh);
+    return fresh;
+  }
+  function showEmblemModal(list) {
+    const modal = document.getElementById('emblemModal');
+    const box = document.getElementById('emblemModalList');
+    if (!modal || !box) return;
+    box.innerHTML = (list || []).map(e => `
+      <div class="emblem-modal-item${e.hidden ? ' is-hidden' : ''}" data-emblem="${e.key}" style="--emb-glow:${e.glow};--emb-border:${e.border};--emb-tint:${e.tint};--emb-aura:${e.aura};--emb-c1:${e.c1};--emb-c2:${e.c2};--emb-c3:${e.c3}">
+        <div class="emblem-badge">${emblemSvg(e, true)}</div>
+        <div>
+          <div class="emblem-modal-name">${esc(e.name)}${e.hidden ? '<span class="emblem-modal-tag">히든</span>' : ''}</div>
+          <div class="emblem-modal-meta">${esc(e.hidden ? e.reqText : e.kmText)}${e.achievedDate ? ' · ' + fmtReviewDate(e.achievedDate) : ''}${e.hidden ? ' · 히든 엠블럼 공개!' : ''}</div>
+        </div>
+      </div>`).join('');
+    modal.classList.remove('hidden');
+    modal.setAttribute('data-count', String((list || []).length));
+  }
+  function closeEmblemModal() {
+    const modal = document.getElementById('emblemModal');
+    if (modal) modal.classList.add('hidden');
+  }
+  function emblemCardHtml(e) {
+    const isHiddenLocked = !!e.hidden && !e.unlocked;
+    const rep = !!e.unlocked && getRepEmblemKey() === e.key;
+    const legendary = (e.key === 'km10000' || e.key === 'km40075') ? ' emb-legendary' : '';
+    const cls = `emblem-card ${e.unlocked ? 'unlocked' : 'locked'}${isHiddenLocked ? ' emb-hidden-locked' : ''}${e.hidden ? ' emb-hidden' : ''} emb-tone-${e.key} emb-fx-${e.fx}${legendary}${rep ? ' is-rep' : ''}`;
+    const name = isHiddenLocked ? '???' : e.name;
+    const req = isHiddenLocked ? '???' : (e.hidden ? e.reqText : e.kmText);
+    const dateTxt = e.unlocked ? (e.achievedDate ? fmtReviewDate(e.achievedDate) + ' 달성' : '달성') : (e.hidden ? '히든 엠블럼' : fmtKm(e.remaining) + ' km 남음');
+    return `
+        <div class="${cls}" data-emblem="${e.key}" data-unlocked="${e.unlocked ? 'true' : 'false'}" data-hidden="${e.hidden ? 'true' : 'false'}" data-fx="${e.fx}" role="button" tabindex="0" aria-label="${esc(name)} 엠블럼${e.unlocked ? ' 획득' : ' 잠김'}"${e.unlocked ? ' aria-pressed="' + (rep ? 'true' : 'false') + '"' : ''} style="--emb-glow:${e.glow};--emb-border:${e.border};--emb-tint:${e.tint};--emb-aura:${e.aura};--emb-c1:${e.c1};--emb-c2:${e.c2};--emb-c3:${e.c3}">
+          ${rep ? '<span class="emblem-rep-badge">대표 칭호</span>' : ''}
+          <div class="emblem-badge">
+            ${emblemSvg(e, e.unlocked)}
+            ${e.unlocked ? '' : '<span class="emblem-lock"><svg class="glyph" aria-hidden="true"><use href="#glyph-lock"></use></svg></span>'}
+          </div>
+          <div class="emblem-name">${esc(name)}</div>
+          <div class="emblem-req">${esc(req)}</div>
+          <div class="emblem-date">${esc(dateTxt)}</div>
+        </div>`;
+  }
+  function onEmblemGridActivate(evt) {
+    const target = evt && evt.target;
+    const card = (target && typeof target.closest === 'function') ? target.closest('.emblem-card') : null;
+    if (!card) return;
+    if (card.getAttribute('data-unlocked') !== 'true') return;
+    const key = card.getAttribute('data-emblem') || '';
+    const on = toggleRepEmblem(key);
+    const em = on ? resolveRepEmblem() : null;
+    renderRecords();
+    if (on && em) setRecordNotice(`<strong>대표 칭호로 장착했어요.</strong> ${esc(em.name)} — 메인 화면 상단에 표시돼요.`);
+    else setRecordNotice('대표 칭호를 해제했어요.');
+  }
+  ['emblemGrid', 'hiddenEmblemGrid'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('click', onEmblemGridActivate);
+    el.addEventListener('keydown', (ev) => {
+      if (ev && (ev.key === 'Enter' || ev.key === ' ')) {
+        if (typeof ev.preventDefault === 'function') ev.preventDefault();
+        onEmblemGridActivate(ev);
+      }
+    });
+  });
+  const emblemModalEl = document.getElementById('emblemModal');
+  if (emblemModalEl) emblemModalEl.addEventListener('click', (e) => { if (e.target === emblemModalEl) closeEmblemModal(); });
+  const emblemModalCloseBtn = document.getElementById('emblemModalClose');
+  if (emblemModalCloseBtn) emblemModalCloseBtn.addEventListener('click', closeEmblemModal);
 
   function buildCoachComment(stats, em) {
     if (!stats.count) {
-      return `아직 러닝 기록이 없어요. 오늘 첫 러닝을 시작해 볼까요? <strong>5 km</strong>를 달리면 첫 엠블럼 <strong>평가 아직 무의미</strong>가 열려요. 트레드밀·삼성헬스 기록도 '기록 직접 추가'로 남길 수 있어요.`;
+      return `아직 러닝 기록이 없어요. 오늘 첫 러닝을 시작해 볼까요? <strong>1 km</strong>를 달리면 첫 엠블럼 <strong>일단 현관문은 열었다</strong>가 열려요. 트레드밀·삼성헬스 기록도 '기록 직접 추가'로 남길 수 있어요.`;
     }
     const parts = [];
     const latest = stats.latest;
@@ -4884,7 +5477,7 @@ html, body {
     else if (wk.km >= 15) parts.push(`이번 주 <strong>${fmtKm(wk.km)} km</strong> 달성 — 주간 볼륨이 착실히 쌓이고 있어요.`);
     else parts.push(`이번 주 <strong>${fmtKm(wk.km)} km</strong> · ${wk.count}회 — 조금씩 쌓이고 있어요.`);
     if (em && em.next) parts.push(`다음 엠블럼 <strong>${esc(em.next.name)}</strong>까지 <strong>${fmtKm(em.next.remaining)} km</strong> 남았어요.`);
-    else if (em && em.allDone) parts.push('모든 도전 엠블럼을 달성했어요. <strong>10,000 km · 뛰어서 저 세상까지</strong> 대단해요!');
+    else if (em && em.allDone) parts.push('모든 도전 엠블럼을 달성했어요. <strong>40,075 km · 지구 한 바퀴 완주</strong> 대단해요!');
     return parts.join(' ');
   }
 
@@ -4916,7 +5509,7 @@ html, body {
         nextBox.innerHTML = `
           <div class="emblem-next-head">
             <span class="emblem-next-title">모든 도전 엠블럼 달성!</span>
-            <span class="quiet emblem-next-remain">10,000 km · 뛰어서 저 세상까지</span>
+            <span class="quiet emblem-next-remain">40,075 km · 지구 한 바퀴 완주</span>
           </div>
           <div class="bar" role="progressbar" aria-label="다음 엠블럼 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
             <div class="bar-fill" style="width:100%;"></div>
@@ -4975,18 +5568,12 @@ html, body {
     const countEl = document.getElementById('emblemCount');
     if (countEl) countEl.textContent = `${em.unlockedCount} / ${EMBLEMS.length} 획득`;
     const grid = document.getElementById('emblemGrid');
-    if (grid) {
-      grid.innerHTML = em.items.map(e => `
-        <div class="emblem-card ${e.unlocked ? 'unlocked' : 'locked'} emb-tone-${e.key} emb-fx-${e.fx}${e.key === 'km10000' ? ' emb-legendary' : ''}" data-emblem="${e.key}" data-unlocked="${e.unlocked ? 'true' : 'false'}" data-fx="${e.fx}" style="--emb-glow:${e.glow};--emb-border:${e.border};--emb-tint:${e.tint};--emb-aura:${e.aura};--emb-c1:${e.c1};--emb-c2:${e.c2};--emb-c3:${e.c3}">
-          <div class="emblem-badge">
-            ${emblemSvg(e, e.unlocked)}
-            ${e.unlocked ? '' : '<span class="emblem-lock"><svg class="glyph" aria-hidden="true"><use href="#glyph-lock"></use></svg></span>'}
-          </div>
-          <div class="emblem-name">${esc(e.name)}</div>
-          <div class="emblem-req">${e.kmText}</div>
-          <div class="emblem-date">${e.unlocked ? (e.achievedDate ? fmtReviewDate(e.achievedDate) + ' 달성' : '달성') : fmtKm(e.remaining) + ' km 남음'}</div>
-        </div>`).join('');
-    }
+    if (grid) grid.innerHTML = em.items.map(emblemCardHtml).join('');
+    const hiddenCountEl = document.getElementById('hiddenEmblemCount');
+    if (hiddenCountEl) hiddenCountEl.textContent = `${em.hiddenUnlockedCount} / ${HIDDEN_EMBLEMS.length} 획득`;
+    const hgrid = document.getElementById('hiddenEmblemGrid');
+    if (hgrid) hgrid.innerHTML = em.hiddenItems.map(emblemCardHtml).join('');
+    renderRepTitle();
   }
 
   /* 기록 직접 추가 (GPS 없이 뛴 트레드밀·삼성헬스 기록용) */
@@ -5065,6 +5652,11 @@ html, body {
       const timeStr = String((recordTimeEl && recordTimeEl.value) || '').trim();
       const sec = instaParseTime(timeStr);
       const course = String((courseEl && courseEl.value) || '').trim();
+      const tempEl = document.getElementById('recordTemp');
+      const rainEl = document.getElementById('recordRain');
+      const tempRaw = String((tempEl && tempEl.value) || '').trim();
+      const tempNum = tempRaw === '' ? NaN : Number(tempRaw);
+      const rainVal = !!(rainEl && rainEl.checked);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) { setRecordNotice('날짜를 선택해 주세요.'); return; }
       if (!Number.isFinite(dist) || dist <= 0 || dist > 300) { setRecordNotice('거리(km)를 0보다 큰 숫자로 입력해 주세요. (최대 300km)'); return; }
       if (!Number.isFinite(sec) || sec <= 0) { setRecordNotice('시간을 "분:초" 또는 "시:분:초" 형식으로 입력해 주세요. (예: 32:10)'); return; }
@@ -5091,6 +5683,8 @@ html, body {
         manual: true,
         note: course
       };
+      if (Number.isFinite(tempNum)) record.weather = { temp: tempNum, rain: rainVal };
+      else if (rainVal) record.weather = { rain: true };
       const shoeId = recordShoeSelect && recordShoeSelect.value ? recordShoeSelect.value : '';
       if (shoeId) {
         const shoes = getShoes();
@@ -5116,6 +5710,7 @@ html, body {
       renderGpsRuns();
       renderInstaRunSelect();
       renderRecords();
+      notifyNewEmblems();
       setRecordNotice(`<strong>기록을 추가했어요.</strong> ${esc(fmtDateTime(record.date))} · ${d.toFixed(2)} km · ${fmtTime(dur)} · ${fmtPace(record.pace)}/km${record.shoeName ? ' · 착용 러닝화 ' + esc(record.shoeName) : ''}`);
       updateRecordPacePreview();
     });
@@ -6879,6 +7474,7 @@ html, body {
     if (!btn) return;
     toggleSavedRace(btn.getAttribute('data-savekey') || '');
     renderRaces();
+    renderHeroDday();
   });
   raceSearchInput.addEventListener('input', () => {
     raceQuery = raceSearchInput.value;
@@ -6892,6 +7488,30 @@ html, body {
     renderRaces();
   });
 
+  function renderHeroDday() {
+    const card = document.getElementById('heroDdayCard');
+    if (!card) return;
+    const saved = getSavedRaceKeys();
+    let best = null, bestD = null;
+    RACES.forEach(r => {
+      if (saved.indexOf(r.key) < 0) return;
+      const d = raceDday(r.date);
+      if (d === null || d < 0) return;
+      if (bestD === null || d < bestD) { best = r; bestD = d; }
+    });
+    if (!best) { card.classList.add('hidden'); card.removeAttribute('data-race'); return; }
+    card.classList.remove('hidden');
+    card.setAttribute('data-race', best.key);
+    const badge = document.getElementById('heroDdayBadge');
+    const nameEl = document.getElementById('heroDdayName');
+    const dateEl = document.getElementById('heroDdayDate');
+    if (badge) badge.textContent = raceDdayLabel(best.date);
+    if (nameEl) nameEl.textContent = best.name;
+    if (dateEl) dateEl.textContent = `찜한 대회 · ${raceDateLabel(best.date)}`;
+    card.setAttribute('aria-label', `찜한 다가오는 대회 ${best.name} ${raceDdayLabel(best.date)} — 대회소식 탭 열기`);
+  }
+  const heroDdayCardEl = document.getElementById('heroDdayCard');
+  if (heroDdayCardEl) heroDdayCardEl.addEventListener('click', () => setActiveTab('races'));
   function renderHeroDate() {
     const el = document.getElementById('heroDate');
     if (!el) return;
@@ -6899,10 +7519,180 @@ html, body {
     el.textContent = `${d.getFullYear()}.${pad2(d.getMonth() + 1)}.${pad2(d.getDate())} · ${RACE_DAYS[d.getDay()]}`;
   }
 
+  /* ───────────── 데이터 백업 / 복원 (설정 탭) ───────────── */
+  const BACKUP_SCHEMA = 'justrun-backup-v1';
+  const BACKUP_VERSION = '1.0.5';
+  const BACKUP_PENDING = { data: null, fileName: '' };
+
+  function backupCollect() {
+    const data = {};
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (typeof k === 'string' && k.indexOf('rc_') === 0) data[k] = String(localStorage.getItem(k));
+      }
+    } catch (_) {}
+    return data;
+  }
+  function backupBuild() {
+    return { app: 'justrun', schema: BACKUP_SCHEMA, version: BACKUP_VERSION, exportedAt: new Date().toISOString(), data: backupCollect() };
+  }
+  function backupSetNotice(html) {
+    const el = document.getElementById('backupNotice');
+    if (!el) return;
+    el.innerHTML = html || '';
+    el.classList.toggle('hidden', !html);
+  }
+  function backupExport() {
+    const obj = backupBuild();
+    const text = JSON.stringify(obj, null, 2);
+    const stamp = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+    const filename = `justrun-backup-${stamp}.json`;
+    window.__rcBackup.lastExport = { filename: filename, text: text, count: Object.keys(obj.data).length };
+    let started = false;
+    try {
+      const blob = new Blob([text], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      if (a.style) a.style.display = 'none';
+      if (document.body && document.body.appendChild) document.body.appendChild(a);
+      a.click();
+      if (a.remove) a.remove();
+      if (typeof setTimeout === 'function') setTimeout(() => { try { URL.revokeObjectURL(url); } catch (_) {} }, 1500);
+      started = true;
+    } catch (_) { started = false; }
+    const cnt = Object.keys(obj.data).length;
+    backupSetNotice(`<strong>${cnt}개 항목을 JSON 파일로 내보냈어요.</strong> ${started ? '저장된 파일: ' + filename : '다운로드가 막힌 환경이에요. 공유 시트나 파일 앱에서 저장해 주세요.'}`);
+    return obj;
+  }
+  function backupParse(text) {
+    let obj = null;
+    try { obj = JSON.parse(String(text || '')); } catch (_) { return { ok: false, error: 'JSON 형식이 아니에요.' }; }
+    if (!obj || typeof obj !== 'object' || !obj.data || typeof obj.data !== 'object' || Array.isArray(obj.data)) {
+      return { ok: false, error: '저스트 런 백업 파일이 아니에요. (data 항목 없음)' };
+    }
+    const data = {};
+    const keys = Object.keys(obj.data);
+    for (let i = 0; i < keys.length; i++) {
+      const k = keys[i];
+      if (k.indexOf('rc_') !== 0) return { ok: false, error: `백업 파일에 허용되지 않은 항목(${k})이 있어요.` };
+      const v = obj.data[k];
+      if (typeof v !== 'string') return { ok: false, error: `항목 값이 문자열이 아니에요. (${k})` };
+      data[k] = v;
+    }
+    return { ok: true, data: data, count: keys.length, exportedAt: obj.exportedAt || '' };
+  }
+  function backupShowConfirm(parsed, fileName) {
+    BACKUP_PENDING.data = parsed.data;
+    BACKUP_PENDING.fileName = fileName || '';
+    const box = document.getElementById('backupConfirm');
+    const txt = document.getElementById('backupConfirmText');
+    if (txt) {
+      txt.innerHTML = `<strong>기존 데이터를 백업 파일 내용으로 덮어쓸까요?</strong><br>${fileName ? esc(fileName) + ' · ' : ''}${parsed.count}개 항목${parsed.exportedAt ? ' · 내보낸 시각 ' + esc(String(parsed.exportedAt).slice(0, 16).replace('T', ' ')) : ''}<br>현재 기기에 저장된 rc_* 데이터는 백업 파일에 있는 항목으로 대체돼요.`;
+    }
+    if (box) box.classList.remove('hidden');
+    backupSetNotice('');
+  }
+  function backupCancel() {
+    BACKUP_PENDING.data = null;
+    BACKUP_PENDING.fileName = '';
+    const box = document.getElementById('backupConfirm');
+    if (box) box.classList.add('hidden');
+    backupSetNotice('복원을 취소했어요. 기존 데이터는 그대로예요.');
+  }
+  function backupImportText(text, fileName) {
+    const res = backupParse(text);
+    if (!res.ok) {
+      BACKUP_PENDING.data = null;
+      const box = document.getElementById('backupConfirm');
+      if (box) box.classList.add('hidden');
+      backupSetNotice(`<strong>복원할 수 없어요.</strong> ${esc(res.error)}`);
+      return res;
+    }
+    backupShowConfirm(res, fileName);
+    return res;
+  }
+  function backupAfterRestore() {
+    const jobs = [
+      () => renderRegionFilters(), () => render(), () => renderShoes(), () => renderGpsShoeSelect(),
+      () => renderRecordShoeSelect(), () => renderRecords(), () => renderInstaRunSelect(), () => renderInstaFeed(),
+      () => renderRaces(), () => renderPrep(), () => renderHeroDday(), () => renderRepTitle(),
+      () => renderGpsSplitToggle(), () => updateInstaPreview()
+    ];
+    jobs.forEach(fn => { try { fn(); } catch (_) {} });
+    seedEmblemNotified();
+  }
+  function backupApply() {
+    if (!BACKUP_PENDING.data) return false;
+    const data = BACKUP_PENDING.data;
+    try {
+      const oldKeys = [];
+      for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (typeof k === 'string' && k.indexOf('rc_') === 0) oldKeys.push(k); }
+      oldKeys.forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
+      Object.keys(data).forEach(k => { try { localStorage.setItem(k, data[k]); } catch (_) {} });
+    } catch (_) {}
+    const cnt = Object.keys(data).length;
+    BACKUP_PENDING.data = null;
+    BACKUP_PENDING.fileName = '';
+    const box = document.getElementById('backupConfirm');
+    if (box) box.classList.add('hidden');
+    backupAfterRestore();
+    backupSetNotice(`<strong>백업을 복원했어요.</strong> ${cnt}개 항목을 불러오고 화면을 새로 고쳤어요.`);
+    return true;
+  }
+  function backupReadFile(file, inputEl) {
+    if (!file) return;
+    if (file.size && file.size > 5 * 1024 * 1024) { backupSetNotice('<strong>파일이 너무 커요.</strong> 5MB 이하의 백업 JSON 파일을 골라 주세요.'); return; }
+    const name = file.name || '';
+    const done = (txt) => { backupImportText(txt, name); if (inputEl) { try { inputEl.value = ''; } catch (_) {} } };
+    try {
+      if (typeof file.text === 'function') { file.text().then(done).catch(() => backupSetNotice('<strong>파일을 읽지 못했어요.</strong>')); return; }
+    } catch (_) {}
+    try {
+      const fr = new FileReader();
+      fr.onload = () => done(String(fr.result || ''));
+      fr.onerror = () => backupSetNotice('<strong>파일을 읽지 못했어요.</strong>');
+      fr.readAsText(file);
+    } catch (_) { backupSetNotice('<strong>파일을 읽지 못했어요.</strong>'); }
+  }
+  function backupInit() {
+    const exp = document.getElementById('backupExportBtn');
+    if (exp) exp.addEventListener('click', backupExport);
+    const imp = document.getElementById('backupImportBtn');
+    const input = document.getElementById('backupFileInput');
+    if (imp && input) {
+      imp.addEventListener('click', () => { try { input.click(); } catch (_) {} });
+      input.addEventListener('change', () => {
+        const f = input.files && input.files.length ? input.files[0] : null;
+        if (f) backupReadFile(f, input);
+      });
+    }
+    const applyBtn = document.getElementById('backupConfirmApply');
+    if (applyBtn) applyBtn.addEventListener('click', backupApply);
+    const cancelBtn = document.getElementById('backupConfirmCancel');
+    if (cancelBtn) cancelBtn.addEventListener('click', backupCancel);
+  }
+
   // 테스트·점검용 작은 공개 API (화면 동작은 모두 DOM으로도 가능)
+  window.__rcBackup = {
+    collect: backupCollect,
+    build: backupBuild,
+    parse: backupParse,
+    exportJson: backupExport,
+    importText: backupImportText,
+    apply: backupApply,
+    cancel: backupCancel,
+    afterRestore: backupAfterRestore,
+    pending: function () { return BACKUP_PENDING.data ? Object.keys(BACKUP_PENDING.data) : null; },
+    lastExport: null
+  };
   window.__rcWeather = {
     comment: weatherComment,
     codeInfo: weatherCodeInfo,
+    isRain: weatherIsRain,
+    last: weatherLast,
     defaultLocation: WEATHER_DEFAULT_LOC,
     fetchWeather: fetchWeather,
     renderWeather: renderWeather,
@@ -6925,7 +7715,15 @@ html, body {
     computeStats: computeRunStats,
     buildCoach: buildCoachComment,
     emblemState: computeEmblemState,
+    hiddenState: computeHiddenState,
     emblems: EMBLEMS,
+    hiddenEmblems: HIDDEN_EMBLEMS,
+    emblemCardHtml: emblemCardHtml,
+    notifyNewEmblems: notifyNewEmblems,
+    seedNotified: seedEmblemNotified,
+    setRep: toggleRepEmblem,
+    getRep: function () { return resolveRepEmblem(); },
+    getRepKey: getRepEmblemKey,
     matchesPurpose: matchesPurpose,
     purposesOf: purposesOf,
     inferPurpose: inferPurpose,
@@ -6947,7 +7745,10 @@ html, body {
       return res;
     },
     styles: Object.keys(INSTA_STYLES),
-    ratios: Object.keys(INSTA_RATIOS)
+    ratios: Object.keys(INSTA_RATIOS),
+    weatherSticker: instaWeatherSticker,
+    emblemSticker: instaEmblemSticker,
+    stickerState: function () { return { weather: instaState.stickerWeather !== false, emblem: instaState.stickerEmblem !== false }; }
   };
   window.__rcRaces = {
     races: RACES,
@@ -6957,7 +7758,8 @@ html, body {
     state: raceState,
     linkFor: raceLinkInfo,
     catLabels: RACE_CAT_LABELS,
-    savedKeys: getSavedRaceKeys
+    savedKeys: getSavedRaceKeys,
+    heroDday: renderHeroDday
   };
   window.__rcPrep = {
     events: PREP_EVENTS,
@@ -6984,7 +7786,11 @@ html, body {
     stop: stopGps,
     tick: updateGpsClock,
     fix: typeof handleGpsFix === 'function' ? handleGpsFix : null,
-    state: function () { return gps; }
+    state: function () { return gps; },
+    lastSpoken: '',
+    splitEnabled: splitTtsEnabled,
+    checkSplit: gpsCheckSplitTts,
+    speak: splitTtsSpeak
   };
 
   setActiveTab('explore');
@@ -7003,6 +7809,11 @@ html, body {
   renderRaceFilters();
   renderRaces();
   renderRaceNews();
+  renderHeroDday();
+  renderGpsSplitToggle();
+  backupInit();
+  renderRepTitle();
+  seedEmblemNotified();
 })();
 </script>
 </body>
