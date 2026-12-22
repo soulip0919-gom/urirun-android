@@ -23,6 +23,8 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- 배터리 최적화 제외 요청 (화면 꺼짐·장시간 백그라운드에서도 GPS 기록 유지) -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
     <!-- ───── 카메라 / 이미지 (오운완 인증샷 탭) ───── -->
     <uses-permission android:name="android.permission.CAMERA" />
@@ -107,7 +109,8 @@
         <service
             android:name=".RunningForegroundService"
             android:exported="false"
-            android:foregroundServiceType="location" />
+            android:foregroundServiceType="location"
+            android:stopWithTask="false" />
 
         <!-- 카메라로 찍은 인증샷 임시 파일 공유용 FileProvider -->
         <provider

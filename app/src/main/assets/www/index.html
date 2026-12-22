@@ -1174,6 +1174,155 @@ html, body {
   .backup-confirm-actions { display: flex; gap: 8px; flex-wrap: wrap; }
   .backup-confirm-actions .btn { flex: 1 1 120px; }
   .backup-file-input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; pointer-events: none; }
+
+  /* ── v1.0.6: 브랜드 허브 · RUN 컨트롤 · GPS 신호/구간 · 기록 캘린더/PR/그래프 · 러닝화 통계 ── */
+  .brand-hub { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .brand-hub-head { display: flex; flex-direction: column; gap: 2px; }
+  .brand-hub-title { font-size: 26px; font-weight: 900; letter-spacing: -0.04em; line-height: 1.05; }
+  .brand-hub-sub { font-size: 12.5px; color: var(--quiet); font-weight: 600; }
+  .brand-hub-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .hub-tile { background: var(--fill); border-radius: 16px; display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+  .hub-tile-main { appearance: none; border: 0; background: transparent; color: var(--text); text-align: left; font-family: inherit; padding: 12px 12px 6px; display: flex; flex-direction: column; gap: 3px; cursor: pointer; min-height: 44px; min-width: 0; transition: transform 120ms ease-out; }
+  .hub-tile-main:active { transform: scale(.98); }
+  .hub-tile-ico { width: 26px; height: 26px; display: inline-flex; color: var(--text); margin-bottom: 4px; }
+  .hub-tile-ico svg { width: 26px; height: 26px; }
+  .hub-tile-title { font-size: 16px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.15; }
+  .hub-tile-q { font-size: 11.5px; color: var(--quiet); font-weight: 600; }
+  .hub-tile-desc { font-size: 12px; font-weight: 600; line-height: 1.4; }
+  .hub-tile-chips { display: flex; gap: 4px; flex-wrap: wrap; padding: 2px 10px 10px; }
+  .hub-chip { appearance: none; border: 0; border-radius: 999px; background: var(--card); color: var(--text); font-family: inherit; font-size: 10.5px; font-weight: 800; padding: 5px 9px; min-height: 28px; cursor: pointer; }
+  .hub-chip:active { transform: scale(.96); }
+  .brand-hub-foot { border-top: 1px solid var(--line); padding-top: 10px; text-align: center; display: flex; flex-direction: column; gap: 2px; }
+  .brand-slogan { font-size: 17px; font-weight: 900; letter-spacing: -0.02em; color: var(--green); font-family: 'JetBrains Mono', Pretendard, monospace; }
+  .brand-slogan-sub { font-size: 11.5px; color: var(--quiet); font-weight: 600; }
+  .app-info-card { display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center; }
+  .app-info-brand { font-size: 24px; font-weight: 900; letter-spacing: -0.04em; }
+  .app-info-sub { font-size: 12.5px; color: var(--quiet); font-weight: 600; }
+  .app-info-list { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; text-align: left; margin-top: 4px; }
+  .app-info-list > div { background: var(--fill); border-radius: 12px; padding: 8px 10px; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .app-info-list strong { font-size: 11.5px; font-weight: 900; letter-spacing: -0.01em; }
+  .app-info-list span { font-size: 10.5px; color: var(--quiet); line-height: 1.4; }
+  .app-info-ver { font-size: 11px; }
+
+  /* 러닝 시작 컨트롤 */
+  .run-pad { background: var(--fill); border-radius: 22px; padding: 16px 14px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .run-big { appearance: none; border: 0; width: 150px; height: 150px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-family: inherit; cursor: pointer; box-shadow: 0 10px 24px -10px rgb(0 0 0 / .45), inset 0 0 0 6px rgb(255 255 255 / .35); transition: transform 120ms ease-out; }
+  .run-big:active { transform: scale(.96); }
+  .run-big-icon { width: 30px; height: 30px; }
+  .run-big-label { font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 30px; font-weight: 900; letter-spacing: 0.02em; line-height: 1; }
+  .run-big-sub { font-size: 10.5px; font-weight: 700; opacity: .72; }
+  .run-ctrl { display: flex; align-items: center; justify-content: center; gap: 18px; }
+  .run-ctl { appearance: none; border: 0; width: 112px; height: 112px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 15px; font-weight: 900; letter-spacing: 0.02em; cursor: pointer; transition: transform 120ms ease-out; }
+  .run-ctl:active { transform: scale(.96); }
+  .run-ctl svg { width: 24px; height: 24px; }
+  .run-ctl.run-pause { background: var(--key); color: var(--on-key); }
+  .run-ctl.run-pause.is-paused { background: var(--accent); color: var(--accent-ink); }
+  .run-ctl.run-stop { background: var(--red); color: #fff; }
+  .run-paused-banner { background: var(--amber); color: #1a1200; border-radius: 14px; padding: 10px 12px; font-size: 12.5px; font-weight: 800; text-align: center; }
+  .gps-signal { display: flex; align-items: center; gap: 8px; background: var(--fill); border-radius: 14px; padding: 10px 12px; font-size: 12.5px; font-weight: 700; }
+  .gps-signal-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--faint); flex-shrink: 0; }
+  .gps-signal[data-level="good"] .gps-signal-dot { background: var(--green); box-shadow: 0 0 0 4px rgb(22 163 74 / .18); }
+  .gps-signal[data-level="fair"] .gps-signal-dot { background: var(--amber); box-shadow: 0 0 0 4px rgb(194 116 10 / .18); }
+  .gps-signal[data-level="weak"] .gps-signal-dot { background: var(--red); box-shadow: 0 0 0 4px rgb(217 45 32 / .18); }
+  .gps-signal[data-level="idle"] .gps-signal-dot { background: var(--faint); }
+  .gps-signal-text { flex: 1 1 auto; }
+  .gps-signal-acc { font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 12px; font-weight: 700; color: var(--quiet); }
+  .gps-signal-hint { font-size: 11px; color: var(--quiet); font-weight: 500; }
+  .gps-splits-box { background: var(--fill); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+  .gps-splits-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--quiet); }
+  .gps-splits-now { font-family: 'JetBrains Mono', Pretendard, monospace; font-weight: 700; font-size: 11px; color: var(--text); }
+  .gps-split-head, .gps-split-row { display: grid; grid-template-columns: 1.1fr 1fr 1.3fr 1.2fr; gap: 6px; align-items: center; font-size: 12px; font-family: 'JetBrains Mono', Pretendard, monospace; }
+  .gps-split-head { color: var(--quiet); font-size: 10.5px; font-family: inherit; font-weight: 700; }
+  .gps-split-row { background: var(--card); border-radius: 10px; padding: 7px 10px; font-weight: 700; }
+  .gps-split-km { font-weight: 900; }
+  .gps-split-pace { font-weight: 800; }
+  .gps-splits-empty { font-size: 12px; color: var(--quiet); line-height: 1.45; }
+  .run-splits { background: var(--card); border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; }
+  .run-splits-head { font-size: 10.5px; font-weight: 800; color: var(--quiet); }
+  .run-split-row { display: grid; grid-template-columns: 1fr 1fr 1fr; font-size: 11.5px; font-family: 'JetBrains Mono', Pretendard, monospace; font-weight: 700; }
+  .gps-battery-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .gps-battery-btn { appearance: none; border: 0; background: var(--fill); color: var(--text); border-radius: 999px; font-family: inherit; font-size: 12px; font-weight: 700; padding: 10px 14px; min-height: 44px; cursor: pointer; }
+  .battery-card { display: flex; flex-direction: column; gap: 10px; }
+  .battery-card .notice.is-ok, .battery-status.is-ok { background: rgb(22 163 74 / .14); color: var(--text); }
+  .battery-note { font-size: 11.5px; line-height: 1.5; }
+
+  /* 나의 기록: 통계·캘린더·PR·그래프 */
+  .rec-stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .rec-stat-tile { background: var(--fill); border-radius: 14px; padding: 10px 12px; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .rec-stat-tile .metric-label { font-size: 11px; font-weight: 700; color: var(--quiet); }
+  .rec-stat-val { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; font-family: 'JetBrains Mono', Pretendard, monospace; }
+  .rec-stat-sub { font-size: 10.5px; line-height: 1.35; }
+  .rec-cal-card { background: var(--fill); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .rec-cal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .rec-cal-title { font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 15px; font-weight: 800; }
+  .rec-cal-nav { width: 44px; height: 44px; border: 0; border-radius: 12px; background: var(--card); color: var(--text); font-size: 20px; font-weight: 800; cursor: pointer; }
+  .rec-cal-mode { justify-content: flex-start; }
+  .rec-cal-summary { background: var(--card); border-radius: 14px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .rec-cal-sum-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .rec-cal-sum-side { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: 11.5px; color: var(--quiet); font-weight: 600; }
+  .rec-cal-weekdays, .rec-cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+  .rec-cal-weekdays span { text-align: center; font-size: 10.5px; font-weight: 700; color: var(--quiet); }
+  .rec-cal-weekdays span:first-child { color: var(--red); }
+  .rec-cal-weekdays span:last-child { color: #2563EB; }
+  .rec-cal-cell { appearance: none; border: 0; background: var(--card); border-radius: 10px; min-height: 46px; padding: 4px 2px 3px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-family: inherit; color: var(--text); cursor: pointer; min-width: 0; }
+  .rec-cal-cell.rec-cal-blank { background: transparent; cursor: default; pointer-events: none; }
+  .rec-cal-cell .rec-cal-num { font-size: 12px; font-weight: 700; line-height: 1; }
+  .rec-cal-cell .rec-cal-km { font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 9.5px; font-weight: 700; line-height: 1.1; min-height: 10px; }
+  .rec-cal-cell.is-sun .rec-cal-num { color: var(--red); }
+  .rec-cal-cell.is-sat .rec-cal-num { color: #2563EB; }
+  .rec-cal-cell.is-today { box-shadow: inset 0 0 0 1.5px var(--key); }
+  .rec-cal-cell.is-selected { box-shadow: 0 0 0 2px var(--accent), inset 0 0 0 1.5px var(--key); }
+  .rec-cal-cell.heat-1 { background: rgb(216 255 62 / .20); }
+  .rec-cal-cell.heat-2 { background: rgb(216 255 62 / .42); }
+  .rec-cal-cell.heat-3 { background: rgb(216 255 62 / .68); }
+  .rec-cal-cell.heat-4 { background: var(--accent); color: var(--accent-ink); }
+  .rec-cal-cell.heat-4 .rec-cal-num, .rec-cal-cell.heat-4 .rec-cal-km { color: var(--accent-ink); }
+  .rec-cal-day { background: var(--card); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; min-height: 56px; }
+  .rec-cal-day-head { font-size: 12px; font-weight: 800; }
+  .rec-cal-day-empty { font-size: 12px; }
+  .rec-cal-run { display: grid; grid-template-columns: 1fr 1fr 1fr; font-size: 12px; font-family: 'JetBrains Mono', Pretendard, monospace; font-weight: 700; }
+  .rec-pr-section { display: flex; flex-direction: column; gap: 8px; }
+  .rec-pr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .rec-pr-card { background: var(--fill); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .rec-pr-label { font-size: 11px; font-weight: 800; color: var(--quiet); }
+  .rec-pr-time { font-size: 19px; font-weight: 900; letter-spacing: -0.02em; font-family: 'JetBrains Mono', Pretendard, monospace; }
+  .rec-pr-sub { font-size: 10.5px; line-height: 1.35; }
+  .rec-pr-empty .rec-pr-time { color: var(--faint); }
+  .rec-charts { display: flex; flex-direction: column; gap: 8px; }
+  .rec-chart-card { background: var(--fill); border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .rec-chart-svg { width: 100%; height: auto; display: block; color: var(--text); }
+  .rec-chart-empty { font-size: 12px; padding: 18px 6px; text-align: center; }
+
+  /* 러닝화 통계·순위·비교 */
+  .shoe-rank-box, .shoe-compare-box { background: var(--fill); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .shoe-rank-box .gps-track-head, .shoe-compare-box .gps-track-head { margin-bottom: 0; }
+  .shoe-rank-list, .shoe-compare { display: flex; flex-direction: column; gap: 6px; }
+  .shoe-rank-row { display: flex; align-items: center; gap: 8px; background: var(--card); border-radius: 12px; padding: 8px 10px; font-size: 12.5px; min-width: 0; }
+  .shoe-rank-num { width: 24px; height: 24px; border-radius: 50%; background: var(--key); color: var(--on-key); display: inline-flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 11.5px; font-weight: 800; flex-shrink: 0; }
+  .shoe-rank-num.rank-1 { background: var(--accent); color: var(--accent-ink); }
+  .shoe-rank-num.rank-2 { background: var(--text); color: var(--card); }
+  .shoe-rank-num.rank-3 { background: var(--quiet); color: var(--card); }
+  .shoe-rank-name { font-weight: 700; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .shoe-rank-meta { font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 11px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
+  .shoe-rank-badge { background: var(--key); color: var(--on-key); }
+  .shoe-weekmonth { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .shoe-wm { background: var(--card); border-radius: 10px; padding: 6px 8px; font-size: 11.5px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px; }
+  .shoe-wm-k { font-size: 10px; font-weight: 700; color: var(--quiet); }
+  .shoe-wm strong { font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 12px; font-weight: 800; }
+  .shoe-stats-line { font-size: 12px; color: var(--quiet); }
+  .shoe-stats-line strong { color: var(--text); font-weight: 700; }
+  .shoe-runs { background: var(--card); border-radius: 10px; padding: 6px 8px; display: flex; flex-direction: column; gap: 3px; }
+  .shoe-run-row { display: grid; grid-template-columns: 1fr 1fr 1fr; font-size: 11px; font-family: 'JetBrains Mono', Pretendard, monospace; font-weight: 600; }
+  .shoe-run-date { color: var(--quiet); }
+  .shoe-run-more, .shoe-run-empty { font-size: 11px; }
+  .shoe-compare-row { background: var(--card); border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; }
+  .shoe-compare-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; }
+  .shoe-compare-name { font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .shoe-compare-pace { font-family: 'JetBrains Mono', Pretendard, monospace; font-weight: 800; font-size: 12px; white-space: nowrap; }
+  .shoe-compare-row .bar { height: 9px; }
+  .shoe-compare-row.is-fastest .bar-fill { background: var(--accent); }
+  .shoe-compare-sub { font-size: 10.5px; }
+  .shoe-fast-badge { background: var(--accent); color: var(--accent-ink); }
 </style>
 </head>
 <body>
@@ -1252,6 +1401,59 @@ html, body {
     <div class="weather-bottom">
       <div class="weather-comment" id="weatherComment">오늘 날씨를 불러오는 중이에요</div>
       <span class="weather-loc" id="weatherLoc">인천 기본 위치</span>
+    </div>
+  </section>
+
+  <section class="brand-hub" id="brandHub" aria-label="저스트 런 바로가기">
+    <div class="brand-hub-head">
+      <div class="brand-hub-title">JUST RUN</div>
+      <div class="brand-hub-sub">러너를 위한 무료 종합 플랫폼</div>
+    </div>
+    <div class="brand-hub-grid">
+      <div class="hub-tile" data-hub="before">
+        <button class="hub-tile-main" type="button" data-goto="explore" aria-label="RUN BEFORE 코스 추천으로 이동">
+          <span class="hub-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"></path><path d="M9 4v14M15 6v14"></path></svg></span>
+          <span class="hub-tile-title">RUN BEFORE</span>
+          <span class="hub-tile-q">어디서 달릴까?</span>
+          <span class="hub-tile-desc">코스 추천 · 날씨 · 대회</span>
+        </button>
+        <div class="hub-tile-chips">
+          <button class="hub-chip" type="button" data-goto="explore">코스 추천</button>
+          <button class="hub-chip" type="button" data-goto="races">대회</button>
+        </div>
+      </div>
+      <div class="hub-tile" data-hub="now">
+        <button class="hub-tile-main" type="button" data-goto="gps" aria-label="RUN NOW 러닝 시작으로 이동">
+          <span class="hub-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="8" cy="9" rx="2.4" ry="4.2"></ellipse><ellipse cx="16" cy="15" rx="2.4" ry="4.2"></ellipse></svg></span>
+          <span class="hub-tile-title">RUN NOW</span>
+          <span class="hub-tile-q">어떻게 달리고 있을까?</span>
+          <span class="hub-tile-desc">GPS · 페이스 · 음성 안내</span>
+        </button>
+      </div>
+      <div class="hub-tile" data-hub="after">
+        <button class="hub-tile-main" type="button" data-goto="records" aria-label="RUN AFTER 나의기록으로 이동">
+          <span class="hub-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"></path><path d="M4 19h16"></path><path d="m7 15 4-4 3 3 5-6"></path></svg></span>
+          <span class="hub-tile-title">RUN AFTER</span>
+          <span class="hub-tile-q">얼마나 성장했을까?</span>
+          <span class="hub-tile-desc">기록 · 통계 · 업적</span>
+        </button>
+      </div>
+      <div class="hub-tile" data-hub="better">
+        <button class="hub-tile-main" type="button" data-goto="prep" aria-label="RUN BETTER 대회준비로 이동">
+          <span class="hub-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"></path><path d="M8 6H5a3 3 0 0 0 3 3M16 6h3a3 3 0 0 1-3 3"></path><path d="M12 13v3M8 20h8M10 16h4l1 4H9z"></path></svg></span>
+          <span class="hub-tile-title">RUN BETTER</span>
+          <span class="hub-tile-q">어떻게 발전할까?</span>
+          <span class="hub-tile-desc">대회 준비 · 훈련 · 러닝화</span>
+        </button>
+        <div class="hub-tile-chips">
+          <button class="hub-chip" type="button" data-goto="prep">대회 준비</button>
+          <button class="hub-chip" type="button" data-goto="shoes">러닝화</button>
+        </div>
+      </div>
+    </div>
+    <div class="brand-hub-foot">
+      <div class="brand-slogan">JUST RUN. JUST ENJOY.</div>
+      <div class="brand-slogan-sub">달리는 사람을 위한, 달리는 사람의 앱.</div>
     </div>
   </section>
 
@@ -1701,6 +1903,36 @@ html, body {
     </div>
     <div class="notice hidden" id="recordNotice"></div>
     <div class="coach-box" id="coachBox"></div>
+    <div class="rec-stats-grid" id="recStatsGrid"></div>
+    <div class="rec-cal-card" id="recCalendarCard">
+      <div class="rec-cal-head">
+        <button class="rec-cal-nav" id="recCalPrev" type="button" aria-label="이전 달">‹</button>
+        <div class="rec-cal-title" id="recCalTitle"></div>
+        <button class="rec-cal-nav" id="recCalNext" type="button" aria-label="다음 달">›</button>
+      </div>
+      <div class="seg rec-cal-mode" id="recCalMode" role="group" aria-label="주간·월간 요약">
+        <button class="chip" type="button" data-cal-mode="week" aria-pressed="false">주간 요약</button>
+        <button class="chip active" type="button" data-cal-mode="month" aria-pressed="true">월간 요약</button>
+      </div>
+      <div class="rec-cal-summary" id="recCalSummary"></div>
+      <div class="rec-cal-weekdays" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+      <div class="rec-cal-grid" id="recCalGrid"></div>
+      <div class="rec-cal-day" id="recCalDay"></div>
+    </div>
+    <div class="rec-pr-section" id="recPrSection">
+      <div class="rec-monthly-title">최고 기록 (PR) · 5km · 10km · 하프 · 풀코스</div>
+      <div class="rec-pr-grid" id="recPrGrid"></div>
+    </div>
+    <div class="rec-charts" id="recCharts">
+      <div class="rec-chart-card">
+        <div class="rec-monthly-title">개인 기록 변화 · 월별 거리 추이</div>
+        <div id="recChartDist"></div>
+      </div>
+      <div class="rec-chart-card">
+        <div class="rec-monthly-title">개인 기록 변화 · 월별 평균 페이스</div>
+        <div id="recChartPace"></div>
+      </div>
+    </div>
     <div class="emblem-next" id="emblemNextBox"></div>
     <div class="rec-latest" id="recLatest"></div>
     <div class="rec-periods">
@@ -1777,6 +2009,14 @@ html, body {
       </form>
     </div>
     <div class="notice hidden" id="shoeNotice"></div>
+    <div class="shoe-rank-box" id="shoeRankBox">
+      <div class="gps-track-head"><span>가장 많이 신은 신발 순위</span><span id="shoeRankMeta">누적 거리 기준</span></div>
+      <div class="shoe-rank-list" id="shoeRankList"></div>
+    </div>
+    <div class="shoe-compare-box" id="shoeCompareBox">
+      <div class="gps-track-head"><span>러닝 기록 · 평균 페이스 비교</span><span class="quiet">GPS·직접 기록 연동</span></div>
+      <div class="shoe-compare" id="shoeCompare"></div>
+    </div>
     <div class="shoe-list" id="shoeList"></div>
     <div class="shoe-empty" id="shoeEmpty">아직 등록한 러닝화가 없어요. 위의 '러닝화 등록'을 눌러 첫 러닝화를 추가해 보세요.</div>
   </div>
@@ -1904,12 +2144,32 @@ html, body {
           <svg class="glyph" aria-hidden="true"><use href="#glyph-map-pin"></use></svg>
           <span>러닝 시작</span>
         </div>
-        <div class="gps-sub">'START'를 누르면 실제 이동 거리·평균 페이스·고도·경로를 측정해 내 기록으로 남겨요. 위치는 기록 중일 때만 사용해요.</div>
+        <div class="gps-sub">'RUN'을 누르면 실제 이동 거리·평균 페이스·고도·경로를 측정해 내 기록으로 남겨요. 일시정지한 동안의 시간과 거리는 계산에서 빠져요. 위치는 기록 중일 때만 사용해요.</div>
       </div>
-      <button class="btn key-btn" id="gpsStartBtn" type="button">
-        <svg class="glyph" aria-hidden="true"><use id="gpsStartIcon" href="#glyph-play"></use></svg>
-        <span id="gpsStartLabel">START</span>
+    </div>
+    <div class="run-pad" id="gpsRunPad">
+      <button class="run-big" id="gpsStartBtn" type="button" aria-label="러닝 시작 RUN">
+        <svg class="run-big-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"></path></svg>
+        <span class="run-big-label" id="gpsStartLabel">RUN</span>
+        <span class="run-big-sub" id="gpsStartSub">탭해서 달리기 시작</span>
       </button>
+      <div class="run-ctrl hidden" id="gpsCtrlRow">
+        <button class="run-ctl run-pause" id="gpsPauseBtn" type="button" aria-label="일시정지" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"></path></svg>
+          <span id="gpsPauseLabel">PAUSE</span>
+        </button>
+        <button class="run-ctl run-stop" id="gpsStopBtn" type="button" aria-label="러닝 종료">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"></rect></svg>
+          <span>STOP</span>
+        </button>
+      </div>
+    </div>
+    <div class="run-paused-banner hidden" id="gpsPausedBanner" role="status">일시정지됨 · 경과 시간과 페이스가 멈춰 있어요. RESUME을 누르면 이어서 기록해요.</div>
+    <div class="gps-signal" id="gpsSignalBox" data-level="idle" aria-live="polite">
+      <span class="gps-signal-dot" aria-hidden="true"></span>
+      <span class="gps-signal-text" id="gpsSignalText">신호 대기 중</span>
+      <span class="gps-signal-hint">GPS</span>
+      <span class="gps-signal-acc" id="gpsSignalAcc">±--m</span>
     </div>
     <div class="shoe-pick">
       <label class="field-label" for="gpsShoeSelect">착용한 러닝화</label>
@@ -1947,13 +2207,26 @@ html, body {
         <div class="tag-alt hidden" id="gpsAltNote">고도 정보 없음</div>
       </div>
     </div>
+    <div class="gps-splits-box" id="gpsSplitsBox">
+      <div class="gps-splits-head">
+        <span>1km 구간 기록</span>
+        <span class="gps-splits-now" id="gpsSplitsNow">0.00 km</span>
+      </div>
+      <div class="gps-split-head" aria-hidden="true"><span>구간</span><span>거리</span><span>구간 페이스</span><span>누적 시간</span></div>
+      <div class="gps-splits-list" id="gpsSplitsList"></div>
+      <div class="gps-splits-empty" id="gpsSplitsEmpty">1km를 달리면 구간 페이스와 누적 시간이 여기에 쌓여요.</div>
+    </div>
     <div class="gps-track-box">
       <div class="gps-track-head">
         <span>실시간 GPS 경로</span>
         <span id="gpsPointCount">0개 지점</span>
       </div>
-      <div class="gps-track-empty" id="gpsTrackEmpty">'START'를 누르면 여기에 내가 뛴 경로가 그려져요.</div>
+      <div class="gps-track-empty" id="gpsTrackEmpty">'RUN'을 누르면 여기에 내가 뛴 경로가 그려져요.</div>
       <svg class="gps-track-svg hidden" id="gpsTrackSvg" viewBox="0 0 300 132" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+    </div>
+    <div class="gps-battery-row">
+      <span class="quiet gps-signal-hint">화면 꺼짐·잠금·다른 앱 실행 중에도 GPS 기록이 이어져요. (Android 앱)</span>
+      <button class="gps-battery-btn hidden" id="gpsBatteryBtn" type="button">배터리 최적화 제외 설정</button>
     </div>
     <div class="notice hidden" id="gpsNotice"></div>
     <div class="run-list hidden" id="gpsRunList"></div>
@@ -1996,6 +2269,23 @@ html, body {
       <div class="notice hc-notice hidden" id="hcNoticeHealth"></div>
     </div>
   </div>
+  <div class="card battery-card" id="batteryCard">
+    <div class="gps-head">
+      <div>
+        <div class="gps-title">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-timer"></use></svg>
+          <span>배터리 최적화 · 백그라운드 GPS</span>
+        </div>
+        <div class="gps-sub">화면이 꺼지거나 잠겨도, 다른 앱을 쓰거나 장시간 백그라운드에 있어도 GPS 기록이 끊기지 않도록 배터리 최적화에서 저스트 런을 제외해 두세요. (Android 앱)</div>
+      </div>
+    </div>
+    <div class="notice battery-status" id="batteryOptStatus">배터리 최적화 상태를 확인하는 중…</div>
+    <div class="backup-actions">
+      <button class="btn key-btn" id="batteryOptBtn" type="button">배터리 최적화 제외 설정 열기</button>
+      <button class="btn fill-btn" id="batteryOptRefresh" type="button">상태 새로고침</button>
+    </div>
+    <div class="battery-note quiet" id="batteryOptNote"></div>
+  </div>
   <div class="card tab-order-card" id="tabOrderCard">
     <div class="tab-order-head">
       <strong>탭 순서 설정</strong>
@@ -2036,6 +2326,19 @@ html, body {
       </div>
     </div>
     <div class="notice hidden" id="backupNotice"></div>
+  </div>
+  <div class="card app-info-card" id="appInfoCard">
+    <div class="app-info-brand">JUST RUN</div>
+    <div class="app-info-sub">러너를 위한 무료 종합 플랫폼</div>
+    <div class="app-info-list">
+      <div><strong>RUN BEFORE</strong><span>어디서 달릴까? · 코스 추천 · 날씨 · 대회</span></div>
+      <div><strong>RUN NOW</strong><span>어떻게 달리고 있을까? · GPS · 페이스 · 음성 안내</span></div>
+      <div><strong>RUN AFTER</strong><span>얼마나 성장했을까? · 기록 · 통계 · 업적</span></div>
+      <div><strong>RUN BETTER</strong><span>어떻게 발전할까? · 대회 준비 · 훈련 · 러닝화</span></div>
+    </div>
+    <div class="brand-slogan">JUST RUN. JUST ENJOY.</div>
+    <div class="brand-slogan-sub">달리는 사람을 위한, 달리는 사람의 앱.</div>
+    <div class="quiet app-info-ver" id="appVersionText">저스트 런 v1.0.6 · Android 앱</div>
   </div>
   </section>
 </div>
@@ -3060,6 +3363,17 @@ html, body {
   if (tabOrderResetBtn) tabOrderResetBtn.addEventListener('click', resetTabOrder);
   applyTabOrder(getSavedTabOrder());
 
+  /* ── 브랜드 카드 허브 바로가기 ── */
+  const brandHubEl = document.getElementById('brandHub');
+  if (brandHubEl) {
+    brandHubEl.addEventListener('click', (e) => {
+      const t = e && e.target && e.target.closest ? e.target.closest('[data-goto]') : null;
+      if (!t) return;
+      const dest = t.getAttribute('data-goto');
+      if (dest) setActiveTab(dest);
+    });
+  }
+
   function makeElevSvg(pts) {
     const min = Math.min(...pts);
     const max = Math.max(...pts);
@@ -3616,7 +3930,11 @@ html, body {
   /* ───────────── GPS 러닝 기록 ───────────── */
   const gpsStartBtn = document.getElementById('gpsStartBtn');
   const gpsStartLabel = document.getElementById('gpsStartLabel');
-  const gpsStartIcon = document.getElementById('gpsStartIcon');
+  const gpsPauseBtn = document.getElementById('gpsPauseBtn');
+  const gpsPauseLabel = document.getElementById('gpsPauseLabel');
+  const gpsStopBtn = document.getElementById('gpsStopBtn');
+  const gpsCtrlRow = document.getElementById('gpsCtrlRow');
+  const gpsPausedBanner = document.getElementById('gpsPausedBanner');
   const gpsTimeEl = document.getElementById('gpsTime');
   const gpsDistEl = document.getElementById('gpsDist');
   const gpsPaceEl = document.getElementById('gpsPace');
@@ -3628,6 +3946,12 @@ html, body {
   const gpsNoticeEl = document.getElementById('gpsNotice');
   const gpsRunList = document.getElementById('gpsRunList');
   const gpsShoeSelect = document.getElementById('gpsShoeSelect');
+  const gpsSignalBox = document.getElementById('gpsSignalBox');
+  const gpsSignalText = document.getElementById('gpsSignalText');
+  const gpsSignalAcc = document.getElementById('gpsSignalAcc');
+  const gpsSplitsList = document.getElementById('gpsSplitsList');
+  const gpsSplitsEmpty = document.getElementById('gpsSplitsEmpty');
+  const gpsSplitsNow = document.getElementById('gpsSplitsNow');
   const GPS_DAYS = ['일', '월', '화', '수', '목', '금', '토'];
 
   function pad2(n) { return String(n).padStart(2, '0'); }
@@ -3645,6 +3969,11 @@ html, body {
     const d = new Date(iso);
     if (isNaN(d.getTime())) return '';
     return `${d.getFullYear()}.${pad2(d.getMonth() + 1)}.${pad2(d.getDate())} (${GPS_DAYS[d.getDay()]}) ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+  }
+  function fmtShortDate(iso) {
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return `${d.getFullYear() % 100}.${pad2(d.getMonth() + 1)}.${pad2(d.getDate())}`;
   }
   function haversineM(lat1, lng1, lat2, lng2) {
     const R = 6371000;
@@ -3692,7 +4021,7 @@ html, body {
     return out;
   }
   function buildElevSummary(run) {
-    if (run.hasAlt && run.alts.length >= 2) {
+    if (run.hasAlt && Array.isArray(run.alts) && run.alts.length >= 2) {
       const target = 9;
       const n = run.alts.length;
       const pts = [];
@@ -3706,6 +4035,27 @@ html, body {
     if (g <= 0) return { pts: [20, 20, 20, 20, 20, 20, 20, 20, 20], usedAlt: false };
     const shape = [0, 0.15, 0.3, 0.45, 0.6, 0.8, 0.65, 0.35, 0];
     return { pts: shape.map(v => Math.round(20 + g * v)), usedAlt: false };
+  }
+
+  /* ── Android 네이티브 브리지 헬퍼 (미니앱·웹에서는 null) ── */
+  function gpsNativeBridge() {
+    try {
+      if (typeof window !== 'undefined' && window.AndroidHealth) return window.AndroidHealth;
+    } catch (_) {}
+    return null;
+  }
+  function gpsParseJson(raw) {
+    if (!raw) return null;
+    if (typeof raw === 'object') return raw;
+    try { return JSON.parse(String(raw)); } catch (_) { return null; }
+  }
+  function safeBridgeCall(bridge, name) {
+    try {
+      if (bridge && typeof bridge[name] === 'function') {
+        return bridge[name].apply(bridge, Array.prototype.slice.call(arguments, 2));
+      }
+    } catch (_) {}
+    return null;
   }
 
   let gps = null;
@@ -3740,23 +4090,135 @@ html, body {
         const u = new SpeechSynthesisUtterance(msg);
         u.lang = 'ko-KR';
         u.rate = 1;
+        u.pitch = 1;
         speechSynthesis.speak(u);
         return 'web';
       }
     } catch (_) {}
     return 'none';
   }
-  function gpsCheckSplitTts() {
-    if (!gps) return;
-    const km = Math.floor(gps.distM / 1000);
-    if (km <= (gps.lastSplitKm || 0)) return;
-    if (!splitTtsEnabled()) { gps.lastSplitKm = km; return; }
-    while ((gps.lastSplitKm || 0) < km) {
-      gps.lastSplitKm = (gps.lastSplitKm || 0) + 1;
-      const elapsed = Math.max(1, (Date.now() - gps.startedAt) / 1000);
-      const paceSec = elapsed / (gps.distM / 1000);
-      splitTtsSpeak(`${gps.lastSplitKm}킬로미터. 현재 평균 페이스는 ${splitPaceSpeech(paceSec)}입니다.`);
+  function gpsNewState(extra) {
+    return Object.assign({
+      watchId: null,
+      native: false,
+      nativeState: false,
+      sessionId: '',
+      startedAt: Date.now(),
+      paused: false,
+      pausedAt: null,
+      pausedTotalMs: 0,
+      activeMs: 0,
+      activeSyncAt: 0,
+      elapsed: 0,
+      distM: 0,
+      gainM: 0,
+      hasAlt: false,
+      minAlt: null,
+      maxAlt: null,
+      lastLat: null,
+      lastLng: null,
+      lastFixAt: 0,
+      lastFixWall: 0,
+      lastAlt: null,
+      lastAcc: null,
+      fixCount: 0,
+      track: [],
+      alts: [],
+      splits: [],
+      lastSplitKm: 0,
+      voiceDone: {}
+    }, extra || {});
+  }
+  // 일시정지 구간을 제외한 경과 시간(ms)
+  function gpsActiveMs(state, nowMs) {
+    const s = state || gps;
+    if (!s) return 0;
+    const now = Number.isFinite(nowMs) ? nowMs : Date.now();
+    if (s.nativeState && Number.isFinite(Number(s.activeMs))) {
+      const base = Math.max(0, Number(s.activeMs) || 0);
+      if (s.paused) return base;
+      const at = Number(s.activeSyncAt);
+      if (!Number.isFinite(at) || at <= 0) return base;
+      return base + Math.max(0, now - at);
     }
+    const started = Number(s.startedAt) || now;
+    let elapsed = Math.max(0, now - started - Math.max(0, Number(s.pausedTotalMs) || 0));
+    if (s.paused && s.pausedAt) elapsed -= Math.max(0, now - Number(s.pausedAt));
+    return Math.max(0, elapsed);
+  }
+  function gpsSplitSpeechText(km, elapsedSec) {
+    const paceSec = Math.max(1, Number(elapsedSec) || 0) / Math.max(1, Number(km) || 1);
+    return `${km}킬로미터. 현재 평균 페이스는 ${splitPaceSpeech(paceSec)}입니다.`;
+  }
+  // 1km 구간 기록: 1km를 넘길 때마다 구간 페이스·누적 시간을 남기고 (JS 모드면) 음성 안내
+  function gpsRecordSplits() {
+    if (!gps) return [];
+    const kmNow = Math.floor(gps.distM / 1000);
+    if (kmNow <= (gps.lastSplitKm || 0)) return [];
+    if (!Array.isArray(gps.splits)) gps.splits = [];
+    const added = [];
+    while ((gps.lastSplitKm || 0) < kmNow) {
+      gps.lastSplitKm = (gps.lastSplitKm || 0) + 1;
+      const elapsedSec = Math.max(1, Math.round(gpsActiveMs(gps) / 1000));
+      const prevElapsed = gps.splits.length ? Number(gps.splits[gps.splits.length - 1].elapsedSec) || 0 : 0;
+      const splitSec = Math.max(1, elapsedSec - prevElapsed);
+      const split = { km: gps.lastSplitKm, distKm: 1, splitSec: splitSec, paceSec: splitSec, elapsedSec: elapsedSec };
+      gps.splits.push(split);
+      added.push(split);
+      if (!gps.nativeState && splitTtsEnabled()) {
+        splitTtsSpeak(gpsSplitSpeechText(gps.lastSplitKm, elapsedSec));
+      }
+    }
+    renderGpsSplits();
+    return added;
+  }
+  function gpsCheckSplitTts() {
+    return gpsRecordSplits();
+  }
+  function gpsSignalInfo(acc) {
+    if (acc == null || acc === '' || !Number.isFinite(Number(acc)) || Number(acc) <= 0) {
+      return { level: 'idle', label: '신호 대기 중', acc: null };
+    }
+    const a = Number(acc);
+    if (a <= 12) return { level: 'good', label: '정확함', acc: a };
+    if (a <= 30) return { level: 'fair', label: '양호', acc: a };
+    return { level: 'weak', label: '약함', acc: a };
+  }
+  function renderGpsSignal() {
+    if (!gpsSignalBox) return;
+    const acc = gps ? gps.lastAcc : null;
+    const info = gpsSignalInfo(acc);
+    gpsSignalBox.setAttribute('data-level', info.level);
+    gpsSignalBox.setAttribute('data-acc', info.acc != null ? String(Math.round(info.acc)) : '');
+    if (gpsSignalText) gpsSignalText.textContent = info.label;
+    if (gpsSignalAcc) gpsSignalAcc.textContent = info.acc != null ? '±' + Math.round(info.acc) + 'm' : '±--m';
+    gpsSignalBox.classList.toggle('is-live', !!(gps && !gps.paused));
+  }
+  function updateGpsSplitsNow() {
+    if (!gpsSplitsNow) return;
+    if (!gps) { gpsSplitsNow.textContent = '0.00 km'; return; }
+    if (gps.paused) { gpsSplitsNow.textContent = '일시정지됨'; return; }
+    const km = gps.distM / 1000;
+    const nextKm = Math.floor(km) + 1;
+    gpsSplitsNow.textContent = `${km.toFixed(2)} km · 다음 1km까지 ${Math.max(0, nextKm - km).toFixed(2)} km`;
+  }
+  function renderGpsSplits() {
+    if (!gpsSplitsList) return;
+    const splits = (gps && Array.isArray(gps.splits)) ? gps.splits : [];
+    if (!splits.length) {
+      gpsSplitsList.innerHTML = '';
+      if (gpsSplitsEmpty) gpsSplitsEmpty.classList.remove('hidden');
+    } else {
+      if (gpsSplitsEmpty) gpsSplitsEmpty.classList.add('hidden');
+      gpsSplitsList.innerHTML = splits.map(s => `
+        <div class="gps-split-row" data-km="${Number(s.km)}">
+          <span class="gps-split-km">${Number(s.km)} km</span>
+          <span class="gps-split-dist">${Number(s.distKm || 1).toFixed(2)} km</span>
+          <span class="gps-split-pace">${fmtPace(s.splitSec)}/km</span>
+          <span class="gps-split-time">${fmtTime(s.elapsedSec)}</span>
+        </div>`).join('');
+    }
+    updateGpsSplitsNow();
   }
   function weatherMetaForRun() {
     const w = (typeof weatherLast === 'function') ? weatherLast() : null;
@@ -3777,12 +4239,33 @@ html, body {
     gpsTrackSvg.classList.add('hidden');
     gpsTrackSvg.innerHTML = '';
     gpsTrackEmpty.classList.remove('hidden');
-    gpsTrackEmpty.textContent = "'START'를 누르면 여기에 내가 뛴 경로가 그려져요.";
+    gpsTrackEmpty.textContent = "'RUN'을 누르면 여기에 내가 뛴 경로가 그려져요.";
     gpsPointCountEl.textContent = '0개 지점';
+    if (gpsSplitsList) gpsSplitsList.innerHTML = '';
+    if (gpsSplitsEmpty) gpsSplitsEmpty.classList.remove('hidden');
+    if (gpsSplitsNow) gpsSplitsNow.textContent = '0.00 km';
+    renderGpsSignal();
+  }
+  function setGpsPausedUi(paused) {
+    if (gpsPauseLabel) gpsPauseLabel.textContent = paused ? 'RESUME' : 'PAUSE';
+    if (gpsPauseBtn) {
+      gpsPauseBtn.classList.toggle('is-paused', !!paused);
+      gpsPauseBtn.setAttribute('aria-label', paused ? '러닝 재개' : '일시정지');
+      gpsPauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+    }
+    if (gpsPausedBanner) gpsPausedBanner.classList.toggle('hidden', !paused);
+    const box = document.getElementById('gpsCard');
+    if (box) box.classList.toggle('is-paused', !!paused);
   }
   function setGpsRunningUi(running) {
-    gpsStartLabel.textContent = running ? '기록 종료' : 'START';
-    gpsStartIcon.setAttribute('href', running ? '#glyph-flag' : '#glyph-play');
+    if (gpsStartBtn) {
+      gpsStartBtn.classList.toggle('hidden', !!running);
+      gpsStartBtn.disabled = !!running;
+    }
+    if (gpsCtrlRow) gpsCtrlRow.classList.toggle('hidden', !running);
+    if (gpsStartLabel) gpsStartLabel.textContent = 'RUN';
+    if (running) setGpsPausedUi(!!(gps && gps.paused));
+    else setGpsPausedUi(false);
     // 다른 탭을 보고 있어도 GPS 러닝 탭 버튼에 측정 중 표시를 남긴다
     const liveDot = document.getElementById('tabGpsLiveDot');
     if (liveDot) liveDot.classList.toggle('hidden', !running);
@@ -3795,7 +4278,7 @@ html, body {
   }
   function updateGpsClock() {
     if (!gps) return;
-    const elapsed = Math.floor((Date.now() - gps.startedAt) / 1000);
+    const elapsed = Math.floor(gpsActiveMs(gps) / 1000);
     gps.elapsed = elapsed;
     const distKm = gps.distM / 1000;
     gpsTimeEl.textContent = fmtTime(elapsed);
@@ -3803,6 +4286,8 @@ html, body {
     gpsPaceEl.textContent = distKm >= 0.05 ? fmtPace(elapsed / distKm) + '/km' : '-';
     gpsGainEl.textContent = '+' + Math.round(gps.gainM) + ' m';
     gpsAltNoteEl.classList.toggle('hidden', gps.hasAlt);
+    updateGpsSplitsNow();
+    renderGpsSignal();
     // 대회준비에서 음성 ON으로 설정한 젤·급수 구간에 도달하면 1회 자동 발화
     if (typeof prepCheckVoiceTriggers === 'function') prepCheckVoiceTriggers();
   }
@@ -3831,6 +4316,30 @@ html, body {
     if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
     const now = Number.isFinite(timeMs) ? timeMs : Date.now();
     const accuracy = Number.isFinite(acc) ? acc : 999;
+    gps.lastAcc = accuracy;
+    gps.lastFixWall = now;
+    gps.fixCount = (gps.fixCount || 0) + 1;
+
+    if (gps.nativeState) {
+      // 네이티브 서비스가 누적한 상태가 기준: JS는 신호 상태와 실시간 경로 표시만 갱신
+      if (!gps.paused) {
+        const lastP = gps.track.length ? gps.track[gps.track.length - 1] : null;
+        if (!lastP || haversineM(lastP[0], lastP[1], lat, lng) >= 1.0) gps.track.push([lat, lng]);
+      }
+      gps.lastLat = lat; gps.lastLng = lng; gps.lastFixAt = now;
+      renderGpsSignal();
+      updateGpsClock();
+      renderGpsTrack();
+      return;
+    }
+
+    if (gps.paused) {
+      // 일시정지 중에는 거리를 더하지 않고 현재 위치만 갱신 (재개하면 여기서부터 이어서 측정)
+      gps.lastLat = lat; gps.lastLng = lng; gps.lastFixAt = now;
+      renderGpsSignal();
+      updateGpsClock();
+      return;
+    }
 
     if (gps.lastLat == null) {
       gps.lastLat = lat; gps.lastLng = lng; gps.lastFixAt = now;
@@ -3845,9 +4354,9 @@ html, body {
         gps.lastLat = lat; gps.lastLng = lng; gps.lastFixAt = now; // 비정상 점프는 거리에 더하지 않음
       } else {
         gps.distM += step;
-        gpsCheckSplitTts();
         gps.track.push([lat, lng]);
         gps.lastLat = lat; gps.lastLng = lng; gps.lastFixAt = now;
+        gpsRecordSplits();
       }
     }
 
@@ -3879,31 +4388,147 @@ html, body {
       Number(pos.timestamp) || Date.now()
     );
   }
+
+  /* ── 네이티브 서비스 동기화 (화면 꺼짐·백그라운드 기록 유지) ── */
+  function applyNativeStateToGps(target, st, opts) {
+    if (!target || !st) return;
+    target.nativeState = true;
+    if (st.sessionId) target.sessionId = String(st.sessionId);
+    if (Number.isFinite(Number(st.startedAt))) target.startedAt = Number(st.startedAt);
+    if (Number.isFinite(Number(st.activeMs))) {
+      target.activeMs = Math.max(0, Number(st.activeMs));
+      target.activeSyncAt = Date.now();
+    }
+    target.paused = !!st.paused;
+    if (Number.isFinite(Number(st.distM))) target.distM = Math.max(0, Number(st.distM));
+    if (Number.isFinite(Number(st.gainM))) target.gainM = Math.max(0, Number(st.gainM));
+    if (st.hasAlt != null) target.hasAlt = !!st.hasAlt;
+    if (st.minAlt != null && Number.isFinite(Number(st.minAlt))) target.minAlt = Number(st.minAlt);
+    if (st.maxAlt != null && Number.isFinite(Number(st.maxAlt))) target.maxAlt = Number(st.maxAlt);
+    if (st.lastAlt != null && Number.isFinite(Number(st.lastAlt))) target.lastAlt = Number(st.lastAlt);
+    if (st.lastLat != null && Number.isFinite(Number(st.lastLat))) target.lastLat = Number(st.lastLat);
+    if (st.lastLng != null && Number.isFinite(Number(st.lastLng))) target.lastLng = Number(st.lastLng);
+    const accVal = (st.lastAcc != null) ? st.lastAcc : st.acc;
+    if (accVal != null && Number.isFinite(Number(accVal))) target.lastAcc = Number(accVal);
+    if (Number.isFinite(Number(st.fixCount))) target.fixCount = Number(st.fixCount);
+    if (Number.isFinite(Number(st.lastSplitKm))) target.lastSplitKm = Number(st.lastSplitKm);
+    if (Array.isArray(st.splits)) {
+      target.splits = st.splits.map(s => ({
+        km: Number(s.km),
+        distKm: Number(s.distKm || 1),
+        splitSec: Math.round(Number(s.splitSec) || 0),
+        paceSec: Math.round(Number(s.paceSec || s.splitSec) || 0),
+        elapsedSec: Math.round(Number(s.elapsedSec) || 0)
+      }));
+    }
+    if (Array.isArray(st.track) && st.track.length) {
+      const tr = st.track.map(p => Array.isArray(p) ? [Number(p[0]), Number(p[1])] : [Number(p.lat), Number(p.lng)])
+        .filter(p => Number.isFinite(p[0]) && Number.isFinite(p[1]));
+      if (opts && opts.forceTrack) target.track = tr;
+      else if (tr.length > target.track.length) target.track = tr;
+    }
+    if (Array.isArray(st.alts) && st.alts.length) {
+      target.alts = st.alts.map(Number).filter(Number.isFinite);
+    }
+    if (st.shoeId) target.shoeId = String(st.shoeId);
+    if (st.shoeName) target.shoeName = String(st.shoeName);
+  }
+  function applyNativeState(st, opts) {
+    let state = st;
+    if (typeof state === 'string') state = gpsParseJson(state);
+    if (!state || typeof state !== 'object') return false;
+    if (!state.running) {
+      // 서비스가 외부에서 종료된 최종 상태(finished)
+      if (gps && gps.native && state.finished && Number(state.distM) > 0) {
+        applyNativeStateToGps(gps, state, { forceTrack: Array.isArray(state.track) && state.track.length > 0 });
+        stopGps({ skipNativeStop: true, skipPull: true });
+        return true;
+      }
+      return false;
+    }
+    if (!gps) {
+      // WebView가 다시 열렸거나 앱이 백그라운드에서 돌아온 경우: 진행 중인 네이티브 세션 복원
+      gps = gpsNewState({
+        native: true,
+        nativeState: true,
+        sessionId: state.sessionId || ('run_' + Date.now()),
+        startedAt: Number(state.startedAt) || Date.now()
+      });
+      setGpsRunningUi(true);
+      resetGpsLiveUi();
+      gpsTimer = setInterval(updateGpsClock, 250);
+      setGpsNotice('화면을 꺼도 GPS 측정이 계속되고 있어요. 달리는 중이면 기록을 이어서 보여 드릴게요.');
+    }
+    if (!gps.native) return false;
+    applyNativeStateToGps(gps, state, { forceTrack: !!(opts && opts.full && Array.isArray(state.track)) });
+    setGpsRunningUi(true);
+    setGpsPausedUi(!!gps.paused);
+    renderGpsTrack();
+    renderGpsSplits();
+    renderGpsSignal();
+    updateGpsClock();
+    return true;
+  }
+
+  /* ── 대회준비 음성 트리거를 네이티브 서비스로 전달 (화면 꺼짐 중에도 발화) ── */
+  function collectNativeVoiceTriggers() {
+    const out = [];
+    try {
+      if (typeof prepVoiceMasterOn !== 'undefined' && prepVoiceMasterOn && typeof buildPrepGels === 'function' && typeof buildPrepDrinks === 'function') {
+        buildPrepGels(prepPlan, prepGels).forEach(g => {
+          if (typeof prepVoiceOn === 'function' && !prepVoiceOn('gel', g.key)) return;
+          out.push({ key: 'gel:' + g.key, km: Number(g.km) || 0, timeSec: Number(g.timeSec) || 0, text: String(prepVoiceTextFor('gel', g) || '') });
+        });
+        buildPrepDrinks(prepPlan, prepDrinks).forEach(s => {
+          const k = String(s.key);
+          if (typeof prepVoiceOn === 'function' && !prepVoiceOn('drink', k)) return;
+          out.push({ key: 'drink:' + k, km: Number(s.km) || 0, timeSec: Number(s.timeSec) || 0, text: String(prepVoiceTextFor('drink', s) || '') });
+        });
+      }
+    } catch (_) {}
+    return out;
+  }
+  function gpsPushVoiceConfig() {
+    const bridge = gpsNativeBridge();
+    if (!bridge || typeof bridge.setVoiceConfig !== 'function') return false;
+    try {
+      const shoeEl = gpsShoeSelect;
+      const shoeId = shoeEl && shoeEl.value ? shoeEl.value : '';
+      let shoeName = '';
+      if (shoeId) {
+        const sh = getShoes().find(s => s.id === shoeId);
+        if (sh) shoeName = sh.name;
+      }
+      bridge.setVoiceConfig(JSON.stringify({
+        splitTts: splitTtsEnabled(),
+        shoeId: shoeId,
+        shoeName: shoeName,
+        triggers: collectNativeVoiceTriggers()
+      }));
+      return true;
+    } catch (_) { return false; }
+  }
+  function gpsSyncNativeExtras() {
+    const bridge = gpsNativeBridge();
+    if (!bridge) return;
+    try { if (typeof bridge.setSplitTts === 'function') bridge.setSplitTts(splitTtsEnabled()); } catch (_) {}
+    gpsPushVoiceConfig();
+  }
+
   function startGps() {
-    const bridge = nativeBridge();
+    if (gps) return;
+    const bridge = gpsNativeBridge();
     const useNative = !!(bridge && typeof bridge.startTracking === 'function');
     if (!useNative && !navigator.geolocation) {
       setGpsNotice('<strong>위치 기능을 사용할 수 없어요.</strong> 이 기기에서는 GPS 측정이 지원되지 않아요. 위치 권한을 확인한 뒤 다시 시도해 주세요.');
       return;
     }
-    gps = {
-      watchId: null,
+    gps = gpsNewState({
       native: useNative,
-      startedAt: Date.now(),
-      elapsed: 0,
-      distM: 0,
-      gainM: 0,
-      hasAlt: false,
-      minAlt: null,
-      maxAlt: null,
-      lastLat: null,
-      lastLng: null,
-      lastFixAt: 0,
-      lastAlt: null,
-      track: [],
-      alts: [],
-      lastSplitKm: 0
-    };
+      nativeState: false,
+      sessionId: 'run_' + Date.now(),
+      startedAt: Date.now()
+    });
     setGpsRunningUi(true);
     resetGpsLiveUi();
     gpsTrackEmpty.textContent = '위치 신호를 기다리는 중이에요...';
@@ -3911,18 +4536,19 @@ html, body {
     gpsTimer = setInterval(updateGpsClock, 250);
     if (useNative) {
       // Android 앱: 위치 권한 확인 후 포그라운드 서비스로 화면 꺼짐에도 GPS 측정 유지
-      setGpsNotice('위치 신호를 잡는 중이에요. 위치 권한을 허용해 주세요.');
-      try {
-        bridge.startTracking();
-      } catch (err) {
+      const hasStateSync = typeof bridge.getTrackingState === 'function';
+      setGpsNotice('위치 신호를 잡는 중이에요. 위치 권한을 허용해 주세요.' + (hasStateSync ? ' 화면을 꺼도 GPS 기록이 계속돼요.' : ''));
+      gpsPushVoiceConfig();
+      try { bridge.startTracking(); }
+      catch (err) {
         setGpsNotice('<strong>GPS 측정을 시작하지 못했어요.</strong> 위치 권한을 확인한 뒤 다시 눌러 주세요.');
         abortGps();
       }
       return;
     }
-    // 웹 브라우저(미리보기): 브라우저 Geolocation 사용
+    // 웹 브라우저 · Pickle 미니앱: 브라우저 Geolocation 사용
     setGpsNotice('위치 신호를 잡는 중이에요. 위치 권한을 허용해 주세요.');
-    // 페이지 로드 때는 호출하지 않고, 사용자가 'START'를 눌렀을 때만 위치를 요청
+    // 페이지 로드 때는 호출하지 않고, 사용자가 'RUN'을 눌렀을 때만 위치를 요청
     try {
       gps.watchId = navigator.geolocation.watchPosition(onGpsPosition, onGpsError, { enableHighAccuracy: true, maximumAge: 3000, timeout: 10000 });
     } catch (err) {
@@ -3933,7 +4559,7 @@ html, body {
   function onGpsError(err) {
     const code = err && err.code;
     if (code === 1) {
-      setGpsNotice('<strong>위치 권한이 거부되어 있어요.</strong> 앱의 위치 권한을 허용한 뒤 다시 \'START\'를 눌러 주세요.');
+      setGpsNotice('<strong>위치 권한이 거부되어 있어요.</strong> 앱의 위치 권한을 허용한 뒤 다시 \'RUN\'을 눌러 주세요.');
       abortGps();
     } else if (code === 3) {
       setGpsNotice('<strong>위치 신호를 잡지 못했어요.</strong> 하늘이 가려지지 않은 실외에서 잠시 후 다시 시도해 주세요.');
@@ -3941,10 +4567,10 @@ html, body {
       setGpsNotice('<strong>현재 위치를 확인할 수 없어요.</strong> GPS가 켜져 있는지 확인하고 실외에서 다시 시도해 주세요.');
     }
   }
-  function stopGpsWatch() {
+  function stopGpsWatch(opts) {
     if (gps && gps.native) {
-      const bridge = nativeBridge();
-      if (bridge && typeof bridge.stopTracking === 'function') {
+      const bridge = gpsNativeBridge();
+      if (bridge && typeof bridge.stopTracking === 'function' && !(opts && opts.skipNativeStop)) {
         try { bridge.stopTracking(); } catch (_) {}
       }
     }
@@ -3959,39 +4585,82 @@ html, body {
     setGpsRunningUi(false);
     resetGpsLiveUi();
   }
-  function stopGps() {
+  function gpsPauseResume() {
     if (!gps) return;
-    const run = gps;
-    stopGpsWatch();
-    gps = null;
-    setGpsRunningUi(false);
-    const elapsed = Math.max(1, Math.floor((Date.now() - run.startedAt) / 1000));
-    const distKm = run.distM / 1000;
-    if (distKm < 0.05) {
-      resetGpsLiveUi();
-      setGpsNotice('<strong>저장할 이동 거리가 부족해요.</strong> GPS 신호가 잡힌 실외에서 조금 더 이동한 뒤 다시 기록해 주세요.');
-      return;
+    const bridge = gpsNativeBridge();
+    if (gps.paused) {
+      // 재개
+      if (gps.pausedAt) {
+        gps.pausedTotalMs = Math.max(0, Number(gps.pausedTotalMs) || 0) + Math.max(0, Date.now() - gps.pausedAt);
+        gps.pausedAt = null;
+      }
+      gps.paused = false;
+      if (gps.nativeState) gps.activeSyncAt = Date.now();
+      if (gps.native && bridge && typeof bridge.resumeTracking === 'function') {
+        try { bridge.resumeTracking(); } catch (_) {}
+      }
+      setGpsPausedUi(false);
+    } else {
+      if (gps.nativeState) {
+        gps.activeMs = gpsActiveMs(gps);
+        gps.activeSyncAt = Date.now();
+      } else {
+        gps.pausedAt = Date.now();
+      }
+      gps.paused = true;
+      if (gps.native && bridge && typeof bridge.pauseTracking === 'function') {
+        try { bridge.pauseTracking(); } catch (_) {}
+      }
+      setGpsPausedUi(true);
     }
+    updateGpsClock();
+  }
+  function buildRunRecord(run) {
+    const elapsed = Math.max(1, Math.floor(gpsActiveMs(run) / 1000));
+    const distKm = Math.max(0, Number(run.distM) || 0) / 1000;
     const elev = buildElevSummary(run);
+    const startMs = Number(run.startedAt);
     const record = {
-      id: 'run_' + Date.now(),
-      date: new Date().toISOString(),
+      id: run.sessionId || ('run_' + Date.now()),
+      date: new Date(Number.isFinite(startMs) && startMs > 0 ? startMs : Date.now()).toISOString(),
       dist: Number(distKm.toFixed(2)),
       duration: elapsed,
       pace: Math.round(elapsed / distKm),
-      gain: Math.round(run.gainM),
-      hasAlt: run.hasAlt,
+      gain: Math.round(Number(run.gainM) || 0),
+      hasAlt: !!run.hasAlt,
       minAlt: run.hasAlt && run.minAlt != null ? Math.round(run.minAlt) : null,
       maxAlt: run.hasAlt && run.maxAlt != null ? Math.round(run.maxAlt) : null,
       pts: elev.pts,
       usedAlt: elev.usedAlt,
       path: simplifyPath(run.track, 120),
-      pointCount: run.track.length
+      pointCount: Array.isArray(run.track) ? run.track.length : 0,
+      splits: Array.isArray(run.splits) ? run.splits.map(s => ({
+        km: Number(s.km) || 0,
+        distKm: Number(s.distKm || 1),
+        splitSec: Math.round(Number(s.splitSec) || 0),
+        paceSec: Math.round(Number(s.paceSec || s.splitSec) || 0),
+        elapsedSec: Math.round(Number(s.elapsedSec) || 0)
+      })) : []
     };
+    if (record.splits.length === 0) delete record.splits;
+    const pausedMs = run.nativeState ? Math.max(0, Number(run.pausedTotalMs) || 0) : Math.max(0, Number(run.pausedTotalMs) || 0);
+    if (pausedMs > 0) record.pausedSec = Math.round(pausedMs / 1000);
+    if (run.shoeId) record.shoeId = String(run.shoeId);
+    if (run.shoeName) record.shoeName = String(run.shoeName);
+    return record;
+  }
+  function clearNativePending(bridge) {
+    try { if (bridge && typeof bridge.clearPendingRun === 'function') bridge.clearPendingRun(); } catch (_) {}
+  }
+  function saveRunRecord(record, opts) {
+    if (!record || !(Number(record.dist) > 0)) return null;
     const weatherMeta = weatherMetaForRun();
-    if (weatherMeta) record.weather = weatherMeta;
+    if (weatherMeta && !record.weather) record.weather = weatherMeta;
     // GPS 기록 저장 시 착용한 러닝화 마일리지에 방금 달린 거리 자동 누적
-    const chosenShoeId = gpsShoeSelect && gpsShoeSelect.value ? gpsShoeSelect.value : '';
+    let chosenShoeId = record.shoeId || '';
+    if (!chosenShoeId) {
+      chosenShoeId = gpsShoeSelect && gpsShoeSelect.value ? gpsShoeSelect.value : '';
+    }
     if (chosenShoeId) {
       const shoes = getShoes();
       const shoe = shoes.find(s => s.id === chosenShoeId);
@@ -4003,8 +4672,10 @@ html, body {
       }
     }
     const runs = getGpsRuns();
-    runs.unshift(record);
-    saveGpsRuns(runs.slice(0, 50));
+    if (!runs.some(r => r.id === record.id)) {
+      runs.unshift(record);
+      saveGpsRuns(runs.slice(0, 50));
+    }
     resetGpsLiveUi();
     setGpsNotice('');
     renderGpsRuns();
@@ -4013,11 +4684,138 @@ html, body {
     renderInstaRunSelect();
     renderRecords();
     notifyNewEmblems();
-    hcOnRunSaved(record);
+    if (typeof hcOnRunSaved === 'function') hcOnRunSaved(record);
+    return record;
   }
+  function stopGps(opts) {
+    if (!gps) return;
+    const run = gps;
+    const bridge = gpsNativeBridge();
+    // 네이티브 서비스가 누적한 최종 상태를 먼저 받아와 반영
+    if (run.native && !(opts && opts.skipPull) && bridge && typeof bridge.getTrackingState === 'function') {
+      const st = gpsParseJson(safeBridgeCall(bridge, 'getTrackingState'));
+      if (st && Number(st.distM) > 0) applyNativeStateToGps(run, st, { forceTrack: Array.isArray(st.track) && st.track.length > 0 });
+    }
+    stopGpsWatch({ skipNativeStop: !!(opts && opts.skipNativeStop) });
+    gps = null;
+    setGpsRunningUi(false);
+    const distKm = Math.max(0, Number(run.distM) || 0) / 1000;
+    if (distKm < 0.05) {
+      resetGpsLiveUi();
+      setGpsNotice('<strong>저장할 이동 거리가 부족해요.</strong> GPS 신호가 잡힌 실외에서 조금 더 이동한 뒤 다시 기록해 주세요.');
+      if (run.native) clearNativePending(bridge);
+      return;
+    }
+    const record = buildRunRecord(run);
+    if (run.native) clearNativePending(bridge);
+    resetGpsLiveUi();
+    setGpsNotice('');
+    saveRunRecord(record, opts);
+  }
+  function ingestPendingNativeRun() {
+    const bridge = gpsNativeBridge();
+    if (!bridge || typeof bridge.getPendingRun !== 'function') return null;
+    const st = gpsParseJson(safeBridgeCall(bridge, 'getPendingRun'));
+    if (!st || !(Number(st.distM) >= 50)) return null;
+    const id = String(st.sessionId || ('run_' + Date.now()));
+    const runs = getGpsRuns();
+    if (runs.some(r => r.id === id)) { clearNativePending(bridge); return null; }
+    const restore = gpsNewState({ native: true, nativeState: true });
+    applyNativeStateToGps(restore, st, { forceTrack: true });
+    const record = buildRunRecord(restore);
+    record.sourceLabel = '백그라운드 기록';
+    clearNativePending(bridge);
+    return saveRunRecord(record, { fromPending: true });
+  }
+  function bootNativeTracking() {
+    const bridge = gpsNativeBridge();
+    if (!bridge) { if (typeof renderBatteryStatus === 'function') renderBatteryStatus(); return; }
+    try {
+      if (typeof bridge.getTrackingState === 'function' && !gps) {
+        const st = gpsParseJson(safeBridgeCall(bridge, 'getTrackingState'));
+        if (st && st.running) applyNativeState(st, { full: true });
+      }
+      ingestPendingNativeRun();
+    } catch (_) {}
+    if (typeof renderBatteryStatus === 'function') renderBatteryStatus();
+  }
+
+  /* ── 배터리 최적화 제외 (Android 백그라운드 GPS 유지) ── */
+  function batteryBridge() {
+    const b = gpsNativeBridge();
+    return (b && typeof b.requestBatteryOptimization === 'function') ? b : null;
+  }
+  function applyBatteryStatus(status) {
+    const box = document.getElementById('batteryOptStatus');
+    const btn = document.getElementById('batteryOptBtn');
+    const note = document.getElementById('batteryOptNote');
+    const gpsBtn = document.getElementById('gpsBatteryBtn');
+    const b = batteryBridge();
+    let st = status;
+    if (typeof st === 'string') st = gpsParseJson(st);
+    if (!st && b && typeof b.getBatteryStatus === 'function') st = gpsParseJson(safeBridgeCall(b, 'getBatteryStatus'));
+    const ignoring = !!(st && st.ignoring);
+    if (box) {
+      box.classList.remove('hidden');
+      box.innerHTML = !b
+        ? '<strong>Android 앱 전용 안내예요.</strong> 배터리 최적화 제외와 화면 꺼짐 중 백그라운드 GPS 유지는 저스트 런 Android 앱에서 사용할 수 있어요. 미니앱·웹에서는 화면을 켜 둔 동안만 위치가 기록돼요.'
+        : (ignoring
+          ? '<strong>배터리 최적화 제외됨 · 백그라운드 GPS 유지 준비 완료.</strong> 화면을 꺼도 GPS 기록이 계속돼요.'
+          : '<strong>배터리 최적화가 켜져 있어요.</strong> 화면이 꺼지거나 다른 앱을 오래 쓰면 GPS가 중단될 수 있어요. 아래 버튼으로 배터리 최적화에서 제외해 주세요.');
+    }
+    if (box) box.classList.toggle('is-ok', !!b && ignoring);
+    if (btn) btn.disabled = !b || ignoring;
+    if (note) note.textContent = b
+      ? (ignoring ? '이미 배터리 최적화에서 제외되어 있어요.' : '설정 화면이 열리면 "최적화 안 함"을 골라 주세요. 설정 후 상태 새로고침을 누르면 확인돼요.')
+      : 'Android 앱을 설치하면 배터리 최적화 제외 설정을 사용할 수 있어요.';
+    if (gpsBtn) gpsBtn.classList.toggle('hidden', !b);
+    return { native: !!b, ignoring: ignoring };
+  }
+  function renderBatteryStatus() { return applyBatteryStatus(null); }
+  function requestBatteryOpt() {
+    const b = batteryBridge();
+    if (!b) { applyBatteryStatus(null); return false; }
+    try { b.requestBatteryOptimization(); } catch (_) {}
+    return true;
+  }
+  const batteryOptBtnEl = document.getElementById('batteryOptBtn');
+  if (batteryOptBtnEl) batteryOptBtnEl.addEventListener('click', requestBatteryOpt);
+  const batteryOptRefreshEl = document.getElementById('batteryOptRefresh');
+  if (batteryOptRefreshEl) batteryOptRefreshEl.addEventListener('click', renderBatteryStatus);
+  const gpsBatteryBtnEl = document.getElementById('gpsBatteryBtn');
+  if (gpsBatteryBtnEl) gpsBatteryBtnEl.addEventListener('click', requestBatteryOpt);
+  window.__urirunNative = window.__urirunNative || {};
+  window.__urirunNative.onBatteryStatus = function (st) { applyBatteryStatus(st); };
+
+  gpsStartBtn.addEventListener('click', () => {
+    if (gps) return;
+    startGps();
+  });
+  if (gpsPauseBtn) gpsPauseBtn.addEventListener('click', gpsPauseResume);
+  if (gpsStopBtn) gpsStopBtn.addEventListener('click', () => stopGps());
+  gpsShoeSelect.addEventListener('change', () => {
+    gpsShoeChoice = gpsShoeSelect.value;
+  });
+  const gpsSplitTtsToggleEl = document.getElementById('gpsSplitTtsToggle');
+  if (gpsSplitTtsToggleEl) gpsSplitTtsToggleEl.addEventListener('change', () => {
+    try { localStorage.setItem(SPLIT_TTS_KEY, gpsSplitTtsToggleEl.checked ? '1' : '0'); } catch (_) {}
+    try {
+      const b = gpsNativeBridge();
+      if (b && typeof b.setSplitTts === 'function') b.setSplitTts(gpsSplitTtsToggleEl.checked);
+      if (gps) gpsPushVoiceConfig();
+    } catch (_) {}
+  });
+  renderGpsSplitToggle();
+  renderGpsRuns();
+  renderGpsSignal();
 
   function runTrackSvg(path) {
     return `<svg class="run-track" viewBox="0 0 300 92" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${trackMarkup(path, 300, 92)}</svg>`;
+  }
+  function runSplitsHtml(r) {
+    if (!Array.isArray(r.splits) || !r.splits.length) return '';
+    return `<div class="run-splits"><div class="run-splits-head">1km 구간 기록</div>${r.splits.map(s => `
+      <div class="run-split-row"><span>${Number(s.km)} km</span><span>${fmtPace(s.splitSec)}/km</span><span>${fmtTime(s.elapsedSec)}</span></div>`).join('')}</div>`;
   }
   function renderGpsRuns() {
     const runs = getGpsRuns();
@@ -4046,6 +4844,7 @@ html, body {
         ${r.shoeName ? `<div class="run-shoe">착용 러닝화 · <strong>${esc(r.shoeName)}</strong></div>` : ''}
         ${r.note ? `<div class="run-shoe">메모 · <strong>${esc(r.note)}</strong></div>` : ''}
         ${Array.isArray(r.path) && r.path.length > 1 ? runTrackSvg(r.path) : '<div class="tag-alt">GPS 경로 없이 직접 추가한 기록이에요.</div>'}
+        ${runSplitsHtml(r)}
         ${r.hasAlt || r.manual ? '' : '<div class="tag-alt">이 기록은 기기가 고도 정보를 제공하지 않아 획득고도를 0m로 저장했어요.</div>'}
         <div class="run-actions">
           <button class="btn key-btn run-recommend" type="button" data-rec="${esc(r.id)}">이 기록으로 코스 추천하기</button>
@@ -4093,19 +4892,6 @@ html, body {
     setActiveTab('explore', { keepScroll: true });
     addCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
-
-  gpsStartBtn.addEventListener('click', () => {
-    if (gps) stopGps(); else startGps();
-  });
-  gpsShoeSelect.addEventListener('change', () => {
-    gpsShoeChoice = gpsShoeSelect.value;
-  });
-  const gpsSplitTtsToggleEl = document.getElementById('gpsSplitTtsToggle');
-  if (gpsSplitTtsToggleEl) gpsSplitTtsToggleEl.addEventListener('change', () => {
-    try { localStorage.setItem(SPLIT_TTS_KEY, gpsSplitTtsToggleEl.checked ? '1' : '0'); } catch (_) {}
-  });
-  renderGpsSplitToggle();
-  renderGpsRuns();
 
   /* ───────────── 러닝화 마일리지 ───────────── */
   const shoeListEl = document.getElementById('shoeList');
@@ -4158,28 +4944,136 @@ html, body {
     if (hint) { hint.textContent = 'GPS 기록을 저장하면 선택한 러닝화에 방금 달린 거리가 자동으로 누적돼요.'; hint.classList.remove('hidden'); }
   }
 
+  function shoeRunsFor(shoe, runs) {
+    const id = shoe && shoe.id;
+    if (!id) return [];
+    return (Array.isArray(runs) ? runs : [])
+      .filter(r => r && r.shoeId === id && Number(r.dist) > 0 && Number.isFinite(new Date(r.date).getTime()))
+      .slice()
+      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  }
+  function shoePeriodSummary(runList, startMs, endMs) {
+    let km = 0, count = 0, dur = 0;
+    runList.forEach(r => {
+      const t = new Date(r.date).getTime();
+      if (t >= startMs && t < endMs) { km += Number(r.dist) || 0; count += 1; dur += Math.max(0, Number(r.duration) || 0); }
+    });
+    km = round2(km);
+    return { km: km, count: count, duration: Math.round(dur), pace: km > 0 ? Math.round(dur / km) : 0 };
+  }
+  function computeShoeStats(shoe, runs, nowInput) {
+    const now = nowInput instanceof Date ? new Date(nowInput.getTime()) : (nowInput ? new Date(nowInput) : new Date());
+    const y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
+    const mondayOffset = (now.getDay() + 6) % 7;
+    const weekStart = new Date(y, m, d - mondayOffset, 0, 0, 0, 0).getTime();
+    const weekEnd = new Date(y, m, d - mondayOffset + 7, 0, 0, 0, 0).getTime();
+    const monthStart = new Date(y, m, 1, 0, 0, 0, 0).getTime();
+    const monthEnd = new Date(y, m + 1, 1, 0, 0, 0, 0).getTime();
+    const list = shoeRunsFor(shoe, runs);
+    const week = shoePeriodSummary(list, weekStart, weekEnd);
+    const month = shoePeriodSummary(list, monthStart, monthEnd);
+    let km = 0, dur = 0;
+    list.forEach(r => { km += Number(r.dist) || 0; dur += Math.max(0, Number(r.duration) || 0); });
+    km = round2(km);
+    return {
+      shoeId: shoe ? shoe.id : '',
+      totalKm: km,
+      totalCount: list.length,
+      totalDuration: Math.round(dur),
+      avgPace: km > 0 ? Math.round(dur / km) : 0,
+      week: week,
+      month: month,
+      lastDate: list.length ? list[0].date : null,
+      runs: list
+    };
+  }
+  function computeShoeRanking(shoes, runs, nowInput) {
+    const list = (Array.isArray(shoes) ? shoes : []).map(s => {
+      const st = computeShoeStats(s, runs, nowInput);
+      return {
+        id: s.id, name: s.name, worn: !!s.worn,
+        km: Math.max(0, Number(s.km) || 0), goalKm: Number(s.goalKm) || 600,
+        runKm: st.totalKm, runCount: st.totalCount, avgPace: st.avgPace,
+        weekKm: st.week.km, weekCount: st.week.count,
+        monthKm: st.month.km, monthCount: st.month.count,
+        stats: st
+      };
+    });
+    // 누적 거리 기준 순위, 동률이면 착용(기록) 횟수 → 이번 달 거리
+    list.sort((a, b) => (b.km - a.km) || (b.runCount - a.runCount) || (b.monthKm - a.monthKm) || String(a.id).localeCompare(String(b.id)));
+    list.forEach((x, i) => { x.rank = i + 1; });
+    return list;
+  }
+  window.__rcShoes = {
+    stats: computeShoeStats,
+    ranking: computeShoeRanking,
+    runsFor: shoeRunsFor,
+    render: renderShoes
+  };
   function renderShoes() {
     const shoes = getShoes();
+    const allRuns = (typeof prepGetRuns === 'function') ? prepGetRuns() : getGpsRuns();
+    const ranking = computeShoeRanking(shoes, allRuns);
+    const rankOf = {};
+    ranking.forEach(r => { rankOf[r.id] = r; });
     const shoesCountEl = document.getElementById('tabShoesCount');
     if (shoesCountEl) shoesCountEl.textContent = String(shoes.length);
     shoeEmptyEl.classList.toggle('hidden', shoes.length > 0);
     shoeListEl.innerHTML = '';
+
+    const rankBox = document.getElementById('shoeRankBox');
+    const rankEl = document.getElementById('shoeRankList');
+    if (rankBox && rankEl) {
+      rankBox.classList.toggle('hidden', shoes.length === 0);
+      const meta = document.getElementById('shoeRankMeta');
+      if (meta) meta.textContent = shoes.length ? `누적 거리 기준 · ${shoes.length}켤레` : '누적 거리 기준';
+      rankEl.innerHTML = ranking.map(r => `
+        <div class="shoe-rank-row" data-rank="${r.rank}" data-shoe="${esc(r.id)}">
+          <span class="shoe-rank-num rank-${Math.min(r.rank, 4)}">${r.rank}</span>
+          <span class="shoe-rank-name">${esc(r.name)}${r.worn ? ' <span class="badge worn">착용 중</span>' : ''}</span>
+          <span class="shoe-rank-meta">${r.km.toFixed(1)} km · ${r.runCount}회</span>
+        </div>`).join('');
+    }
+
+    const compareBox = document.getElementById('shoeCompareBox');
+    const compareEl = document.getElementById('shoeCompare');
+    if (compareBox && compareEl) {
+      const withRuns = ranking.filter(r => r.avgPace > 0).slice().sort((a, b) => a.avgPace - b.avgPace);
+      compareBox.classList.toggle('hidden', withRuns.length === 0);
+      const paces = withRuns.map(x => x.avgPace);
+      const fastest = paces.length ? Math.min.apply(null, paces) : 0;
+      const slowest = paces.length ? Math.max.apply(null, paces) : 0;
+      compareEl.innerHTML = withRuns.map((x, i) => {
+        const width = slowest === fastest ? 100 : Math.round(45 + 55 * ((slowest - x.avgPace) / (slowest - fastest)));
+        return `<div class="shoe-compare-row${i === 0 ? ' is-fastest' : ''}" data-shoe="${esc(x.id)}">
+          <div class="shoe-compare-top"><span class="shoe-compare-name">${esc(x.name)}${i === 0 && withRuns.length > 1 ? ' <span class="badge shoe-fast-badge">가장 빠름</span>' : ''}</span><span class="shoe-compare-pace">${fmtPace(x.avgPace)}/km</span></div>
+          <div class="bar"><div class="bar-fill" style="width:${width}%;"></div></div>
+          <div class="quiet shoe-compare-sub">${x.runCount}회 · ${x.runKm.toFixed(1)} km · 평균 페이스 ${fmtPace(x.avgPace)}/km</div>
+        </div>`;
+      }).join('');
+    }
+
     shoes.forEach(s => {
       const goal = Number(s.goalKm) > 0 ? Number(s.goalKm) : 600;
       const km = Math.max(0, Number(s.km) || 0);
       const pct = (km / goal) * 100;
       const remain = goal - km;
+      const st = computeShoeStats(s, allRuns);
+      const rk = rankOf[s.id];
       let stateCls = '';
       let stateBadge = '';
       if (pct >= 100) { stateCls = ' over'; stateBadge = '<span class="badge"><span class="dot hard"></span>교체 권장</span>'; }
       else if (pct >= 80) { stateCls = ' warn'; stateBadge = '<span class="badge"><span class="dot mid"></span>교체 임박</span>'; }
       const remainTxt = remain > 0 ? `남은 거리 ${remain.toFixed(1)} km` : (km > goal ? `목표 초과 +${(km - goal).toFixed(1)} km` : '목표 거리 달성');
+      const recentRuns = st.runs.slice(0, 5).map(r => `
+        <div class="shoe-run-row" data-run="${esc(r.id)}"><span class="shoe-run-date">${esc(fmtShortDate(r.date))}</span><span>${Number(r.dist).toFixed(2)} km</span><span>${fmtPace(Number(r.pace) > 0 ? Number(r.pace) : (Number(r.duration) / Number(r.dist)))}/km</span></div>`).join('');
       const item = document.createElement('div');
       item.className = 'shoe-item';
       item.dataset.shoe = s.id;
       item.innerHTML = `
         <div class="shoe-top">
           <div class="shoe-name-row">
+            ${rk ? `<span class="badge shoe-rank-badge">${rk.rank}위</span>` : ''}
             <span class="shoe-name">${esc(s.name)}</span>
             ${s.worn ? '<span class="badge worn">착용 중</span>' : ''}
           </div>
@@ -4192,6 +5086,12 @@ html, body {
         <div class="bar" role="progressbar" aria-label="${esc(s.name)} 마일리지 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(100, Math.round(pct))}">
           <div class="bar-fill${stateCls}" style="width:${Math.min(100, pct).toFixed(1)}%;"></div>
         </div>
+        <div class="shoe-weekmonth">
+          <span class="shoe-wm" data-wm="week"><span class="shoe-wm-k">이번 주</span><strong>${st.week.km.toFixed(1)} km</strong>${st.week.count ? `<span class="quiet">· ${st.week.count}회</span>` : ''}</span>
+          <span class="shoe-wm" data-wm="month"><span class="shoe-wm-k">이번 달</span><strong>${st.month.km.toFixed(1)} km</strong>${st.month.count ? `<span class="quiet">· ${st.month.count}회</span>` : ''}</span>
+        </div>
+        <div class="shoe-stats-line">러닝 <strong>${st.totalCount}회</strong> · 기록 거리 <strong>${st.totalKm.toFixed(1)} km</strong> · 평균 페이스 <strong>${st.avgPace > 0 ? fmtPace(st.avgPace) + '/km' : '-'}</strong></div>
+        ${st.runs.length ? `<div class="shoe-runs">${recentRuns}${st.runs.length > 5 ? `<div class="quiet shoe-run-more">최근 5회 표시 · 총 ${st.runs.length}회</div>` : ''}</div>` : '<div class="quiet shoe-run-empty">이 신발로 저장된 러닝 기록이 아직 없어요. GPS 기록이나 직접 추가 기록에서 이 러닝화를 선택하면 자동으로 집계돼요.</div>'}
         <div class="shoe-foot">
           <span class="quiet shoe-remain">${remainTxt}</span>
           <div class="shoe-actions">
@@ -5481,6 +6381,267 @@ html, body {
     return parts.join(' ');
   }
 
+  /* ── v1.0.6: 캘린더 · 최고 기록(PR) · 통계 · 성장 그래프 ── */
+  const REC_CAL_STATE = { year: null, month: null, selectedKey: null, mode: 'month' };
+  const PR_TARGETS = [
+    { key: 'km5', label: '5 km', km: 5 },
+    { key: 'km10', label: '10 km', km: 10 },
+    { key: 'half', label: '하프', km: 21.1 },
+    { key: 'full', label: '풀코스', km: 42.195 }
+  ];
+  function recRunList(runs) {
+    return (Array.isArray(runs) ? runs : [])
+      .filter(r => r && typeof r === 'object' && Number(r.dist) > 0 && Number.isFinite(new Date(r.date).getTime()))
+      .slice()
+      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  }
+  function recDayKey(d) { return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
+  function recDayKeyOfIso(iso) { const d = new Date(iso); return isNaN(d.getTime()) ? '' : recDayKey(d); }
+  function recCalHeat(km) {
+    if (!(km > 0)) return 0;
+    if (km >= 20) return 4;
+    if (km >= 10) return 3;
+    if (km >= 5) return 2;
+    return 1;
+  }
+  function computeCalendar(runs, year, month) {
+    const list = recRunList(runs);
+    const firstWeekday = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const days = {};
+    list.forEach(r => {
+      const d = new Date(r.date);
+      if (d.getFullYear() === year && d.getMonth() === month) {
+        const k = recDayKey(d);
+        if (!days[k]) days[k] = { km: 0, count: 0, duration: 0, heat: 0 };
+        days[k].km = round2(days[k].km + (Number(r.dist) || 0));
+        days[k].count += 1;
+        days[k].duration += Math.max(0, Number(r.duration) || 0);
+      }
+    });
+    Object.keys(days).forEach(k => { days[k].heat = recCalHeat(days[k].km); });
+    return { year: year, month: month, firstWeekday: firstWeekday, daysInMonth: daysInMonth, days: days };
+  }
+  function computeWeekSummary(runs, dateInput) {
+    const d = dateInput instanceof Date ? new Date(dateInput.getTime()) : new Date(dateInput);
+    const base = isNaN(d.getTime()) ? new Date() : d;
+    const y = base.getFullYear(), m = base.getMonth(), day = base.getDate();
+    const off = (base.getDay() + 6) % 7; // 월요일 시작
+    const ws = new Date(y, m, day - off, 0, 0, 0, 0);
+    const we = new Date(y, m, day - off + 7, 0, 0, 0, 0);
+    const last = new Date(y, m, day - off + 6, 0, 0, 0, 0);
+    let km = 0, count = 0, dur = 0;
+    const days = {};
+    recRunList(runs).forEach(r => {
+      const t = new Date(r.date).getTime();
+      if (t >= ws.getTime() && t < we.getTime()) {
+        km += Number(r.dist) || 0; count += 1; dur += Math.max(0, Number(r.duration) || 0);
+        const k = recDayKey(new Date(r.date));
+        days[k] = round2((days[k] || 0) + (Number(r.dist) || 0));
+      }
+    });
+    km = round2(km);
+    return {
+      startKey: recDayKey(ws), endKey: recDayKey(last),
+      label: `${ws.getMonth() + 1}.${ws.getDate()} ~ ${last.getMonth() + 1}.${last.getDate()}`,
+      km: km, count: count, duration: Math.round(dur), pace: km > 0 ? Math.round(dur / km) : 0, days: days
+    };
+  }
+  function computeMonthSummary(runs, year, month) {
+    const ms = new Date(year, month, 1, 0, 0, 0, 0).getTime();
+    const me = new Date(year, month + 1, 1, 0, 0, 0, 0).getTime();
+    let km = 0, count = 0, dur = 0;
+    recRunList(runs).forEach(r => {
+      const t = new Date(r.date).getTime();
+      if (t >= ms && t < me) { km += Number(r.dist) || 0; count += 1; dur += Math.max(0, Number(r.duration) || 0); }
+    });
+    km = round2(km);
+    return { km: km, count: count, duration: Math.round(dur), pace: km > 0 ? Math.round(dur / km) : 0 };
+  }
+  function computePersonalRecords(runs) {
+    const list = recRunList(runs);
+    const out = {};
+    PR_TARGETS.forEach(t => {
+      let best = null;
+      list.forEach(r => {
+        const dist = Number(r.dist) || 0;
+        const dur = Math.max(0, Number(r.duration) || 0);
+        if (dist + 1e-6 < t.km || dur <= 0) return;
+        const exact = Math.abs(dist - t.km) < 0.01;
+        const estSec = exact ? Math.round(dur) : Math.round(dur * (t.km / dist));
+        if (!best || estSec < best.sec) {
+          best = { sec: estSec, pace: Math.round(estSec / t.km), date: r.date, runId: r.id, dist: round2(dist), exact: exact };
+        }
+      });
+      out[t.key] = best ? Object.assign({ key: t.key, label: t.label, km: t.km }, best) : null;
+    });
+    return out;
+  }
+  function computeMonthlySeries(runs, months, nowInput) {
+    const now = nowInput instanceof Date ? new Date(nowInput.getTime()) : (nowInput ? new Date(nowInput) : new Date());
+    const y = now.getFullYear(), m = now.getMonth();
+    const list = recRunList(runs);
+    const out = [];
+    const n = Math.max(1, Number(months) || 6);
+    for (let i = n - 1; i >= 0; i--) {
+      const ms = new Date(y, m - i, 1, 0, 0, 0, 0);
+      const me = new Date(y, m - i + 1, 1, 0, 0, 0, 0);
+      let km = 0, count = 0, dur = 0;
+      list.forEach(r => {
+        const t = new Date(r.date).getTime();
+        if (t >= ms.getTime() && t < me.getTime()) { km += Number(r.dist) || 0; count += 1; dur += Math.max(0, Number(r.duration) || 0); }
+      });
+      km = round2(km);
+      out.push({
+        key: `${ms.getFullYear()}-${pad2(ms.getMonth() + 1)}`,
+        label: `${ms.getFullYear()}.${pad2(ms.getMonth() + 1)}`,
+        shortLabel: `${ms.getMonth() + 1}월`,
+        km: km, count: count, duration: Math.round(dur),
+        pace: km > 0 ? Math.round(dur / km) : 0
+      });
+    }
+    return out;
+  }
+  function recChartDistSvg(series) {
+    const W = 320, H = 150, padL = 8, padR = 8, padT = 18, padB = 28;
+    const list = Array.isArray(series) ? series : [];
+    const maxKm = Math.max.apply(null, list.map(s => s.km).concat([1]));
+    const n = Math.max(1, list.length);
+    const gap = 8;
+    const bw = (W - padL - padR - gap * (n - 1)) / n;
+    const chartH = H - padT - padB;
+    const bars = list.map((s, i) => {
+      const bh = Math.max(s.km > 0 ? 4 : 1, Math.round((s.km / maxKm) * chartH));
+      const x = padL + i * (bw + gap);
+      const y = padT + chartH - bh;
+      const cur = i === n - 1;
+      const valTxt = s.km > 0 ? `<text x="${(x + bw / 2).toFixed(1)}" y="${(y - 4).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor">${s.km >= 10 ? Math.round(s.km) : s.km.toFixed(1)}</text>` : '';
+      return `<rect class="rec-chart-bar${cur ? ' is-current' : ''}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh}" rx="5" fill="${cur ? 'var(--accent)' : 'var(--key)'}" opacity="${cur ? '1' : '.55'}"></rect>` + valTxt +
+        `<text x="${(x + bw / 2).toFixed(1)}" y="${H - 11}" text-anchor="middle" font-size="9.5" fill="var(--quiet)">${esc(s.shortLabel)}</text>`;
+    }).join('');
+    return `<svg class="rec-chart-svg" data-chart="dist" viewBox="0 0 ${W} ${H}" role="img" aria-label="월별 거리 추이">${bars}<line x1="${padL}" y1="${padT + chartH}" x2="${W - padR}" y2="${padT + chartH}" stroke="var(--track)" stroke-width="1"></line></svg>`;
+  }
+  function recChartPaceSvg(series) {
+    const W = 320, H = 150, padL = 16, padR = 16, padT = 20, padB = 28;
+    const list = Array.isArray(series) ? series : [];
+    const pts = [];
+    list.forEach((s, i) => { if (s.pace > 0) pts.push({ s: s, i: i }); });
+    if (!pts.length) return '<div class="quiet rec-chart-empty">기록이 쌓이면 월별 평균 페이스 변화가 여기에 그려져요.</div>';
+    const paces = pts.map(p => p.s.pace);
+    let minP = Math.min.apply(null, paces), maxP = Math.max.apply(null, paces);
+    if (maxP - minP < 20) { maxP += 15; minP = Math.max(60, minP - 15); }
+    const chartW = W - padL - padR, chartH = H - padT - padB;
+    const n = Math.max(1, list.length);
+    const xOf = i => padL + (n <= 1 ? chartW / 2 : (i * chartW) / (n - 1));
+    const yOf = p => padT + ((p - minP) / (maxP - minP)) * chartH; // 빠를수록(작을수록) 위쪽
+    const line = pts.map(p => `${xOf(p.i).toFixed(1)},${yOf(p.s.pace).toFixed(1)}`).join(' ');
+    const dots = pts.map(p => `<circle cx="${xOf(p.i).toFixed(1)}" cy="${yOf(p.s.pace).toFixed(1)}" r="4" fill="var(--accent)" stroke="var(--card)" stroke-width="1.5"></circle><text x="${xOf(p.i).toFixed(1)}" y="${(yOf(p.s.pace) - 8).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor">${fmtPace(p.s.pace)}</text>`).join('');
+    const labels = list.map((s, i) => `<text x="${xOf(i).toFixed(1)}" y="${H - 11}" text-anchor="middle" font-size="9.5" fill="var(--quiet)">${esc(s.shortLabel)}</text>`).join('');
+    return `<svg class="rec-chart-svg" data-chart="pace" viewBox="0 0 ${W} ${H}" role="img" aria-label="월별 평균 페이스 변화">` +
+      `<line x1="${padL}" y1="${padT + chartH}" x2="${W - padR}" y2="${padT + chartH}" stroke="var(--track)" stroke-width="1"></line>` +
+      (pts.length > 1 ? `<polyline points="${line}" fill="none" stroke="var(--key)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></polyline>` : '') +
+      dots + labels + `</svg>`;
+  }
+  function renderRecordsCalendar(runsOpt) {
+    const runs = Array.isArray(runsOpt) ? runsOpt : getGpsRuns();
+    const now = new Date();
+    if (REC_CAL_STATE.year == null || REC_CAL_STATE.month == null) {
+      REC_CAL_STATE.year = now.getFullYear();
+      REC_CAL_STATE.month = now.getMonth();
+      REC_CAL_STATE.selectedKey = recDayKey(now);
+    }
+    const y = REC_CAL_STATE.year, m = REC_CAL_STATE.month;
+    const title = document.getElementById('recCalTitle');
+    if (title) title.textContent = `${y}.${pad2(m + 1)}`;
+    const grid = document.getElementById('recCalGrid');
+    if (grid) {
+      const cal = computeCalendar(runs, y, m);
+      let html = '';
+      for (let i = 0; i < cal.firstWeekday; i++) html += '<span class="rec-cal-cell rec-cal-blank" aria-hidden="true"></span>';
+      for (let d = 1; d <= cal.daysInMonth; d++) {
+        const key = `${y}-${pad2(m + 1)}-${pad2(d)}`;
+        const info = cal.days[key] || null;
+        const heat = info ? info.heat : 0;
+        const selected = REC_CAL_STATE.selectedKey === key;
+        const isToday = recDayKey(now) === key;
+        const dow = new Date(y, m, d).getDay();
+        html += `<button class="rec-cal-cell${heat ? ' has-run heat-' + heat : ''}${selected ? ' is-selected' : ''}${isToday ? ' is-today' : ''}${dow === 0 ? ' is-sun' : ''}${dow === 6 ? ' is-sat' : ''}" type="button" data-cal-day="${key}" data-heat="${heat}" aria-label="${m + 1}월 ${d}일${info ? ', ' + info.km.toFixed(1) + '킬로미터' : ''}" aria-pressed="${selected ? 'true' : 'false'}">
+          <span class="rec-cal-num">${d}</span>
+          <span class="rec-cal-km">${info && info.km > 0 ? (info.km >= 10 ? info.km.toFixed(0) : info.km.toFixed(1)) : ''}</span>
+        </button>`;
+      }
+      grid.innerHTML = html;
+    }
+    const sumEl = document.getElementById('recCalSummary');
+    if (sumEl) {
+      if (REC_CAL_STATE.mode === 'week') {
+        const sel = REC_CAL_STATE.selectedKey ? new Date(REC_CAL_STATE.selectedKey + 'T12:00:00') : now;
+        const wk = computeWeekSummary(runs, isNaN(sel.getTime()) ? now : sel);
+        sumEl.innerHTML = `<div class="rec-cal-sum-main"><span class="rec-label">주간 요약 · ${esc(wk.label)}</span><div class="rec-km"><strong>${fmtKm(wk.km)}</strong><span> km</span></div></div><div class="rec-cal-sum-side"><span>${wk.count}회</span><span>${fmtTime(wk.duration)}</span><span>평균 페이스 ${wk.pace > 0 ? fmtPace(wk.pace) + '/km' : '-'}</span></div>`;
+      } else {
+        const mo = computeMonthSummary(runs, y, m);
+        sumEl.innerHTML = `<div class="rec-cal-sum-main"><span class="rec-label">월간 요약 · ${y}.${pad2(m + 1)}</span><div class="rec-km"><strong>${fmtKm(mo.km)}</strong><span> km</span></div></div><div class="rec-cal-sum-side"><span>${mo.count}회</span><span>${fmtTime(mo.duration)}</span><span>평균 페이스 ${mo.pace > 0 ? fmtPace(mo.pace) + '/km' : '-'}</span></div>`;
+      }
+    }
+    const dayEl = document.getElementById('recCalDay');
+    if (dayEl) {
+      const key = REC_CAL_STATE.selectedKey;
+      const dayRuns = key ? recRunList(runs).filter(r => recDayKeyOfIso(r.date) === key) : [];
+      if (!key) {
+        dayEl.innerHTML = '<div class="quiet rec-cal-day-empty">날짜를 누르면 그날의 러닝 기록이 표시돼요.</div>';
+      } else {
+        const kp = key.split('-').map(Number);
+        const dow = GPS_DAYS[new Date(kp[0], kp[1] - 1, kp[2]).getDay()];
+        if (!dayRuns.length) {
+          dayEl.innerHTML = `<div class="rec-cal-day-head">${kp[0]}.${pad2(kp[1])}.${pad2(kp[2])} · ${dow}</div><div class="quiet rec-cal-day-empty">이 날은 러닝 기록이 없어요.</div>`;
+        } else {
+          const tot = dayRuns.reduce((s, r) => s + (Number(r.dist) || 0), 0);
+          dayEl.innerHTML = `<div class="rec-cal-day-head">${kp[0]}.${pad2(kp[1])}.${pad2(kp[2])} · ${dow} · ${fmtKm(tot)} km</div>` + dayRuns.map(r => `
+            <div class="rec-cal-run" data-run="${esc(r.id)}">
+              <span class="rec-cal-run-km">${Number(r.dist).toFixed(2)} km</span>
+              <span class="rec-cal-run-time">${fmtTime(r.duration)}</span>
+              <span class="rec-cal-run-pace">${fmtPace(r.pace)}/km</span>
+            </div>`).join('');
+        }
+      }
+    }
+  }
+  const recCalGridEl = document.getElementById('recCalGrid');
+  if (recCalGridEl) recCalGridEl.addEventListener('click', (e) => {
+    const btn = e && e.target && e.target.closest ? e.target.closest('[data-cal-day]') : null;
+    if (!btn) return;
+    const key = btn.getAttribute('data-cal-day');
+    if (key) { REC_CAL_STATE.selectedKey = key; renderRecordsCalendar(); }
+  });
+  const recCalPrevBtn = document.getElementById('recCalPrev');
+  if (recCalPrevBtn) recCalPrevBtn.addEventListener('click', () => {
+    const now = new Date();
+    if (REC_CAL_STATE.year == null) { REC_CAL_STATE.year = now.getFullYear(); REC_CAL_STATE.month = now.getMonth(); }
+    REC_CAL_STATE.month -= 1;
+    if (REC_CAL_STATE.month < 0) { REC_CAL_STATE.month = 11; REC_CAL_STATE.year -= 1; }
+    renderRecordsCalendar();
+  });
+  const recCalNextBtn = document.getElementById('recCalNext');
+  if (recCalNextBtn) recCalNextBtn.addEventListener('click', () => {
+    const now = new Date();
+    if (REC_CAL_STATE.year == null) { REC_CAL_STATE.year = now.getFullYear(); REC_CAL_STATE.month = now.getMonth(); }
+    REC_CAL_STATE.month += 1;
+    if (REC_CAL_STATE.month > 11) { REC_CAL_STATE.month = 0; REC_CAL_STATE.year += 1; }
+    renderRecordsCalendar();
+  });
+  const recCalModeEl = document.getElementById('recCalMode');
+  if (recCalModeEl) recCalModeEl.addEventListener('click', (e) => {
+    const chip = e && e.target && e.target.closest ? e.target.closest('[data-cal-mode]') : null;
+    if (!chip) return;
+    REC_CAL_STATE.mode = chip.getAttribute('data-cal-mode') === 'week' ? 'week' : 'month';
+    recCalModeEl.querySelectorAll('[data-cal-mode]').forEach(c => {
+      const on = c.getAttribute('data-cal-mode') === REC_CAL_STATE.mode;
+      c.classList.toggle('active', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    renderRecordsCalendar();
+  });
+
   function renderRecords() {
     const runs = getGpsRuns();
     const stats = computeRunStats(runs);
@@ -5492,6 +6653,40 @@ html, body {
         <svg class="glyph coach-icon" aria-hidden="true"><use href="#glyph-trending-up"></use></svg>
         <div class="coach-text">${buildCoachComment(stats, em)}</div>`;
     }
+
+    // ── 통계 타일: 평균 페이스 · 월간 마일리지 · 러닝 빈도 · 누적 거리 ──
+    const statsGrid = document.getElementById('recStatsGrid');
+    if (statsGrid) {
+      const avgPace = stats.total.km > 0 ? stats.total.pace : 0;
+      statsGrid.innerHTML = `
+        <div class="rec-stat-tile"><div class="metric-label">평균 페이스</div><div class="metric-val rec-stat-val" id="recAvgPace">${avgPace > 0 ? fmtPace(avgPace) + '/km' : '-'}</div><div class="quiet rec-stat-sub">전체 누적 ${fmtKm(stats.total.km)} km 기준</div></div>
+        <div class="rec-stat-tile"><div class="metric-label">월간 마일리지</div><div class="metric-val rec-stat-val" id="recMonthKm">${fmtKm(stats.month.km)} km</div><div class="quiet rec-stat-sub">${stats.monthLabel} · ${stats.month.count}회</div></div>
+        <div class="rec-stat-tile"><div class="metric-label">러닝 빈도</div><div class="metric-val rec-stat-val" id="recRunFreq">${stats.count}회</div><div class="quiet rec-stat-sub">이번 주 ${stats.week.count}회 · 이번 달 ${stats.month.count}회</div></div>
+        <div class="rec-stat-tile"><div class="metric-label">누적 거리</div><div class="metric-val rec-stat-val" id="recTotalKm">${fmtKm(stats.total.km)} km</div><div class="quiet rec-stat-sub">총 ${stats.total.count}회 · ${fmtTime(stats.total.duration)}</div></div>`;
+    }
+
+    // ── 최고 기록 (PR) ──
+    const prGrid = document.getElementById('recPrGrid');
+    if (prGrid) {
+      const prs = computePersonalRecords(runs);
+      prGrid.innerHTML = PR_TARGETS.map(t => {
+        const pr = prs[t.key];
+        if (!pr) {
+          return `<div class="rec-pr-card rec-pr-empty" data-pr="${t.key}"><div class="rec-pr-label">${t.label}</div><div class="rec-pr-time">-</div><div class="quiet rec-pr-sub">${t.label} 이상 달린 기록이 아직 없어요. 이 거리를 완주하면 최고 기록이 쌓여요.</div></div>`;
+        }
+        return `<div class="rec-pr-card" data-pr="${t.key}"><div class="rec-pr-label">${t.label}</div><div class="rec-pr-time">${fmtTime(pr.sec)}</div><div class="quiet rec-pr-sub">${fmtPace(pr.pace)}/km · ${esc(fmtShortDate(pr.date))}${pr.exact ? '' : ' · ' + Number(pr.dist).toFixed(1) + 'km 기록 기준 환산'}</div></div>`;
+      }).join('');
+    }
+
+    // ── 개인 기록 변화 그래프 (SVG) ──
+    const series = computeMonthlySeries(runs, 6);
+    const distEl = document.getElementById('recChartDist');
+    if (distEl) distEl.innerHTML = recChartDistSvg(series);
+    const paceEl = document.getElementById('recChartPace');
+    if (paceEl) paceEl.innerHTML = recChartPaceSvg(series);
+
+    // ── 캘린더 (일별·주별·월별 거리) ──
+    renderRecordsCalendar(runs);
 
     const nextBox = document.getElementById('emblemNextBox');
     if (nextBox) {
@@ -6005,13 +7200,27 @@ html, body {
       const msg = '<strong>' + esc(state.message) + '</strong>';
       abortGps();
       setGpsNotice(msg);
-    } else if (gps.distM >= 50) {
-      // 알림의 '기록 종료' 버튼 등 외부에서 서비스가 멈춘 경우: 측정하던 기록을 저장합니다.
-      stopGps();
     } else {
-      abortGps();
-      setGpsNotice('<strong>저장할 이동 거리가 부족해요.</strong> GPS 신호가 잡힌 실외에서 조금 더 이동한 뒤 다시 기록해 주세요.');
+      // 서비스가 외부(알림의 '기록 종료' 등)에서 멈춘 경우: 네이티브 최종 상태로 기록을 저장합니다.
+      const bridge = gpsNativeBridge();
+      let st = null;
+      if (bridge && typeof bridge.getTrackingState === 'function') st = gpsParseJson(safeBridgeCall(bridge, 'getTrackingState'));
+      if (st && st.finished && Number(st.distM) >= 50) {
+        applyNativeStateToGps(gps, st, { forceTrack: Array.isArray(st.track) && st.track.length > 0 });
+        stopGps({ skipNativeStop: true, skipPull: true });
+      } else if (gps.distM >= 50) {
+        stopGps({ skipNativeStop: true, skipPull: true });
+      } else {
+        abortGps();
+        setGpsNotice('<strong>저장할 이동 거리가 부족해요.</strong> GPS 신호가 잡힌 실외에서 조금 더 이동한 뒤 다시 기록해 주세요.');
+      }
     }
+  };
+  window.__urirunNative.onTrackUpdate = function (state) {
+    applyNativeState(state, null);
+  };
+  window.__urirunNative.onTrackingSync = function (state) {
+    applyNativeState(state, { full: true });
   };
   window.__urirunNative.onLocation = function (fix) {
     if (!fix || !gps || !gps.native) return;
@@ -6358,7 +7567,7 @@ html, body {
         if (typeof window.speechSynthesis.cancel === 'function') window.speechSynthesis.cancel();
         const u = new window.SpeechSynthesisUtterance(msg);
         u.lang = 'ko-KR';
-        u.rate = 0.95;
+        u.rate = 1.0;
         u.pitch = 1.0;
         window.speechSynthesis.speak(u);
         return 'web';
@@ -6416,8 +7625,10 @@ html, body {
   function prepCheckVoiceTriggers() {
     if (typeof gps === 'undefined' || !gps) return [];
     if (!prepVoiceMasterOn) return [];
+    if (gps.nativeState) return []; // 네이티브 서비스가 화면 꺼짐 중에도 직접 발화
+    if (gps.paused) return []; // 일시정지 중에는 경과 시간·거리 모두 멈춤
     if (!gps.voiceDone || typeof gps.voiceDone !== 'object') gps.voiceDone = {};
-    const elapsedSec = Math.max(0, Math.floor((Date.now() - gps.startedAt) / 1000));
+    const elapsedSec = Math.max(0, Math.floor((typeof gpsActiveMs === 'function' ? gpsActiveMs(gps) : (Date.now() - gps.startedAt)) / 1000));
     const distKm = Math.max(0, Number(gps.distM) || 0) / 1000;
     const fired = [];
     buildPrepGels(prepPlan, prepGels).forEach(g => {
@@ -7727,7 +8938,17 @@ html, body {
     matchesPurpose: matchesPurpose,
     purposesOf: purposesOf,
     inferPurpose: inferPurpose,
-    fmtKm: fmtKm
+    fmtKm: fmtKm,
+    calendar: computeCalendar,
+    weekSummary: computeWeekSummary,
+    monthSummary: computeMonthSummary,
+    personalRecords: computePersonalRecords,
+    monthlySeries: computeMonthlySeries,
+    chartDistSvg: recChartDistSvg,
+    chartPaceSvg: recChartPaceSvg,
+    renderCalendar: renderRecordsCalendar,
+    calState: function () { return REC_CAL_STATE; },
+    heat: recCalHeat
   };
   window.__rcInsta = {
     buildSpec: buildInstaSpec,
@@ -7785,12 +9006,26 @@ html, body {
     start: startGps,
     stop: stopGps,
     tick: updateGpsClock,
-    fix: typeof handleGpsFix === 'function' ? handleGpsFix : null,
+    fix: handleGpsFix,
     state: function () { return gps; },
     lastSpoken: '',
     splitEnabled: splitTtsEnabled,
     checkSplit: gpsCheckSplitTts,
-    speak: splitTtsSpeak
+    speak: splitTtsSpeak,
+    pause: gpsPauseResume,
+    pauseResume: gpsPauseResume,
+    activeMs: function () { return gpsActiveMs(gps); },
+    signal: function () { return gpsSignalInfo(gps ? gps.lastAcc : null); },
+    applyNativeState: applyNativeState,
+    pushVoiceConfig: gpsPushVoiceConfig,
+    collectVoiceTriggers: collectNativeVoiceTriggers,
+    ingestPending: ingestPendingNativeRun,
+    recordSplits: gpsRecordSplits,
+    buildRecord: buildRunRecord,
+    formatSplitSpeech: gpsSplitSpeechText,
+    battery: function () { return renderBatteryStatus(); },
+    requestBattery: requestBatteryOpt,
+    boot: bootNativeTracking
   };
 
   setActiveTab('explore');
@@ -7814,6 +9049,7 @@ html, body {
   backupInit();
   renderRepTitle();
   seedEmblemNotified();
+  bootNativeTracking();
 })();
 </script>
 </body>

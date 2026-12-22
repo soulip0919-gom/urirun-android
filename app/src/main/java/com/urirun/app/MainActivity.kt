@@ -4,6 +4,7 @@ import android.Manifest
 import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
 import android.content.ContentValues
+import android.content.Context
 import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
@@ -13,7 +14,9 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
+import android.os.PowerManager
 import android.provider.MediaStore
+import android.provider.Settings
 import android.speech.tts.TextToSpeech
 import android.util.Base64
 import android.util.Log
@@ -184,6 +187,9 @@ class MainActivity : AppCompatActivity() {
         RunningForegroundService.onLocation = { payload ->
             callJs("window.__urirunNative && window.__urirunNative.onLocation($payload)")
         }
+        RunningForegroundService.onTrackUpdate = { payload ->
+            callJs("window.__urirunNative && window.__urirunNative.onTrackUpdate($payload)")
+        }
         RunningForegroundService.onServiceStateChanged = { running ->
             val message = if (!running && !hasLocationPermission()) "위치 권한이 필요해요." else ""
             val messageJson = JSONObject.quote(message)
@@ -206,6 +212,10 @@ class MainActivity : AppCompatActivity() {
             "window.__urirunNative && window.__urirunNative.onTrackingState(" +
                 "{running:${RunningForegroundService.isRunning}, granted:${hasLocationPermission()}, message:$messageJson})"
         )
+        // 앱으로 돌아오면 서비스가 누적한 진행 중 세션/완료 세션과 배터리 최적화 상태를 즉시 동기화
+        val stateJson = RunningForegroundService.currentStateJson(this)
+        callJs("window.__urirunNative && window.__urirunNative.onTrackingSync($stateJson)")
+        callJs("window.__urirunNative && window.__urirunNative.onBatteryStatus(${buildBatteryStatusJson()})")
     }
 
     /* ───────────── 한국어 TTS (보급 음성 안내) ───────────── */
@@ -221,7 +231,8 @@ class MainActivity : AppCompatActivity() {
                     ttsReady = langResult != TextToSpeech.LANG_MISSING_DATA &&
                         langResult != TextToSpeech.LANG_NOT_SUPPORTED
                     if (ttsReady) {
-                        engine?.setSpeechRate(0.95f)
+                        // 원래의 밝은 기본 톤 (속도 1.0 · 피치 1.0)
+                        engine?.setSpeechRate(1.0f)
                         engine?.setPitch(1.0f)
                         try {
                             engine?.setAudioAttributes(
@@ -270,14 +281,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
-        // 앱이 완전히 종료될 때는 측정 중인 서비스도 함께 정리합니다.
-        if (RunningForegroundService.isRunning) {
-            try {
-                startService(RunningForegroundService.stopIntent(this))
-            } catch (_: Exception) {
-            }
-        }
+        // 측정 중인 GPS 서비스는 앱 화면이 사라져도 계속 유지합니다.
+        // (화면 꺼짐·다른 앱 실행·장시간 백그라운드에서도 기록 유지 — 종료는 알림 또는 앱의 STOP 버튼으로 함)
         RunningForegroundService.onLocation = null
+        RunningForegroundService.onTrackUpdate = null
         RunningForegroundService.onServiceStateChanged = null
         try {
             tts?.stop()
@@ -348,6 +355,10 @@ class MainActivity : AppCompatActivity() {
                 super.onPageFinished(view, url)
                 pageReady = true
                 progressBar.visibility = View.GONE
+                // 첫 로드가 끝나면 진행 중 세션과 배터리 상태를 바로 전달
+                val stateJson = RunningForegroundService.currentStateJson(this@MainActivity)
+                callJs("window.__urirunNative && window.__urirunNative.onTrackingSync($stateJson)")
+                callJs("window.__urirunNative && window.__urirunNative.onBatteryStatus(${buildBatteryStatusJson()})")
             }
         }
 
@@ -582,6 +593,52 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    /* ───────────── 배터리 최적화 제외 (백그라운드 GPS 유지) ───────────── */
+
+    private fun isIgnoringBatteryOptimizations(): Boolean {
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            try {
+                val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
+                pm.isIgnoringBatteryOptimizations(packageName)
+            } catch (_: Exception) {
+                false
+            }
+        } else {
+            true
+        }
+    }
+
+    private fun buildBatteryStatusJson(): String = JSONObject()
+        .put("ignoring", isIgnoringBatteryOptimizations())
+        .put("sdk", Build.VERSION.SDK_INT)
+        .put("native", true)
+        .toString()
+
+    private fun requestIgnoreBatteryOptimization() {
+        val status = buildBatteryStatusJson()
+        if (isIgnoringBatteryOptimizations()) {
+            callJs("window.__urirunNative && window.__urirunNative.onBatteryStatus($status)")
+            Toast.makeText(this, "이미 배터리 최적화에서 제외되어 있어요.", Toast.LENGTH_SHORT).show()
+            return
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            try {
+                val direct = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS).apply {
+                    data = Uri.parse("package:$packageName")
+                }
+                try {
+                    startActivity(direct)
+                } catch (_: Exception) {
+                    // 일부 기기에서 바로 요청 화면이 막히면 배터리 최적화 목록 화면으로 이동
+                    startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
+                }
+            } catch (e: Exception) {
+                Log.w(TAG, "battery optimization settings launch failed", e)
+                Toast.makeText(this, "배터리 최적화 설정 화면을 열 수 없어요.", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
     /* ───────────── Health Connect 상태 ───────────── */
 
     private fun buildHealthStatusJson(): String {
@@ -720,6 +777,71 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         }
+
+        /** 일시정지 (일시정지 구간은 경과시간·페이스 계산에서 제외) */
+        @JavascriptInterface
+        fun pauseTracking() {
+            runOnUiThread {
+                if (RunningForegroundService.isRunning) {
+                    try {
+                        startService(RunningForegroundService.pauseIntent(this@MainActivity))
+                    } catch (e: Exception) {
+                        Log.w(TAG, "pause service failed", e)
+                    }
+                }
+            }
+        }
+
+        /** 재개 */
+        @JavascriptInterface
+        fun resumeTracking() {
+            runOnUiThread {
+                if (RunningForegroundService.isRunning) {
+                    try {
+                        startService(RunningForegroundService.resumeIntent(this@MainActivity))
+                    } catch (e: Exception) {
+                        Log.w(TAG, "resume service failed", e)
+                    }
+                }
+            }
+        }
+
+        /** 서비스가 누적한 현재/마지막 세션 상태 JSON (WebView 복귀 시 즉시 동기화용) */
+        @JavascriptInterface
+        fun getTrackingState(): String = RunningForegroundService.currentStateJson(this@MainActivity)
+
+        /** 서비스가 WebView 없이 끝낸 러닝(알림 종료 등) JSON — 없으면 빈 문자열 */
+        @JavascriptInterface
+        fun getPendingRun(): String = RunningForegroundService.pendingRunJson(this@MainActivity)
+
+        @JavascriptInterface
+        fun clearPendingRun() {
+            RunningForegroundService.clearPendingRun(this@MainActivity)
+        }
+
+        /** 음성 설정(구간 TTS on/off · 젤/급수 트리거 · 착용 러닝화)을 서비스에 전달 */
+        @JavascriptInterface
+        fun setVoiceConfig(json: String) {
+            RunningForegroundService.setVoiceConfig(applicationContext, json)
+        }
+
+        @JavascriptInterface
+        fun setSplitTts(enabled: Boolean) {
+            RunningForegroundService.setSplitTts(applicationContext, enabled)
+        }
+
+        /** 배터리 최적화 제외 상태 */
+        @JavascriptInterface
+        fun getBatteryStatus(): String = buildBatteryStatusJson()
+
+        /** 배터리 최적화 제외 설정 화면 열기 */
+        @JavascriptInterface
+        fun requestBatteryOptimization() {
+            runOnUiThread { requestIgnoreBatteryOptimization() }
+        }
+
+        @JavascriptInterface
+        fun isIgnoringBatteryOptimizationsBridge(): Boolean = isIgnoringBatteryOptimizations()
 
         @JavascriptInterface
         fun isTracking(): Boolean = RunningForegroundService.isRunning
