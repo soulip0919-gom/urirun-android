@@ -64,6 +64,8 @@ class RunningForegroundService : Service() {
     private var startedAtWall = 0L
     private var activeBaseMs = 0L
     private var segmentStartRealtime = 0L
+    private var pausedTotalMs = 0L
+    private var pauseStartRealtime = 0L
     private var distM = 0.0
     private var gainM = 0.0
     private var hasAlt = false
@@ -197,6 +199,8 @@ class RunningForegroundService : Service() {
         sessionId = "run_" + System.currentTimeMillis()
         startedAtWall = System.currentTimeMillis()
         activeBaseMs = 0L
+        pausedTotalMs = 0L
+        pauseStartRealtime = 0L
         segmentStartRealtime = SystemClock.elapsedRealtime()
         distM = 0.0
         gainM = 0.0
@@ -233,6 +237,8 @@ class RunningForegroundService : Service() {
             startedAtWall = o.optLong("startedAt", System.currentTimeMillis())
             activeBaseMs = o.optLong("activeMs", 0L)
             paused = o.optBoolean("paused", false)
+            pausedTotalMs = o.optLong("pausedTotalMs", 0L)
+            pauseStartRealtime = if (paused) SystemClock.elapsedRealtime() else 0L
             segmentStartRealtime = SystemClock.elapsedRealtime()
             distM = o.optDouble("distM", 0.0)
             gainM = o.optDouble("gainM", 0.0)
@@ -467,12 +473,18 @@ class RunningForegroundService : Service() {
         return activeBaseMs + maxOf(0L, SystemClock.elapsedRealtime() - segmentStartRealtime)
     }
 
+    private fun pausedElapsedMs(): Long {
+        val current = if (paused && pauseStartRealtime > 0L) maxOf(0L, SystemClock.elapsedRealtime() - pauseStartRealtime) else 0L
+        return pausedTotalMs + current
+    }
+
     /* ───────────── 일시정지 / 재개 ───────────── */
 
     private fun pauseTracking() {
         if (!running || paused) return
         activeBaseMs += maxOf(0L, SystemClock.elapsedRealtime() - segmentStartRealtime)
         paused = true
+        pauseStartRealtime = SystemClock.elapsedRealtime()
         persistSession()
         updateNotification()
         emitState(false)
@@ -480,6 +492,8 @@ class RunningForegroundService : Service() {
 
     private fun resumeTracking() {
         if (!running || !paused) return
+        if (pauseStartRealtime > 0L) pausedTotalMs += maxOf(0L, SystemClock.elapsedRealtime() - pauseStartRealtime)
+        pauseStartRealtime = 0L
         paused = false
         segmentStartRealtime = SystemClock.elapsedRealtime()
         persistSession()
@@ -605,6 +619,7 @@ class RunningForegroundService : Service() {
         root.put("sessionId", sessionId)
         root.put("startedAt", startedAtWall)
         root.put("activeMs", activeElapsedMs())
+        root.put("pausedTotalMs", pausedElapsedMs())
         root.put("distM", distM)
         root.put("gainM", gainM)
         root.put("hasAlt", hasAlt)

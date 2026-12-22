@@ -1175,24 +1175,11 @@ html, body {
   .backup-confirm-actions .btn { flex: 1 1 120px; }
   .backup-file-input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; pointer-events: none; }
 
-  /* ── v1.0.6: 브랜드 허브 · RUN 컨트롤 · GPS 신호/구간 · 기록 캘린더/PR/그래프 · 러닝화 통계 ── */
-  .brand-hub { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-  .brand-hub-head { display: flex; flex-direction: column; gap: 2px; }
-  .brand-hub-title { font-size: 26px; font-weight: 900; letter-spacing: -0.04em; line-height: 1.05; }
-  .brand-hub-sub { font-size: 12.5px; color: var(--quiet); font-weight: 600; }
-  .brand-hub-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .hub-tile { background: var(--fill); border-radius: 16px; display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
-  .hub-tile-main { appearance: none; border: 0; background: transparent; color: var(--text); text-align: left; font-family: inherit; padding: 12px 12px 6px; display: flex; flex-direction: column; gap: 3px; cursor: pointer; min-height: 44px; min-width: 0; transition: transform 120ms ease-out; }
-  .hub-tile-main:active { transform: scale(.98); }
-  .hub-tile-ico { width: 26px; height: 26px; display: inline-flex; color: var(--text); margin-bottom: 4px; }
-  .hub-tile-ico svg { width: 26px; height: 26px; }
-  .hub-tile-title { font-size: 16px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.15; }
-  .hub-tile-q { font-size: 11.5px; color: var(--quiet); font-weight: 600; }
-  .hub-tile-desc { font-size: 12px; font-weight: 600; line-height: 1.4; }
-  .hub-tile-chips { display: flex; gap: 4px; flex-wrap: wrap; padding: 2px 10px 10px; }
-  .hub-chip { appearance: none; border: 0; border-radius: 999px; background: var(--card); color: var(--text); font-family: inherit; font-size: 10.5px; font-weight: 800; padding: 5px 9px; min-height: 28px; cursor: pointer; }
-  .hub-chip:active { transform: scale(.96); }
-  .brand-hub-foot { border-top: 1px solid var(--line); padding-top: 10px; text-align: center; display: flex; flex-direction: column; gap: 2px; }
+  /* ── v1.0.6: RUN 컨트롤 · GPS 신호/구간 · 기록 캘린더/PR/그래프 · 러닝화 통계 ── */
+  /* ── v1.0.7: 메인 슬로건 스트립 (메인 브랜드 카드 허브 제거, 설정 탭 앱 정보 카드는 유지) ── */
+  .brand-slogan-strip { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 10px 14px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1px; min-width: 0; }
+  .brand-slogan-strip .brand-slogan { font-size: 15px; letter-spacing: .02em; line-height: 1.25; }
+  .brand-slogan-strip .brand-slogan-sub { font-size: 11px; }
   .brand-slogan { font-size: 17px; font-weight: 900; letter-spacing: -0.02em; color: var(--green); font-family: 'JetBrains Mono', Pretendard, monospace; }
   .brand-slogan-sub { font-size: 11.5px; color: var(--quiet); font-weight: 600; }
   .app-info-card { display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center; }
@@ -1292,6 +1279,22 @@ html, body {
   .rec-chart-card { background: var(--fill); border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
   .rec-chart-svg { width: 100%; height: auto; display: block; color: var(--text); }
   .rec-chart-empty { font-size: 12px; padding: 18px 6px; text-align: center; }
+
+  /* v1.0.7: 나의 기록 맨 상단 — 최근 기록(최신순) 섹션 */
+  .rec-recent-section { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .rec-recent-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .rec-recent-head strong { font-size: 15px; }
+  .rec-recent-list { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .rec-recent-more-title { font-size: 11px; font-weight: 700; margin-top: 2px; }
+  .rec-recent-item { background: var(--fill); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .rec-recent-item-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+  .rec-recent-item-date { font-size: 12px; font-weight: 700; color: var(--quiet); }
+  .rec-recent-item-main { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 12.5px; font-weight: 700; }
+  .rec-recent-item-main strong { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+  .rec-recent-item-meta { font-size: 11px; }
+  .rec-latest-stats .rec-paused-stat { grid-column: 1 / -1; }
+  .rec-paused-stat .metric-val { font-size: 13px; }
+  .rec-latest .run-splits { margin-top: 2px; }
 
   /* 러닝화 통계·순위·비교 */
   .shoe-rank-box, .shoe-compare-box { background: var(--fill); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
@@ -1404,59 +1407,10 @@ html, body {
     </div>
   </section>
 
-  <section class="brand-hub" id="brandHub" aria-label="저스트 런 바로가기">
-    <div class="brand-hub-head">
-      <div class="brand-hub-title">JUST RUN</div>
-      <div class="brand-hub-sub">러너를 위한 무료 종합 플랫폼</div>
-    </div>
-    <div class="brand-hub-grid">
-      <div class="hub-tile" data-hub="before">
-        <button class="hub-tile-main" type="button" data-goto="explore" aria-label="RUN BEFORE 코스 추천으로 이동">
-          <span class="hub-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"></path><path d="M9 4v14M15 6v14"></path></svg></span>
-          <span class="hub-tile-title">RUN BEFORE</span>
-          <span class="hub-tile-q">어디서 달릴까?</span>
-          <span class="hub-tile-desc">코스 추천 · 날씨 · 대회</span>
-        </button>
-        <div class="hub-tile-chips">
-          <button class="hub-chip" type="button" data-goto="explore">코스 추천</button>
-          <button class="hub-chip" type="button" data-goto="races">대회</button>
-        </div>
-      </div>
-      <div class="hub-tile" data-hub="now">
-        <button class="hub-tile-main" type="button" data-goto="gps" aria-label="RUN NOW 러닝 시작으로 이동">
-          <span class="hub-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="8" cy="9" rx="2.4" ry="4.2"></ellipse><ellipse cx="16" cy="15" rx="2.4" ry="4.2"></ellipse></svg></span>
-          <span class="hub-tile-title">RUN NOW</span>
-          <span class="hub-tile-q">어떻게 달리고 있을까?</span>
-          <span class="hub-tile-desc">GPS · 페이스 · 음성 안내</span>
-        </button>
-      </div>
-      <div class="hub-tile" data-hub="after">
-        <button class="hub-tile-main" type="button" data-goto="records" aria-label="RUN AFTER 나의기록으로 이동">
-          <span class="hub-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"></path><path d="M4 19h16"></path><path d="m7 15 4-4 3 3 5-6"></path></svg></span>
-          <span class="hub-tile-title">RUN AFTER</span>
-          <span class="hub-tile-q">얼마나 성장했을까?</span>
-          <span class="hub-tile-desc">기록 · 통계 · 업적</span>
-        </button>
-      </div>
-      <div class="hub-tile" data-hub="better">
-        <button class="hub-tile-main" type="button" data-goto="prep" aria-label="RUN BETTER 대회준비로 이동">
-          <span class="hub-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"></path><path d="M8 6H5a3 3 0 0 0 3 3M16 6h3a3 3 0 0 1-3 3"></path><path d="M12 13v3M8 20h8M10 16h4l1 4H9z"></path></svg></span>
-          <span class="hub-tile-title">RUN BETTER</span>
-          <span class="hub-tile-q">어떻게 발전할까?</span>
-          <span class="hub-tile-desc">대회 준비 · 훈련 · 러닝화</span>
-        </button>
-        <div class="hub-tile-chips">
-          <button class="hub-chip" type="button" data-goto="prep">대회 준비</button>
-          <button class="hub-chip" type="button" data-goto="shoes">러닝화</button>
-        </div>
-      </div>
-    </div>
-    <div class="brand-hub-foot">
-      <div class="brand-slogan">JUST RUN. JUST ENJOY.</div>
-      <div class="brand-slogan-sub">달리는 사람을 위한, 달리는 사람의 앱.</div>
-    </div>
+  <section class="brand-slogan-strip" id="brandSlogan" aria-label="저스트 런 슬로건">
+    <div class="brand-slogan">JUST RUN. JUST ENJOY.</div>
+    <div class="brand-slogan-sub">달리는 사람을 위한, 달리는 사람의 앱.</div>
   </section>
-
   <nav class="tabbar" id="tabbar" role="tablist" aria-label="저스트 런 화면 전환">
     <button class="tab-btn active" id="tabBtnExplore" data-tab="explore" role="tab" aria-selected="true" aria-controls="panelExplore" aria-label="코스추천" type="button">
       <svg class="glyph tab-ico" aria-hidden="true"><use href="#glyph-map-pin"></use></svg>
@@ -1902,6 +1856,14 @@ html, body {
       </form>
     </div>
     <div class="notice hidden" id="recordNotice"></div>
+    <div class="rec-recent-section" id="recRecentSection">
+      <div class="rec-recent-head">
+        <strong>최근 기록</strong>
+        <span class="quiet" id="recRecentCount"></span>
+      </div>
+      <div class="rec-latest" id="recLatest"></div>
+      <div class="rec-recent-list" id="recRecentList"></div>
+    </div>
     <div class="coach-box" id="coachBox"></div>
     <div class="rec-stats-grid" id="recStatsGrid"></div>
     <div class="rec-cal-card" id="recCalendarCard">
@@ -1919,10 +1881,6 @@ html, body {
       <div class="rec-cal-grid" id="recCalGrid"></div>
       <div class="rec-cal-day" id="recCalDay"></div>
     </div>
-    <div class="rec-pr-section" id="recPrSection">
-      <div class="rec-monthly-title">최고 기록 (PR) · 5km · 10km · 하프 · 풀코스</div>
-      <div class="rec-pr-grid" id="recPrGrid"></div>
-    </div>
     <div class="rec-charts" id="recCharts">
       <div class="rec-chart-card">
         <div class="rec-monthly-title">개인 기록 변화 · 월별 거리 추이</div>
@@ -1933,15 +1891,18 @@ html, body {
         <div id="recChartPace"></div>
       </div>
     </div>
-    <div class="emblem-next" id="emblemNextBox"></div>
-    <div class="rec-latest" id="recLatest"></div>
-    <div class="rec-periods">
+    <div class="rec-periods" id="recPeriods">
       <div class="rec-period" id="recWeek"></div>
       <div class="rec-period" id="recMonth"></div>
       <div class="rec-period" id="recYear"></div>
       <div class="rec-period rec-total" id="recTotal"></div>
     </div>
     <div class="rec-monthly" id="recMonthly"></div>
+    <div class="rec-pr-section" id="recPrSection">
+      <div class="rec-monthly-title">최고 기록 (PR) · 5km · 10km · 하프 · 풀코스</div>
+      <div class="rec-pr-grid" id="recPrGrid"></div>
+    </div>
+    <div class="emblem-next" id="emblemNextBox"></div>
     <div class="emblem-head">
       <strong>도전 엠블럼</strong>
       <span class="quiet" id="emblemCount"></span>
@@ -2338,7 +2299,7 @@ html, body {
     </div>
     <div class="brand-slogan">JUST RUN. JUST ENJOY.</div>
     <div class="brand-slogan-sub">달리는 사람을 위한, 달리는 사람의 앱.</div>
-    <div class="quiet app-info-ver" id="appVersionText">저스트 런 v1.0.6 · Android 앱</div>
+    <div class="quiet app-info-ver" id="appVersionText">저스트 런 v1.0.7 · Android 앱</div>
   </div>
   </section>
 </div>
@@ -3363,16 +3324,7 @@ html, body {
   if (tabOrderResetBtn) tabOrderResetBtn.addEventListener('click', resetTabOrder);
   applyTabOrder(getSavedTabOrder());
 
-  /* ── 브랜드 카드 허브 바로가기 ── */
-  const brandHubEl = document.getElementById('brandHub');
-  if (brandHubEl) {
-    brandHubEl.addEventListener('click', (e) => {
-      const t = e && e.target && e.target.closest ? e.target.closest('[data-goto]') : null;
-      if (!t) return;
-      const dest = t.getAttribute('data-goto');
-      if (dest) setActiveTab(dest);
-    });
-  }
+  /* ── v1.0.7: 메인 브랜드 카드 허브 제거 (슬로건 스트립만 유지 · 설정 탭 앱 정보 카드는 그대로) ── */
 
   function makeElevSvg(pts) {
     const min = Math.min(...pts);
@@ -3975,6 +3927,17 @@ html, body {
     if (isNaN(d.getTime())) return '';
     return `${d.getFullYear() % 100}.${pad2(d.getMonth() + 1)}.${pad2(d.getDate())}`;
   }
+  /* v1.0.7: 기록 정렬 기준 시각 — startedAt(있으면) 우선, 없으면 date */
+  function runSortTimeMs(r) {
+    if (!r || typeof r !== 'object') return 0;
+    const st = r.startedAt;
+    if (st != null && st !== '') {
+      const n = typeof st === 'number' ? st : new Date(st).getTime();
+      if (Number.isFinite(n) && n > 0) return n;
+    }
+    const t = new Date(r.date).getTime();
+    return Number.isFinite(t) ? t : 0;
+  }
   function haversineM(lat1, lng1, lat2, lng2) {
     const R = 6371000;
     const rad = d => (d * Math.PI) / 180;
@@ -4400,6 +4363,7 @@ html, body {
       target.activeSyncAt = Date.now();
     }
     target.paused = !!st.paused;
+    if (st.pausedTotalMs != null && Number.isFinite(Number(st.pausedTotalMs))) target.pausedTotalMs = Math.max(0, Number(st.pausedTotalMs));
     if (Number.isFinite(Number(st.distM))) target.distM = Math.max(0, Number(st.distM));
     if (Number.isFinite(Number(st.gainM))) target.gainM = Math.max(0, Number(st.gainM));
     if (st.hasAlt != null) target.hasAlt = !!st.hasAlt;
@@ -4682,10 +4646,27 @@ html, body {
     renderShoes();
     renderGpsShoeSelect();
     renderInstaRunSelect();
-    renderRecords();
+    showRecentRunAfterSave();
     notifyNewEmblems();
     if (typeof hcOnRunSaved === 'function') hcOnRunSaved(record);
     return record;
+  }
+  /* v1.0.7: 러닝 저장 직후 '나의 기록' 탭으로 전환하고 최근 기록 카드를 화면에 보여 줍니다. */
+  function showRecentRunAfterSave() {
+    try {
+      if (typeof setActiveTab === 'function' && typeof TAB_ORDER !== 'undefined' && TAB_ORDER.indexOf('records') >= 0) {
+        setActiveTab('records');
+      } else if (typeof renderRecords === 'function') {
+        renderRecords();
+      }
+      if (typeof window.scrollTo === 'function') window.scrollTo(0, 0);
+      const sec = document.getElementById('recRecentSection');
+      if (sec && typeof sec.scrollIntoView === 'function') sec.scrollIntoView({ behavior: 'auto', block: 'start' });
+      else {
+        const card = document.getElementById('recordsCard');
+        if (card && typeof card.scrollIntoView === 'function') card.scrollIntoView({ behavior: 'auto', block: 'start' });
+      }
+    } catch (_) {}
   }
   function stopGps(opts) {
     if (!gps) return;
@@ -6032,7 +6013,7 @@ html, body {
     const list = (Array.isArray(runs) ? runs : [])
       .filter(r => r && typeof r === 'object' && Number(r.dist) > 0 && Number.isFinite(new Date(r.date).getTime()))
       .slice()
-      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+      .sort((a, b) => runSortTimeMs(b) - runSortTimeMs(a));
     const pack = arr => {
       let km = 0, dur = 0;
       arr.forEach(r => { km += Number(r.dist) || 0; dur += Math.max(0, Number(r.duration) || 0); });
@@ -6383,6 +6364,7 @@ html, body {
 
   /* ── v1.0.6: 캘린더 · 최고 기록(PR) · 통계 · 성장 그래프 ── */
   const REC_CAL_STATE = { year: null, month: null, selectedKey: null, mode: 'month' };
+  const RECENT_RUN_LIMIT = 5;
   const PR_TARGETS = [
     { key: 'km5', label: '5 km', km: 5 },
     { key: 'km10', label: '10 km', km: 10 },
@@ -6393,7 +6375,15 @@ html, body {
     return (Array.isArray(runs) ? runs : [])
       .filter(r => r && typeof r === 'object' && Number(r.dist) > 0 && Number.isFinite(new Date(r.date).getTime()))
       .slice()
-      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+      .sort((a, b) => runSortTimeMs(b) - runSortTimeMs(a));
+  }
+  /* v1.0.7: 최근 기록 목록 — 최신순(startedAt/date desc) */
+  function recRecentRuns(runs, limit) {
+    const list = (Array.isArray(runs) ? runs : [])
+      .filter(r => r && typeof r === 'object' && Number(r.dist) > 0 && runSortTimeMs(r) > 0)
+      .slice()
+      .sort((a, b) => runSortTimeMs(b) - runSortTimeMs(a));
+    return typeof limit === 'number' ? list.slice(0, limit) : list;
   }
   function recDayKey(d) { return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
   function recDayKeyOfIso(iso) { const d = new Date(iso); return isNaN(d.getTime()) ? '' : recDayKey(d); }
@@ -6713,27 +6703,56 @@ html, body {
       }
     }
 
+    // ── 최근 기록: 나의 기록 맨 상단에 최신순(startedAt/date desc)으로 배치 (v1.0.7) ──
     const latestEl = document.getElementById('recLatest');
+    const recentListEl = document.getElementById('recRecentList');
+    const recentCountEl = document.getElementById('recRecentCount');
+    const recentRuns = recRecentRuns(runs, RECENT_RUN_LIMIT);
+    if (recentCountEl) {
+      recentCountEl.textContent = stats.count ? `최신순 · 최근 ${recentRuns.length}개 / 전체 ${stats.count}개` : '';
+    }
     if (latestEl) {
-      if (!stats.latest) {
+      if (!recentRuns.length) {
         latestEl.innerHTML = `<div class="rec-label">최근 기록</div>
           <div class="quiet rec-empty">아직 러닝 기록이 없어요. GPS 러닝을 시작하거나 '기록 직접 추가'로 첫 기록을 남겨 보세요.</div>`;
       } else {
-        const r = stats.latest;
+        const r = recentRuns[0];
+        const pausedSec = Math.max(0, Math.round(Number(r.pausedSec) || 0));
         latestEl.innerHTML = `
           <div class="rec-latest-head">
-            <span class="rec-label">최근 기록</span>
+            <span class="rec-label">가장 최근 기록</span>
             <span class="quiet">${esc(fmtDateTime(r.date))}</span>
           </div>
           <div class="rec-km rec-km-lg"><strong>${Number(r.dist).toFixed(2)}</strong><span> km</span></div>
           <div class="rec-latest-stats">
             <div class="run-stat"><div class="metric-label">시간</div><div class="metric-val">${fmtTime(r.duration)}</div></div>
             <div class="run-stat"><div class="metric-label">평균 페이스</div><div class="metric-val">${fmtPace(r.pace)}/km</div></div>
-            ${r.manual ? '<span class="badge rec-manual-badge">' + (r.sourceLabel ? esc(r.sourceLabel) : '직접 추가') + '</span>' : ''}
+            ${pausedSec > 0 ? `<div class="run-stat rec-paused-stat"><div class="metric-label">일시정지</div><div class="metric-val">${fmtTime(pausedSec)} 제외</div></div>` : ''}
+            ${(r.sourceLabel || r.manual) ? '<span class="badge rec-manual-badge">' + esc(r.sourceLabel || '직접 추가') + '</span>' : ''}
             ${r.hcSynced ? '<span class="badge hc-badge">삼성헬스 전송됨</span>' : ''}
             ${r.shoeName ? `<span class="run-shoe">착용 러닝화 · <strong>${esc(r.shoeName)}</strong></span>` : ''}
-          </div>`;
+          </div>
+          ${runSplitsHtml(r)}`;
       }
+    }
+    if (recentListEl) {
+      const moreRuns = recentRuns.slice(1);
+      recentListEl.innerHTML = moreRuns.length
+        ? `<div class="rec-recent-more-title quiet">이전 기록</div>` + moreRuns.map(r => {
+            const pausedSec = Math.max(0, Math.round(Number(r.pausedSec) || 0));
+            return `
+        <div class="rec-recent-item" data-run-id="${esc(r.id || '')}">
+          <div class="rec-recent-item-top">
+            <span class="rec-recent-item-date">${esc(fmtDateTime(r.date))}</span>
+            ${(r.sourceLabel || r.manual) ? '<span class="badge rec-manual-badge">' + esc(r.sourceLabel || '직접 추가') + '</span>' : ''}
+            ${r.hcSynced ? '<span class="badge hc-badge">삼성헬스 전송됨</span>' : ''}
+          </div>
+          <div class="rec-recent-item-main"><strong>${Number(r.dist).toFixed(2)} km</strong><span>${fmtTime(r.duration)}</span><span>${fmtPace(r.pace)}/km</span></div>
+          ${pausedSec > 0 ? `<div class="quiet rec-recent-item-meta">일시정지 ${fmtTime(pausedSec)} 제외</div>` : ''}
+          ${r.shoeName ? `<span class="run-shoe">착용 러닝화 · <strong>${esc(r.shoeName)}</strong></span>` : ''}
+        </div>`;
+          }).join('')
+        : '';
     }
 
     const setPeriod = (id, label, sub, p, extra) => {
@@ -8948,7 +8967,10 @@ html, body {
     chartPaceSvg: recChartPaceSvg,
     renderCalendar: renderRecordsCalendar,
     calState: function () { return REC_CAL_STATE; },
-    heat: recCalHeat
+    heat: recCalHeat,
+    recentRuns: recRecentRuns,
+    recentLimit: RECENT_RUN_LIMIT,
+    sortTimeMs: runSortTimeMs
   };
   window.__rcInsta = {
     buildSpec: buildInstaSpec,
