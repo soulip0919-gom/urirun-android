@@ -707,6 +707,16 @@ html, body {
 .course-info strong { color: var(--text); font-weight: 700; margin-right: 5px; }
 /* ── 마라톤 대회 탭 ── */
 .races-head { display: flex; flex-direction: column; gap: 4px; }
+.races-data-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.races-data-status { font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 11.5px; font-weight: 600; color: var(--quiet); letter-spacing: -0.01em; }
+.race-refresh-btn { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--fill); color: var(--text); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 120ms ease-out; }
+.race-refresh-btn .glyph { width: 14px; height: 14px; }
+.race-refresh-btn:active { transform: scale(.96); }
+.race-refresh-btn:disabled { opacity: .55; }
+.race-refresh-btn.is-loading .glyph { animation: race-refresh-spin .9s linear infinite; }
+@keyframes race-refresh-spin { to { transform: rotate(360deg); } }
+.races-data-msg { margin-top: 8px; font-size: 12px; line-height: 1.45; }
+.races-data-msg.is-ok { color: var(--green); font-weight: 600; }
 .race-filter-card { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px 12px; }
 .race-filter-card .search-input { min-height: 48px; }
 .race-filters { display: flex; flex-direction: column; gap: 10px; }
@@ -1589,8 +1599,16 @@ html, body {
         <svg class="glyph" aria-hidden="true"><use href="#glyph-flag"></use></svg>
         <span>마라톤 대회</span>
       </div>
-      <div class="gps-sub">국내 대회 일정을 2026년 12월 20일 기준으로 정리했어요. D-day는 오늘 날짜로 자동 계산되고, 접수 상태는 신청 전에 각 대회 공식 공지에서 한 번 더 확인하세요.</div>
+      <div class="gps-sub" id="racesHeadSub">국내 대회 일정을 2026년 12월 23일 기준으로 정리했어요. D-day는 오늘 날짜로 자동 계산되고, 접수 상태는 신청 전에 각 대회 공식 공지에서 한 번 더 확인하세요.</div>
     </div>
+    <div class="races-data-bar">
+      <span class="races-data-status" id="raceDataStatus">데이터 기준: 2026-12-23 (자동 갱신)</span>
+      <button class="race-refresh-btn" id="raceRefreshBtn" type="button" aria-label="대회 데이터 새로고침">
+        <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg>
+        <span class="race-refresh-label">새로고침</span>
+      </button>
+    </div>
+    <div class="races-data-msg quiet hidden" id="raceRefreshMsg" role="status" aria-live="polite"></div>
   </div>
 
   <div class="card race-filter-card" id="raceFilterCard">
@@ -1643,7 +1661,7 @@ html, body {
   <div class="card race-news-card" id="raceNewsCard">
     <div class="insta-feed-head" style="margin-bottom: 10px;">
       <strong>마라톤 소식</strong>
-      <span class="quiet">2026.12.20 기준</span>
+      <span class="quiet" id="raceNewsDateText">2026.12.23 기준</span>
     </div>
     <div class="race-news-list" id="raceNewsList"></div>
   </div>
@@ -2299,7 +2317,7 @@ html, body {
     </div>
     <div class="brand-slogan">JUST RUN. JUST ENJOY.</div>
     <div class="brand-slogan-sub">달리는 사람을 위한, 달리는 사람의 앱.</div>
-    <div class="quiet app-info-ver" id="appVersionText">저스트 런 v1.0.7 · Android 앱</div>
+    <div class="quiet app-info-ver" id="appVersionText">저스트 런 v1.0.8 · Android 앱</div>
   </div>
   </section>
 </div>
@@ -3297,7 +3315,10 @@ html, body {
       try { if (typeof window.scrollTo === 'function') window.scrollTo(0, 0); } catch (_) {}
     }
     if (name === 'records' && typeof renderRecords === 'function') renderRecords();
-    if (name === 'races' && typeof renderRaces === 'function') renderRaces();
+    if (name === 'races') {
+      if (typeof renderRaces === 'function') renderRaces();
+      if (typeof maybeRefreshRaceData === 'function') maybeRefreshRaceData();
+    }
     if (name === 'prep' && typeof renderPrep === 'function') renderPrep();
     if (name === 'health' && typeof hcRefreshStatus === 'function') hcRefreshStatus();
   }
@@ -8280,7 +8301,7 @@ html, body {
     renderPrepLong();
   });
 
-  /* ───────────── 마라톤 대회 탭 (2026.12.20 기준 공개 일정) ─────────────
+  /* ───────────── 마라톤 대회 탭 (2026.12.23 기준 공개 일정) ─────────────
      출처: 마라톤 온라인(marathon.pe.kr) 대회일정 검색 결과·자유게시판, 러닝온(runningon.co.kr),
      런닝인사이드(runin.kr), 런픽(run-pick.com), 마라톤GO, 달면 삼키고 쓰면 블로그,
      각 대회 공식 홈페이지·보도자료(뉴스1, 연합뉴스, 한겨레 등).
@@ -8288,163 +8309,175 @@ html, body {
   const RACE_DAYS = ['일', '월', '화', '수', '목', '금', '토'];
   const RACE_CAT_LABELS = { full: '풀', half: '하프', '10k': '10K', '5k': '5K' };
   const RACES = [
-    { key: 'gyeongju_tongpo_2026', name: '경주남산 통포트레일런', date: '2026-12-27', time: '09:00', sido: '경북', city: '경주', place: '경주 남산 통일전 주차장',
+    { id: 'gyeongju_tongpo_2026', key: 'gyeongju_tongpo_2026', name: '경주남산 통포트레일런', date: '2026-12-27', time: '09:00', sido: '경북', city: '경주', place: '경주 남산 통일전 주차장',
       cats: ['10k'], regStart: '2026-08-29', regEnd: '2026-12-26', regText: '2026.08.29~12.26 17:00 · 입금자 선착순 50명', status: 'open',
       note: '트레일러닝 18km·10km, 참가비 29,800원, 제한시간 2시간 30분. 중간 보급이 없는 서바이벌 방식이에요.', source: '러닝온·런픽·마라톤GO' },
-    { key: 'yeosu_marine_2027', name: '제21회 여수해양마라톤', date: '2027-01-10', time: '09:30', sido: '전남', city: '여수', place: '여수 진남경기장',
+    { id: 'banban_gangjin_2027', key: 'banban_gangjin_2027', name: '2027 반반 강진 러닝페스타', date: '2027-01-02', time: '10:00', sido: '전남', city: '강진', place: '강진만생태공원',
+      cats: ['10k', '5k'], regStart: null, regEnd: '2026-12-23', regText: '~2026.12.23 18:00 마감', status: 'open',
+      note: '5km·10km. 2027년 1월 2일(토) 오전 10시 강진만생태공원. 접수는 2026.12.23(수) 18:00 마감.', source: '런톡' },
+    { id: 'yeosu_marine_2027', key: 'yeosu_marine_2027', name: '제21회 여수해양마라톤', date: '2027-01-10', time: '09:30', sido: '전남', city: '여수', place: '여수 진남경기장',
       cats: ['full', 'half', '10k', '5k'], regStart: '2026-11-09', regEnd: '2026-12-18', regText: '2026.11.09~12.18 · 선착순 마감', status: 'closed',
       note: '새해 첫 풀코스 대회. 풀 09:30 출발, 풀 6만·하프 4만·10K 3만·5K 2만원. 종목별 정원 1,500명(5K 1,000명).', source: '러닝온·마라톤GO·레이스메이트' },
-    { key: 'geumsan_newyear_2027', name: '2027 전마협 새해 동계 마라톤', date: '2027-01-10', time: '09:00', sido: '충남', city: '금산', place: '금산 인삼엑스포 주차장',
-      cats: ['half', '10k', '5k'], regStart: '2026-10-12', regEnd: '2026-12-22', regText: '2026.10.12~12.22 · 정원 3,000명', status: 'open',
-      note: '하프·10K 5만원, 5K 3.5만원. 기념품은 경량패딩(5K는 긴팔 기능성 티셔츠). 마감일은 출처에 따라 12.22~12.31로 다르게 안내돼 공식 확인이 필요해요.', source: '러닝온·마라톤GO·레이스메이트' },
-    { key: 'polarbear_2027', name: '2027 북극곰 마라톤', date: '2027-01-23', sido: '서울', city: '', place: '신정교 하부 영롱이 억새구장',
+    { id: 'geumsan_newyear_2027', key: 'geumsan_newyear_2027', name: '2027 전마협 새해 동계 마라톤', date: '2027-01-10', time: '09:00', sido: '충남', city: '금산', place: '금산 인삼엑스포 주차장',
+      cats: ['half', '10k', '5k'], regStart: '2026-10-12', regEnd: '2026-12-22', regText: '2026.10.12~12.22 최종 마감 · 정원 3,000명', status: 'closed',
+      note: '하프·10K 5만원, 5K 3.5만원. 기념품은 경량패딩(5K는 긴팔 기능성 티셔츠). 공식 안내 기준 12.22 최종 마감(입금·변경·환불 요청도 12.22까지).', source: '러닝온·마라톤GO·레이스메이트·런톡' },
+    { id: 'polarbear_2027', key: 'polarbear_2027', name: '2027 북극곰 마라톤', date: '2027-01-23', sido: '서울', city: '', place: '신정교 하부 영롱이 억새구장',
       cats: ['half', '10k', '5k'], regStart: null, regEnd: '2027-01-17', regText: '~2027.01.17', status: 'open',
       note: '한겨울 한강변 마라톤. 하프·10K·5K.', source: '달면 삼키고 쓰면 블로그·런닝인사이드' },
-    { key: 'goheung_nuriho_2027', name: '2027 전마협 고흥 누리호 마라톤', date: '2027-02-13', sido: '전남', city: '고흥', place: '고흥만 수변노을공원',
+    { id: 'goheung_nuriho_2027', key: 'goheung_nuriho_2027', name: '2027 전마협 고흥 누리호 마라톤', date: '2027-02-13', sido: '전남', city: '고흥', place: '고흥만 수변노을공원',
       cats: ['half', '10k', '5k'], regStart: null, regEnd: '2027-01-01', regText: '~2027.01.01', status: 'open',
       note: '하프·10K·5K.', source: '러닝온·달면 삼키고 쓰면 블로그' },
-    { key: 'choco_run_2027', name: '2027 초코런', date: '2027-02-14', sido: '서울', city: '', place: '신정교 하부 육상트랙구장',
+    { id: 'choco_run_2027', key: 'choco_run_2027', name: '2027 초코런', date: '2027-02-14', sido: '서울', city: '', place: '신정교 하부 육상트랙구장',
       cats: ['10k', '5k'], regStart: '2026-11-25', regEnd: '2027-01-27', regText: '2026.11.25~2027.01.27', status: 'open',
       note: '10K·5K.', source: '런셀·런닝인사이드' },
-    { key: 'haenam_tteut_2027', name: '2027 해남땅끝 전국마라톤', date: '2027-02-14', sido: '전남', city: '해남', place: '해남 일원',
+    { id: 'haenam_tteut_2027', key: 'haenam_tteut_2027', name: '2027 해남땅끝 전국마라톤', date: '2027-02-14', sido: '전남', city: '해남', place: '해남 일원',
       cats: ['full', 'half', '10k', '5k'], regStart: null, regEnd: null, regText: '접수 일정 미발표', status: 'unknown',
       note: '풀·하프·10K·5K. 2027 접수 일정은 아직 발표되지 않았어요(2026년에는 8~10월 접수).', source: '달면 삼키고 쓰면 블로그·러닝온' },
-    { key: 'miryang_arirang_2027', name: '제23회 밀양아리랑마라톤', date: '2027-02-20', sido: '경남', city: '밀양', place: '밀양종합운동장',
+    { id: 'miryang_arirang_2027', key: 'miryang_arirang_2027', name: '제23회 밀양아리랑마라톤', date: '2027-02-20', sido: '경남', city: '밀양', place: '밀양종합운동장',
       cats: ['half', '10k', '5k'], regStart: null, regEnd: null, regText: '조기 마감 (12.07 공지)', status: 'closed',
       note: '하프 4만·10K 3만·5K 2만원. 12.18 18:00은 이미 신청한 사람의 입금 기한이었어요.', source: '레이스메이트·달면 삼키고 쓰면 블로그' },
-    { key: 'nangman_runner_2027', name: '2027 낭만러너 마라톤', date: '2027-02-20', sido: '서울', city: '', place: '신정교 하부',
+    { id: 'nangman_runner_2027', key: 'nangman_runner_2027', name: '2027 낭만러너 마라톤', date: '2027-02-20', sido: '서울', city: '', place: '신정교 하부',
       cats: ['half', '10k', '5k'], regStart: null, regEnd: '2027-02-14', regText: '~2027.02.14', status: 'open',
       note: '32km·하프·10K·5K.', source: '달면 삼키고 쓰면 블로그' },
-    { key: 'goguryeo_2027', name: '2027 고구려마라톤', date: '2027-02-21', sido: '서울', city: '성북구', place: '우이천 다목적광장',
+    { id: 'goguryeo_2027', key: 'goguryeo_2027', name: '2027 고구려마라톤', date: '2027-02-21', sido: '서울', city: '성북구', place: '우이천 다목적광장',
       cats: ['full', 'half', '10k'], regStart: '2026-12-08', regEnd: '2027-01-22', regText: '2026.12.08 14:00~2027.01.22', status: 'open',
       note: '풀·32km·하프·10K. 참가비 5만원부터.', source: '마라톤82·런셀·달면 삼키고 쓰면 블로그' },
-    { key: 'cheongju_musim_sun_2027', name: '2027 전마협 청주 무심천 투데이 마라톤(일)', date: '2027-02-21', sido: '충북', city: '청주', place: '청주 무심천 롤러스케이트장',
+    { id: 'cheongju_musim_sun_2027', key: 'cheongju_musim_sun_2027', name: '2027 전마협 청주 무심천 투데이 마라톤(일)', date: '2027-02-21', sido: '충북', city: '청주', place: '청주 무심천 롤러스케이트장',
       cats: ['full', 'half', '10k', '5k'], regStart: '2026-09-17', regEnd: '2026-12-31', regText: '2026.09.17~12.31', status: 'open',
       note: '풀·하프·10K·5K.', source: '투게런·마라톤GO·런셀' },
-    { key: 'donggye_2027', name: '희망드림 제24회 동계국제마라톤', date: '2027-02-27', sido: '서울', city: '', place: '여의도 한강공원 (물빛광장)',
+    { id: 'donggye_2027', key: 'donggye_2027', name: '희망드림 제24회 동계국제마라톤', date: '2027-02-27', sido: '서울', city: '', place: '여의도 한강공원 (물빛광장)',
       cats: ['half', '10k', '5k'], regStart: null, regEnd: null, regText: '접수 중 · 선착순 3,000명 마감 시까지', status: 'open',
       note: '32.195km·하프·10K·5K. 봄 풀코스 준비용 장거리 훈련 대회로 인기.', source: '달면 삼키고 쓰면 블로그' },
-    { key: 'daegu_2027', name: '2027 대구마라톤', date: '2027-02-28', time: '08:00', sido: '대구', city: '', place: '국채보상운동기념공원 및 도심',
-      cats: ['full', '10k', '5k'], regStart: '2026-12-22', regEnd: '2026-12-22', regText: '3차 추가접수 12.22 10:00~18:00 · 결제 12.23~24', status: 'soon',
-      note: '1·2차 접수는 마감됐고 3차 최종 추가접수로 풀 1,640·10K 630·5K 30명을 받아요. 3차 접수는 결제 후 취소·환불이 불가해요. 올해부터 국채보상공원 출발 도심 순환 코스(출발 08:00, 정원 3만 2천 명, 풀 9만·10K 6만·5K 3만원).',
+    { id: 'daegu_2027', key: 'daegu_2027', name: '2027 대구마라톤', date: '2027-02-28', time: '08:00', sido: '대구', city: '', place: '국채보상운동기념공원 및 도심',
+      cats: ['full', '10k', '5k'], regStart: '2026-12-22', regEnd: '2026-12-22', regText: '3차 추가접수 마감(12.22) · 결제 12.23 00:00~12.24 23:59 · 기록증 12.23~12.27', status: 'closed',
+      note: '1·2차 접수는 마감됐고 3차 최종 추가접수(풀 1,640·10K 630·5K 30명)도 12.22 마감됐어요. 3차 접수분은 결제 12.23 00:00~12.24 23:59이며 결제 후 취소·환불이 불가해요. 기록증 추가 제출은 12.23 10:00~12.27 23:59(3차 접수자·기록 미제출자). 올해부터 국채보상공원 출발 도심 순환 코스(출발 08:00, 정원 3만 2천 명, 풀 9만·10K 6만·5K 3만원).',
       official: 'https://daegumarathon.daegu.go.kr/', source: '대구마라톤 공식·뉴스1·한겨레' },
-    { key: 'jeongeup_donghak_2027', name: '2027 정읍동학마라톤', date: '2027-02-28', sido: '전북', city: '정읍', place: '정읍 일원',
+    { id: 'jeongeup_donghak_2027', key: 'jeongeup_donghak_2027', name: '2027 정읍동학마라톤', date: '2027-02-28', sido: '전북', city: '정읍', place: '정읍 일원',
       cats: ['full', 'half', '10k', '5k'], regStart: '2026-11-17', regEnd: '2027-01-20', regText: '2026.11.17~2027.01.20', status: 'open',
       note: '풀·30km·10K·5K.', source: '투게런·런셀·런닝인사이드' },
-    { key: 'jeonbuk_31_2027', name: '2027 전북특별자치도 3.1절 마라톤', date: '2027-02-28', sido: '전북', city: '전주', place: '전주월드컵경기장',
+    { id: 'jeonbuk_31_2027', key: 'jeonbuk_31_2027', name: '2027 전북특별자치도 3.1절 마라톤', date: '2027-02-28', sido: '전북', city: '전주', place: '전주월드컵경기장',
       cats: ['half', '10k', '5k'], regStart: '2026-12-17', regEnd: '2027-01-21', regText: '2차 접수 2026.12.17~2027.01.21 00:00 (선착순)', status: 'open',
       note: '31km·하프·10K·5K. 31km 6만·하프 5.5만·10K 5만·5K 4.5만원.', source: '달면 삼키고 쓰면 블로그·러닝온' },
-    { key: 'suwon_half_2027', name: '2027 경기수원국제하프마라톤', date: '2027-02-28', sido: '경기', city: '수원', place: '수원종합운동장',
+    { id: 'suwon_half_2027', key: 'suwon_half_2027', name: '2027 경기수원국제하프마라톤', date: '2027-02-28', sido: '경기', city: '수원', place: '수원종합운동장',
       cats: ['half', '10k', '5k'], regStart: null, regEnd: null, regText: '접수 중', status: 'open',
       note: '하프·10K·5K.', source: '런닝인사이드' },
-    { key: 'seoul_tancheon_2027', name: '제11회 산불조심 한국서울마라톤', date: '2027-02-28', sido: '서울', city: '', place: '광평교 운동장 (탄천)',
+    { id: 'seoul_tancheon_2027', key: 'seoul_tancheon_2027', name: '제11회 산불조심 한국서울마라톤', date: '2027-02-28', sido: '서울', city: '', place: '광평교 운동장 (탄천)',
       cats: ['full', 'half', '10k'], regStart: '2026-11-08', regEnd: '2027-01-31', regText: '2026.11.08~2027.01.31', status: 'open',
       note: '풀·하프·10K·6K.', source: '투게런' },
-    { key: 'seodaemun_2027', name: '2027 서대문독립민주마라톤', date: '2027-03-01', sido: '서울', city: '서대문구', place: '서대문형무소역사관',
+    { id: 'seodaemun_2027', key: 'seodaemun_2027', name: '2027 서대문독립민주마라톤', date: '2027-03-01', sido: '서울', city: '서대문구', place: '서대문형무소역사관',
       cats: ['10k', '5k'], regStart: '2026-12-14', regEnd: '2027-01-28', regText: '2026.12.14~2027.01.28', status: 'open',
       note: '10K·5.18K·3.1km 걷기(독립문 출발·도착).', source: '런픽·마라톤82·러닝온' },
-    { key: 'anyangcheon_spring_2027', name: '2027 안양천 새봄맞이 마라톤', date: '2027-03-06', sido: '서울', city: '', place: '신정교 하부 영롱이 억새구장',
+    { id: 'anyangcheon_spring_2027', key: 'anyangcheon_spring_2027', name: '2027 안양천 새봄맞이 마라톤', date: '2027-03-06', sido: '서울', city: '', place: '신정교 하부 영롱이 억새구장',
       cats: ['half', '10k', '5k'], regStart: '2026-12-09', regEnd: '2027-02-28', regText: '2026.12.09~2027.02.28', status: 'open',
       note: '하프·10K·5K.', source: '런셀·러닝온·런픽' },
-    { key: 'bucheon_10k_2027', name: '2027 부천국제 10km 로드레이스', date: '2027-03-07', sido: '경기', city: '부천', place: '부천 중앙공원~심곡천 일원',
+    { id: 'bucheon_10k_2027', key: 'bucheon_10k_2027', name: '2027 부천국제 10km 로드레이스', date: '2027-03-07', sido: '경기', city: '부천', place: '부천 중앙공원~심곡천 일원',
       cats: ['10k'], regStart: '2026-11-10', regEnd: '2027-01-06', regText: '2026.11.10~2027.01.06 16:00 · 1만 명 선착순', status: 'open',
       note: '10K·3.5K.', source: '러닝온·런픽·런닝인사이드' },
-    { key: 'ahnjunggeun_2027', name: '제15회 안중근 평화 마라톤', date: '2027-03-07', sido: '서울', city: '', place: '여의도한강공원 물빛광장',
+    { id: 'ahnjunggeun_2027', key: 'ahnjunggeun_2027', name: '제15회 안중근 평화 마라톤', date: '2027-03-07', sido: '서울', city: '', place: '여의도한강공원 물빛광장',
       cats: ['half', '10k', '5k'], regStart: '2026-12-04', regEnd: '2027-02-28', regText: '2026.12.04~2027.02.28', status: 'open',
       note: '하프·10K·5K.', source: '런셀·런픽' },
-    { key: 'muju_firefly_2027', name: '2027 무주 반딧불 하프마라톤대회', date: '2027-03-07', sido: '전북', city: '무주', place: '무주 등나무운동장',
+    { id: 'muju_firefly_2027', key: 'muju_firefly_2027', name: '2027 무주 반딧불 하프마라톤대회', date: '2027-03-07', sido: '전북', city: '무주', place: '무주 등나무운동장',
       cats: ['half', '10k', '5k'], regStart: null, regEnd: null, regText: '접수 중 · 선착순', status: 'open',
       note: '하프·10K·5K. 하프 5만·10K 5만·5K 3.5만원.', source: '런픽·런닝인사이드·마라톤오픈런' },
-    { key: 'changnyeong_bugok_2027', name: '제21회 창녕부곡온천마라톤', date: '2027-03-13', sido: '경남', city: '창녕', place: '창녕스포츠파크',
+    { id: 'changnyeong_bugok_2027', key: 'changnyeong_bugok_2027', name: '제21회 창녕부곡온천마라톤', date: '2027-03-13', sido: '경남', city: '창녕', place: '창녕스포츠파크',
       cats: ['half', '10k', '5k'], regStart: '2026-12-07', regEnd: '2026-12-07', regText: '2026.12.07 10:00 6,000명 선착순 마감', status: 'closed',
       note: '낙동강변을 달린 뒤 무료 온천욕 이용권 제공. 하프 4만·10K 3.5만·5K 2.5만원.', source: '달면 삼키고 쓰면 블로그·런픽' },
-    { key: 'geumsan_insam_2027', name: '2027 금산 인삼 웰빙 마라톤', date: '2027-03-13', sido: '충남', city: '금산', place: '금산인삼엑스포 주차장',
+    { id: 'geumsan_insam_2027', key: 'geumsan_insam_2027', name: '2027 금산 인삼 웰빙 마라톤', date: '2027-03-13', sido: '충남', city: '금산', place: '금산인삼엑스포 주차장',
       cats: ['half', '10k', '5k'], regStart: '2026-10-29', regEnd: '2027-01-31', regText: '2026.10.29~2027.01.31', status: 'open',
       note: '하프·10K·5K.', source: '런셀·런픽·달면 삼키고 쓰면 블로그' },
-    { key: 'busan_dadaepo_2027', name: '2027 부산 다대포 마라톤', date: '2027-03-14', sido: '부산', city: '', place: '다대포해수욕장 일원',
+    { id: 'busan_dadaepo_2027', key: 'busan_dadaepo_2027', name: '2027 부산 다대포 마라톤', date: '2027-03-14', sido: '부산', city: '', place: '다대포해수욕장 일원',
       cats: ['half', '10k', '5k'], regStart: '2026-11-17', regEnd: '2026-12-04', regText: '2026.11.17~12.04 선착순', status: 'closed',
       note: '하프·10K·5K.', source: '달면 삼키고 쓰면 블로그·런픽' },
-    { key: 'icheon_pottery_2027', name: '제28회 이천 도자기 마라톤대회', date: '2027-03-14', sido: '경기', city: '이천', place: '이천종합운동장',
+    { id: 'icheon_pottery_2027', key: 'icheon_pottery_2027', name: '제28회 이천 도자기 마라톤대회', date: '2027-03-14', sido: '경기', city: '이천', place: '이천종합운동장',
       cats: ['half', '10k', '5k'], regStart: '2026-11-23', regEnd: '2027-02-28', regText: '2026.11.23~2027.02.28', status: 'open',
       note: '하프·10K·5K.', source: '런셀·런픽·런닝인사이드' },
-    { key: 'seongju_melon_2027', name: '2027 성주 참외 전국 마라톤 대회', date: '2027-03-14', sido: '경북', city: '성주', place: '성주별고을운동장',
+    { id: 'seongju_melon_2027', key: 'seongju_melon_2027', name: '2027 성주 참외 전국 마라톤 대회', date: '2027-03-14', sido: '경북', city: '성주', place: '성주별고을운동장',
       cats: ['half', '10k', '5k'], regStart: '2026-12-21', regEnd: '2026-12-31', regText: '접수 2026.12.21~12.31 (오픈 예정)', status: 'soon',
       note: '하프·10K·5K. 09:00 출발(공식 홈페이지 기준).', source: '러닝온·런닝인사이드' },
-    { key: 'yeouido_cherry_2027', name: '제17회 여의도 벚꽃 마라톤대회', date: '2027-03-20', sido: '서울', city: '', place: '신정교 하부 육상트랙구장',
+    { id: 'yeouido_cherry_2027', key: 'yeouido_cherry_2027', name: '제17회 여의도 벚꽃 마라톤대회', date: '2027-03-20', sido: '서울', city: '', place: '신정교 하부 육상트랙구장',
       cats: ['half', '10k', '5k'], regStart: '2026-12-16', regEnd: '2027-02-22', regText: '2026.12.16~2027.02.22 12:00', status: 'open',
       note: '하프·10K·5K.', source: '마라톤82·러닝온·런셀' },
-    { key: 'seoul_marathon_2027', name: '2027 서울마라톤 겸 제97회 동아마라톤', date: '2027-03-21', sido: '서울', city: '', place: '광화문광장(풀) · 잠실종합운동장(10K)',
+    { id: 'seoul_marathon_2027', key: 'seoul_marathon_2027', name: '2027 서울마라톤 겸 제97회 동아마라톤', date: '2027-03-21', sido: '서울', city: '', place: '광화문광장(풀) · 잠실종합운동장(10K)',
       cats: ['full', '10k'], regStart: null, regEnd: null, regText: '2026.06.01~06.03 본접수 · 06.04 매진', status: 'closed',
       note: '풀코스는 4시간 59분 59초 이내 공식 완주 기록 제출자만 신청 가능했어요. 풀 5시간·10K 1시간 30분 제한. 국내 접수는 매진.',
       official: 'https://seoul-marathon.com/', source: '서울마라톤 공식' },
-    { key: 'taehwagang_2027', name: '제24회 태화강 국제마라톤', date: '2027-03-27', sido: '울산', city: '', place: '태화강국가정원 야외공연장',
+    { id: 'taehwagang_2027', key: 'taehwagang_2027', name: '제24회 태화강 국제마라톤', date: '2027-03-27', sido: '울산', city: '', place: '태화강국가정원 야외공연장',
       cats: ['full', 'half', '10k', '5k'], regStart: '2027-01-01', regEnd: '2027-02-21', regText: '접수 예정 2027.01.01~02.21', status: 'soon',
       note: '풀·하프·10K·5K.', source: '달면 삼키고 쓰면 블로그·런픽' },
-    { key: 'kimdaejung_peace_2027', name: '제12회 김대중 평화 마라톤', date: '2027-03-27', sido: '서울', city: '', place: '뚝섬한강공원 수변무대',
+    { id: 'kimdaejung_peace_2027', key: 'kimdaejung_peace_2027', name: '제12회 김대중 평화 마라톤', date: '2027-03-27', sido: '서울', city: '', place: '뚝섬한강공원 수변무대',
       cats: ['half', '10k', '5k'], regStart: '2026-12-01', regEnd: '2027-03-21', regText: '2026.12.01~2027.03.21', status: 'open',
       note: '하프·10K·5K.', source: '러닝온·런픽·런셀' },
-    { key: 'soyanggang_2027', name: '제2회 입춘대길 춘천 소양강마라톤대회', date: '2027-03-27', sido: '강원', city: '춘천', place: '소양강댐 하류 주차장',
+    { id: 'soyanggang_2027', key: 'soyanggang_2027', name: '제2회 입춘대길 춘천 소양강마라톤대회', date: '2027-03-27', sido: '강원', city: '춘천', place: '소양강댐 하류 주차장',
       cats: ['10k', '5k'], regStart: '2026-12-02', regEnd: '2027-02-12', regText: '2026.12.02~2027.02.12', status: 'open',
       note: '10K·5K.', source: '러닝온·런픽·런셀' },
-    { key: 'hapcheon_cherry_2027', name: '제26회 합천벚꽃마라톤', date: '2027-03-28', time: '09:00', sido: '경남', city: '합천', place: '합천공설운동장 (100리 벚꽃마라톤코스)',
+    { id: 'bombaram_ureoning_2027', key: 'bombaram_ureoning_2027', name: '2027 제3회 봄바람 유러닝페스타', date: '2027-03-27', sido: '경기', city: '남양주', place: '도농체육공원',
+      cats: [], regStart: '2026-12-28', regEnd: null, regText: '2026.12.28(월) 접수 시작 예정', status: 'soon',
+      note: '대회 2027년 3월 27일(토) 남양주 도농체육공원. 세부 종목·참가비는 공식 안내 확인 필요.', source: '런톡' },
+    { id: 'hapcheon_cherry_2027', key: 'hapcheon_cherry_2027', name: '제26회 합천벚꽃마라톤', date: '2027-03-28', time: '09:00', sido: '경남', city: '합천', place: '합천공설운동장 (100리 벚꽃마라톤코스)',
       cats: ['full', 'half', '10k', '5k'], regStart: '2026-12-01', regEnd: '2026-12-02', regText: '2026.12.01~12.02 선착순 · 전 종목 조기 마감', status: 'closed',
       note: '풀 3분 49초·하프 2분 39초·10K/5K 10분 내 마감. 08:30 집결, 09:00 출발. 풀 5만·하프 4.5만·10K 4만·5K 2만원.',
       official: 'https://www.hcmrt.or.kr/ko/', source: '합천벚꽃마라톤 공식·연합뉴스' },
-    { key: 'yeongju_sobaek_2027', name: '2027 영주소백산마라톤', date: '2027-04-04', sido: '경북', city: '영주', place: '영주시민운동장',
+    { id: 'yeongju_sobaek_2027', key: 'yeongju_sobaek_2027', name: '2027 영주소백산마라톤', date: '2027-04-04', sido: '경북', city: '영주', place: '영주시민운동장',
       cats: ['full', 'half', '10k', '5k'], regStart: '2026-11-23', regEnd: '2026-12-31', regText: '2026.11.23~12.31 · 종목별 선착순', status: 'open',
       note: '총 15,000명 모집, 종목별 선착순 마감.', source: '런셀·달면 삼키고 쓰면 블로그·러닝온' },
-    { key: 'gunsan_saemangeum_2027', name: '2027 군산새만금마라톤', date: '2027-04-04', sido: '전북', city: '군산', place: '군산 일원',
+    { id: 'gunsan_saemangeum_2027', key: 'gunsan_saemangeum_2027', name: '2027 군산새만금마라톤', date: '2027-04-04', sido: '전북', city: '군산', place: '군산 일원',
       cats: [], regStart: null, regEnd: null, regText: '접수 예정 (1월 중 온라인 오픈)', status: 'soon',
       note: '종목은 추후 안내(2026년에는 풀·10K·5K).', source: '달면 삼키고 쓰면 블로그' },
-    { key: 'worldrun_festa_2027', name: '2027 월드런 마라톤 페스타', date: '2027-04-10', sido: '충남', city: '금산', place: '금산 인삼 엑스포 광장',
+    { id: 'worldrun_festa_2027', key: 'worldrun_festa_2027', name: '2027 월드런 마라톤 페스타', date: '2027-04-10', sido: '충남', city: '금산', place: '금산 인삼 엑스포 광장',
       cats: ['full', 'half', '10k'], regStart: '2026-12-09', regEnd: '2027-03-31', regText: '2026.12.09~2027.03.31', status: 'open',
       note: '풀·하프·10K·4K.', source: '달면 삼키고 쓰면 블로그·런픽' },
-    { key: 'incheon_k_2027', name: '2027 인천 K-마라톤', date: '2027-04-11', sido: '인천', city: '', place: '인천 아시아드주경기장',
+    { id: 'incheon_k_2027', key: 'incheon_k_2027', name: '2027 인천 K-마라톤', date: '2027-04-11', sido: '인천', city: '', place: '인천 아시아드주경기장',
       cats: ['full', '10k', '5k'], regStart: null, regEnd: null, regText: '정규 접수 마감(11.12) · 추가 접수 중', status: 'open',
       note: '정규 접수는 11.12 마감됐고 공식 홈페이지 기준 추가 접수가 진행 중이에요. 풀코스는 하프 2시간 20분 또는 풀 5시간 이내 완주 기록증이 필요하고, 추가 접수 기간에는 종목 변경·환불이 불가해요.',
       official: 'https://k-player.or.kr/incheon2027', source: '인천 K-마라톤 공식·달면 삼키고 쓰면 블로그' },
-    { key: 'yeongnam_half_2027', name: '제20회 영남일보 국제하프마라톤', date: '2027-04-11', sido: '대구', city: '', place: '대구스타디움',
+    { id: 'yeongnam_half_2027', key: 'yeongnam_half_2027', name: '제20회 영남일보 국제하프마라톤', date: '2027-04-11', sido: '대구', city: '', place: '대구스타디움',
       cats: ['half', '10k', '5k'], regStart: null, regEnd: null, regText: '접수 예정 (2027년 1월 중~ · 선착순 10,000명)', status: 'soon',
       note: '하프·10K·5K. 07:00 집결, 08:00 출발.', source: '달면 삼키고 쓰면 블로그' },
-    { key: 'anyangcheon_cherry_2027', name: '제2회 안양천 벚꽃 마라톤', date: '2027-04-11', sido: '서울', city: '', place: '안양천 영롱이 억새구장',
+    { id: 'anyangcheon_cherry_2027', key: 'anyangcheon_cherry_2027', name: '제2회 안양천 벚꽃 마라톤', date: '2027-04-11', sido: '서울', city: '', place: '안양천 영롱이 억새구장',
       cats: ['half', '10k', '5k'], regStart: '2026-12-09', regEnd: '2027-04-04', regText: '2026.12.09~2027.04.04', status: 'open',
       note: '하프·10K·5K.', source: '러닝온·런픽·런셀' },
-    { key: 'gorae_2027', name: '2027 고래마라톤', date: '2027-04-11', sido: '울산', city: '', place: '태화강 둔치 (태화교 밑)',
+    { id: 'gorae_2027', key: 'gorae_2027', name: '2027 고래마라톤', date: '2027-04-11', sido: '울산', city: '', place: '태화강 둔치 (태화교 밑)',
       cats: ['half', '10k', '5k'], regStart: '2026-12-21', regEnd: null, regText: '접수 2026.12.21~ · 선착순 마감', status: 'soon',
       note: '하프·10K·5K.', source: '러닝온·런닝인사이드' },
-    { key: 'muan_noseul_2027', name: '2027 전마협 무안 해안 노을길 전국 걷기 및 마라톤대회', date: '2027-04-17', sido: '전남', city: '무안', place: '무안 낙지공원',
+    { id: 'muan_noseul_2027', key: 'muan_noseul_2027', name: '2027 전마협 무안 해안 노을길 전국 걷기 및 마라톤대회', date: '2027-04-17', sido: '전남', city: '무안', place: '무안 낙지공원',
       cats: ['half', '10k', '5k'], regStart: '2026-12-16', regEnd: null, regText: '2026.12.16~ · 선착순 마감', status: 'open',
       note: '하프·10K·5K.', source: '런픽·런셀·러닝온' },
-    { key: 'gijang_sea_2027', name: '제9회 오션뷰 기장바다마라톤', date: '2027-04-18', sido: '부산', city: '기장', place: '오시리아 일원',
+    { id: 'gijang_sea_2027', key: 'gijang_sea_2027', name: '제9회 오션뷰 기장바다마라톤', date: '2027-04-18', sido: '부산', city: '기장', place: '오시리아 일원',
       cats: ['half', '10k'], regStart: null, regEnd: null, regText: '11.01 접수 시작 · 11.04 선착순 마감 공지', status: 'closed',
       note: '하프·10K·3km 슬로조깅.', official: 'https://badarun.co.kr/', source: '기장바다마라톤 공식·나의보물함' },
-    { key: 'seocheon_2027', name: '2027 서천 마라톤대회', date: '2027-04-24', sido: '충남', city: '서천', place: '서천종합운동장 일원',
-      cats: ['half', '10k', '5k'], regStart: '2026-12-22', regEnd: '2027-02-28', regText: '접수 예정 2026.12.22~2027.02.28 16:00', status: 'soon',
-      note: '하프·10K·5K·3km 가족런.', source: '러닝온·런닝인사이드' },
-    { key: 'korea50k_ddc_2027', name: '2027 KOREA 50K 동두천(DDC)', date: '2027-04-24', sido: '경기', city: '동두천', place: '보산역 한미우호의광장',
-      cats: ['10k'], regStart: '2026-12-17', regEnd: '2026-12-20', regText: '2026.12.17~12.20 23:59 · 추첨', status: 'open',
-      note: 'DDC50·DDC20·DDC10. 추첨 접수.', source: '러닝온·런픽·마라톤82' },
-    { key: 'pohang_beach_2027', name: '제25회 통일기원 포항마라톤대회(포항해변마라톤)', date: '2027-04-25', sido: '경북', city: '포항', place: '포항종합운동장',
+    { id: 'songdo_leebongju_2027', key: 'songdo_leebongju_2027', name: '2027 송도 이봉주 마라톤', date: '2027-04-18', time: '08:00', sido: '인천', city: '', place: '인천대학교',
+      cats: [], regStart: '2026-12-22', regEnd: null, regText: '2026.12.22 14:00 접수 시작 · 선착순(종료일 미표시)', status: 'open',
+      note: '보스턴마라톤 우승자 이봉주 선수와 함께 달리는 대회. 출발 08:00. 종목·참가비는 공식 홈페이지 정식 오픈과 함께 공개 예정.', source: '런톡' },
+    { id: 'seocheon_2027', key: 'seocheon_2027', name: '2027 서천 마라톤대회', date: '2027-04-24', sido: '충남', city: '서천', place: '서천종합운동장 일원',
+      cats: ['half', '10k', '5k'], regStart: '2026-12-22', regEnd: '2027-02-28', regText: '2026.12.22 10:00~2027.02.28 16:00 · 선착순 4,000명', status: 'open',
+      note: '하프·10K·5K·3km 가족런. 하프 5만·10K 4.5만·5K 3.5만·3km 가족런 1인 3만원. 출발 하프 08:30·10K 08:40·5K 08:50·3km 08:55. 이봉주 선수와 함께 달려요.', source: '런톡·러닝온·런닝인사이드' },
+    { id: 'korea50k_ddc_2027', key: 'korea50k_ddc_2027', name: '2027 KOREA 50K 동두천(DDC)', date: '2027-04-24', sido: '경기', city: '동두천', place: '보산역 한미우호의광장',
+      cats: ['10k'], regStart: '2026-12-17', regEnd: '2026-12-20', regText: '추첨 접수 마감(12.20) · 당첨자 발표 12.22 14:00 · 결제 12.27 23:59까지', status: 'closed',
+      note: 'DDC50·DDC20·DDC20 U23·DDC10. 12.22 14:00 당첨자 발표와 함께 결제 시작, 12.27 23:59까지 미결제 시 당첨 취소 후 대기자에게 순차 배정. 대기자 결제는 12.28 14:00부터 순번대로 안내. 참가비 DDC50 19만·DDC20 13만·DDC20 U23 9.1만·DDC10 9만원.', source: '런톡·러닝온·런픽·마라톤82' },
+    { id: 'pohang_beach_2027', key: 'pohang_beach_2027', name: '제25회 통일기원 포항마라톤대회(포항해변마라톤)', date: '2027-04-25', sido: '경북', city: '포항', place: '포항종합운동장',
       cats: ['half', '10k', '5k'], regStart: '2026-12-17', regEnd: '2026-12-17', regText: '12.17 10:00 1차 접수 시작 후 마감 · 추가 접수 추후 공지', status: 'closed',
       note: '하프 4만·10K 3.5만·5K 2.5만원. 정원 10,000명. 07:00 집결, 08:00 첫 출발.', source: '달면 삼키고 쓰면 블로그·런픽' },
-    { key: 'ulsan_urun_2027', name: '2027 울산런페스타 U-RUN', date: '2027-05-16', sido: '울산', city: '', place: '문수국제양궁장 일원',
-      cats: ['half', '10k', '5k'], regStart: '2026-12-22', regEnd: '2027-02-26', regText: '접수 예정 2026.12.22 10:30~2027.02.26 23:59 · 선착순 8,000명', status: 'soon',
-      note: '하프 5만·10K 4.5만·5K 4만원. 취소·환불은 2027.03.05까지.', official: 'https://www.ulsanrunfesta.com/', source: '울산런페스타 공식·러닝온' },
-    { key: 'seoul_citizen_2027', name: '소아암환우돕기 제24회 서울시민마라톤', date: '2027-05-16', sido: '서울', city: '', place: '여의도 한강공원',
+    { id: 'ulsan_urun_2027', key: 'ulsan_urun_2027', name: '2027 울산런페스타 U-RUN', date: '2027-05-16', sido: '울산', city: '', place: '문수국제양궁장 일원',
+      cats: ['half', '10k', '5k'], regStart: '2026-12-22', regEnd: '2027-02-26', regText: '2026.12.22 10:30~2027.02.26 23:59 · 선착순 8,000명', status: 'open',
+      note: '하프 5만·10K 4.5만·5K 4만원. 출발 HALF 08:00·10KM 08:10·5KM 08:20. 취소·환불은 2027.03.05까지.', official: 'https://www.ulsanrunfesta.com/', source: '울산런페스타 공식·러닝온' },
+    { id: 'seoul_citizen_2027', key: 'seoul_citizen_2027', name: '소아암환우돕기 제24회 서울시민마라톤', date: '2027-05-16', sido: '서울', city: '', place: '여의도 한강공원',
       cats: ['half', '10k', '5k'], regStart: '2027-01-18', regEnd: '2027-03-30', regText: '접수 예정 2027.01.18~03.30 · 선착순 3,000명', status: 'soon',
       note: '하프·10K·5K·3km 걷기.', source: '달면 삼키고 쓰면 블로그·런셀' },
-    { key: 'anyangcheon_rose_2027', name: '제2회 안양천 장미꽃 축제 마라톤', date: '2027-05-22', sido: '서울', city: '', place: '신정교 하부 영롱이 억새구장',
+    { id: 'anyangcheon_rose_2027', key: 'anyangcheon_rose_2027', name: '제2회 안양천 장미꽃 축제 마라톤', date: '2027-05-22', sido: '서울', city: '', place: '신정교 하부 영롱이 억새구장',
       cats: ['half', '10k', '5k'], regStart: '2026-12-09', regEnd: '2027-05-16', regText: '2026.12.09~2027.05.16', status: 'open',
       note: '하프·10K·5K.', source: '러닝온·런셀·런닝인사이드' },
-    { key: 'masters_half_2027', name: '제4회 마스터즈 하프 마라톤', date: '2027-05-23', sido: '서울', city: '', place: '뚝섬한강공원 수변무대',
+    { id: 'masters_half_2027', key: 'masters_half_2027', name: '제4회 마스터즈 하프 마라톤', date: '2027-05-23', sido: '서울', city: '', place: '뚝섬한강공원 수변무대',
       cats: ['half', '10k', '5k'], regStart: '2026-12-01', regEnd: '2027-05-16', regText: '2026.12.01~2027.05.16', status: 'open',
       note: '하프·10K·5K.', source: '러닝온·런닝인사이드' },
-    { key: 'yeongdeok_beach_2027', name: '제23회 영덕해변전국마라톤대회', date: '2027-06-13', sido: '경북', city: '영덕', place: '고래불해수욕장 일원 해안도로',
+    { id: 'yeongdeok_beach_2027', key: 'yeongdeok_beach_2027', name: '제23회 영덕해변전국마라톤대회', date: '2027-06-13', sido: '경북', city: '영덕', place: '고래불해수욕장 일원 해안도로',
       cats: ['half', '10k', '5k'], regStart: null, regEnd: '2027-03-25', regText: '~2027.03.25', status: 'open',
       note: '하프·10K·5K.', source: '런픽' }
   ];
 
   const RACE_NEWS = [
+    { date: '2026-12-23', source: '런톡·시사N라이프', title: '12월 22~28일 마라톤 접수 일정…대구 3차 결제·송도 이봉주 시작, 강진 23일 마감',
+      summary: '대구마라톤 3차 최종 접수 마감(12.22) 후 결제 12.23 00:00~12.24 23:59·기록증 추가 제출 12.23~12.27. 12.22 접수 시작: 서천 마라톤(4.24)·울산런페스타 U-RUN(5.16)·송도 이봉주 마라톤(4.18). KOREA 50K 동두천은 12.22 당첨자 발표·결제(~12.27), 대기자 결제 12.28. 전마협 새해 동계 마라톤 12.22 최종 마감, 반반 강진 러닝페스타 12.23 18:00 마감, 봄바람 유러닝페스타 12.28 접수 시작 예정.',
+      url: 'https://runtalk.kr/article/232399/' },
     { date: '2026-12-15', source: '뉴스1', title: '2027 대구마라톤, 22일 3차 최종 접수…잔여 정원 2,300명',
       summary: '풀 1,640·10km 630·건강달리기 30명. 접수 12.22 10:00~18:00, 결제 12.23~24. 3차 접수분은 취소·환불 불가.',
       url: 'https://www.news1.kr/local/daegu-gyeongbuk/6387311' },
@@ -8480,6 +8513,268 @@ html, body {
   const raceSearchInput = document.getElementById('raceSearchInput');
   const raceClearSearchBtn = document.getElementById('raceClearSearchBtn');
   const raceNewsList = document.getElementById('raceNewsList');
+
+  /* ───────────── 대회 데이터 자동 업데이트 (v1.0.8) ─────────────
+     GitHub raw(data/races.json)에서 최신 대회·소식을 받아 localStorage(rc_remote_races_v1)에 캐시한다.
+     네트워크가 없거나 Pickle 미니앱처럼 외부 요청이 막힌 환경에서는 내장/캐시 데이터를 조용히 유지한다. */
+  const RACE_REMOTE_URL = 'https://raw.githubusercontent.com/soulip0919-gom/urirun-android/main/data/races.json';
+  const RACE_REMOTE_CACHE_KEY = 'rc_remote_races_v1';
+  const RACE_REMOTE_SCHEMA_VERSION = 1;
+  const RACE_REMOTE_STALE_MS = 12 * 60 * 60 * 1000;
+  const RACE_DATA_BUNDLED_UPDATED_AT = '2026-12-23';
+  const RACE_CAT_KEYS = ['full', 'half', '10k', '5k'];
+  const RACE_STATUS_KEYS = ['open', 'closed', 'soon', 'unknown'];
+  let RACE_DATA_UPDATED_AT = RACE_DATA_BUNDLED_UPDATED_AT;
+  let RACE_DATA_SOURCE = 'bundled';
+  const RACE_REMOTE_STATE = { loading: false, lastAttemptAt: 0, fetchedAt: 0, lastError: '', lastResult: '' };
+
+  function raceIdOf(r) {
+    if (!r || typeof r !== 'object') return '';
+    if (typeof r.id === 'string' && r.id.trim()) return r.id.trim();
+    if (typeof r.key === 'string' && r.key.trim()) return r.key.trim();
+    return '';
+  }
+  function raceDateValid(s) {
+    if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+    const p = s.split('-').map(Number);
+    const d = new Date(p[0], p[1] - 1, p[2]);
+    return d.getFullYear() === p[0] && d.getMonth() === p[1] - 1 && d.getDate() === p[2];
+  }
+  function raceOptDateValid(s) {
+    return s == null || s === '' || raceDateValid(s);
+  }
+  function normalizeRemoteRace(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+    const id = raceIdOf(raw);
+    const name = typeof raw.name === 'string' ? raw.name.trim() : '';
+    const date = typeof raw.date === 'string' ? raw.date.trim() : '';
+    if (!id || !name || !raceDateValid(date)) return null;
+    if (raw.official != null && raw.official !== '' && !(typeof raw.official === 'string' && raw.official.indexOf('https://') === 0)) return null;
+    if (!raceOptDateValid(raw.regStart) || !raceOptDateValid(raw.regEnd)) return null;
+    if (raw.status != null && raw.status !== '' && RACE_STATUS_KEYS.indexOf(raw.status) < 0) return null;
+    let cats = [];
+    if (raw.cats != null) {
+      if (!Array.isArray(raw.cats) || !raw.cats.every(c => typeof c === 'string' && RACE_CAT_KEYS.indexOf(c) >= 0)) return null;
+      cats = raw.cats.slice();
+    }
+    const out = {
+      id: id,
+      key: id,
+      name: name,
+      date: date,
+      time: typeof raw.time === 'string' ? raw.time : '',
+      sido: typeof raw.sido === 'string' ? raw.sido : '',
+      city: typeof raw.city === 'string' ? raw.city : '',
+      place: typeof raw.place === 'string' ? raw.place : '',
+      cats: cats,
+      regStart: typeof raw.regStart === 'string' && raw.regStart ? raw.regStart : null,
+      regEnd: typeof raw.regEnd === 'string' && raw.regEnd ? raw.regEnd : null,
+      regText: typeof raw.regText === 'string' ? raw.regText : '',
+      status: typeof raw.status === 'string' && raw.status ? raw.status : 'unknown',
+      note: typeof raw.note === 'string' ? raw.note : '',
+      source: typeof raw.source === 'string' ? raw.source : ''
+    };
+    if (typeof raw.official === 'string' && raw.official) out.official = raw.official;
+    return out;
+  }
+  function normalizeRemoteNews(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+    const date = typeof raw.date === 'string' ? raw.date.trim() : '';
+    const source = typeof raw.source === 'string' ? raw.source.trim() : '';
+    const title = typeof raw.title === 'string' ? raw.title.trim() : '';
+    const summary = typeof raw.summary === 'string' ? raw.summary.trim() : '';
+    const url = typeof raw.url === 'string' ? raw.url.trim() : '';
+    if (!raceDateValid(date) || !source || !title || !url || url.indexOf('https://') !== 0) return null;
+    return { date: date, source: source, title: title, summary: summary, url: url };
+  }
+  function validateRemoteRaceData(data) {
+    if (!data || typeof data !== 'object' || Array.isArray(data)) return null;
+    if (Number(data.schemaVersion) !== RACE_REMOTE_SCHEMA_VERSION) return null;
+    if (!Array.isArray(data.races) || data.races.length === 0 || data.races.length > 500) return null;
+    if (!Array.isArray(data.news) || data.news.length > 100) return null;
+    const updatedAt = typeof data.updatedAt === 'string' && raceDateValid(data.updatedAt.trim()) ? data.updatedAt.trim() : '';
+    if (!updatedAt) return null;
+    const races = [];
+    const seen = {};
+    for (let i = 0; i < data.races.length; i++) {
+      const r = normalizeRemoteRace(data.races[i]);
+      if (!r || seen[r.id]) return null;
+      seen[r.id] = true;
+      races.push(r);
+    }
+    const news = [];
+    for (let i = 0; i < data.news.length; i++) {
+      const n = normalizeRemoteNews(data.news[i]);
+      if (!n) return null;
+      news.push(n);
+    }
+    return {
+      schemaVersion: RACE_REMOTE_SCHEMA_VERSION,
+      updatedAt: updatedAt,
+      source: typeof data.source === 'string' ? data.source : '',
+      races: races,
+      news: news
+    };
+  }
+  function replaceRaceList(target, items) {
+    target.splice(0, target.length);
+    for (let i = 0; i < items.length; i++) target.push(items[i]);
+  }
+  function raceDateDot(s) {
+    return String(s || RACE_DATA_UPDATED_AT).replace(/-/g, '.');
+  }
+  function raceDateKorean(s) {
+    const p = String(s || RACE_DATA_UPDATED_AT).split('-');
+    if (p.length !== 3) return String(s || '');
+    return Number(p[0]) + '년 ' + Number(p[1]) + '월 ' + Number(p[2]) + '일';
+  }
+  function syncRaceDataStatus() {
+    const statusEl = document.getElementById('raceDataStatus');
+    if (statusEl) statusEl.textContent = '데이터 기준: ' + RACE_DATA_UPDATED_AT + ' (자동 갱신)';
+    const newsDateEl = document.getElementById('raceNewsDateText');
+    if (newsDateEl) newsDateEl.textContent = raceDateDot(RACE_DATA_UPDATED_AT) + ' 기준';
+    const subEl = document.getElementById('racesHeadSub');
+    if (subEl) subEl.textContent = '국내 대회 일정을 ' + raceDateKorean(RACE_DATA_UPDATED_AT) + ' 기준으로 정리했어요. D-day는 오늘 날짜로 자동 계산되고, 접수 상태는 신청 전에 각 대회 공식 공지에서 한 번 더 확인하세요.';
+  }
+  function applyRacePayload(payload, sourceLabel) {
+    replaceRaceList(RACES, payload.races);
+    replaceRaceList(RACE_NEWS, payload.news);
+    RACE_DATA_UPDATED_AT = payload.updatedAt || RACE_DATA_BUNDLED_UPDATED_AT;
+    RACE_DATA_SOURCE = sourceLabel || 'remote';
+    try { renderRaceFilters(); } catch (_) {}
+    try { renderRaces(); } catch (_) {}
+    try { renderRaceNews(); } catch (_) {}
+    try { renderHeroDday(); } catch (_) {}
+    syncRaceDataStatus();
+  }
+  function readRemoteRaceCache() {
+    try {
+      const raw = localStorage.getItem(RACE_REMOTE_CACHE_KEY);
+      if (!raw) return null;
+      const obj = JSON.parse(raw);
+      const payload = validateRemoteRaceData(obj);
+      if (!payload) return null;
+      return { payload: payload, fetchedAt: Date.parse(obj.fetchedAt) || 0 };
+    } catch (_) { return null; }
+  }
+  function writeRemoteRaceCache(payload) {
+    try {
+      localStorage.setItem(RACE_REMOTE_CACHE_KEY, JSON.stringify({
+        schemaVersion: payload.schemaVersion,
+        updatedAt: payload.updatedAt,
+        source: payload.source || 'justrun-github',
+        fetchedAt: new Date(Date.now()).toISOString(),
+        races: payload.races,
+        news: payload.news
+      }));
+    } catch (_) {}
+  }
+  function setRaceRefreshMsg(text, tone) {
+    const el = document.getElementById('raceRefreshMsg');
+    if (!el) return;
+    el.textContent = text || '';
+    el.classList.toggle('hidden', !text);
+    el.classList.toggle('is-ok', tone === 'ok');
+    el.classList.toggle('is-error', tone === 'error');
+  }
+  function setRaceRefreshLoading(on) {
+    const btn = document.getElementById('raceRefreshBtn');
+    if (!btn) return;
+    btn.disabled = !!on;
+    btn.classList.toggle('is-loading', !!on);
+    btn.setAttribute('aria-busy', on ? 'true' : 'false');
+    const label = btn.querySelector('.race-refresh-label');
+    if (label) label.textContent = on ? '확인 중…' : '새로고침';
+  }
+  function raceFetchWithTimeout(req) {
+    let timer = null;
+    const timeout = new Promise((resolve, reject) => {
+      if (typeof setTimeout === 'function') timer = setTimeout(() => reject(new Error('timeout')), 8000);
+    });
+    return Promise.race([Promise.resolve(req), timeout]).then((res) => {
+      if (timer !== null && typeof clearTimeout === 'function') clearTimeout(timer);
+      return res;
+    }, (err) => {
+      if (timer !== null && typeof clearTimeout === 'function') clearTimeout(timer);
+      throw err;
+    });
+  }
+  function fetchRemoteRaces(opts) {
+    const manual = !!(opts && opts.manual);
+    if (RACE_REMOTE_STATE.loading) return Promise.resolve({ ok: false, applied: false, error: 'busy' });
+    RACE_REMOTE_STATE.loading = true;
+    RACE_REMOTE_STATE.lastAttemptAt = Date.now();
+    RACE_REMOTE_STATE.lastError = '';
+    RACE_REMOTE_STATE.lastResult = '';
+    if (manual) {
+      setRaceRefreshLoading(true);
+      setRaceRefreshMsg('새로고침 중…', '');
+    }
+    const fail = (reason) => {
+      RACE_REMOTE_STATE.loading = false;
+      RACE_REMOTE_STATE.lastError = reason || 'network';
+      RACE_REMOTE_STATE.lastResult = 'fallback';
+      if (manual) {
+        setRaceRefreshLoading(false);
+        setRaceRefreshMsg('오프라인 상태예요. 저장된 데이터를 기준으로 표시합니다.', 'error');
+      }
+      return { ok: false, applied: false, error: RACE_REMOTE_STATE.lastError };
+    };
+    if (typeof fetch !== 'function') {
+      return Promise.resolve(fail('no-fetch'));
+    }
+    let req;
+    try {
+      req = fetch(RACE_REMOTE_URL + '?t=' + Date.now(), { cache: 'no-store' });
+    } catch (_) {
+      return Promise.resolve(fail('fetch-error'));
+    }
+    return raceFetchWithTimeout(req).then((res) => {
+      if (!res || res.ok === false || (typeof res.status === 'number' && res.status >= 400)) throw new Error('http');
+      if (typeof res.json !== 'function') throw new Error('json');
+      return res.json();
+    }).then((raw) => {
+      const payload = validateRemoteRaceData(raw);
+      if (!payload) throw new Error('invalid');
+      writeRemoteRaceCache(payload);
+      RACE_REMOTE_STATE.fetchedAt = Date.now();
+      RACE_REMOTE_STATE.loading = false;
+      RACE_REMOTE_STATE.lastResult = 'updated';
+      applyRacePayload(payload, 'remote');
+      if (manual) {
+        setRaceRefreshLoading(false);
+        setRaceRefreshMsg('최신 데이터로 갱신했어요. (' + RACES.length + '개 대회 · ' + RACE_NEWS.length + '개 소식)', 'ok');
+      }
+      return { ok: true, applied: true, updatedAt: payload.updatedAt, races: RACES.length, news: RACE_NEWS.length };
+    }).catch((err) => {
+      const msg = err && err.message;
+      return fail(msg === 'invalid' ? 'invalid' : (msg === 'http' ? 'http' : 'network'));
+    });
+  }
+  function racesDataStale() {
+    if (!RACE_REMOTE_STATE.fetchedAt) return true;
+    return (Date.now() - RACE_REMOTE_STATE.fetchedAt) > RACE_REMOTE_STALE_MS;
+  }
+  function maybeRefreshRaceData() {
+    if (RACE_REMOTE_STATE.loading) return;
+    if (!racesDataStale()) return;
+    fetchRemoteRaces({ manual: false });
+  }
+  function initRaceDataAutoUpdate() {
+    syncRaceDataStatus();
+    const cache = readRemoteRaceCache();
+    if (cache) {
+      RACE_REMOTE_STATE.fetchedAt = cache.fetchedAt;
+      // 내장 기본 데이터와 같거나 더 새로울 때만 캐시로 덮어쓴다 — 더 오래된 캐시가 최신 내장 데이터를 가리지 않도록.
+      if (cache.payload.updatedAt >= RACE_DATA_BUNDLED_UPDATED_AT) {
+        applyRacePayload(cache.payload, 'cache');
+      }
+    }
+    // 앱을 열 때마다 백그라운드로 최신 데이터를 확인한다 (실패해도 화면에 오류를 내지 않고 조용히 유지).
+    fetchRemoteRaces({ manual: false });
+  }
+  const raceRefreshBtnEl = document.getElementById('raceRefreshBtn');
+  if (raceRefreshBtnEl) raceRefreshBtnEl.addEventListener('click', () => { fetchRemoteRaces({ manual: true }); });
 
   function getSavedRaceKeys() {
     try {
@@ -8848,7 +9143,7 @@ html, body {
     const jobs = [
       () => renderRegionFilters(), () => render(), () => renderShoes(), () => renderGpsShoeSelect(),
       () => renderRecordShoeSelect(), () => renderRecords(), () => renderInstaRunSelect(), () => renderInstaFeed(),
-      () => renderRaces(), () => renderPrep(), () => renderHeroDday(), () => renderRepTitle(),
+      () => renderRaces(), () => renderRaceNews(), () => renderPrep(), () => renderHeroDday(), () => renderRepTitle(),
       () => renderGpsSplitToggle(), () => updateInstaPreview()
     ];
     jobs.forEach(fn => { try { fn(); } catch (_) {} });
@@ -9002,7 +9297,17 @@ html, body {
     linkFor: raceLinkInfo,
     catLabels: RACE_CAT_LABELS,
     savedKeys: getSavedRaceKeys,
-    heroDday: renderHeroDday
+    heroDday: renderHeroDday,
+    updatedAt: function () { return RACE_DATA_UPDATED_AT; },
+    dataSource: function () { return RACE_DATA_SOURCE; },
+    remoteUrl: RACE_REMOTE_URL,
+    cacheKey: RACE_REMOTE_CACHE_KEY,
+    remoteState: function () { return { loading: RACE_REMOTE_STATE.loading, lastAttemptAt: RACE_REMOTE_STATE.lastAttemptAt, fetchedAt: RACE_REMOTE_STATE.fetchedAt, lastError: RACE_REMOTE_STATE.lastError, lastResult: RACE_REMOTE_STATE.lastResult }; },
+    validate: validateRemoteRaceData,
+    refresh: fetchRemoteRaces,
+    readCache: readRemoteRaceCache,
+    maybeRefresh: maybeRefreshRaceData,
+    statusText: function () { var el = document.getElementById('raceDataStatus'); return el ? el.textContent : ''; }
   };
   window.__rcPrep = {
     events: PREP_EVENTS,
@@ -9067,6 +9372,7 @@ html, body {
   renderRaces();
   renderRaceNews();
   renderHeroDday();
+  initRaceDataAutoUpdate();
   renderGpsSplitToggle();
   backupInit();
   renderRepTitle();
