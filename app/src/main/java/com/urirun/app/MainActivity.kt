@@ -830,6 +830,10 @@ class MainActivity : AppCompatActivity() {
             RunningForegroundService.setSplitTts(applicationContext, enabled)
         }
 
+        /** v1.0.9: 시작 전 GPS 상태 자동 점검용 — 앱의 위치 권한 보유 여부 */
+        @JavascriptInterface
+        fun hasLocationPermission(): Boolean = this@MainActivity.hasLocationPermission()
+
         /** 배터리 최적화 제외 상태 */
         @JavascriptInterface
         fun getBatteryStatus(): String = buildBatteryStatusJson()

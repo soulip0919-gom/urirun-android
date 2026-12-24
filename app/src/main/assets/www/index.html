@@ -1201,6 +1201,53 @@ html, body {
   .app-info-list span { font-size: 10.5px; color: var(--quiet); line-height: 1.4; }
   .app-info-ver { font-size: 11px; }
 
+  /* ── v1.0.9: 시작 전 GPS 상태 확인 · 5초 카운트다운 ── */
+  .gps-pre { background: var(--fill); border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .gps-pre-main { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .gps-pre-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--faint); flex-shrink: 0; }
+  .gps-pre[data-level="checking"] .gps-pre-dot { background: var(--amber); animation: gpsPrePulse 1s ease-in-out infinite; }
+  .gps-pre[data-level="good"] .gps-pre-dot { background: var(--green); box-shadow: 0 0 0 4px rgb(22 163 74 / .18); }
+  .gps-pre[data-level="fair"] .gps-pre-dot { background: var(--amber); box-shadow: 0 0 0 4px rgb(194 116 10 / .18); }
+  .gps-pre[data-level="weak"] .gps-pre-dot,
+  .gps-pre[data-level="denied"] .gps-pre-dot,
+  .gps-pre[data-level="error"] .gps-pre-dot,
+  .gps-pre[data-level="unavailable"] .gps-pre-dot { background: var(--red); box-shadow: 0 0 0 4px rgb(217 45 32 / .18); }
+  @keyframes gpsPrePulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+  .gps-pre-copy { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .gps-pre-title { font-size: 11px; font-weight: 800; letter-spacing: .06em; color: var(--quiet); }
+  .gps-pre-status { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; }
+  .gps-pre-hint { font-size: 11.5px; color: var(--quiet); line-height: 1.45; font-weight: 500; }
+  .gps-pre-acc { font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 13px; font-weight: 800; color: var(--quiet); flex-shrink: 0; }
+  .gps-pre-btn { appearance: none; border: 0; background: var(--card); color: var(--text); border-radius: 12px; min-height: 44px; padding: 0 14px; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .gps-pre-btn:active { transform: scale(.97); }
+  .gps-pre-btn:disabled { opacity: .55; cursor: default; }
+  .gps-warn-modal { position: fixed; inset: 0; z-index: 92; background: rgba(8, 10, 14, .62); display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .gps-warn-card { width: 100%; max-width: 360px; background: var(--card); border-radius: 26px; padding: 22px 20px 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, .35); display: flex; flex-direction: column; gap: 10px; text-align: center; }
+  .gps-warn-kicker { font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; color: var(--quiet); }
+  .gps-warn-title { font-size: 19px; font-weight: 800; letter-spacing: -0.03em; }
+  .gps-warn-desc { font-size: 13px; color: var(--quiet); line-height: 1.55; }
+  .gps-warn-state { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--fill); border-radius: 12px; padding: 10px 12px; font-size: 12.5px; font-weight: 800; }
+  .gps-warn-state .gps-pre-dot { width: 10px; height: 10px; }
+  .gps-warn-state[data-level="good"] .gps-pre-dot { background: var(--green); }
+  .gps-warn-state[data-level="fair"] .gps-pre-dot,
+  .gps-warn-state[data-level="checking"] .gps-pre-dot { background: var(--amber); }
+  .gps-warn-state[data-level="weak"] .gps-pre-dot,
+  .gps-warn-state[data-level="denied"] .gps-pre-dot,
+  .gps-warn-state[data-level="error"] .gps-pre-dot,
+  .gps-warn-state[data-level="unavailable"] .gps-pre-dot { background: var(--red); }
+  .gps-warn-acc { font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 12px; font-weight: 800; color: var(--quiet); }
+  .gps-warn-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+  .gps-warn-actions .btn { width: 100%; }
+  .gps-warn-actions .gps-warn-cancel { background: transparent; color: var(--quiet); }
+  .run-countdown { position: fixed; inset: 0; z-index: 95; background: rgb(8 10 14 / .9); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px calc(20px + env(safe-area-inset-right, 0px)) calc(28px + env(safe-area-inset-bottom, 0px)) calc(20px + env(safe-area-inset-left, 0px)); text-align: center; color: #F7F8F5; }
+  .run-countdown-kicker { font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 11px; font-weight: 800; letter-spacing: .18em; color: rgb(255 255 255 / .58); }
+  .run-countdown-num { font-family: 'JetBrains Mono', Pretendard, monospace; font-size: clamp(96px, 34vw, 180px); font-weight: 900; line-height: 1; color: var(--accent); text-shadow: 0 0 44px rgb(216 255 62 / .35); animation: runCountdownPop .9s ease-out both; }
+  .run-countdown.is-go .run-countdown-num { animation: runCountdownGo .45s ease-out both; }
+  @keyframes runCountdownPop { 0% { transform: scale(1.5); opacity: .2; } 35% { transform: scale(1); opacity: 1; } 100% { transform: scale(.9); opacity: .78; } }
+  @keyframes runCountdownGo { 0% { transform: scale(.7); opacity: .4; } 60% { transform: scale(1.15); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+  .run-countdown-label { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; color: #F7F8F5; }
+  .run-countdown-cancel { appearance: none; border: 0; background: rgb(255 255 255 / .16); color: #fff; border-radius: 999px; min-height: 56px; min-width: 190px; padding: 0 28px; font-family: inherit; font-size: 17px; font-weight: 800; cursor: pointer; margin-top: 14px; }
+  .run-countdown-cancel:active { transform: scale(.97); }
   /* 러닝 시작 컨트롤 */
   .run-pad { background: var(--fill); border-radius: 22px; padding: 16px 14px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
   .run-big { appearance: none; border: 0; width: 150px; height: 150px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-family: inherit; cursor: pointer; box-shadow: 0 10px 24px -10px rgb(0 0 0 / .45), inset 0 0 0 6px rgb(255 255 255 / .35); transition: transform 120ms ease-out; }
@@ -2123,14 +2170,26 @@ html, body {
           <svg class="glyph" aria-hidden="true"><use href="#glyph-map-pin"></use></svg>
           <span>러닝 시작</span>
         </div>
-        <div class="gps-sub">'RUN'을 누르면 실제 이동 거리·평균 페이스·고도·경로를 측정해 내 기록으로 남겨요. 일시정지한 동안의 시간과 거리는 계산에서 빠져요. 위치는 기록 중일 때만 사용해요.</div>
+        <div class="gps-sub">'RUN'을 누르면 5초 카운트다운 뒤 실제 이동 거리·평균 페이스·고도·경로를 측정해 내 기록으로 남겨요. 시작 전에 GPS 수신 상태를 확인하고, 일시정지한 동안의 시간과 거리는 계산에서 빠져요. 위치는 GPS 확인을 누르거나 기록 중일 때만 사용해요.</div>
       </div>
+    </div>
+    <div class="gps-pre" id="gpsPreCard" data-level="idle" aria-live="polite">
+      <div class="gps-pre-main">
+        <span class="gps-pre-dot" aria-hidden="true"></span>
+        <div class="gps-pre-copy">
+          <div class="gps-pre-title">시작 전 GPS 상태</div>
+          <div class="gps-pre-status" id="gpsPreText">GPS 상태 미확인</div>
+          <div class="gps-pre-hint" id="gpsPreHint">GPS 확인을 눌러 현재 위치 수신 상태를 점검하세요.</div>
+        </div>
+        <span class="gps-pre-acc" id="gpsPreAcc">±--m</span>
+      </div>
+      <button class="gps-pre-btn" id="gpsPreCheckBtn" type="button" aria-label="GPS 수신 상태 확인">GPS 확인</button>
     </div>
     <div class="run-pad" id="gpsRunPad">
       <button class="run-big" id="gpsStartBtn" type="button" aria-label="러닝 시작 RUN">
         <svg class="run-big-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"></path></svg>
         <span class="run-big-label" id="gpsStartLabel">RUN</span>
-        <span class="run-big-sub" id="gpsStartSub">탭해서 달리기 시작</span>
+        <span class="run-big-sub" id="gpsStartSub">5초 뒤 출발</span>
       </button>
       <div class="run-ctrl hidden" id="gpsCtrlRow">
         <button class="run-ctl run-pause" id="gpsPauseBtn" type="button" aria-label="일시정지" aria-pressed="false">
@@ -2158,7 +2217,7 @@ html, body {
     <label class="hc-toggle split-tts-toggle" for="gpsSplitTtsToggle">
       <input type="checkbox" id="gpsSplitTtsToggle" checked>
       <span class="hc-toggle-track" aria-hidden="true"><span class="hc-toggle-thumb"></span></span>
-      <span class="hc-toggle-text">1km 구간마다 거리·평균 페이스 음성 안내</span>
+      <span class="hc-toggle-text">1km 구간·카운트다운 음성 안내</span>
     </label>
     <button class="hc-mini-link" id="gpsHcJump" type="button" aria-label="설정 탭으로 이동">
       <svg class="glyph" aria-hidden="true"><use href="#glyph-settings"></use></svg>
@@ -2317,7 +2376,7 @@ html, body {
     </div>
     <div class="brand-slogan">JUST RUN. JUST ENJOY.</div>
     <div class="brand-slogan-sub">달리는 사람을 위한, 달리는 사람의 앱.</div>
-    <div class="quiet app-info-ver" id="appVersionText">저스트 런 v1.0.8 · Android 앱</div>
+    <div class="quiet app-info-ver" id="appVersionText">저스트 런 v1.0.9 · Android 앱</div>
   </div>
   </section>
 </div>
@@ -2329,6 +2388,31 @@ html, body {
     <div class="emblem-modal-list" id="emblemModalList"></div>
     <button class="btn key-btn" id="emblemModalClose" type="button">확인</button>
   </div>
+</div>
+
+<div class="gps-warn-modal hidden" id="gpsWarnDialog" role="dialog" aria-modal="true" aria-labelledby="gpsWarnTitle" aria-describedby="gpsWarnDesc" aria-hidden="true">
+  <div class="gps-warn-card">
+    <div class="gps-warn-kicker">GPS CHECK</div>
+    <div class="gps-warn-title" id="gpsWarnTitle">아직 GPS 신호가 잡히지 않았어요</div>
+    <div class="gps-warn-desc" id="gpsWarnDesc">러닝을 시작하기 전에 GPS 수신 상태를 확인해 주세요.</div>
+    <div class="gps-warn-state" id="gpsWarnState" data-level="idle">
+      <span class="gps-pre-dot" aria-hidden="true"></span>
+      <span id="gpsWarnStateText">GPS 상태 미확인</span>
+      <span class="gps-warn-acc" id="gpsWarnStateAcc">±--m</span>
+    </div>
+    <div class="gps-warn-actions">
+      <button class="btn key-btn" id="gpsWarnRetry" type="button">GPS 다시 확인</button>
+      <button class="btn fill-btn" id="gpsWarnForce" type="button">그래도 시작</button>
+      <button class="btn gps-warn-cancel" id="gpsWarnCancel" type="button">취소</button>
+    </div>
+  </div>
+</div>
+
+<div class="run-countdown hidden" id="runCountdown" role="dialog" aria-modal="true" aria-label="러닝 시작 카운트다운" aria-hidden="true">
+  <div class="run-countdown-kicker">GET READY</div>
+  <div class="run-countdown-num" id="runCountdownNum">5</div>
+  <div class="run-countdown-label" id="runCountdownLabel">곧 러닝을 시작해요</div>
+  <button class="run-countdown-cancel" id="runCountdownCancel" type="button" aria-label="카운트다운 취소">취소</button>
 </div>
 
 <script>
@@ -3321,6 +3405,7 @@ html, body {
     }
     if (name === 'prep' && typeof renderPrep === 'function') renderPrep();
     if (name === 'health' && typeof hcRefreshStatus === 'function') hcRefreshStatus();
+    if (name === 'gps' && typeof onGpsTabEnter === 'function') onGpsTabEnter();
   }
   MOVABLE_TABS.concat([FIXED_LAST_TAB]).forEach(t => {
     if (tabBtns[t]) tabBtns[t].addEventListener('click', () => setActiveTab(t));
@@ -4178,6 +4263,431 @@ html, body {
     if (gpsSignalAcc) gpsSignalAcc.textContent = info.acc != null ? '±' + Math.round(info.acc) + 'm' : '±--m';
     gpsSignalBox.classList.toggle('is-live', !!(gps && !gps.paused));
   }
+
+  /* ───────────── v1.0.9: 시작 전 GPS 상태 확인 · 5초 카운트다운 ───────────── */
+  const gpsPreCard = document.getElementById('gpsPreCard');
+  const gpsPreTextEl = document.getElementById('gpsPreText');
+  const gpsPreAccEl = document.getElementById('gpsPreAcc');
+  const gpsPreHintEl = document.getElementById('gpsPreHint');
+  const gpsPreCheckBtn = document.getElementById('gpsPreCheckBtn');
+  const gpsWarnDialog = document.getElementById('gpsWarnDialog');
+  const gpsWarnTitleEl = document.getElementById('gpsWarnTitle');
+  const gpsWarnDescEl = document.getElementById('gpsWarnDesc');
+  const gpsWarnStateEl = document.getElementById('gpsWarnState');
+  const gpsWarnStateTextEl = document.getElementById('gpsWarnStateText');
+  const gpsWarnStateAccEl = document.getElementById('gpsWarnStateAcc');
+  const gpsWarnRetryBtn = document.getElementById('gpsWarnRetry');
+  const gpsWarnForceBtn = document.getElementById('gpsWarnForce');
+  const gpsWarnCancelBtn = document.getElementById('gpsWarnCancel');
+  const runCountdownOverlay = document.getElementById('runCountdown');
+  const runCountdownNumEl = document.getElementById('runCountdownNum');
+  const runCountdownLabelEl = document.getElementById('runCountdownLabel');
+  const runCountdownCancelBtn = document.getElementById('runCountdownCancel');
+  const GPS_PRE_FIX_MAX_AGE_MS = 30000;
+  const GPS_PRE_TIMEOUT_MS = 12000;
+  const RUN_COUNTDOWN_SECONDS = 5;
+  const RUN_COUNTDOWN_GO_HOLD_MS = 450;
+  let gpsPre = { status: 'idle', acc: null, ts: 0, errorCode: null, seq: 0, pending: null };
+  let gpsPrePerm = 'unknown';
+  let gpsWarnOpen = false;
+  let runCountdown = null;
+  let runCountdownSeq = 0;
+
+  function gpsPreLevelForAcc(acc) {
+    const a = Number(acc);
+    if (!Number.isFinite(a) || a <= 0) return 'idle';
+    if (a <= 25) return 'good';
+    if (a <= 50) return 'fair';
+    return 'weak';
+  }
+  function gpsPreFreshState() {
+    const st = gpsPre.status;
+    if ((st === 'good' || st === 'fair' || st === 'weak') && (!gpsPre.ts || (Date.now() - gpsPre.ts) > GPS_PRE_FIX_MAX_AGE_MS)) return 'stale';
+    return st;
+  }
+  function gpsPreIsReady() {
+    const st = gpsPre.status;
+    return (st === 'good' || st === 'fair') && gpsPre.ts > 0 && (Date.now() - gpsPre.ts) <= GPS_PRE_FIX_MAX_AGE_MS;
+  }
+  function gpsPreAccText(st) {
+    if ((st === 'good' || st === 'fair' || st === 'weak') && gpsPre.acc != null && Number.isFinite(Number(gpsPre.acc))) {
+      return '±' + Math.round(Number(gpsPre.acc)) + 'm';
+    }
+    return '±--m';
+  }
+  function gpsPreStatusText(st) {
+    switch (st) {
+      case 'checking': return '위치 확인 중…';
+      case 'good': return '수신 양호';
+      case 'fair': return '수신 보통';
+      case 'weak': return '수신 약함';
+      case 'denied': return '위치 권한 거부됨';
+      case 'error': return '수신 불가';
+      case 'unavailable': return '수신 불가';
+      case 'stale': return 'GPS 상태 다시 확인 필요';
+      default: return 'GPS 상태 미확인';
+    }
+  }
+  function gpsPreHintText(st) {
+    switch (st) {
+      case 'checking': return 'GPS 신호를 찾고 있어요. 잠시만 기다려 주세요.';
+      case 'good': return '신호가 양호해요. 바로 러닝을 시작할 수 있어요.';
+      case 'fair': return '시작해도 괜찮아요. 더 정확한 신호를 원하면 잠시 뒤 다시 확인하세요.';
+      case 'weak': return '신호가 약해요. 실외나 트인 곳에서 다시 확인해 보세요.';
+      case 'denied': return '위치 권한이 필요해요. 권한을 허용한 뒤 다시 확인해 주세요.';
+      case 'error': return gpsPre.errorCode === 3
+        ? '위치 확인 시간이 초과됐어요. 실외에서 잠시 후 다시 확인해 주세요.'
+        : '현재 위치를 확인할 수 없어요. GPS가 켜져 있는지 확인해 주세요.';
+      case 'unavailable': return '이 기기에서는 위치 기능을 사용할 수 없어요.';
+      case 'stale': return '확인한 지 시간이 지났어요. 다시 확인을 눌러 점검하세요.';
+      default: return 'GPS 확인을 눌러 현재 위치 수신 상태를 점검하세요.';
+    }
+  }
+  function renderGpsPre() {
+    if (!gpsPreCard) return;
+    const eff = gpsPreFreshState();
+    const busy = gpsPre.status === 'checking';
+    gpsPreCard.setAttribute('data-level', eff);
+    if (gpsPreTextEl) gpsPreTextEl.textContent = gpsPreStatusText(eff);
+    if (gpsPreAccEl) gpsPreAccEl.textContent = gpsPreAccText(eff);
+    if (gpsPreHintEl) gpsPreHintEl.textContent = gpsPreHintText(eff);
+    if (gpsPreCheckBtn) {
+      gpsPreCheckBtn.disabled = busy;
+      gpsPreCheckBtn.textContent = busy ? '확인 중…' : (gpsPre.status === 'idle' ? 'GPS 확인' : '다시 확인');
+      gpsPreCheckBtn.setAttribute('aria-label', busy ? 'GPS 수신 상태 확인 중' : 'GPS 수신 상태 확인');
+    }
+  }
+  function resetGpsPre() {
+    if (gpsPre.status === 'checking') return;
+    gpsPre.status = 'idle';
+    gpsPre.acc = null;
+    gpsPre.ts = 0;
+    gpsPre.errorCode = null;
+    renderGpsPre();
+    if (gpsWarnOpen) renderGpsWarnDialog();
+  }
+  function markGpsPreDenied() {
+    gpsPre.status = 'denied';
+    gpsPre.acc = null;
+    gpsPre.ts = 0;
+    gpsPre.errorCode = 1;
+    gpsPrePerm = 'denied';
+    renderGpsPre();
+    if (gpsWarnOpen) renderGpsWarnDialog();
+  }
+  function gpsPermissionState() {
+    return new Promise(function (resolve) {
+      const bridge = gpsNativeBridge();
+      if (bridge && typeof bridge.hasLocationPermission === 'function') {
+        try { resolve(bridge.hasLocationPermission() ? 'granted' : 'prompt'); return; } catch (_) {}
+      }
+      try {
+        if (typeof navigator !== 'undefined' && navigator && navigator.permissions && typeof navigator.permissions.query === 'function') {
+          Promise.resolve(navigator.permissions.query({ name: 'geolocation' })).then(function (st) {
+            resolve(st && st.state ? String(st.state) : 'unknown');
+          }).catch(function () { resolve('unknown'); });
+          return;
+        }
+      } catch (_) {}
+      resolve('unknown');
+    });
+  }
+  function onGpsTabEnter() {
+    renderGpsPre();
+    if (gps || runCountdownActive() || gpsPre.status === 'checking' || gpsPreIsReady()) return;
+    gpsPermissionState().then(function (st) {
+      if (st === 'unknown' && gpsPrePerm === 'granted') st = 'granted';
+      gpsPrePerm = st;
+      if (st === 'granted' && !gps && !runCountdownActive() && gpsPre.status !== 'checking' && !gpsPreIsReady()) {
+        gpsPreCheck();
+      }
+    });
+  }
+  function gpsPreCheck() {
+    if (gps || runCountdownActive()) return Promise.resolve(false);
+    if (gpsPre.status === 'checking' && gpsPre.pending) return gpsPre.pending;
+    const seq = ++gpsPre.seq;
+    gpsPre.status = 'checking';
+    gpsPre.acc = null;
+    gpsPre.ts = 0;
+    gpsPre.errorCode = null;
+    gpsPre.pending = null;
+    renderGpsPre();
+    if (gpsWarnOpen) renderGpsWarnDialog();
+    const geo = (typeof navigator !== 'undefined' && navigator && navigator.geolocation) ? navigator.geolocation : null;
+    if (!geo || typeof geo.getCurrentPosition !== 'function') {
+      gpsPre.status = 'unavailable';
+      gpsPre.errorCode = 'unavailable';
+      renderGpsPre();
+      if (gpsWarnOpen) renderGpsWarnDialog();
+      return Promise.resolve(false);
+    }
+    const p = new Promise(function (resolve) {
+      let settled = false;
+      function finish(hasFix) {
+        if (settled) return;
+        settled = true;
+        if (seq !== gpsPre.seq) { resolve(false); return; }
+        gpsPre.pending = null;
+        renderGpsPre();
+        if (gpsWarnOpen) {
+          if (gpsPreIsReady()) {
+            closeGpsWarnDialog();
+            beginRunCountdown();
+          } else {
+            renderGpsWarnDialog();
+          }
+        }
+        resolve(hasFix && gpsPreIsReady());
+      }
+      try {
+        geo.getCurrentPosition(function (pos) {
+          if (seq !== gpsPre.seq) { resolve(false); return; }
+          const c = (pos && pos.coords) ? pos.coords : {};
+          const accNum = Number(c.accuracy);
+          const acc = Number.isFinite(accNum) && accNum > 0 ? accNum : 999;
+          gpsPre.acc = acc;
+          gpsPre.ts = Date.now();
+          gpsPre.errorCode = null;
+          gpsPre.status = gpsPreLevelForAcc(acc);
+          gpsPrePerm = 'granted';
+          finish(true);
+        }, function (err) {
+          if (seq !== gpsPre.seq) { resolve(false); return; }
+          const code = err && err.code != null ? Number(err.code) : 2;
+          gpsPre.acc = null;
+          gpsPre.ts = 0;
+          if (code === 1) {
+            gpsPre.status = 'denied';
+            gpsPre.errorCode = 1;
+            gpsPrePerm = 'denied';
+          } else {
+            gpsPre.status = 'error';
+            gpsPre.errorCode = code;
+          }
+          finish(false);
+        }, { enableHighAccuracy: true, maximumAge: 0, timeout: GPS_PRE_TIMEOUT_MS });
+      } catch (_) {
+        gpsPre.status = 'error';
+        gpsPre.errorCode = 2;
+        gpsPre.acc = null;
+        gpsPre.ts = 0;
+        finish(false);
+      }
+    });
+    gpsPre.pending = p;
+    return p;
+  }
+  function gpsWarnInfoFor(st) {
+    if (st === 'weak') {
+      return {
+        title: 'GPS 신호가 약해요',
+        desc: '현재 정확도가 ' + gpsPreAccText('weak') + '로 약한 편이에요. 실외나 트인 곳에서 다시 확인하는 걸 추천해요.'
+      };
+    }
+    if (st === 'denied') {
+      return {
+        title: '위치 권한이 거부되어 있어요',
+        desc: 'GPS 기록을 하려면 위치 권한이 필요해요. 권한을 허용한 뒤 다시 확인해 주세요.'
+      };
+    }
+    if (st === 'checking') {
+      return {
+        title: 'GPS 위치를 확인하고 있어요',
+        desc: '위치 확인이 끝나면 수신 상태에 따라 안내할게요. 신호가 양호하면 바로 카운트다운을 시작해요.'
+      };
+    }
+    if (st === 'error') {
+      return {
+        title: '아직 GPS 신호가 잡히지 않았어요',
+        desc: gpsPre.errorCode === 3
+          ? '위치 확인 시간이 초과됐어요. 하늘이 가려지지 않은 실외에서 잠시 후 다시 확인해 주세요.'
+          : '현재 위치를 확인할 수 없어요. GPS가 켜져 있는지 확인하고 실외에서 다시 확인해 주세요.'
+      };
+    }
+    if (st === 'unavailable') {
+      return {
+        title: '아직 GPS 신호가 잡히지 않았어요',
+        desc: '이 기기에서는 위치 기능을 사용할 수 없어요. 위치 권한과 GPS 설정을 확인해 주세요.'
+      };
+    }
+    return {
+      title: '아직 GPS 신호가 잡히지 않았어요',
+      desc: '러닝을 시작하기 전에 GPS 수신 상태를 확인해 주세요. GPS 다시 확인을 누르면 현재 위치를 확인하고, 신호가 양호하면 5초 카운트다운 후 시작해요.'
+    };
+  }
+  function renderGpsWarnDialog() {
+    const eff = gpsPreFreshState();
+    const info = gpsWarnInfoFor(eff);
+    const level = (eff === 'stale') ? 'idle' : eff;
+    if (gpsWarnTitleEl) gpsWarnTitleEl.textContent = info.title;
+    if (gpsWarnDescEl) gpsWarnDescEl.textContent = info.desc;
+    if (gpsWarnStateEl) gpsWarnStateEl.setAttribute('data-level', level);
+    if (gpsWarnStateTextEl) gpsWarnStateTextEl.textContent = gpsPreStatusText(eff);
+    if (gpsWarnStateAccEl) gpsWarnStateAccEl.textContent = gpsPreAccText(eff);
+    if (gpsWarnRetryBtn) {
+      const busy = gpsPre.status === 'checking';
+      gpsWarnRetryBtn.disabled = busy;
+      gpsWarnRetryBtn.textContent = busy ? '확인 중…' : 'GPS 다시 확인';
+    }
+  }
+  function openGpsWarnDialog() {
+    gpsWarnOpen = true;
+    renderGpsWarnDialog();
+    if (gpsWarnDialog) {
+      gpsWarnDialog.classList.remove('hidden');
+      gpsWarnDialog.setAttribute('aria-hidden', 'false');
+    }
+  }
+  function closeGpsWarnDialog() {
+    gpsWarnOpen = false;
+    if (gpsWarnDialog) {
+      gpsWarnDialog.classList.add('hidden');
+      gpsWarnDialog.setAttribute('aria-hidden', 'true');
+    }
+  }
+  function onGpsWarnRetry() {
+    if (!gpsWarnOpen) return;
+    if (gpsPre.status === 'checking') return;
+    gpsPreCheck();
+  }
+  function onGpsWarnForce() {
+    if (!gpsWarnOpen) return;
+    closeGpsWarnDialog();
+    beginRunCountdown();
+  }
+  function onGpsWarnCancel() {
+    closeGpsWarnDialog();
+    renderGpsPre();
+  }
+  function onGpsStartPressed() {
+    if (gps || runCountdownActive() || gpsWarnOpen) return;
+    renderGpsPre();
+    if (gpsPreIsReady()) {
+      beginRunCountdown();
+      return;
+    }
+    openGpsWarnDialog();
+  }
+
+  function runCountdownActive() {
+    return !!(runCountdown && runCountdown.active);
+  }
+  function runCountdownSpeak(text) {
+    if (!splitTtsEnabled()) return;
+    try { splitTtsSpeak(text); } catch (_) {}
+  }
+  function setRunCountdownView(num, label) {
+    if (runCountdownNumEl) {
+      runCountdownNumEl.textContent = num;
+      try { runCountdownNumEl.style.animation = 'none'; void runCountdownNumEl.offsetWidth; runCountdownNumEl.style.animation = ''; } catch (_) {}
+    }
+    if (runCountdownLabelEl) runCountdownLabelEl.textContent = label;
+  }
+  function beginRunCountdown() {
+    if (gps || runCountdownActive()) return false;
+    closeGpsWarnDialog();
+    runCountdownSeq += 1;
+    const seq = runCountdownSeq;
+    runCountdown = { active: true, remaining: RUN_COUNTDOWN_SECONDS, seq: seq, timerId: null, hideTimerId: null };
+    if (runCountdownOverlay) {
+      runCountdownOverlay.classList.remove('hidden');
+      runCountdownOverlay.classList.remove('is-go');
+      runCountdownOverlay.setAttribute('aria-hidden', 'false');
+    }
+    if (runCountdownCancelBtn) runCountdownCancelBtn.classList.remove('hidden');
+    setRunCountdownView(String(RUN_COUNTDOWN_SECONDS), '곧 러닝을 시작해요');
+    runCountdownSpeak(String(RUN_COUNTDOWN_SECONDS));
+    scheduleRunCountdownTick(seq);
+    return true;
+  }
+  function scheduleRunCountdownTick(seq) {
+    if (!runCountdown || !runCountdown.active || runCountdown.seq !== seq) return;
+    runCountdown.timerId = setTimeout(function () {
+      if (!runCountdown || !runCountdown.active || runCountdown.seq !== seq) return;
+      runCountdown.remaining -= 1;
+      if (runCountdown.remaining > 0) {
+        setRunCountdownView(String(runCountdown.remaining), '곧 러닝을 시작해요');
+        runCountdownSpeak(String(runCountdown.remaining));
+        scheduleRunCountdownTick(seq);
+        return;
+      }
+      setRunCountdownView('출발!', '러닝을 시작합니다');
+      if (runCountdownOverlay) runCountdownOverlay.classList.add('is-go');
+      if (runCountdownCancelBtn) runCountdownCancelBtn.classList.add('hidden');
+      runCountdownSpeak('러닝을 시작합니다');
+      runCountdown.active = false;
+      runCountdown.timerId = null;
+      try { startGps(); } catch (_) {}
+      runCountdown.hideTimerId = setTimeout(function () { hideRunCountdownOverlay(seq); }, RUN_COUNTDOWN_GO_HOLD_MS);
+    }, 1000);
+  }
+  function hideRunCountdownOverlay(seq) {
+    if (!runCountdown || runCountdown.seq !== seq) return;
+    if (runCountdownOverlay) {
+      runCountdownOverlay.classList.add('hidden');
+      runCountdownOverlay.classList.remove('is-go');
+      runCountdownOverlay.setAttribute('aria-hidden', 'true');
+    }
+    if (runCountdownCancelBtn) runCountdownCancelBtn.classList.remove('hidden');
+    runCountdown = null;
+  }
+  function cancelRunCountdown() {
+    if (!runCountdown || !runCountdown.active) return false;
+    if (runCountdown.timerId != null) { try { clearTimeout(runCountdown.timerId); } catch (_) {} }
+    if (runCountdown.hideTimerId != null) { try { clearTimeout(runCountdown.hideTimerId); } catch (_) {} }
+    runCountdownSeq += 1;
+    runCountdown = null;
+    if (runCountdownOverlay) {
+      runCountdownOverlay.classList.add('hidden');
+      runCountdownOverlay.classList.remove('is-go');
+      runCountdownOverlay.setAttribute('aria-hidden', 'true');
+    }
+    if (runCountdownCancelBtn) runCountdownCancelBtn.classList.remove('hidden');
+    try {
+      if (typeof speechSynthesis !== 'undefined' && speechSynthesis && typeof speechSynthesis.cancel === 'function') speechSynthesis.cancel();
+    } catch (_) {}
+    if (!gps && gpsTimer) { try { clearInterval(gpsTimer); } catch (_) {} gpsTimer = null; }
+    renderGpsPre();
+    return true;
+  }
+  function skipRunCountdown() {
+    if (!runCountdown || !runCountdown.active) return false;
+    const seq = runCountdown.seq;
+    if (runCountdown.timerId != null) { try { clearTimeout(runCountdown.timerId); } catch (_) {} }
+    runCountdown.timerId = null;
+    runCountdown.active = false;
+    setRunCountdownView('출발!', '러닝을 시작합니다');
+    if (runCountdownOverlay) runCountdownOverlay.classList.add('is-go');
+    if (runCountdownCancelBtn) runCountdownCancelBtn.classList.add('hidden');
+    try { startGps(); } catch (_) {}
+    runCountdown.hideTimerId = setTimeout(function () { hideRunCountdownOverlay(seq); }, RUN_COUNTDOWN_GO_HOLD_MS);
+    return true;
+  }
+
+  if (gpsPreCheckBtn) gpsPreCheckBtn.addEventListener('click', function () { gpsPreCheck(); });
+  if (gpsWarnRetryBtn) gpsWarnRetryBtn.addEventListener('click', onGpsWarnRetry);
+  if (gpsWarnForceBtn) gpsWarnForceBtn.addEventListener('click', onGpsWarnForce);
+  if (gpsWarnCancelBtn) gpsWarnCancelBtn.addEventListener('click', onGpsWarnCancel);
+  if (runCountdownCancelBtn) runCountdownCancelBtn.addEventListener('click', cancelRunCountdown);
+  renderGpsPre();
+  window.__rcRunStart = {
+    render: renderGpsPre,
+    preState: function () { return gpsPre; },
+    preStatus: function () { return gpsPreFreshState(); },
+    preReady: gpsPreIsReady,
+    preCheck: gpsPreCheck,
+    preLevelForAcc: gpsPreLevelForAcc,
+    resetPre: resetGpsPre,
+    tabEnter: onGpsTabEnter,
+    pressRun: onGpsStartPressed,
+    warnOpen: function () { return gpsWarnOpen; },
+    countdownActive: runCountdownActive,
+    countdown: function () { return runCountdown; },
+    beginCountdown: beginRunCountdown,
+    cancelCountdown: cancelRunCountdown,
+    skipCountdown: skipRunCountdown
+  };
   function updateGpsSplitsNow() {
     if (!gpsSplitsNow) return;
     if (!gps) { gpsSplitsNow.textContent = '0.00 km'; return; }
@@ -4246,6 +4756,8 @@ html, body {
       gpsStartBtn.classList.toggle('hidden', !!running);
       gpsStartBtn.disabled = !!running;
     }
+    const gpsPreCardEl = document.getElementById('gpsPreCard');
+    if (gpsPreCardEl) gpsPreCardEl.classList.toggle('hidden', !!running);
     if (gpsCtrlRow) gpsCtrlRow.classList.toggle('hidden', !running);
     if (gpsStartLabel) gpsStartLabel.textContent = 'RUN';
     if (running) setGpsPausedUi(!!(gps && gps.paused));
@@ -4506,6 +5018,11 @@ html, body {
     const useNative = !!(bridge && typeof bridge.startTracking === 'function');
     if (!useNative && !navigator.geolocation) {
       setGpsNotice('<strong>위치 기능을 사용할 수 없어요.</strong> 이 기기에서는 GPS 측정이 지원되지 않아요. 위치 권한을 확인한 뒤 다시 시도해 주세요.');
+      gpsPre.status = 'unavailable';
+      gpsPre.errorCode = 'unavailable';
+      gpsPre.acc = null;
+      gpsPre.ts = 0;
+      renderGpsPre();
       return;
     }
     gps = gpsNewState({
@@ -4546,6 +5063,7 @@ html, body {
     if (code === 1) {
       setGpsNotice('<strong>위치 권한이 거부되어 있어요.</strong> 앱의 위치 권한을 허용한 뒤 다시 \'RUN\'을 눌러 주세요.');
       abortGps();
+      markGpsPreDenied();
     } else if (code === 3) {
       setGpsNotice('<strong>위치 신호를 잡지 못했어요.</strong> 하늘이 가려지지 않은 실외에서 잠시 후 다시 시도해 주세요.');
     } else {
@@ -4569,6 +5087,7 @@ html, body {
     gps = null;
     setGpsRunningUi(false);
     resetGpsLiveUi();
+    resetGpsPre();
   }
   function gpsPauseResume() {
     if (!gps) return;
@@ -4701,6 +5220,7 @@ html, body {
     stopGpsWatch({ skipNativeStop: !!(opts && opts.skipNativeStop) });
     gps = null;
     setGpsRunningUi(false);
+    resetGpsPre();
     const distKm = Math.max(0, Number(run.distM) || 0) / 1000;
     if (distKm < 0.05) {
       resetGpsLiveUi();
@@ -4789,10 +5309,7 @@ html, body {
   window.__urirunNative = window.__urirunNative || {};
   window.__urirunNative.onBatteryStatus = function (st) { applyBatteryStatus(st); };
 
-  gpsStartBtn.addEventListener('click', () => {
-    if (gps) return;
-    startGps();
-  });
+  gpsStartBtn.addEventListener('click', onGpsStartPressed);
   if (gpsPauseBtn) gpsPauseBtn.addEventListener('click', gpsPauseResume);
   if (gpsStopBtn) gpsStopBtn.addEventListener('click', () => stopGps());
   gpsShoeSelect.addEventListener('change', () => {
