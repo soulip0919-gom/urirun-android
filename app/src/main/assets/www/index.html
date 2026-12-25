@@ -1398,6 +1398,42 @@ html, body {
   .vg-toggle { margin-top: 0; padding: 0; }
   .vg-actions { display: flex; flex-direction: column; gap: 8px; }
   .vg-summary { font-size: 11.5px; line-height: 1.5; }
+  /* ── v1.0.11: 목표 드럼(휠) 피커 · 보급/커스텀 음성 안내 ── */
+  .goal-mode-row { display: flex; justify-content: center; }
+  .goal-mode-select { appearance: none; -webkit-appearance: none; border: 0; background-color: transparent; color: var(--text); font-family: inherit; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; text-align: center; text-align-last: center; padding: 8px 28px 8px 12px; border-radius: 12px; cursor: pointer; background-image: linear-gradient(45deg, transparent 50%, var(--quiet) 50%), linear-gradient(135deg, var(--quiet) 50%, transparent 50%); background-position: calc(100% - 14px) 55%, calc(100% - 9px) 55%; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; }
+  .goal-mode-select:focus-visible { outline: 2px solid var(--key); }
+  .goal-wheels { position: relative; display: flex; align-items: center; justify-content: center; gap: 4px; height: 132px; padding: 0 2px; }
+  .goal-wheels.hidden { display: none !important; }
+  .goal-wheel-col { position: relative; height: 132px; flex: 1 1 0; min-width: 0; max-width: 112px; }
+  .goal-wheel-scroll { height: 132px; overflow-y: auto; overscroll-behavior: contain; scroll-snap-type: y mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 44px 0; box-sizing: border-box; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 26%, #000 74%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 26%, #000 74%, transparent 100%); }
+  .goal-wheel-scroll::-webkit-scrollbar { display: none; }
+  .goal-wheel-item { height: 44px; line-height: 44px; scroll-snap-align: center; text-align: center; font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 24px; font-weight: 600; color: var(--quiet); opacity: .5; cursor: pointer; user-select: none; -webkit-user-select: none; }
+  .goal-wheel-item.is-active { color: var(--text); font-weight: 900; opacity: 1; font-size: 28px; }
+  .goal-wheel-sep { flex: 0 0 auto; font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 28px; font-weight: 900; color: var(--text); padding-top: 26px; }
+  .goal-wheel-unit { flex: 0 0 auto; font-size: 18px; font-weight: 800; color: var(--text); padding-left: 4px; }
+  .goal-autostop-toggle { margin-top: 2px; padding: 2px 0; font-size: 13px; }
+  .vg-supply-hint { font-size: 11px; line-height: 1.45; }
+  .vg-supply-list { display: flex; flex-direction: column; gap: 8px; }
+  .vg-supply-item { background: var(--card); border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .vg-supply-row1 { display: flex; align-items: center; gap: 6px; }
+  .vg-supply-row1 select, .vg-supply-row1 input.vg-supply-num { border: 0; background: var(--fill); color: var(--text); font-family: inherit; font-size: 12.5px; font-weight: 700; border-radius: 10px; padding: 8px 8px; }
+  .vg-supply-row1 input.vg-supply-num { width: 72px; text-align: right; font-family: 'JetBrains Mono', Pretendard, monospace; }
+  .vg-supply-unit { font-size: 12px; font-weight: 700; color: var(--quiet); }
+  .vg-supply-on { margin-left: auto; min-height: 0; }
+  .vg-supply-on .hc-toggle-track { width: 40px; height: 24px; }
+  .vg-supply-on .hc-toggle-thumb { width: 18px; height: 18px; }
+  .vg-supply-on input:checked + .hc-toggle-track .hc-toggle-thumb { transform: translateX(16px); }
+  .vg-supply-row2 { display: flex; align-items: center; gap: 6px; }
+  .vg-supply-text { flex: 1 1 auto; min-width: 0; border: 0; background: var(--fill); color: var(--text); font-family: inherit; font-size: 12.5px; font-weight: 600; border-radius: 10px; padding: 8px 10px; }
+  .vg-mini-btn { appearance: none; border: 0; background: var(--fill); color: var(--text); font-family: inherit; font-size: 11.5px; font-weight: 800; border-radius: 10px; padding: 8px 9px; cursor: pointer; white-space: nowrap; }
+  .vg-mini-btn:active { transform: scale(.97); }
+  .vg-mini-btn.danger { color: #d3423a; }
+  .vg-supply-add { display: flex; flex-direction: column; gap: 6px; background: var(--card); border-radius: 14px; padding: 10px; }
+  .vg-supply-add-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .vg-supply-add select, .vg-supply-add input { border: 0; background: var(--fill); color: var(--text); font-family: inherit; font-size: 12.5px; font-weight: 700; border-radius: 10px; padding: 8px 9px; min-width: 0; }
+  .vg-supply-add input.vg-supply-num { width: 72px; text-align: right; font-family: 'JetBrains Mono', Pretendard, monospace; }
+  .vg-supply-add input.vg-supply-text { flex: 1 1 120px; font-weight: 600; }
+  .vg-supply-empty { font-size: 11.5px; color: var(--quiet); padding: 2px 2px; }
   .rec-sum-card { appearance: none; border: 0; width: 100%; text-align: left; font-family: inherit; color: var(--text); background: var(--fill); border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; cursor: pointer; transition: transform 120ms ease-out; }
   .rec-sum-card:active { transform: scale(.98); }
   .rec-sum-card.is-latest { background: linear-gradient(135deg, rgb(216 255 62 / .16), var(--fill)); box-shadow: inset 0 0 0 1.5px var(--accent); }
@@ -1833,10 +1869,41 @@ html, body {
       </div>
     </div>
 
+    <div class="vg-block" id="vgSupplyBlock">
+      <label class="hc-toggle vg-toggle" for="vgSupplyOn">
+        <input type="checkbox" id="vgSupplyOn">
+        <span class="hc-toggle-track" aria-hidden="true"><span class="hc-toggle-thumb"></span></span>
+        <span class="hc-toggle-text">보급·커스텀 음성 안내</span>
+      </label>
+      <div class="quiet vg-supply-hint">거리(km)나 시간(분)을 정하고 원하는 문구를 넣으면 러닝 중 그 지점에서 한 번만 읽어 드려요. 기본값은 꺼짐이고, 켜기 전에는 러닝 중 안내하지 않아요.</div>
+      <div class="seg" id="vgSupplyPresets" role="group" aria-label="보급 안내 프리셋">
+        <button class="chip" type="button" data-vg-supply-preset="gel">에너지젤 5km</button>
+        <button class="chip" type="button" data-vg-supply-preset="gel10">에너지젤 10km</button>
+        <button class="chip" type="button" data-vg-supply-preset="water">물 2.5km</button>
+        <button class="chip" type="button" data-vg-supply-preset="water30">물 30분</button>
+      </div>
+      <div class="vg-supply-list" id="vgSupplyList"></div>
+      <div class="vg-supply-add">
+        <div class="vg-supply-add-row">
+          <select id="vgSupplyAddMode" aria-label="보급 안내 조건 종류">
+            <option value="dist">거리(km)</option>
+            <option value="time">시간(분)</option>
+          </select>
+          <input class="vg-supply-num" id="vgSupplyAddValue" type="number" inputmode="decimal" min="0.01" max="100" step="0.5" value="5" aria-label="보급 안내 조건 값">
+          <input class="vg-supply-text" id="vgSupplyAddText" type="text" maxlength="80" placeholder="예: 에너지젤 섭취하세요" aria-label="보급 안내 문구">
+          <button class="vg-mini-btn" id="vgSupplyAddBtn" type="button">추가</button>
+        </div>
+      </div>
+      <div class="vg-actions">
+        <button class="btn key-btn" id="vgSupplyTestAllBtn" type="button">보급 안내 전체 테스트 듣기</button>
+      </div>
+    </div>
+
     <div class="vg-actions">
       <button class="btn key-btn" id="vgTestBtn" type="button">기본 안내 테스트 듣기</button>
     </div>
     <div class="quiet vg-summary" id="vgSummary"></div>
+    <div class="quiet vg-summary" id="vgSupplyStatus"></div>
   </div>
   </section>
 
@@ -2136,40 +2203,6 @@ html, body {
         <div class="gps-sub">'RUN'을 누르면 5초 카운트다운 뒤 실제 이동 거리·평균 페이스·고도·경로를 측정해 내 기록으로 남겨요. 시작 전에 GPS 수신 상태를 확인하고, 일시정지한 동안의 시간과 거리는 계산에서 빠져요. 위치는 GPS 확인을 누르거나 기록 중일 때만 사용해요.</div>
       </div>
     </div>
-    <div class="gps-pre" id="gpsPreCard" data-level="idle" aria-live="polite">
-      <div class="gps-pre-main">
-        <span class="gps-pre-dot" aria-hidden="true"></span>
-        <div class="gps-pre-copy">
-          <div class="gps-pre-title">시작 전 GPS 상태</div>
-          <div class="gps-pre-status" id="gpsPreText">GPS 상태 미확인</div>
-          <div class="gps-pre-hint" id="gpsPreHint">GPS 확인을 눌러 현재 위치 수신 상태를 점검하세요.</div>
-        </div>
-        <span class="gps-pre-acc" id="gpsPreAcc">±--m</span>
-      </div>
-      <button class="gps-pre-btn" id="gpsPreCheckBtn" type="button" aria-label="GPS 수신 상태 확인">GPS 확인</button>
-    </div>
-    <div class="run-goal" id="runGoalBox">
-      <div class="run-goal-title">목표 설정 <span class="quiet">(선택)</span></div>
-      <div class="run-goal-grid">
-        <div class="run-goal-field">
-          <label class="field-label" for="goalDistInput">목표 거리 (km)</label>
-          <input class="input run-goal-input" id="goalDistInput" type="number" inputmode="decimal" min="1" max="100" step="1" placeholder="없음">
-        </div>
-        <div class="run-goal-field">
-          <label class="field-label" for="goalTimeInput">목표 시간 (분)</label>
-          <input class="input run-goal-input" id="goalTimeInput" type="number" inputmode="numeric" min="5" max="6000" step="5" placeholder="없음">
-        </div>
-      </div>
-      <label class="check-wrap run-goal-check" for="goalAutoStop">
-        <input type="checkbox" id="goalAutoStop">
-        <span>목표 달성 시 자동으로 기록 측정 멈추기</span>
-      </label>
-      <div class="quiet run-goal-hint" id="goalHint">목표 거리(1~100km)와 목표 시간(5~6000분, 5분 단위) 중 먼저 도달한 쪽에서 알려드려요. 비워 두면 목표 없이 측정해요.</div>
-    </div>
-    <div class="gps-watch-note" id="gpsWatchNote" role="note">
-      <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="6" width="10" height="12" rx="3"></rect><path d="M9 6V3h6v3M9 18v3h6v-3"></path><path d="M12 9.5V12l1.8 1"></path></svg>
-      <span>환경에 따라 GPS가 정확하지 않을 수 있습니다. 여러분의 워치가 기록 측정에 더 정확합니다.</span>
-    </div>
     <div class="run-pad" id="gpsRunPad">
       <button class="run-big" id="gpsStartBtn" type="button" aria-label="러닝 시작 RUN">
         <svg class="run-big-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"></path></svg>
@@ -2186,6 +2219,56 @@ html, body {
           <span>STOP</span>
         </button>
       </div>
+    </div>
+    <div class="gps-pre" id="gpsPreCard" data-level="idle" aria-live="polite">
+      <div class="gps-pre-main">
+        <span class="gps-pre-dot" aria-hidden="true"></span>
+        <div class="gps-pre-copy">
+          <div class="gps-pre-title">시작 전 GPS 상태</div>
+          <div class="gps-pre-status" id="gpsPreText">GPS 상태 미확인</div>
+          <div class="gps-pre-hint" id="gpsPreHint">GPS 확인을 눌러 현재 위치 수신 상태를 점검하세요.</div>
+        </div>
+        <span class="gps-pre-acc" id="gpsPreAcc">±--m</span>
+      </div>
+      <button class="gps-pre-btn" id="gpsPreCheckBtn" type="button" aria-label="GPS 수신 상태 확인">GPS 확인</button>
+    </div>
+    <div class="run-goal" id="runGoalBox">
+      <div class="goal-mode-row">
+        <select class="goal-mode-select" id="goalModeSelect" aria-label="목표 유형">
+          <option value="none">목표 없음</option>
+          <option value="distance">거리 목표</option>
+          <option value="time">시간 목표</option>
+        </select>
+      </div>
+      <div class="goal-wheels hidden" id="goalDistWheels" role="group" aria-label="목표 거리 선택">
+        <div class="goal-wheel-col">
+          <div class="goal-wheel-scroll" id="goalDistIntWheel" data-goal-wheel="distInt" role="listbox" aria-label="목표 거리 정수"></div>
+        </div>
+        <div class="goal-wheel-sep" aria-hidden="true">.</div>
+        <div class="goal-wheel-col">
+          <div class="goal-wheel-scroll" id="goalDistDecWheel" data-goal-wheel="distDec" role="listbox" aria-label="목표 거리 소수"></div>
+        </div>
+        <div class="goal-wheel-unit" aria-hidden="true">km</div>
+      </div>
+      <div class="goal-wheels hidden" id="goalTimeWheels" role="group" aria-label="목표 시간 선택">
+        <div class="goal-wheel-col">
+          <div class="goal-wheel-scroll" id="goalTimeHourWheel" data-goal-wheel="timeHour" role="listbox" aria-label="목표 시간 시"></div>
+        </div>
+        <div class="goal-wheel-unit" aria-hidden="true">시간</div>
+        <div class="goal-wheel-col">
+          <div class="goal-wheel-scroll" id="goalTimeMinWheel" data-goal-wheel="timeMin" role="listbox" aria-label="목표 시간 분"></div>
+        </div>
+      </div>
+      <label class="hc-toggle goal-autostop-toggle" for="goalAutoStop">
+        <input type="checkbox" id="goalAutoStop">
+        <span class="hc-toggle-track" aria-hidden="true"><span class="hc-toggle-thumb"></span></span>
+        <span class="hc-toggle-text">목표 달성 시 자동으로 기록 측정 멈추기</span>
+      </label>
+      <div class="quiet run-goal-hint" id="goalHint">목표 유형을 고르고 위아래로 스크롤해 거리나 시간을 정하세요. 먼저 도달한 쪽에서 음성으로 알려드려요.</div>
+    </div>
+    <div class="gps-watch-note" id="gpsWatchNote" role="note">
+      <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="6" width="10" height="12" rx="3"></rect><path d="M9 6V3h6v3M9 18v3h6v-3"></path><path d="M12 9.5V12l1.8 1"></path></svg>
+      <span>환경에 따라 GPS가 정확하지 않을 수 있습니다. 여러분의 워치가 기록 측정에 더 정확합니다.</span>
     </div>
     <div class="run-paused-banner hidden" id="gpsPausedBanner" role="status">일시정지됨 · 경과 시간과 페이스가 멈춰 있어요. RESUME을 누르면 이어서 기록해요.</div>
     <div class="gps-signal" id="gpsSignalBox" data-level="idle" aria-live="polite">
@@ -2387,7 +2470,7 @@ html, body {
     </div>
     <div class="brand-slogan">JUST RUN. JUST ENJOY.</div>
     <div class="brand-slogan-sub">달리는 사람을 위한, 달리는 사람의 앱.</div>
-    <div class="quiet app-info-ver" id="appVersionText">저스트 런 v1.0.10 · Android 앱</div>
+    <div class="quiet app-info-ver" id="appVersionText">저스트 런 v1.0.11 · Android 앱</div>
   </div>
   </section>
 </div>
@@ -5129,7 +5212,7 @@ html, body {
         shoeName: shoeName,
         guide: collectNativeVoiceGuide(),
         goal: collectNativeGoal(),
-        triggers: []
+        triggers: collectNativeVoiceTriggers()
       }));
       return true;
     } catch (_) { return false; }
@@ -8205,6 +8288,7 @@ html, body {
     });
     const sum = document.getElementById('vgSummary');
     if (sum) sum.textContent = voiceGuideSummaryText(g);
+    if (typeof renderVoiceSupply === 'function') renderVoiceSupply();
     return g;
   }
   function voiceGuideChanged(patch) {
@@ -8262,12 +8346,295 @@ html, body {
     if (sum) sum.textContent = voiceGuideSummaryText(getVoiceGuide()) + ` (테스트: ${text})`;
   });
 
-  /* ── 목표 거리·시간 설정 & 자동 종료 ── */
+  /* ── 보급·커스텀 음성 안내 (v1.0.11: 기본 OFF, 거리/시간 조건 + 원하는 문구) ── */
+  const VOICE_SUPPLY_KEY = 'rc_voice_supply_v1';
+  const VOICE_SUPPLY_DEFAULT_ITEMS = [
+    { id: 'sup_gel_5', on: false, mode: 'dist', km: 5, min: 0, text: '에너지젤 섭취하세요' },
+    { id: 'sup_water_30', on: false, mode: 'time', km: 0, min: 30, text: '물 한 모금 마시세요' }
+  ];
+  const VOICE_SUPPLY_PRESETS = {
+    gel: { mode: 'dist', km: 5, text: '에너지젤 섭취하세요' },
+    gel10: { mode: 'dist', km: 10, text: '에너지젤 섭취하세요' },
+    water: { mode: 'dist', km: 2.5, text: '물 한 모금 마시세요' },
+    water30: { mode: 'time', min: 30, text: '물 한 모금 마시세요' }
+  };
+  function voiceSupplySanitize(input) {
+    const src = (input && typeof input === 'object') ? input : {};
+    const srcList = Array.isArray(src.items) ? src.items : VOICE_SUPPLY_DEFAULT_ITEMS;
+    const items = [];
+    const seen = {};
+    srcList.forEach((it, i) => {
+      if (!it || typeof it !== 'object') return;
+      let id = typeof it.id === 'string' && it.id.trim() ? it.id.trim().slice(0, 40) : ('sup_' + (i + 1));
+      while (seen[id]) id = id + '_';
+      seen[id] = true;
+      const mode = it.mode === 'time' ? 'time' : 'dist';
+      let km = Number(it.km);
+      if (!Number.isFinite(km) || km < 0) km = 0;
+      km = Math.min(100, Math.max(0, Math.round(km * 100) / 100));
+      if (mode === 'dist' && km < 0.01) km = 5;
+      let min = Number(it.min);
+      if (!Number.isFinite(min) || min < 0) min = 0;
+      min = Math.min(600, Math.max(0, Math.round(min)));
+      if (mode === 'time' && min < 1) min = 30;
+      const text = String(it.text == null ? '' : it.text).trim().slice(0, 80);
+      items.push({ id: id, on: it.on === true, mode: mode, km: mode === 'dist' ? km : 0, min: mode === 'time' ? min : 0, text: text });
+    });
+    return { enabled: src.enabled === true, items: items.slice(0, 30) };
+  }
+  function getVoiceSupply() {
+    try {
+      const raw = localStorage.getItem(VOICE_SUPPLY_KEY);
+      if (!raw) return voiceSupplySanitize(null);
+      return voiceSupplySanitize(JSON.parse(raw));
+    } catch (_) { return voiceSupplySanitize(null); }
+  }
+  function saveVoiceSupply(v) {
+    const clean = voiceSupplySanitize(v);
+    try { localStorage.setItem(VOICE_SUPPLY_KEY, JSON.stringify(clean)); } catch (_) {}
+    return clean;
+  }
+  function voiceSupplyValueText(it) {
+    return it.mode === 'time' ? `${it.min}분` : `${it.km}km`;
+  }
+  function voiceSupplySummaryText(sup) {
+    const onItems = (sup.items || []).filter(it => it.on && String(it.text || '').trim());
+    if (!sup.enabled) return '보급·커스텀 음성 안내: 꺼짐 (켜야 러닝 중 안내해요)';
+    if (!onItems.length) return '보급·커스텀 음성 안내: 켜짐 · 켜 둔 항목 없음';
+    return '보급·커스텀 음성 안내: ' + onItems.map(it => `${voiceSupplyValueText(it)} — ${it.text}`).join(' / ');
+  }
+  function voiceSupplyNotify() {
+    const el = document.getElementById('vgSupplyStatus');
+    if (el) el.textContent = voiceSupplySummaryText(getVoiceSupply());
+    if (gps && gps.native) { try { gpsPushVoiceConfig(); } catch (_) {} }
+  }
+  function renderVoiceSupply() {
+    const sup = getVoiceSupply();
+    const master = document.getElementById('vgSupplyOn');
+    if (master) master.checked = !!sup.enabled;
+    const list = document.getElementById('vgSupplyList');
+    if (list) {
+      if (!sup.items.length) {
+        list.innerHTML = '<div class="vg-supply-empty">보급 안내 항목이 없어요. 아래 프리셋을 누르거나 조건과 문구를 직접 넣어 추가해 보세요.</div>';
+      } else {
+        list.innerHTML = sup.items.map(it => (
+          `<div class="vg-supply-item" data-sup-id="${esc(it.id)}">` +
+            `<div class="vg-supply-row1">` +
+              `<select data-sup-mode="${esc(it.id)}" aria-label="보급 안내 조건 종류">` +
+                `<option value="dist"${it.mode === 'dist' ? ' selected' : ''}>거리(km)</option>` +
+                `<option value="time"${it.mode === 'time' ? ' selected' : ''}>시간(분)</option>` +
+              `</select>` +
+              `<input class="vg-supply-num" type="number" inputmode="decimal" data-sup-value="${esc(it.id)}" value="${it.mode === 'time' ? it.min : it.km}" min="${it.mode === 'time' ? 1 : 0.01}" max="${it.mode === 'time' ? 600 : 100}" step="${it.mode === 'time' ? 1 : 0.5}" aria-label="보급 안내 조건 값">` +
+              `<span class="vg-supply-unit">${it.mode === 'time' ? '분' : 'km'}</span>` +
+              `<label class="hc-toggle vg-supply-on" aria-label="보급 안내 항목 켜기/끄기">` +
+                `<input type="checkbox" data-sup-on="${esc(it.id)}"${it.on ? ' checked' : ''}>` +
+                `<span class="hc-toggle-track" aria-hidden="true"><span class="hc-toggle-thumb"></span></span>` +
+              `</label>` +
+            `</div>` +
+            `<div class="vg-supply-row2">` +
+              `<input class="vg-supply-text" type="text" maxlength="80" data-sup-text="${esc(it.id)}" value="${esc(it.text)}" placeholder="예: 에너지젤 섭취하세요" aria-label="보급 안내 문구">` +
+              `<button class="vg-mini-btn" type="button" data-sup-test="${esc(it.id)}">테스트 듣기</button>` +
+              `<button class="vg-mini-btn danger" type="button" data-sup-del="${esc(it.id)}">삭제</button>` +
+            `</div>` +
+          `</div>`
+        )).join('');
+      }
+    }
+    const status = document.getElementById('vgSupplyStatus');
+    if (status) status.textContent = voiceSupplySummaryText(sup);
+    return sup;
+  }
+  function voiceSupplyFind(sup, id) {
+    const items = (sup && sup.items) || [];
+    for (let i = 0; i < items.length; i++) if (items[i].id === id) return items[i];
+    return null;
+  }
+  function voiceSupplyMutate(fn) {
+    const sup = getVoiceSupply();
+    fn(sup);
+    const saved = saveVoiceSupply(sup);
+    renderVoiceSupply();
+    voiceSupplyNotify();
+    return saved;
+  }
+  function voiceSupplyAddItem(mode, value, text) {
+    const m = mode === 'time' ? 'time' : 'dist';
+    let v = Number(value);
+    if (!Number.isFinite(v) || v <= 0) v = m === 'time' ? 30 : 5;
+    if (m === 'time') v = Math.min(600, Math.max(1, Math.round(v)));
+    else v = Math.min(100, Math.max(0.01, Math.round(v * 100) / 100));
+    const t = String(text == null ? '' : text).trim().slice(0, 80) || (m === 'time' ? '물 한 모금 마시세요' : '에너지젤 섭취하세요');
+    return voiceSupplyMutate(sup => {
+      const same = sup.items.filter(it => it.mode === m && (m === 'time' ? it.min === v : it.km === v)).length;
+      sup.items.push({ id: 'sup_' + m + '_' + v + '_' + (same + 1) + '_' + sup.items.length, on: true, mode: m, km: m === 'dist' ? v : 0, min: m === 'time' ? v : 0, text: t });
+      sup.enabled = true;
+    });
+  }
+  function collectNativeVoiceTriggers() {
+    const out = [];
+    try {
+      const sup = getVoiceSupply();
+      if (!sup.enabled) return out;
+      sup.items.forEach(it => {
+        if (!it.on) return;
+        const text = String(it.text || '').trim();
+        if (!text) return;
+        if (it.mode === 'dist' && it.km > 0) out.push({ key: 'supply:' + it.id, km: it.km, timeSec: 0, text: text });
+        else if (it.mode === 'time' && it.min > 0) out.push({ key: 'supply:' + it.id, km: 0, timeSec: it.min * 60, text: text });
+      });
+    } catch (_) {}
+    return out;
+  }
+  // 러닝 중(웹·미니앱): rc_split_tts=1일 때 보급/커스텀 항목 중 조건에 도달한 것을 1회만 발화
+  function gpsCheckSupply() {
+    const spoken = [];
+    if (!gps || gps.nativeState || gps.paused) return spoken;
+    if (!splitTtsEnabled()) return spoken;
+    const sup = getVoiceSupply();
+    if (!sup.enabled) return spoken;
+    if (!gps.voiceDone || typeof gps.voiceDone !== 'object') gps.voiceDone = {};
+    const elapsedSec = Math.max(0, gpsActiveMs(gps) / 1000);
+    const distKm = Math.max(0, Number(gps.distM) || 0) / 1000;
+    sup.items.forEach(it => {
+      if (!it.on) return;
+      const text = String(it.text || '').trim();
+      if (!text) return;
+      const key = 'supply:' + it.id;
+      if (gps.voiceDone[key]) return;
+      const reached = it.mode === 'dist' ? (it.km > 0 && distKm >= it.km) : (it.min > 0 && elapsedSec >= it.min * 60);
+      if (!reached) return;
+      gps.voiceDone[key] = true;
+      splitTtsSpeak(text);
+      spoken.push(text);
+    });
+    return spoken;
+  }
+  const vgSupplyOnEl = document.getElementById('vgSupplyOn');
+  if (vgSupplyOnEl) vgSupplyOnEl.addEventListener('change', () => voiceSupplyMutate(sup => { sup.enabled = !!vgSupplyOnEl.checked; }));
+  const vgSupplyPresetsEl = document.getElementById('vgSupplyPresets');
+  if (vgSupplyPresetsEl) vgSupplyPresetsEl.addEventListener('click', (e) => {
+    const chip = e && e.target && e.target.closest ? e.target.closest('[data-vg-supply-preset]') : null;
+    if (!chip) return;
+    const p = VOICE_SUPPLY_PRESETS[chip.getAttribute('data-vg-supply-preset')];
+    if (!p) return;
+    voiceSupplyAddItem(p.mode, p.mode === 'time' ? p.min : p.km, p.text);
+  });
+  const vgSupplyAddBtnEl = document.getElementById('vgSupplyAddBtn');
+  if (vgSupplyAddBtnEl) vgSupplyAddBtnEl.addEventListener('click', () => {
+    const modeEl = document.getElementById('vgSupplyAddMode');
+    const valEl = document.getElementById('vgSupplyAddValue');
+    const textEl = document.getElementById('vgSupplyAddText');
+    const mode = modeEl ? modeEl.value : 'dist';
+    voiceSupplyAddItem(mode, valEl ? valEl.value : 5, textEl ? textEl.value : '');
+    if (textEl) textEl.value = '';
+  });
+  const vgSupplyTestAllBtnEl = document.getElementById('vgSupplyTestAllBtn');
+  if (vgSupplyTestAllBtnEl) vgSupplyTestAllBtnEl.addEventListener('click', () => {
+    const sup = getVoiceSupply();
+    const onTexts = sup.items.filter(it => it.on && String(it.text || '').trim()).map(it => String(it.text).trim());
+    const anyTexts = sup.items.filter(it => String(it.text || '').trim()).map(it => String(it.text).trim());
+    const list = onTexts.length ? onTexts : anyTexts;
+    voiceSupplySpeak(list.length ? list.join(' ') : '보급 음성 안내 문구가 없어요.');
+  });
+  function voiceSupplySpeak(text) {
+    const msg = String(text || '').trim();
+    if (!msg) return 'none';
+    const mode = voiceGuideSpeak(msg);
+    const status = document.getElementById('vgSupplyStatus');
+    if (status) status.textContent = '테스트: ' + msg;
+    return mode;
+  }
+  const vgSupplyListEl = document.getElementById('vgSupplyList');
+  if (vgSupplyListEl) {
+    vgSupplyListEl.addEventListener('change', (e) => {
+      const t = e && e.target;
+      if (!t || !t.getAttribute) return;
+      const id = t.getAttribute('data-sup-on');
+      if (id != null) {
+        voiceSupplyMutate(sup => { const it = voiceSupplyFind(sup, id); if (it) it.on = !!t.checked; });
+        return;
+      }
+      const modeId = t.getAttribute('data-sup-mode');
+      if (modeId != null) {
+        voiceSupplyMutate(sup => {
+          const it = voiceSupplyFind(sup, modeId);
+          if (!it) return;
+          it.mode = t.value === 'time' ? 'time' : 'dist';
+          if (it.mode === 'time') { it.min = it.min > 0 ? it.min : 30; it.km = 0; }
+          else { it.km = it.km > 0 ? it.km : 5; it.min = 0; }
+        });
+        return;
+      }
+      const valId = t.getAttribute('data-sup-value');
+      if (valId != null) {
+        voiceSupplyMutate(sup => {
+          const it = voiceSupplyFind(sup, valId);
+          if (!it) return;
+          let v = Number(t.value);
+          if (it.mode === 'time') {
+            if (!Number.isFinite(v) || v <= 0) v = 30;
+            it.min = Math.min(600, Math.max(1, Math.round(v)));
+          } else {
+            if (!Number.isFinite(v) || v <= 0) v = 5;
+            it.km = Math.min(100, Math.max(0.01, Math.round(v * 100) / 100));
+          }
+        });
+        return;
+      }
+      const textId = t.getAttribute('data-sup-text');
+      if (textId != null) {
+        const v = String(t.value == null ? '' : t.value).trim().slice(0, 80);
+        const sup = getVoiceSupply();
+        const it = voiceSupplyFind(sup, textId);
+        if (it) { it.text = v; saveVoiceSupply(sup); voiceSupplyNotify(); }
+      }
+    });
+    vgSupplyListEl.addEventListener('click', (e) => {
+      const t = e && e.target;
+      if (!t || !t.closest) return;
+      const testBtn = t.closest('[data-sup-test]');
+      if (testBtn) {
+        const it = voiceSupplyFind(getVoiceSupply(), testBtn.getAttribute('data-sup-test'));
+        if (it) voiceSupplySpeak(String(it.text || '').trim() || voiceSupplyValueText(it) + ' 보급 안내입니다.');
+        return;
+      }
+      const delBtn = t.closest('[data-sup-del]');
+      if (delBtn) {
+        const id = delBtn.getAttribute('data-sup-del');
+        voiceSupplyMutate(sup => { sup.items = sup.items.filter(it => it.id !== id); });
+      }
+    });
+  }
+
+  /* ── 목표 설정: 드럼(휠) 피커 & 자동 종료 (v1.0.11) ── */
+  const GOAL_WHEEL_ITEM_H = 44;
+  const GOAL_DIST_INT_MAX = 100;
+  const GOAL_DIST_DEC_MAX = 99;
+  const GOAL_TIME_HOUR_MAX = 100;
+  const GOAL_TIME_MIN_STEP = 5;
+  const GOAL_WHEEL_STATE = { distInt: 10, distDec: 0, timeHour: 1, timeMin: 0 };
+  const GOAL_WHEEL_NAMES = ['distInt', 'distDec', 'timeHour', 'timeMin'];
+  const GOAL_WHEEL_ELS = {};
+  let goalWheelApplying = false;
+
+  function runGoalKmText(v) {
+    if (v == null) return '';
+    const n = Math.round(Number(v) * 100) / 100;
+    if (!Number.isFinite(n)) return '';
+    if (Math.abs(n - Math.round(n)) < 1e-9) return String(Math.round(n));
+    return String(n);
+  }
+  function runGoalTimeText(min) {
+    const m = Math.round(Number(min) || 0);
+    if (m < 60) return `${m}분`;
+    const h = Math.floor(m / 60), r = m % 60;
+    return r ? `${h}시간 ${r}분` : `${h}시간`;
+  }
   function runGoalSanitize(input) {
     const src = (input && typeof input === 'object') ? input : {};
     let distKm = (src.distKm == null || src.distKm === '') ? NaN : Number(src.distKm);
     if (!Number.isFinite(distKm) || distKm <= 0) distKm = null;
-    else distKm = Math.min(100, Math.max(1, Math.round(distKm)));
+    else distKm = Math.min(100, Math.max(0.01, Math.round(distKm * 100) / 100));
     let timeMin = (src.timeMin == null || src.timeMin === '') ? NaN : Number(src.timeMin);
     if (!Number.isFinite(timeMin) || timeMin <= 0) timeMin = null;
     else timeMin = Math.min(6000, Math.max(5, Math.round(timeMin / 5) * 5));
@@ -8285,19 +8652,157 @@ html, body {
     return clean;
   }
   function runGoalSummaryText(g) {
-    if (!g || (g.distKm == null && g.timeMin == null)) return '목표 없이 측정해요. 목표 거리(1~100km)나 목표 시간(5~6000분, 5분 단위)을 넣으면 먼저 도달한 쪽에서 음성으로 알려드려요.';
+    if (!g || (g.distKm == null && g.timeMin == null)) return '목표 없이 측정해요. 목표 유형에서 거리 목표나 시간 목표를 고르면 달성 시 음성으로 알려드려요.';
     const parts = [];
-    if (g.distKm != null) parts.push(`목표 거리 ${g.distKm}km`);
-    if (g.timeMin != null) parts.push(`목표 시간 ${g.timeMin}분`);
+    if (g.distKm != null) parts.push(`목표 거리 ${runGoalKmText(g.distKm)}km`);
+    if (g.timeMin != null) parts.push(`목표 시간 ${runGoalTimeText(g.timeMin)}`);
     return `${parts.join(' · ')}${g.autoStop ? ' · 달성 시 자동 종료·저장' : ' · 달성 시 음성 안내만 하고 계속 측정'}`;
+  }
+  function goalWheelItemsFor(name) {
+    const out = [];
+    if (name === 'distInt' || name === 'timeHour') {
+      const max = name === 'distInt' ? GOAL_DIST_INT_MAX : GOAL_TIME_HOUR_MAX;
+      for (let i = 0; i <= max; i++) out.push(String(i));
+    } else if (name === 'distDec') {
+      for (let i = 0; i <= GOAL_DIST_DEC_MAX; i++) out.push(i < 10 ? '0' + i : String(i));
+    } else if (name === 'timeMin') {
+      for (let i = 0; i < 60; i += GOAL_TIME_MIN_STEP) out.push(i < 10 ? '0' + i : String(i));
+    }
+    return out;
+  }
+  function goalWheelIndexToValue(name, idx) {
+    // timeMin 휠은 5분 단위라 인덱스(0~11)와 값(00~55분)이 다름
+    return name === 'timeMin' ? idx * GOAL_TIME_MIN_STEP : idx;
+  }
+  function goalWheelValueToIndex(name, value) {
+    return name === 'timeMin' ? Math.round((Number(value) || 0) / GOAL_TIME_MIN_STEP) : Math.round(Number(value) || 0);
+  }
+  function goalWheelIndexFromScroll(name) {
+    const el = GOAL_WHEEL_ELS[name];
+    if (!el) return GOAL_WHEEL_STATE[name] || 0;
+    const max = goalWheelItemsFor(name).length - 1;
+    const st = Number(el.scrollTop) || 0;
+    const idx = Math.max(0, Math.min(max, Math.round(st / GOAL_WHEEL_ITEM_H)));
+    return goalWheelIndexToValue(name, idx);
+  }
+  function highlightGoalWheel(name) {
+    const el = GOAL_WHEEL_ELS[name];
+    if (!el) return;
+    const curIdx = goalWheelValueToIndex(name, GOAL_WHEEL_STATE[name]);
+    el.querySelectorAll('[data-goal-wheel-item]').forEach(it => {
+      const on = Number(it.getAttribute('data-index')) === curIdx;
+      it.classList.toggle('is-active', on);
+      it.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+  function syncGoalWheelScroll(name) {
+    const el = GOAL_WHEEL_ELS[name];
+    if (!el) return;
+    const idx = goalWheelValueToIndex(name, GOAL_WHEEL_STATE[name]);
+    goalWheelApplying = true;
+    try { el.scrollTop = idx * GOAL_WHEEL_ITEM_H; } catch (_) {}
+    highlightGoalWheel(name);
+    goalWheelApplying = false;
+  }
+  function goalSetWheel(name, idx, fromUser) {
+    const max = goalWheelItemsFor(name).length - 1;
+    const i = Math.max(0, Math.min(max, Math.round(Number(idx) || 0)));
+    GOAL_WHEEL_STATE[name] = goalWheelIndexToValue(name, i);
+    syncGoalWheelScroll(name);
+    if (fromUser) applyGoalFromWheels(goalCurrentMode());
+  }
+  function goalWheelScrollTo(name, idx) {
+    // 스크롤 이벤트가 없는 환경(테스트 등)에서도 휠 스크롤과 같은 경로로 값 반영
+    goalSetWheel(name, idx, true);
+  }
+  function initGoalWheels() {
+    GOAL_WHEEL_NAMES.forEach(name => {
+      const el = document.getElementById('goal' + name.charAt(0).toUpperCase() + name.slice(1) + 'Wheel');
+      GOAL_WHEEL_ELS[name] = el;
+      if (!el) return;
+      el.innerHTML = goalWheelItemsFor(name).map((label, i) =>
+        `<div class="goal-wheel-item" role="option" data-goal-wheel-item="${name}" data-index="${i}">${label}</div>`
+      ).join('');
+      el.addEventListener('scroll', () => {
+        if (goalWheelApplying) return;
+        const idx = goalWheelIndexFromScroll(name);
+        if (idx !== GOAL_WHEEL_STATE[name]) {
+          GOAL_WHEEL_STATE[name] = idx;
+          highlightGoalWheel(name);
+          applyGoalFromWheels(goalCurrentMode());
+        }
+      });
+      el.addEventListener('click', (e) => {
+        const item = e && e.target && e.target.closest ? e.target.closest('[data-goal-wheel-item]') : null;
+        if (!item) return;
+        goalSetWheel(name, Number(item.getAttribute('data-index')) || 0, true);
+      });
+    });
+  }
+  function goalCurrentMode() {
+    const el = document.getElementById('goalModeSelect');
+    const v = el ? el.value : 'none';
+    return (v === 'distance' || v === 'time') ? v : 'none';
+  }
+  function goalWheelValues() {
+    // 0.00km은 최소 0.01km로, 0시간 0분은 최소 5분으로 클램프
+    let cents = GOAL_WHEEL_STATE.distInt * 100 + GOAL_WHEEL_STATE.distDec;
+    if (cents < 1) cents = 1;
+    if (cents > 10000) cents = 10000;
+    let mins = GOAL_WHEEL_STATE.timeHour * 60 + GOAL_WHEEL_STATE.timeMin;
+    mins = Math.round(mins / GOAL_TIME_MIN_STEP) * GOAL_TIME_MIN_STEP;
+    if (mins < GOAL_TIME_MIN_STEP) mins = GOAL_TIME_MIN_STEP;
+    if (mins > 6000) mins = 6000;
+    return { distKm: cents / 100, timeMin: mins };
+  }
+  function applyGoalFromWheels(mode) {
+    const cur = getRunGoal();
+    const vals = goalWheelValues();
+    let distKm = null, timeMin = null;
+    if (mode === 'distance') distKm = vals.distKm;
+    else if (mode === 'time') timeMin = vals.timeMin;
+    saveRunGoal({ distKm: distKm, timeMin: timeMin, autoStop: cur.autoStop });
+    renderRunGoal();
+    if (gps && gps.native) { try { gpsPushVoiceConfig(); } catch (_) {} }
+  }
+  function applyGoalMode(mode) {
+    const m = (mode === 'distance' || mode === 'time') ? mode : 'none';
+    const cur = getRunGoal();
+    if (m === 'none') {
+      saveRunGoal({ distKm: null, timeMin: null, autoStop: cur.autoStop });
+      renderRunGoal();
+      if (gps && gps.native) { try { gpsPushVoiceConfig(); } catch (_) {} }
+      return;
+    }
+    // 0.00km / 0시간 0분으로 시작하지 않도록 최소값으로 맞춤
+    if (m === 'distance' && GOAL_WHEEL_STATE.distInt === 0 && GOAL_WHEEL_STATE.distDec === 0) GOAL_WHEEL_STATE.distDec = 1;
+    if (m === 'time' && GOAL_WHEEL_STATE.timeHour === 0 && GOAL_WHEEL_STATE.timeMin === 0) GOAL_WHEEL_STATE.timeMin = GOAL_TIME_MIN_STEP;
+    applyGoalFromWheels(m);
   }
   function renderRunGoal() {
     const g = getRunGoal();
-    const dEl = document.getElementById('goalDistInput');
-    const tEl = document.getElementById('goalTimeInput');
+    let mode = 'none';
+    if (g.distKm != null) mode = 'distance';
+    else if (g.timeMin != null) mode = 'time';
+    const sel = document.getElementById('goalModeSelect');
+    if (sel) sel.value = mode;
+    const distWheels = document.getElementById('goalDistWheels');
+    const timeWheels = document.getElementById('goalTimeWheels');
+    if (distWheels) distWheels.classList.toggle('hidden', mode !== 'distance');
+    if (timeWheels) timeWheels.classList.toggle('hidden', mode !== 'time');
+    if (g.distKm != null) {
+      let cents = Math.round(g.distKm * 100);
+      cents = Math.max(1, Math.min(10000, cents));
+      GOAL_WHEEL_STATE.distInt = Math.min(GOAL_DIST_INT_MAX, Math.floor(cents / 100));
+      GOAL_WHEEL_STATE.distDec = cents % 100;
+    }
+    if (g.timeMin != null) {
+      const mins = Math.min(6000, Math.max(5, Math.round(g.timeMin / 5) * 5));
+      GOAL_WHEEL_STATE.timeHour = Math.min(GOAL_TIME_HOUR_MAX, Math.floor(mins / 60));
+      GOAL_WHEEL_STATE.timeMin = mins % 60;
+    }
+    GOAL_WHEEL_NAMES.forEach(name => syncGoalWheelScroll(name));
     const aEl = document.getElementById('goalAutoStop');
-    if (dEl) dEl.value = g.distKm == null ? '' : String(g.distKm);
-    if (tEl) tEl.value = g.timeMin == null ? '' : String(g.timeMin);
     if (aEl) aEl.checked = !!g.autoStop;
     const hint = document.getElementById('goalHint');
     if (hint) hint.textContent = runGoalSummaryText(g);
@@ -8313,7 +8818,7 @@ html, body {
     let reached = '';
     if (goal.distKm != null && !gps.goalAnnounced.dist && gps.distM >= goal.distKm * 1000) {
       gps.goalAnnounced.dist = true;
-      reached = `목표 거리 ${goal.distKm}킬로미터를 달성했습니다.`;
+      reached = `목표 거리 ${runGoalKmText(goal.distKm)}킬로미터를 달성했습니다.`;
     } else if (goal.timeMin != null && !gps.goalAnnounced.time && elapsedMs >= goal.timeMin * 60000) {
       gps.goalAnnounced.time = true;
       reached = `목표 시간 ${goal.timeMin}분을 달성했습니다.`;
@@ -8324,6 +8829,15 @@ html, body {
     splitTtsSpeak(out.spoken);
     return out;
   }
+  const goalModeSelectEl = document.getElementById('goalModeSelect');
+  if (goalModeSelectEl) goalModeSelectEl.addEventListener('change', () => applyGoalMode(goalModeSelectEl.value));
+  const goalAutoStopEl = document.getElementById('goalAutoStop');
+  if (goalAutoStopEl) goalAutoStopEl.addEventListener('change', () => {
+    const cur = getRunGoal();
+    saveRunGoal({ distKm: cur.distKm, timeMin: cur.timeMin, autoStop: !!goalAutoStopEl.checked });
+    renderRunGoal();
+    if (gps && gps.native) { try { gpsPushVoiceConfig(); } catch (_) {} }
+  });
   function gpsCheckVoiceGuide() {
     if (!gps || gps.nativeState || gps.paused) return [];
     if (!splitTtsEnabled()) return [];
@@ -8353,6 +8867,7 @@ html, body {
         if (text) { splitTtsSpeak(text); spoken.push(text); }
       }
     }
+    gpsCheckSupply().forEach(t => spoken.push(t));
     const goalOut = gpsCheckGoal();
     if (goalOut.spoken) spoken.push(goalOut.spoken);
     if (goalOut.autoStop) {
@@ -8360,37 +8875,6 @@ html, body {
     }
     return spoken;
   }
-  const goalDistInputEl = document.getElementById('goalDistInput');
-  if (goalDistInputEl) goalDistInputEl.addEventListener('change', () => {
-    const raw = String(goalDistInputEl.value == null ? '' : goalDistInputEl.value).trim();
-    const cur = getRunGoal();
-    let distKm = raw === '' ? null : Number(raw);
-    if (distKm != null && Number.isFinite(distKm) && distKm > 0) {
-      if (distKm < 1) distKm = 1; else if (distKm > 100) distKm = 100; else distKm = Math.round(distKm);
-    } else distKm = null;
-    saveRunGoal({ distKm: distKm, timeMin: cur.timeMin, autoStop: cur.autoStop });
-    renderRunGoal();
-    if (gps && gps.native) { try { gpsPushVoiceConfig(); } catch (_) {} }
-  });
-  const goalTimeInputEl = document.getElementById('goalTimeInput');
-  if (goalTimeInputEl) goalTimeInputEl.addEventListener('change', () => {
-    const raw = String(goalTimeInputEl.value == null ? '' : goalTimeInputEl.value).trim();
-    const cur = getRunGoal();
-    let timeMin = raw === '' ? null : Number(raw);
-    if (timeMin != null && Number.isFinite(timeMin) && timeMin > 0) {
-      timeMin = Math.min(6000, Math.max(5, Math.round(timeMin / 5) * 5));
-    } else timeMin = null;
-    saveRunGoal({ distKm: cur.distKm, timeMin: timeMin, autoStop: cur.autoStop });
-    renderRunGoal();
-    if (gps && gps.native) { try { gpsPushVoiceConfig(); } catch (_) {} }
-  });
-  const goalAutoStopEl = document.getElementById('goalAutoStop');
-  if (goalAutoStopEl) goalAutoStopEl.addEventListener('change', () => {
-    const cur = getRunGoal();
-    saveRunGoal({ distKm: cur.distKm, timeMin: cur.timeMin, autoStop: !!goalAutoStopEl.checked });
-    renderRunGoal();
-    if (gps && gps.native) { try { gpsPushVoiceConfig(); } catch (_) {} }
-  });
 
   /* ───────────── 마라톤 대회 탭 (2026.12.23 기준 공개 일정) ─────────────
      출처: 마라톤 온라인(marathon.pe.kr) 대회일정 검색 결과·자유게시판, 러닝온(runningon.co.kr),
@@ -9428,6 +9912,26 @@ html, body {
     renderGoal: renderRunGoal,
     goalSummary: runGoalSummaryText,
     checkGoal: gpsCheckGoal,
+    wheel: {
+      state: function () { return Object.assign({}, GOAL_WHEEL_STATE); },
+      set: goalSetWheel,
+      scrollTo: goalWheelScrollTo,
+      mode: applyGoalMode,
+      currentMode: goalCurrentMode,
+      values: goalWheelValues,
+      items: goalWheelItemsFor,
+      kmText: runGoalKmText,
+      timeText: runGoalTimeText
+    },
+    supplyKey: VOICE_SUPPLY_KEY,
+    supplyPresets: VOICE_SUPPLY_PRESETS,
+    getSupply: getVoiceSupply,
+    saveSupply: saveVoiceSupply,
+    renderSupply: renderVoiceSupply,
+    checkSupply: gpsCheckSupply,
+    supplyTriggers: collectNativeVoiceTriggers,
+    supplySummary: voiceSupplySummaryText,
+    addSupply: voiceSupplyAddItem,
     speak: voiceGuideSpeak,
     lastSpoken: ''
   };
@@ -9481,6 +9985,7 @@ html, body {
   backupInit();
   renderRepTitle();
   renderVoiceGuide();
+  initGoalWheels();
   renderRunGoal();
   renderEmblems();
   seedEmblemNotified();

@@ -105,6 +105,8 @@ class RunningForegroundService : Service() {
     private var goalDistKm = 0.0
     private var goalTimeMin = 0
     private var goalAutoStop = false
+    // v1.0.11: 보급·커스텀 음성 트리거 (JS setVoiceConfig JSON의 triggers)
+    private var supplyTriggers: List<SupplyTrigger> = emptyList()
     // v1.0.10: TTS 발화 중 미디어 볼륨 더킹
     private var audioManager: AudioManager? = null
     private var focusRequest: AudioFocusRequest? = null
@@ -122,6 +124,8 @@ class RunningForegroundService : Service() {
     private var lastPersistRealtime = 0L
 
     private data class SplitPoint(val km: Int, val distKm: Double, val splitSec: Int, val paceSec: Int, val elapsedSec: Int, val elapsedMs: Long = 0L, val splitMs: Long = 0L)
+
+    private data class SupplyTrigger(val key: String, val km: Double, val timeSec: Double, val text: String)
 
     private val locationListener = object : LocationListenerCompat {
         override fun onLocationChanged(location: Location) {
@@ -668,6 +672,26 @@ class RunningForegroundService : Service() {
         goalDistKm = 0.0
         goalTimeMin = 0
         goalAutoStop = false
+        supplyTriggers = emptyList()
+    }
+
+    private fun readSupplyTriggers(arr: JSONArray?): List<SupplyTrigger> {
+        val out = ArrayList<SupplyTrigger>()
+        if (arr == null) return out
+        for (i in 0 until arr.length()) {
+            val t = arr.optJSONObject(i) ?: continue
+            val key = t.optString("key", "")
+            if (key.isEmpty()) continue
+            val km = t.optDouble("km", 0.0)
+            val timeSec = t.optDouble("timeSec", 0.0)
+            val text = t.optString("text", "")
+            if (text.isBlank()) continue
+            val safeKm = if (km.isNaN() || km < 0.0) 0.0 else km
+            val safeSec = if (timeSec.isNaN() || timeSec < 0.0) 0.0 else timeSec
+            if (safeKm <= 0.0 && safeSec <= 0.0) continue
+            out.add(SupplyTrigger(key, safeKm, safeSec, text))
+        }
+        return out
     }
 
     private fun readItemList(arr: JSONArray?): List<String> {
@@ -709,6 +733,8 @@ class RunningForegroundService : Service() {
             goalTimeMin = 0
             goalAutoStop = false
         }
+        // v1.0.11: 보급·커스텀 음성 트리거 (기본값 OFF면 JS가 빈 배열을 보냄)
+        supplyTriggers = readSupplyTriggers(o.optJSONArray("triggers"))
     }
 
     private fun applyVoiceConfigJson(json: String?) {
@@ -757,8 +783,12 @@ class RunningForegroundService : Service() {
         return parts.joinToString(" ")
     }
 
-    private fun fmtGoalKm(v: Double): String =
-        if (Math.abs(v - Math.round(v)) < 1e-9) Math.round(v).toString() else String.format(Locale.US, "%.1f", v)
+    private fun fmtGoalKm(v: Double): String {
+        // v1.0.11: 소수 둘째 자리까지(예: 10.00 -> 10, 21.10 -> 21.1, 42.19 -> 42.19)
+        val r = Math.round(v * 100.0) / 100.0
+        if (Math.abs(r - Math.round(r)) < 1e-9) return Math.round(r).toString()
+        return String.format(Locale.US, "%.2f", r).trimEnd('0').trimEnd('.')
+    }
 
     private fun checkVoiceTriggers() {
         if (!running || paused) return
@@ -787,6 +817,15 @@ class RunningForegroundService : Service() {
                 val text = guideTimeText(min, elapsedSec, distKm, paceSec)
                 if (text.isNotBlank()) speakTts(text)
             }
+        }
+        // v1.0.11: 보급·커스텀 음성 트리거 — 거리(km) 또는 시간(분) 도달 시 1회 발화 (splitTts=0이면 위에서 이미 반환)
+        for (t in supplyTriggers) {
+            if (firedTriggers.contains(t.key)) continue
+            val reachedKm = t.km > 0.0 && distKm >= t.km
+            val reachedTime = t.timeSec > 0.0 && elapsedSec >= t.timeSec
+            if (!reachedKm && !reachedTime) continue
+            firedTriggers.add(t.key)
+            if (t.text.isNotBlank()) speakTts(t.text)
         }
         checkGoalReached(elapsedSec)
     }
@@ -1229,7 +1268,7 @@ class RunningForegroundService : Service() {
         fun resumeIntent(context: Context): Intent =
             Intent(context, RunningForegroundService::class.java).setAction(ACTION_RESUME)
 
-        /** JS가 보낸 음성 설정(구간 TTS on/off, 젤·급수 트리거, 착용 러닝화)을 저장하고 진행 중 세션에 반영 */
+        /** JS가 보낸 음성 설정(구간 TTS on/off, 거리·시간 가이드, 목표, 보급·커스텀 트리거, 착용 러닝화)을 저장하고 진행 중 세션에 반영 */
         fun setVoiceConfig(context: Context, json: String) {
             if (json.isBlank()) return
             prefsOf(context).edit().putString(KEY_VOICE_CONFIG, json).apply()
