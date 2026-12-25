@@ -1383,6 +1383,54 @@ html, body {
   .shoe-compare-row.is-fastest .bar-fill { background: var(--accent); }
   .shoe-compare-sub { font-size: 10.5px; }
   .shoe-fast-badge { background: var(--accent); color: var(--accent-ink); }
+  /* ── v1.0.10: GPS 워치 안내 · 목표 설정 · 음성안내 · 기록 요약/상세 · 엠블럼 탭 ── */
+  .gps-watch-note { display: flex; align-items: center; gap: 8px; background: var(--fill); border-radius: 14px; padding: 10px 12px; font-size: 12px; font-weight: 600; line-height: 1.45; color: var(--quiet); }
+  .gps-watch-note .glyph { width: 16px; height: 16px; flex-shrink: 0; color: var(--quiet); }
+  .gps-watch-note strong { color: var(--text); }
+  .run-goal { background: var(--fill); border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+  .run-goal-title { font-size: 12px; font-weight: 800; letter-spacing: -0.01em; }
+  .run-goal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .run-goal-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .run-goal-input { text-align: right; font-family: 'JetBrains Mono', Pretendard, monospace; font-weight: 700; }
+  .run-goal-check { margin-top: 2px; font-size: 12.5px; font-weight: 700; }
+  .run-goal-hint { font-size: 11px; line-height: 1.45; }
+  .vg-block { background: var(--fill); border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .vg-toggle { margin-top: 0; padding: 0; }
+  .vg-actions { display: flex; flex-direction: column; gap: 8px; }
+  .vg-summary { font-size: 11.5px; line-height: 1.5; }
+  .rec-sum-card { appearance: none; border: 0; width: 100%; text-align: left; font-family: inherit; color: var(--text); background: var(--fill); border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; cursor: pointer; transition: transform 120ms ease-out; }
+  .rec-sum-card:active { transform: scale(.98); }
+  .rec-sum-card.is-latest { background: linear-gradient(135deg, rgb(216 255 62 / .16), var(--fill)); box-shadow: inset 0 0 0 1.5px var(--accent); }
+  .rec-sum-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .rec-sum-date { font-size: 12px; font-weight: 700; color: var(--quiet); }
+  .rec-sum-chev { display: inline-flex; color: var(--quiet); }
+  .rec-sum-chev .glyph { width: 16px; height: 16px; }
+  .rec-sum-main { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .rec-sum-km { font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 20px; font-weight: 900; letter-spacing: -0.03em; }
+  .rec-sum-km small { font-size: 12px; font-weight: 700; color: var(--quiet); }
+  .rec-sum-time, .rec-sum-pace { font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 13px; font-weight: 800; color: var(--text); }
+  .rec-sum-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 11.5px; }
+  .rec-sum-card .badge { margin: 0; }
+  .run-detail-modal { position: fixed; inset: 0; z-index: 93; background: rgba(8, 10, 14, .62); display: flex; align-items: flex-start; justify-content: center; padding: 18px; overflow-y: auto; }
+  .run-detail-card { width: 100%; max-width: 420px; background: var(--card); border-radius: 26px; padding: 18px 16px 16px; box-shadow: 0 24px 60px rgba(0,0,0,.35); display: flex; flex-direction: column; gap: 12px; margin: auto 0; }
+  .run-detail-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .run-detail-kicker { font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 10px; font-weight: 800; letter-spacing: .14em; color: var(--quiet); }
+  .run-detail-title { font-size: 18px; font-weight: 900; letter-spacing: -0.03em; }
+  .run-detail-date { font-size: 12.5px; font-weight: 700; color: var(--quiet); }
+  .run-detail-body { display: flex; flex-direction: column; gap: 10px; }
+  .run-detail-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .run-detail-stat { background: var(--fill); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+  .run-detail-stat .metric-val { font-size: 18px; }
+  .run-detail-section { background: var(--fill); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+  .run-detail-section-title { font-size: 11px; font-weight: 800; color: var(--quiet); letter-spacing: .02em; }
+  .run-detail-map { background: var(--card); border-radius: 12px; padding: 6px; color: var(--text); }
+  .run-detail-map svg { width: 100%; height: auto; display: block; }
+  .run-detail-kv { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; font-weight: 600; }
+  .run-detail-kv span:first-child { color: var(--quiet); }
+  .run-detail-kv span:last-child { font-weight: 800; text-align: right; word-break: keep-all; }
+  .run-detail-actions { display: flex; gap: 8px; }
+  .run-detail-actions .btn { flex: 1 1 0; }
+  .run-detail-del { background: rgb(217 45 32 / .12); color: var(--red); }
 </style>
 </head>
 <body>
@@ -1477,9 +1525,9 @@ html, body {
       <svg class="glyph tab-ico" aria-hidden="true"><use href="#glyph-flag"></use></svg>
       <span class="tab-label">대회소식</span>
     </button>
-    <button class="tab-btn" id="tabBtnPrep" data-tab="prep" role="tab" aria-selected="false" aria-controls="panelPrep" aria-label="대회준비" type="button">
+    <button class="tab-btn" id="tabBtnPrep" data-tab="prep" role="tab" aria-selected="false" aria-controls="panelPrep" aria-label="음성안내" type="button">
       <svg class="glyph tab-ico" aria-hidden="true"><use href="#glyph-calendar"></use></svg>
-      <span class="tab-label">대회준비</span>
+      <span class="tab-label">음성안내</span>
     </button>
     <button class="tab-btn" id="tabBtnRecords" data-tab="records" role="tab" aria-selected="false" aria-controls="panelRecords" aria-label="나의기록" type="button">
       <svg class="glyph tab-ico" aria-hidden="true"><use href="#glyph-chart-bar"></use></svg>
@@ -1506,6 +1554,10 @@ html, body {
         <span class="tab-count" id="tabGpsCount">0</span>
       </span>
       <span class="tab-label">러닝 시작</span>
+    </button>
+    <button class="tab-btn" id="tabBtnEmblems" data-tab="emblems" role="tab" aria-selected="false" aria-controls="panelEmblems" aria-label="엠블럼" type="button">
+      <svg class="glyph tab-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"></circle><path d="M8.5 13.5 7 21l5-2.6L17 21l-1.5-7.5"></path><path d="M12 6.6l.9 1.8 2 .3-1.4 1.4.3 2-1.8-1-1.8 1 .3-2-1.4-1.4 2-.3z" fill="currentColor" stroke="none"></path></svg>
+      <span class="tab-label">엠블럼</span>
     </button>
     <button class="tab-btn" id="tabBtnHealth" data-tab="health" role="tab" aria-selected="false" aria-controls="panelHealth" aria-label="설정" type="button">
       <svg class="glyph tab-ico" aria-hidden="true"><use href="#glyph-settings"></use></svg>
@@ -1715,153 +1767,76 @@ html, body {
   </section>
 
   <section class="tab-panel hidden" id="panelPrep" role="tabpanel" aria-labelledby="tabBtnPrep">
-  <div class="card prep-card" id="prepPaceCard">
-    <div class="prep-head">
-      <div class="gps-title">
-        <svg class="glyph" aria-hidden="true"><use href="#glyph-target"></use></svg>
-        <span>목표 페이스 · 구간별 통과 시간표</span>
-      </div>
-      <div class="gps-sub">종목과 목표 완주 시간(또는 목표 페이스)을 넣으면 구간마다 통과해야 할 시간표를 만들어 드려요. 둘 중 하나만 바꿔도 반대쪽이 자동으로 계산돼요.</div>
-    </div>
-    <div class="region-level">
-      <div class="region-label">종목</div>
-      <div class="seg" id="prepEventChips" role="group" aria-label="종목 선택">
-        <button class="chip active" type="button" data-prep-event="full" aria-pressed="true">풀 42.195km</button>
-        <button class="chip" type="button" data-prep-event="half" aria-pressed="false">하프 21.0975km</button>
-        <button class="chip" type="button" data-prep-event="10k" aria-pressed="false">10K 10km</button>
-        <button class="chip" type="button" data-prep-event="5k" aria-pressed="false">5K 5km</button>
+  <div class="card prep-card" id="voiceGuideCard">
+    <div class="gps-head">
+      <div>
+        <div class="gps-title">
+          <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"></path><path d="M16.5 8.5a5 5 0 0 1 0 7"></path><path d="M19.5 5.5a9 9 0 0 1 0 13"></path></svg>
+          <span>음성안내</span>
+        </div>
+        <div class="gps-sub">러닝 중 설정한 간격마다 거리·시간·페이스를 음성으로 알려드려요. 안내가 나오는 동안에는 음악 볼륨이 자동으로 낮아졌다가 끝나면 원래대로 돌아와요.</div>
       </div>
     </div>
-    <div class="form-grid">
-      <div class="field-wrap">
-        <label class="field-label" for="prepTargetTime">목표 완주 시간 (시:분:초)</label>
-        <input class="input prep-num" id="prepTargetTime" type="text" inputmode="numeric" autocomplete="off" placeholder="3:30:00" value="4:00:00">
-      </div>
-      <div class="field-wrap">
-        <label class="field-label" for="prepTargetPace">목표 페이스 (분:초/km)</label>
-        <input class="input prep-num" id="prepTargetPace" type="text" inputmode="numeric" autocomplete="off" placeholder="4:58" value="5:41">
-      </div>
-    </div>
-    <div class="region-level">
-      <div class="region-label">구간 단위</div>
-      <div class="seg" id="prepUnitChips" role="group" aria-label="구간 단위">
-        <button class="chip active" type="button" data-prep-unit="5km" aria-pressed="true">5km마다</button>
-        <button class="chip" type="button" data-prep-unit="1km" aria-pressed="false">1km마다</button>
-      </div>
-    </div>
-    <div class="notice hidden" id="prepPaceNotice"></div>
-    <div class="prep-summary" id="prepPaceSummary"></div>
-    <div class="prep-splits" id="prepSplits"></div>
-  </div>
 
-  <div class="card prep-card prep-voice-card" id="prepVoiceCard">
-    <div class="prep-head">
-      <div class="gps-title">
-        <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"></path><path d="M16.5 8.5a5 5 0 0 1 0 7"></path><path d="M19.5 5.5a9 9 0 0 1 0 13"></path></svg>
-        <span>보급 음성 안내</span>
-      </div>
-      <div class="gps-sub">러닝 시작(START)으로 달리는 중 젤·급수 구간에 도달하면 소리로 알려 드려요. 구간별로 켜고 끄거나 멘트를 바꿀 수 있어요.</div>
-    </div>
-    <div class="prep-voice-master">
-      <button type="button" class="prep-toggle prep-voice-master-btn on" id="prepVoiceMaster" role="switch" aria-checked="true" aria-label="보급 음성 안내 전체 켜기/끄기">
-        <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"></path></svg>
-        <span id="prepVoiceMasterLabel">전체 음성 안내 ON</span>
-      </button>
-      <div class="prep-voice-master-status" id="prepVoiceSummary">음성 안내를 준비하는 중이에요.</div>
-    </div>
-  </div>
-
-  <div class="card prep-card" id="prepGelCard">
-    <div class="prep-head">
-      <div class="gps-title">
-        <svg class="glyph" aria-hidden="true"><use href="#glyph-flame"></use></svg>
-        <span>에너지 젤 섭취 계획</span>
-      </div>
-      <div class="gps-sub" id="prepGelSub">위 목표 시간에 맞춰 젤 먹는 타이밍을 자동으로 잡아 드려요. 카페인 유무 같은 메모도 남길 수 있어요.</div>
-    </div>
-    <div class="prep-row">
+    <div class="vg-block" id="vgDistBlock">
+      <label class="hc-toggle vg-toggle" for="vgDistOn">
+        <input type="checkbox" id="vgDistOn" checked>
+        <span class="hc-toggle-track" aria-hidden="true"><span class="hc-toggle-thumb"></span></span>
+        <span class="hc-toggle-text">거리별 음성 안내</span>
+      </label>
       <div class="region-level">
-        <div class="region-label">기준</div>
-        <div class="seg" id="prepGelModeChips" role="group" aria-label="젤 섭취 기준">
-          <button class="chip active" type="button" data-gel-mode="time" aria-pressed="true">시간마다</button>
-          <button class="chip" type="button" data-gel-mode="km" aria-pressed="false">거리마다</button>
+        <div class="region-label">안내 간격</div>
+        <div class="seg" id="vgDistChips" role="group" aria-label="거리별 음성 안내 간격">
+          <button class="chip" type="button" data-vg-dist="1" aria-pressed="true">1km</button>
+          <button class="chip" type="button" data-vg-dist="2" aria-pressed="false">2km</button>
+          <button class="chip" type="button" data-vg-dist="3" aria-pressed="false">3km</button>
+          <button class="chip" type="button" data-vg-dist="5" aria-pressed="false">5km</button>
+          <button class="chip" type="button" data-vg-dist="10" aria-pressed="false">10km</button>
         </div>
       </div>
       <div class="region-level">
-        <div class="region-label">섭취 주기</div>
-        <div class="seg" id="prepGelEveryChips" role="group" aria-label="젤 섭취 주기"></div>
+        <div class="region-label">읽을 항목</div>
+        <div class="seg" id="vgDistItems" role="group" aria-label="거리별 음성 안내 읽을 항목">
+          <button class="chip" type="button" data-vg-ditem="dist" aria-pressed="true">거리</button>
+          <button class="chip" type="button" data-vg-ditem="time" aria-pressed="false">시간</button>
+          <button class="chip" type="button" data-vg-ditem="pace" aria-pressed="true">평균 페이스</button>
+          <button class="chip" type="button" data-vg-ditem="split" aria-pressed="false">구간 페이스</button>
+          <button class="chip" type="button" data-vg-ditem="elev" aria-pressed="false">획득 고도</button>
+        </div>
       </div>
     </div>
-    <div class="prep-summary" id="prepGelSummary"></div>
-    <div class="prep-gel-list" id="prepGelList"></div>
-  </div>
 
-  <div class="card prep-card" id="prepDrinkCard">
-    <div class="prep-head">
-      <div class="gps-title">
-        <svg class="glyph" aria-hidden="true"><use href="#glyph-droplet"></use></svg>
-        <span>물 · 스포츠음료 보급 계획</span>
+    <div class="vg-block" id="vgTimeBlock">
+      <label class="hc-toggle vg-toggle" for="vgTimeOn">
+        <input type="checkbox" id="vgTimeOn">
+        <span class="hc-toggle-track" aria-hidden="true"><span class="hc-toggle-thumb"></span></span>
+        <span class="hc-toggle-text">시간별 음성 안내</span>
+      </label>
+      <div class="region-level">
+        <div class="region-label">안내 간격</div>
+        <div class="seg" id="vgTimeChips" role="group" aria-label="시간별 음성 안내 간격">
+          <button class="chip" type="button" data-vg-time="5" aria-pressed="false">5분</button>
+          <button class="chip" type="button" data-vg-time="10" aria-pressed="true">10분</button>
+          <button class="chip" type="button" data-vg-time="15" aria-pressed="false">15분</button>
+          <button class="chip" type="button" data-vg-time="30" aria-pressed="false">30분</button>
+          <button class="chip" type="button" data-vg-time="60" aria-pressed="false">60분</button>
+        </div>
       </div>
-      <div class="gps-sub">급수 포인트마다 물·스포츠음료·전해질 중 마실 것을 눌러 정해 두세요. 물은 기본으로 켜져 있어요.</div>
-    </div>
-    <div class="region-level">
-      <div class="region-label">급수 포인트 간격</div>
-      <div class="seg" id="prepDrinkStepChips" role="group" aria-label="급수 포인트 간격">
-        <button class="chip" type="button" data-drink-step="2.5" aria-pressed="false">2.5km마다</button>
-        <button class="chip active" type="button" data-drink-step="5" aria-pressed="true">5km마다</button>
-        <button class="chip" type="button" data-drink-step="1" aria-pressed="false">1km마다</button>
+      <div class="region-level">
+        <div class="region-label">읽을 항목</div>
+        <div class="seg" id="vgTimeItems" role="group" aria-label="시간별 음성 안내 읽을 항목">
+          <button class="chip" type="button" data-vg-titem="time" aria-pressed="true">시간</button>
+          <button class="chip" type="button" data-vg-titem="dist" aria-pressed="true">거리</button>
+          <button class="chip" type="button" data-vg-titem="pace" aria-pressed="true">평균 페이스</button>
+          <button class="chip" type="button" data-vg-titem="elev" aria-pressed="false">획득 고도</button>
+        </div>
       </div>
     </div>
-    <div class="prep-summary" id="prepDrinkSummary"></div>
-    <div class="prep-drink-list" id="prepDrinkList"></div>
-  </div>
 
-  <div class="card prep-card" id="prepCheckCard">
-    <div class="prep-head">
-      <div class="gps-title">
-        <svg class="glyph" aria-hidden="true"><use href="#glyph-list"></use></svg>
-        <span>대회 전날 준비물 체크</span>
-      </div>
-      <div class="gps-sub">챙긴 준비물을 누르면 체크돼요. 목록에 없는 준비물은 직접 추가하거나 지울 수 있어요.</div>
+    <div class="vg-actions">
+      <button class="btn key-btn" id="vgTestBtn" type="button">기본 안내 테스트 듣기</button>
     </div>
-    <div class="prep-progress">
-      <div class="prep-summary" id="prepCheckSummary"></div>
-      <div class="bar" id="prepCheckBar" role="progressbar" aria-label="준비물 체크 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-        <div class="bar-fill" id="prepCheckBarFill" style="width:0%;"></div>
-      </div>
-    </div>
-    <div class="prep-check-list" id="prepCheckList"></div>
-    <form class="prep-add-form" id="prepCheckForm" novalidate>
-      <input class="input" id="prepCheckInput" type="text" maxlength="40" placeholder="준비물 직접 추가 (예: 보호 테이프)">
-      <button class="btn key-btn" type="submit">추가</button>
-    </form>
-    <div class="notice hidden" id="prepCheckNotice"></div>
-  </div>
-
-  <div class="card prep-card" id="prepLongCard">
-    <div class="prep-head">
-      <div class="gps-title">
-        <svg class="glyph" aria-hidden="true"><use href="#glyph-trending-up"></use></svg>
-        <span>장거리 훈련 · 월간 거리</span>
-      </div>
-      <div class="gps-sub">러닝기록(GPS 기록·직접 추가 기록)에서 장거리 훈련만 모아 월별 거리와 페이스 흐름을 정리해요.</div>
-    </div>
-    <div class="region-level">
-      <div class="region-label">장거리 기준</div>
-      <div class="seg" id="prepLongMinChips" role="group" aria-label="장거리 기준">
-        <button class="chip active" type="button" data-long-min="10" aria-pressed="true">10km 이상</button>
-        <button class="chip" type="button" data-long-min="15" aria-pressed="false">15km 이상</button>
-        <button class="chip" type="button" data-long-min="20" aria-pressed="false">20km 이상</button>
-        <button class="chip" type="button" data-long-min="30" aria-pressed="false">30km 이상</button>
-      </div>
-    </div>
-    <div class="prep-long-metrics" id="prepLongMetrics"></div>
-    <div class="prep-long-monthly" id="prepLongMonthly"></div>
-    <div class="prep-long-head">
-      <strong>장거리 훈련 기록</strong>
-      <span class="quiet" id="prepLongCount"></span>
-    </div>
-    <div class="prep-long-list" id="prepLongList"></div>
+    <div class="quiet vg-summary" id="vgSummary"></div>
   </div>
   </section>
 
@@ -1873,7 +1848,7 @@ html, body {
           <svg class="glyph" aria-hidden="true"><use href="#glyph-chart-bar"></use></svg>
           <span>러닝기록</span>
         </div>
-        <div class="gps-sub">최근·주간·월별·올해·전체 기록을 한눈에 모아 보고, 쌓인 누적 거리로 도전 엠블럼을 모아 보세요. GPS 없이 뛴 날은 '기록 직접 추가'로 남길 수 있어요.</div>
+        <div class="gps-sub">최근·주간·월별·올해·전체 기록을 한눈에 모아 보고, 기록 카드를 누르면 경로·1km 구간·고도 같은 상세 정보를 볼 수 있어요. GPS 없이 뛴 날은 '기록 직접 추가'로 남길 수 있어요.</div>
       </div>
       <button class="btn key-btn" id="recordAddToggle" type="button" aria-expanded="false">
         <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
@@ -1967,18 +1942,6 @@ html, body {
       <div class="rec-monthly-title">최고 기록 (PR) · 5km · 10km · 하프 · 풀코스</div>
       <div class="rec-pr-grid" id="recPrGrid"></div>
     </div>
-    <div class="emblem-next" id="emblemNextBox"></div>
-    <div class="emblem-head">
-      <strong>도전 엠블럼</strong>
-      <span class="quiet" id="emblemCount"></span>
-    </div>
-    <div class="emblem-hint">획득한 엠블럼을 탭하면 <strong>대표 칭호</strong>로 장착돼요. 대표 칭호는 메인 화면 상단에 표시돼요.</div>
-    <div class="emblem-grid" id="emblemGrid"></div>
-    <div class="emblem-head emblem-subhead">
-      <strong>히든 엠블럼 <span class="emblem-hidden-tag">HIDDEN</span></strong>
-      <span class="quiet" id="hiddenEmblemCount"></span>
-    </div>
-    <div class="emblem-grid" id="hiddenEmblemGrid"></div>
   </div>
   </section>
 
@@ -2185,6 +2148,28 @@ html, body {
       </div>
       <button class="gps-pre-btn" id="gpsPreCheckBtn" type="button" aria-label="GPS 수신 상태 확인">GPS 확인</button>
     </div>
+    <div class="run-goal" id="runGoalBox">
+      <div class="run-goal-title">목표 설정 <span class="quiet">(선택)</span></div>
+      <div class="run-goal-grid">
+        <div class="run-goal-field">
+          <label class="field-label" for="goalDistInput">목표 거리 (km)</label>
+          <input class="input run-goal-input" id="goalDistInput" type="number" inputmode="decimal" min="1" max="100" step="1" placeholder="없음">
+        </div>
+        <div class="run-goal-field">
+          <label class="field-label" for="goalTimeInput">목표 시간 (분)</label>
+          <input class="input run-goal-input" id="goalTimeInput" type="number" inputmode="numeric" min="5" max="6000" step="5" placeholder="없음">
+        </div>
+      </div>
+      <label class="check-wrap run-goal-check" for="goalAutoStop">
+        <input type="checkbox" id="goalAutoStop">
+        <span>목표 달성 시 자동으로 기록 측정 멈추기</span>
+      </label>
+      <div class="quiet run-goal-hint" id="goalHint">목표 거리(1~100km)와 목표 시간(5~6000분, 5분 단위) 중 먼저 도달한 쪽에서 알려드려요. 비워 두면 목표 없이 측정해요.</div>
+    </div>
+    <div class="gps-watch-note" id="gpsWatchNote" role="note">
+      <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="6" width="10" height="12" rx="3"></rect><path d="M9 6V3h6v3M9 18v3h6v-3"></path><path d="M12 9.5V12l1.8 1"></path></svg>
+      <span>환경에 따라 GPS가 정확하지 않을 수 있습니다. 여러분의 워치가 기록 측정에 더 정확합니다.</span>
+    </div>
     <div class="run-pad" id="gpsRunPad">
       <button class="run-big" id="gpsStartBtn" type="button" aria-label="러닝 시작 RUN">
         <svg class="run-big-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"></path></svg>
@@ -2267,7 +2252,33 @@ html, body {
       <button class="gps-battery-btn hidden" id="gpsBatteryBtn" type="button">배터리 최적화 제외 설정</button>
     </div>
     <div class="notice hidden" id="gpsNotice"></div>
-    <div class="run-list hidden" id="gpsRunList"></div>
+  </div>
+  </section>
+
+  <section class="tab-panel hidden" id="panelEmblems" role="tabpanel" aria-labelledby="tabBtnEmblems">
+  <div class="card records-card emblem-panel-card" id="emblemsCard">
+    <div class="gps-head">
+      <div>
+        <div class="gps-title">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-star"></use></svg>
+          <span>엠블럼</span>
+        </div>
+        <div class="gps-sub">누적 거리·연속 출석·날씨·시간대 같은 조건을 채우면 엠블럼이 열려요. 획득한 엠블럼을 탭하면 대표 칭호로 장착돼요.</div>
+      </div>
+    </div>
+    <div class="notice hidden" id="emblemNotice"></div>
+    <div class="emblem-next" id="emblemNextBox"></div>
+    <div class="emblem-head">
+      <strong>도전 엠블럼</strong>
+      <span class="quiet" id="emblemCount"></span>
+    </div>
+    <div class="emblem-hint">획득한 엠블럼을 탭하면 <strong>대표 칭호</strong>로 장착돼요. 대표 칭호는 메인 화면 상단에 표시돼요.</div>
+    <div class="emblem-grid" id="emblemGrid"></div>
+    <div class="emblem-head emblem-subhead">
+      <strong>히든 엠블럼 <span class="emblem-hidden-tag">HIDDEN</span></strong>
+      <span class="quiet" id="hiddenEmblemCount"></span>
+    </div>
+    <div class="emblem-grid" id="hiddenEmblemGrid"></div>
   </div>
   </section>
 
@@ -2332,7 +2343,7 @@ html, body {
         <span>기본 순서로</span>
       </button>
     </div>
-    <div class="gps-sub">앞의 7개 탭 순서를 바꿀 수 있어요. <strong>설정</strong> 탭은 항상 마지막에 고정돼요.</div>
+    <div class="gps-sub">앞의 8개 탭 순서를 바꿀 수 있어요. <strong>설정</strong> 탭은 항상 마지막에 고정돼요.</div>
     <div class="tab-order-list" id="tabOrderList"></div>
   </div>
   <div class="card backup-card" id="backupCard">
@@ -2376,17 +2387,35 @@ html, body {
     </div>
     <div class="brand-slogan">JUST RUN. JUST ENJOY.</div>
     <div class="brand-slogan-sub">달리는 사람을 위한, 달리는 사람의 앱.</div>
-    <div class="quiet app-info-ver" id="appVersionText">저스트 런 v1.0.9 · Android 앱</div>
+    <div class="quiet app-info-ver" id="appVersionText">저스트 런 v1.0.10 · Android 앱</div>
   </div>
   </section>
 </div>
-<div class="prep-voice-toast hidden" id="prepVoiceToast" role="status" aria-live="polite"></div>
 <div class="emblem-modal hidden" id="emblemModal" role="dialog" aria-modal="true" aria-labelledby="emblemModalTitle">
   <div class="emblem-modal-card">
     <div class="emblem-modal-kicker">NEW EMBLEM</div>
     <div class="emblem-modal-title" id="emblemModalTitle">새 엠블럼 획득!</div>
     <div class="emblem-modal-list" id="emblemModalList"></div>
     <button class="btn key-btn" id="emblemModalClose" type="button">확인</button>
+  </div>
+</div>
+
+<div class="run-detail-modal hidden" id="runDetailModal" role="dialog" aria-modal="true" aria-labelledby="runDetailTitle">
+  <div class="run-detail-card">
+    <div class="run-detail-head">
+      <div>
+        <div class="run-detail-kicker">RUN DETAIL</div>
+        <div class="run-detail-title" id="runDetailTitle">러닝 상세 기록</div>
+      </div>
+      <button class="icon-btn" id="runDetailClose" type="button" aria-label="러닝 상세 기록 닫기">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+    <div class="run-detail-body" id="runDetailBody"></div>
+    <div class="run-detail-actions">
+      <button class="btn key-btn" id="runDetailCloseBtn" type="button">닫기</button>
+      <button class="btn run-detail-del" id="runDetailDelete" type="button">이 기록 삭제</button>
+    </div>
   </div>
 </div>
 
@@ -3116,6 +3145,10 @@ html, body {
     const c = Number(code);
     return (c >= 51 && c <= 67) || (c >= 80 && c <= 82) || (c >= 95);
   }
+  function weatherIsSnow(code) {
+    const c = Number(code);
+    return (c >= 71 && c <= 77) || c === 85 || c === 86;
+  }
   function weatherStoreLast(w) {
     if (!w || !Number.isFinite(Number(w.temp))) return;
     const rec = {
@@ -3124,6 +3157,7 @@ html, body {
       kind: w.kind || 'cloud',
       label: w.label || '',
       rain: !!w.rain,
+      wind: Number.isFinite(Number(w.wind)) ? Number(w.wind) : null,
       at: w.at || new Date().toISOString()
     };
     WEATHER_STATE.last = rec;
@@ -3205,7 +3239,7 @@ html, body {
     weatherSetText('weatherMeta', '체감 ' + (Number.isFinite(feels) ? Math.round(feels) + '°C' : '-') + ' · 바람 ' + (Number.isFinite(wind) ? Math.round(wind) + ' km/h' : '-'));
     weatherSetText('weatherComment', weatherComment(temp));
     weatherSetText('weatherLoc', locLabel || WEATHER_STATE.label);
-    weatherStoreLast({ temp: Math.round(temp * 10) / 10, code: cur.weather_code, kind: info.kind, label: info.label, rain: weatherIsRain(cur.weather_code), at: new Date().toISOString() });
+    weatherStoreLast({ temp: Math.round(temp * 10) / 10, code: cur.weather_code, kind: info.kind, label: info.label, rain: weatherIsRain(cur.weather_code), wind: Number.isFinite(wind) ? Math.round(wind * 10) / 10 : null, at: new Date().toISOString() });
   }
   function weatherShowError(msg) {
     const widget = document.getElementById('weatherWidget');
@@ -3284,14 +3318,15 @@ html, body {
   }
 
   /* ───────────── 8탭 (앞 7개 순서 변경 가능 · 설정은 항상 마지막 고정) ───────────── */
-  const MOVABLE_TABS = ['explore', 'races', 'prep', 'records', 'shoes', 'insta', 'gps'];
+  const MOVABLE_TABS = ['explore', 'races', 'prep', 'records', 'emblems', 'shoes', 'insta', 'gps'];
   const FIXED_LAST_TAB = 'health';
   const TAB_ORDER_STORAGE_KEY = 'rc_tab_order';
   const TAB_LABELS = {
     explore: '코스추천',
     races: '대회소식',
-    prep: '대회준비',
+    prep: '음성안내',
     records: '나의기록',
+    emblems: '엠블럼',
     shoes: '러닝화 마일리지',
     insta: '인증샷',
     gps: '러닝 시작',
@@ -3303,6 +3338,7 @@ html, body {
     races: document.getElementById('tabBtnRaces'),
     prep: document.getElementById('tabBtnPrep'),
     records: document.getElementById('tabBtnRecords'),
+    emblems: document.getElementById('tabBtnEmblems'),
     shoes: document.getElementById('tabBtnShoes'),
     insta: document.getElementById('tabBtnInsta'),
     gps: document.getElementById('tabBtnGps'),
@@ -3313,6 +3349,7 @@ html, body {
     races: document.getElementById('panelRaces'),
     prep: document.getElementById('panelPrep'),
     records: document.getElementById('panelRecords'),
+    emblems: document.getElementById('panelEmblems'),
     shoes: document.getElementById('panelShoes'),
     insta: document.getElementById('panelInsta'),
     gps: document.getElementById('panelGps'),
@@ -3399,11 +3436,12 @@ html, body {
       try { if (typeof window.scrollTo === 'function') window.scrollTo(0, 0); } catch (_) {}
     }
     if (name === 'records' && typeof renderRecords === 'function') renderRecords();
+    if (name === 'emblems' && typeof renderEmblems === 'function') renderEmblems();
     if (name === 'races') {
       if (typeof renderRaces === 'function') renderRaces();
       if (typeof maybeRefreshRaceData === 'function') maybeRefreshRaceData();
     }
-    if (name === 'prep' && typeof renderPrep === 'function') renderPrep();
+    if (name === 'prep' && typeof renderVoiceGuide === 'function') renderVoiceGuide();
     if (name === 'health' && typeof hcRefreshStatus === 'function') hcRefreshStatus();
     if (name === 'gps' && typeof onGpsTabEnter === 'function') onGpsTabEnter();
   }
@@ -4002,7 +4040,6 @@ html, body {
   const gpsTrackEmpty = document.getElementById('gpsTrackEmpty');
   const gpsPointCountEl = document.getElementById('gpsPointCount');
   const gpsNoticeEl = document.getElementById('gpsNotice');
-  const gpsRunList = document.getElementById('gpsRunList');
   const gpsShoeSelect = document.getElementById('gpsShoeSelect');
   const gpsSignalBox = document.getElementById('gpsSignalBox');
   const gpsSignalText = document.getElementById('gpsSignalText');
@@ -4166,6 +4203,21 @@ html, body {
     } catch (_) {}
     return 'none';
   }
+  /* ───────────── v1.0.10: GPS 거리·고도 필터 상수 (네이티브 RunningForegroundService 와 동일 규칙) ───────────── */
+  const GPS_FILTER = {
+    MAX_ACC_M: 60,          // 거리·경로에 쓰는 최대 수평 정확도
+    ALT_MAX_ACC_M: 25,      // 고도에 쓰는 최대 수평 정확도
+    ALT_MAX_VERT_ACC_M: 15, // 최대 수직 정확도
+    MIN_STEP_M: 0.8,        // 이보다 작은 흔들림은 이동으로 보지 않음
+    MAX_SPEED_MPS: 12,      // 이보다 빠른 이동은 GPS 점프로 간주(앵커 유지)
+    DT_MIN_S: 0.2,          // dt 하한
+    ALT_SMOOTH_ALPHA: 0.08, // 고도 EMA(τ≈12초)
+    ALT_DEADBAND_M: 5.0,    // 이만큼 오르면 누적 상승에 반영
+    ALT_JUMP_M: 20.0,       // 단일 스텝 비현실적 고도 점프
+    EMA_STRONG: 0.45,       // 정확도 ≤10m일 때 좌표 EMA 계수
+    EMA_MID: 0.3,           // 정확도 ≤25m
+    EMA_WEAK: 0.2           // 정확도 ≤60m
+  };
   function gpsNewState(extra) {
     return Object.assign({
       watchId: null,
@@ -4191,10 +4243,21 @@ html, body {
       lastAlt: null,
       lastAcc: null,
       fixCount: 0,
+      jumpRejects: 0,
       track: [],
       alts: [],
       splits: [],
       lastSplitKm: 0,
+      guideKm: 0,
+      guideTimeSec: 0,
+      goalAnnounced: {},
+      altSmooth: null,
+      altRef: null,
+      smoothLat: null,
+      smoothLng: null,
+      velLat: 0,
+      velLng: 0,
+      velReady: false,
       voiceDone: {}
     }, extra || {});
   }
@@ -4219,24 +4282,34 @@ html, body {
     const paceSec = Math.max(1, Number(elapsedSec) || 0) / Math.max(1, Number(km) || 1);
     return `${km}킬로미터. 현재 평균 페이스는 ${splitPaceSpeech(paceSec)}입니다.`;
   }
-  // 1km 구간 기록: 1km를 넘길 때마다 구간 페이스·누적 시간을 남기고 (JS 모드면) 음성 안내
-  function gpsRecordSplits() {
+  // 1km 구간 기록: 1km를 넘길 때마다 구간 페이스·누적 시간을 남긴다.
+  // v1.0.10: 직전 양호 위치와 이번 위치 사이에서 1km 지점을 선형 보간해 통과 시각을 계산(정수 초 스냅 제거)
+  function gpsRecordSplits(opts) {
     if (!gps) return [];
-    const kmNow = Math.floor(gps.distM / 1000);
-    if (kmNow <= (gps.lastSplitKm || 0)) return [];
     if (!Array.isArray(gps.splits)) gps.splits = [];
+    const curDist = gps.distM;
+    const curElapsedMs = gpsActiveMs(gps);
+    const prevDist = (opts && Number.isFinite(Number(opts.prevDistM))) ? Number(opts.prevDistM) : curDist;
+    const prevElapsedMs = (opts && Number.isFinite(Number(opts.prevElapsedMs))) ? Number(opts.prevElapsedMs) : curElapsedMs;
+    const kmNow = Math.floor(curDist / 1000);
+    if (kmNow <= (gps.lastSplitKm || 0)) return [];
     const added = [];
     while ((gps.lastSplitKm || 0) < kmNow) {
       gps.lastSplitKm = (gps.lastSplitKm || 0) + 1;
-      const elapsedSec = Math.max(1, Math.round(gpsActiveMs(gps) / 1000));
-      const prevElapsed = gps.splits.length ? Number(gps.splits[gps.splits.length - 1].elapsedSec) || 0 : 0;
-      const splitSec = Math.max(1, elapsedSec - prevElapsed);
-      const split = { km: gps.lastSplitKm, distKm: 1, splitSec: splitSec, paceSec: splitSec, elapsedSec: elapsedSec };
+      const targetM = gps.lastSplitKm * 1000;
+      let crossMs = curElapsedMs;
+      if (curDist > prevDist && targetM >= prevDist && targetM <= curDist) {
+        crossMs = prevElapsedMs + ((targetM - prevDist) / (curDist - prevDist)) * (curElapsedMs - prevElapsedMs);
+      }
+      crossMs = Math.max(1, crossMs);
+      const last = gps.splits.length ? gps.splits[gps.splits.length - 1] : null;
+      const lastMs = last ? (Number.isFinite(Number(last.elapsedMs)) ? Number(last.elapsedMs) : (Number(last.elapsedSec) || 0) * 1000) : 0;
+      const splitMs = Math.max(1, crossMs - lastMs);
+      const elapsedSec = Math.max(1, Math.round(crossMs / 1000));
+      const splitSec = Math.max(1, Math.round(splitMs / 1000));
+      const split = { km: gps.lastSplitKm, distKm: 1, splitSec: splitSec, paceSec: splitSec, elapsedSec: elapsedSec, elapsedMs: Math.round(crossMs), splitMs: Math.round(splitMs) };
       gps.splits.push(split);
       added.push(split);
-      if (!gps.nativeState && splitTtsEnabled()) {
-        splitTtsSpeak(gpsSplitSpeechText(gps.lastSplitKm, elapsedSec));
-      }
     }
     renderGpsSplits();
     return added;
@@ -4717,7 +4790,8 @@ html, body {
   function weatherMetaForRun() {
     const w = (typeof weatherLast === 'function') ? weatherLast() : null;
     if (!w || !Number.isFinite(Number(w.temp))) return null;
-    return { temp: Number(w.temp), rain: !!w.rain, code: Number(w.code) || 0 };
+    const wind = (w.wind != null && Number.isFinite(Number(w.wind))) ? Number(w.wind) : null;
+    return { temp: Number(w.temp), rain: !!w.rain, snow: weatherIsSnow(w.code), code: Number(w.code) || 0, wind: wind };
   }
 
   function setGpsNotice(html) {
@@ -4758,6 +4832,8 @@ html, body {
     }
     const gpsPreCardEl = document.getElementById('gpsPreCard');
     if (gpsPreCardEl) gpsPreCardEl.classList.toggle('hidden', !!running);
+    const goalBoxEl = document.getElementById('runGoalBox');
+    if (goalBoxEl) goalBoxEl.classList.toggle('hidden', !!running);
     if (gpsCtrlRow) gpsCtrlRow.classList.toggle('hidden', !running);
     if (gpsStartLabel) gpsStartLabel.textContent = 'RUN';
     if (running) setGpsPausedUi(!!(gps && gps.paused));
@@ -4784,8 +4860,8 @@ html, body {
     gpsAltNoteEl.classList.toggle('hidden', gps.hasAlt);
     updateGpsSplitsNow();
     renderGpsSignal();
-    // 대회준비에서 음성 ON으로 설정한 젤·급수 구간에 도달하면 1회 자동 발화
-    if (typeof prepCheckVoiceTriggers === 'function') prepCheckVoiceTriggers();
+    // v1.0.10: 거리별·시간별 음성 안내 + 목표 달성 안내 (웹·미니앱 모드)
+    if (typeof gpsCheckVoiceGuide === 'function') gpsCheckVoiceGuide();
   }
   function renderGpsTrack() {
     if (!gps) return;
@@ -4807,7 +4883,7 @@ html, body {
     gpsTrackSvg.classList.remove('hidden');
     gpsTrackSvg.innerHTML = trackMarkup(gps.track, 300, 132);
   }
-  function handleGpsFix(lat, lng, acc, hasAlt, alt, timeMs) {
+  function handleGpsFix(lat, lng, acc, hasAlt, alt, timeMs, vertAcc) {
     if (!gps) return;
     if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
     const now = Number.isFinite(timeMs) ? timeMs : Date.now();
@@ -4830,44 +4906,98 @@ html, body {
     }
 
     if (gps.paused) {
-      // 일시정지 중에는 거리를 더하지 않고 현재 위치만 갱신 (재개하면 여기서부터 이어서 측정)
+      // 일시정지 중에는 거리를 더하지 않고 현재 위치만 앵커로 갱신 (재개하면 여기서부터 이어서 측정)
       gps.lastLat = lat; gps.lastLng = lng; gps.lastFixAt = now;
+      gps.smoothLat = lat; gps.smoothLng = lng;
+      gps.velLat = 0; gps.velLng = 0; gps.velReady = false;
+      gps.altSmooth = null; gps.altRef = null; gps.lastAlt = null;
       renderGpsSignal();
       updateGpsClock();
       return;
     }
 
-    if (gps.lastLat == null) {
-      gps.lastLat = lat; gps.lastLng = lng; gps.lastFixAt = now;
-      gps.track.push([lat, lng]);
-      setGpsNotice('');
-    } else if (accuracy <= 80) {
-      const step = haversineM(gps.lastLat, gps.lastLng, lat, lng);
-      const dt = Math.max(1, now - gps.lastFixAt) / 1000;
-      if (step < 0.8) {
-        gps.lastFixAt = now; // 가만히 있어도 생기는 미세한 흔들림은 이동으로 보지 않음
-      } else if (step / dt > 12) {
-        gps.lastLat = lat; gps.lastLng = lng; gps.lastFixAt = now; // 비정상 점프는 거리에 더하지 않음
-      } else {
-        gps.distM += step;
-        gps.track.push([lat, lng]);
+    // 같은 시각이거나 이전 시각의 위치(중복·역순 도착)는 거리·고도에 쓰지 않음
+    if (gps.lastFixAt > 0 && now <= gps.lastFixAt) {
+      renderGpsSignal();
+      updateGpsClock();
+      return;
+    }
+
+    // 수평 정확도가 나쁜 위치는 거리·경로에 쓰지 않음(앵커·시각 유지 → 다음 양호한 위치까지의 실제 이동을 이어서 반영)
+    if (accuracy <= GPS_FILTER.MAX_ACC_M) {
+      if (gps.lastLat == null) {
         gps.lastLat = lat; gps.lastLng = lng; gps.lastFixAt = now;
-        gpsRecordSplits();
+        gps.smoothLat = lat; gps.smoothLng = lng;
+        gps.velLat = 0; gps.velLng = 0; gps.velReady = false;
+        gps.track.push([lat, lng]);
+        setGpsNotice('');
+      } else {
+        const dtRaw = (now - gps.lastFixAt) / 1000;
+        const dt = Math.max(GPS_FILTER.DT_MIN_S, dtRaw);
+        const step = haversineM(gps.lastLat, gps.lastLng, lat, lng);
+        const minStep = Math.max(GPS_FILTER.MIN_STEP_M, accuracy * 0.1);
+        if (step < minStep) {
+          // 미세한 흔들림: 앵커·시각을 유지해 다음 실제 이동의 dt가 경과 시간을 그대로 반영하게 함
+        } else if (step / dt > GPS_FILTER.MAX_SPEED_MPS) {
+          // 비정상 점프: 앵커를 옮기지 않아 다음 정상 위치에서 이어서 누적 (구간 통째로 잃지 않음)
+          gps.jumpRejects = (gps.jumpRejects || 0) + 1;
+        } else {
+          // 거리 누적은 정확도에 따라 좌표를 가볍게 α-β(위치+속도) 필터로 다듬은 경로로(1Hz 흔들림 억제, 일정 속도에서 지연 없음),
+          // 점프·최소 이동 판정은 원시 위치(앵커) 기준으로 해 필터 지연이 점프로 오판되지 않게 함
+          const alpha = accuracy <= 10 ? GPS_FILTER.EMA_STRONG : (accuracy <= 25 ? GPS_FILTER.EMA_MID : GPS_FILTER.EMA_WEAK);
+          const baseLat = gps.smoothLat == null ? gps.lastLat : gps.smoothLat;
+          const baseLng = gps.smoothLng == null ? gps.lastLng : gps.smoothLng;
+          let sLat, sLng;
+          if (!gps.velReady) {
+            // 두 번째 채택 위치: 첫 구간을 온전히 반영하고 속도 성분을 초기화
+            sLat = lat; sLng = lng;
+            gps.velLat = lat - baseLat; gps.velLng = lng - baseLng;
+            gps.velReady = true;
+          } else {
+            const predLat = baseLat + gps.velLat;
+            const predLng = baseLng + gps.velLng;
+            sLat = predLat + alpha * (lat - predLat);
+            sLng = predLng + alpha * (lng - predLng);
+            gps.velLat = sLat - baseLat; gps.velLng = sLng - baseLng;
+          }
+          const sStep = haversineM(baseLat, baseLng, sLat, sLng);
+          const prevDistM = gps.distM;
+          const prevElapsedMs = gpsActiveMs(gps, gps.lastFixAt);
+          gps.distM += sStep;
+          gps.track.push([lat, lng]);
+          gps.smoothLat = sLat; gps.smoothLng = sLng;
+          gps.lastLat = lat; gps.lastLng = lng; gps.lastFixAt = now;
+          gpsRecordSplits({ prevDistM: prevDistM, prevElapsedMs: prevElapsedMs });
+        }
       }
     }
 
+    // 고도: 수평·수직 정확도 기준 + 점프 필터 + EMA 스무딩 + dead-band(상승 5m 이상만 누적)
     if (hasAlt && Number.isFinite(alt)) {
-      gps.hasAlt = true;
-      gps.minAlt = gps.minAlt == null ? alt : Math.min(gps.minAlt, alt);
-      gps.maxAlt = gps.maxAlt == null ? alt : Math.max(gps.maxAlt, alt);
-      if (gps.lastAlt != null) {
-        const dAlt = alt - gps.lastAlt;
-        if (dAlt >= 1) { gps.gainM += Math.min(dAlt, 20); gps.lastAlt = alt; }
-        else if (dAlt <= -1) { gps.lastAlt = alt; }
-      } else {
-        gps.lastAlt = alt;
+      const altAccOk = accuracy <= GPS_FILTER.ALT_MAX_ACC_M;
+      const vertAccOk = !Number.isFinite(vertAcc) || vertAcc <= GPS_FILTER.ALT_MAX_VERT_ACC_M;
+      if (altAccOk && vertAccOk) {
+        if (gps.altSmooth == null) {
+          gps.altSmooth = alt;
+          gps.altRef = alt;
+          gps.lastAlt = alt;
+          gps.hasAlt = true;
+          gps.minAlt = gps.minAlt == null ? alt : Math.min(gps.minAlt, alt);
+          gps.maxAlt = gps.maxAlt == null ? alt : Math.max(gps.maxAlt, alt);
+          gps.alts.push(Math.round(alt * 10) / 10);
+        } else if (Math.abs(alt - gps.altSmooth) <= GPS_FILTER.ALT_JUMP_M) {
+          gps.altSmooth = gps.altSmooth + GPS_FILTER.ALT_SMOOTH_ALPHA * (alt - gps.altSmooth);
+          const ref = gps.altRef == null ? gps.altSmooth : gps.altRef;
+          const d = gps.altSmooth - ref;
+          if (d >= GPS_FILTER.ALT_DEADBAND_M) { gps.gainM += d; gps.altRef = gps.altSmooth; }
+          else if (d <= -GPS_FILTER.ALT_DEADBAND_M) { gps.altRef = gps.altSmooth; }
+          gps.lastAlt = gps.altSmooth;
+          gps.hasAlt = true;
+          gps.minAlt = gps.minAlt == null ? gps.altSmooth : Math.min(gps.minAlt, gps.altSmooth);
+          gps.maxAlt = gps.maxAlt == null ? gps.altSmooth : Math.max(gps.maxAlt, gps.altSmooth);
+          gps.alts.push(Math.round(gps.altSmooth * 10) / 10);
+        }
       }
-      gps.alts.push(alt);
     }
     updateGpsClock();
     renderGpsTrack();
@@ -4881,7 +5011,8 @@ html, body {
       Number.isFinite(c.accuracy) ? c.accuracy : 999,
       Number.isFinite(c.altitude),
       Number(c.altitude),
-      Number(pos.timestamp) || Date.now()
+      Number(pos.timestamp) || Date.now(),
+      Number.isFinite(c.altitudeAccuracy) ? c.altitudeAccuracy : NaN
     );
   }
 
@@ -4915,7 +5046,9 @@ html, body {
         distKm: Number(s.distKm || 1),
         splitSec: Math.round(Number(s.splitSec) || 0),
         paceSec: Math.round(Number(s.paceSec || s.splitSec) || 0),
-        elapsedSec: Math.round(Number(s.elapsedSec) || 0)
+        elapsedSec: Math.round(Number(s.elapsedSec) || 0),
+        elapsedMs: (s.elapsedMs != null && Number.isFinite(Number(s.elapsedMs))) ? Math.round(Number(s.elapsedMs)) : undefined,
+        splitMs: (s.splitMs != null && Number.isFinite(Number(s.splitMs))) ? Math.round(Number(s.splitMs)) : undefined
       }));
     }
     if (Array.isArray(st.track) && st.track.length) {
@@ -4967,23 +5100,17 @@ html, body {
     return true;
   }
 
-  /* ── 대회준비 음성 트리거를 네이티브 서비스로 전달 (화면 꺼짐 중에도 발화) ── */
-  function collectNativeVoiceTriggers() {
-    const out = [];
-    try {
-      if (typeof prepVoiceMasterOn !== 'undefined' && prepVoiceMasterOn && typeof buildPrepGels === 'function' && typeof buildPrepDrinks === 'function') {
-        buildPrepGels(prepPlan, prepGels).forEach(g => {
-          if (typeof prepVoiceOn === 'function' && !prepVoiceOn('gel', g.key)) return;
-          out.push({ key: 'gel:' + g.key, km: Number(g.km) || 0, timeSec: Number(g.timeSec) || 0, text: String(prepVoiceTextFor('gel', g) || '') });
-        });
-        buildPrepDrinks(prepPlan, prepDrinks).forEach(s => {
-          const k = String(s.key);
-          if (typeof prepVoiceOn === 'function' && !prepVoiceOn('drink', k)) return;
-          out.push({ key: 'drink:' + k, km: Number(s.km) || 0, timeSec: Number(s.timeSec) || 0, text: String(prepVoiceTextFor('drink', s) || '') });
-        });
-      }
-    } catch (_) {}
-    return out;
+  /* ── 음성 안내·목표 설정을 네이티브 서비스로 전달 (화면 꺼짐 중에도 발화·자동 종료) ── */
+  function collectNativeVoiceGuide() {
+    const g = getVoiceGuide();
+    return {
+      distOn: !!g.distOn, distKm: Number(g.distKm) || 1, distItems: g.distItems.slice(),
+      timeOn: !!g.timeOn, timeMin: Number(g.timeMin) || 10, timeItems: g.timeItems.slice()
+    };
+  }
+  function collectNativeGoal() {
+    const goal = getRunGoal();
+    return { distKm: goal.distKm || 0, timeMin: goal.timeMin || 0, autoStop: !!goal.autoStop };
   }
   function gpsPushVoiceConfig() {
     const bridge = gpsNativeBridge();
@@ -5000,7 +5127,9 @@ html, body {
         splitTts: splitTtsEnabled(),
         shoeId: shoeId,
         shoeName: shoeName,
-        triggers: collectNativeVoiceTriggers()
+        guide: collectNativeVoiceGuide(),
+        goal: collectNativeGoal(),
+        triggers: []
       }));
       return true;
     } catch (_) { return false; }
@@ -5143,7 +5272,9 @@ html, body {
         distKm: Number(s.distKm || 1),
         splitSec: Math.round(Number(s.splitSec) || 0),
         paceSec: Math.round(Number(s.paceSec || s.splitSec) || 0),
-        elapsedSec: Math.round(Number(s.elapsedSec) || 0)
+        elapsedSec: Math.round(Number(s.elapsedSec) || 0),
+        elapsedMs: Number.isFinite(Number(s.elapsedMs)) && s.elapsedMs != null ? Math.round(Number(s.elapsedMs)) : undefined,
+        splitMs: Number.isFinite(Number(s.splitMs)) && s.splitMs != null ? Math.round(Number(s.splitMs)) : undefined
       })) : []
     };
     if (record.splits.length === 0) delete record.splits;
@@ -5188,6 +5319,7 @@ html, body {
     renderInstaRunSelect();
     showRecentRunAfterSave();
     notifyNewEmblems();
+    if (typeof renderEmblems === 'function' && activeTab === 'emblems') renderEmblems();
     if (typeof hcOnRunSaved === 'function') hcOnRunSaved(record);
     return record;
   }
@@ -5340,78 +5472,10 @@ html, body {
     const runs = getGpsRuns();
     const gpsCountEl = document.getElementById('tabGpsCount');
     if (gpsCountEl) gpsCountEl.textContent = String(runs.length);
-    if (!runs.length) {
-      gpsRunList.classList.add('hidden');
-      gpsRunList.innerHTML = '';
-      return;
-    }
-    gpsRunList.classList.remove('hidden');
-    gpsRunList.innerHTML = runs.map(r => `
-      <div class="run-item">
-        <div class="run-top">
-          <div class="run-date">${esc(fmtDateTime(r.date))}${r.sourceLabel ? ` <span class="badge">${esc(r.sourceLabel)}</span>` : ''}${r.hcSynced ? ' <span class="badge hc-badge">삼성헬스 전송됨</span>' : ''}</div>
-          <button class="icon-btn run-del" type="button" data-del="${esc(r.id)}" aria-label="기록 삭제">
-            <svg class="glyph" aria-hidden="true"><use href="#glyph-trash"></use></svg>
-          </button>
-        </div>
-        <div class="run-stats">
-          <div class="run-stat"><div class="metric-label">거리</div><div class="metric-val">${Number(r.dist).toFixed(2)} km</div></div>
-          <div class="run-stat"><div class="metric-label">시간</div><div class="metric-val">${fmtTime(r.duration)}</div></div>
-          <div class="run-stat"><div class="metric-label">평균 페이스</div><div class="metric-val">${fmtPace(r.pace)}/km</div></div>
-          <div class="run-stat"><div class="metric-label">획득 고도</div><div class="metric-val">${r.hasAlt ? '+' + Math.round(Number(r.gain) || 0) + ' m' : '정보 없음'}</div></div>
-        </div>
-        ${r.shoeName ? `<div class="run-shoe">착용 러닝화 · <strong>${esc(r.shoeName)}</strong></div>` : ''}
-        ${r.note ? `<div class="run-shoe">메모 · <strong>${esc(r.note)}</strong></div>` : ''}
-        ${Array.isArray(r.path) && r.path.length > 1 ? runTrackSvg(r.path) : '<div class="tag-alt">GPS 경로 없이 직접 추가한 기록이에요.</div>'}
-        ${runSplitsHtml(r)}
-        ${r.hasAlt || r.manual ? '' : '<div class="tag-alt">이 기록은 기기가 고도 정보를 제공하지 않아 획득고도를 0m로 저장했어요.</div>'}
-        <div class="run-actions">
-          <button class="btn key-btn run-recommend" type="button" data-rec="${esc(r.id)}">이 기록으로 코스 추천하기</button>
-        </div>
-      </div>
-    `).join('');
-    gpsRunList.querySelectorAll('.run-del').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const id = btn.dataset.del;
-        saveGpsRuns(getGpsRuns().filter(r => r.id !== id));
-        renderGpsRuns();
-        renderInstaRunSelect();
-        renderRecords();
-      });
-    });
-    gpsRunList.querySelectorAll('.run-recommend').forEach(btn => {
-      btn.addEventListener('click', () => prefillFromRun(btn.dataset.rec));
-    });
+    // v1.0.10: 러닝 시작 탭의 최근 기록 목록은 제거 — 기록은 '나의 기록' 탭에서 요약 카드로 보여 줍니다.
+    if (activeTab === 'records' && typeof renderRecords === 'function') renderRecords();
+    if (activeTab === 'emblems' && typeof renderEmblems === 'function') renderEmblems();
   }
-  function prefillFromRun(runId) {
-    const run = getGpsRuns().find(r => r.id === runId);
-    if (!run) return;
-    const dist = Math.max(0.5, Number(run.dist) || 0);
-    const gain = Math.max(0, Math.round(Number(run.gain) || 0));
-    const pts = Array.isArray(run.pts) && run.pts.length > 1 ? run.pts.slice() : null;
-    if (!pts) return;
-    const usedAlt = !!(run.usedAlt && run.hasAlt && run.minAlt != null && run.maxAlt != null);
-    const minAlt = usedAlt ? Math.round(run.minAlt) : 20;
-    const maxAlt = usedAlt ? Math.round(run.maxAlt) : 20 + gain;
-    pendingPrefill = { pts, minAlt, maxAlt, usedAlt };
-    document.getElementById('newDist').value = (Math.round(dist * 10) / 10).toFixed(1);
-    document.getElementById('newElev').value = gain;
-    const gainPerKm = dist > 0 ? gain / dist : 0;
-    document.getElementById('newLevel').value = (gain >= 150 || gainPerKm >= 20) ? '상급' : ((gain >= 45 || gainPerKm >= 8) ? '중급' : '초급');
-    document.getElementById('newBadge').value = 'GPS 실측';
-    document.getElementById('newSurface').value = '아스팔트·보도';
-    const nameEl = document.getElementById('newName');
-    if (!nameEl.value.trim()) nameEl.value = 'GPS 실측 러닝 코스';
-    const noteEl = document.getElementById('newNote');
-    if (!noteEl.value.trim()) noteEl.value = 'GPS로 직접 뛴 코스를 기록했어요.';
-    const notice = document.getElementById('addPrefillNotice');
-    notice.classList.remove('hidden');
-    notice.innerHTML = `<strong>GPS 기록을 불러왔어요.</strong> ${esc(fmtDateTime(run.date))} · ${Number(run.dist).toFixed(2)}km · ${fmtTime(run.duration)} · 획득고도 ${run.hasAlt ? '+' + gain + 'm' : '정보 없음'} — 거리·획득고도·고도 흐름이 자동으로 채워졌어요. 코스 이름과 지역을 확인해 주세요.`;
-    addCard.classList.remove('hidden');
-    setActiveTab('explore', { keepScroll: true });
-    addCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
   /* ───────────── 러닝화 마일리지 ───────────── */
   const shoeListEl = document.getElementById('shoeList');
   const shoeEmptyEl = document.getElementById('shoeEmpty');
@@ -5529,9 +5593,29 @@ html, body {
     runsFor: shoeRunsFor,
     render: renderShoes
   };
+  function getMergedRuns() {
+    // v1.0.10: 러닝화 통계용 — rc_gps_runs 와 이전 버전의 rc_runs 를 합쳐 중복 없이 최신순으로
+    const merged = [];
+    const seen = {};
+    const add = (arr) => {
+      if (!Array.isArray(arr)) return;
+      arr.forEach(r => {
+        if (!r || typeof r !== 'object') return;
+        const d = Number(r.dist);
+        if (!(d > 0) || !Number.isFinite(new Date(r.date).getTime())) return;
+        const id = r.id != null ? String(r.id) : (String(r.date) + '|' + d);
+        if (seen[id]) return;
+        seen[id] = true;
+        merged.push(r);
+      });
+    };
+    add(getGpsRuns());
+    try { const legacy = JSON.parse(localStorage.getItem('rc_runs') || 'null'); add(legacy); } catch (_) {}
+    return merged.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  }
   function renderShoes() {
     const shoes = getShoes();
-    const allRuns = (typeof prepGetRuns === 'function') ? prepGetRuns() : getGpsRuns();
+    const allRuns = getMergedRuns();
     const ranking = computeShoeRanking(shoes, allRuns);
     const rankOf = {};
     ranking.forEach(r => { rankOf[r.id] = r; });
@@ -6437,6 +6521,7 @@ html, body {
     { key: 'km10000', km: 10000, kmText: '10,000 km', name: '뛰어서 저 세상까지', c1: '#FFFBEB', c2: '#4C1D95', c3: '#C026D3', border: '#FDE047', tint: 'rgba(139,92,246,.24)', glow: 'rgba(168,85,247,.72)', aura: 'rgba(255,255,255,.98)', fx: 5, symbol: 'moon' },
     { key: 'km15000', km: 15000, kmText: '15,000 km', name: '저 세상에서도 뛰는 중', c1: '#D1FAE5', c2: '#065F46', c3: '#10B981', border: '#10B981', tint: 'rgba(16,185,129,.22)', glow: 'rgba(6,95,70,.62)', aura: 'rgba(209,250,229,.95)', fx: 5, symbol: 'spirit' },
     { key: 'km20000', km: 20000, kmText: '20,000 km', name: '발바닥이 아스팔트', c1: '#FFEDD5', c2: '#9A3412', c3: '#F97316', border: '#F97316', tint: 'rgba(249,115,22,.20)', glow: 'rgba(154,52,18,.60)', aura: 'rgba(255,237,213,.95)', fx: 5, symbol: 'sole' },
+    { key: 'km30000', km: 30000, kmText: '30,000 km', name: '부상과 한 몸', c1: '#FEE2E2', c2: '#7F1D1D', c3: '#F87171', border: '#F87171', tint: 'rgba(220,38,38,.22)', glow: 'rgba(127,29,29,.66)', aura: 'rgba(254,226,226,.98)', fx: 5, symbol: 'bone' },
     { key: 'km40075', km: 40075, kmText: '40,075 km', name: '지구 한 바퀴 완주', c1: '#E0F2FE', c2: '#1E3A8A', c3: '#3B82F6', border: '#3B82F6', tint: 'rgba(59,130,246,.20)', glow: 'rgba(30,58,138,.62)', aura: 'rgba(224,242,254,.98)', fx: 5, symbol: 'earth' }
   ];
 
@@ -6485,6 +6570,13 @@ html, body {
       case 'umbrella': return '<path d="M26 52 A24 24 0 0 1 74 52 Z" fill="#fff"/><path d="M50 52 V68 C50 74 42 74 42 68" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M50 26 V31" stroke="#fff" stroke-width="5" stroke-linecap="round"/>';
       case 'runner': return '<circle cx="55" cy="29" r="6.5" fill="#fff"/><path d="M53 38 L44 52 L34 58 M44 52 L54 58 L60 70 M54 58 L44 70 M52 42 L66 40 L74 48" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>';
       case 'calendar': return '<rect x="28" y="32" width="44" height="40" rx="6" fill="none" stroke="#fff" stroke-width="5"/><path d="M28 44 H72 M40 26 V36 M60 26 V36" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M40 56 h6 M54 56 h6 M40 64 h6" stroke="#fff" stroke-width="5" stroke-linecap="round"/>';
+      case 'bone': return '<path d="M34 64 L64 34" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="29" cy="61" r="7" fill="#fff"/><circle cx="35" cy="70" r="6" fill="#fff"/><circle cx="69" cy="35" r="7" fill="#fff"/><circle cx="62" cy="26" r="6" fill="#fff"/>';
+      case 'snow': return '<g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M50 24 V74 M28 37 L72 63 M72 37 L28 63"/><path d="M42 28 L50 36 L58 28 M42 70 L50 62 L58 70"/></g><circle cx="50" cy="50" r="6" fill="#fff"/>';
+      case 'flake': return '<g fill="#fff"><circle cx="50" cy="50" r="7"/><circle cx="50" cy="30" r="4.5"/><circle cx="50" cy="70" r="4.5"/><circle cx="30" cy="50" r="4.5"/><circle cx="70" cy="50" r="4.5"/></g><path d="M50 24 V36 M50 64 V76 M24 50 H36 M64 50 H76 M31 31 L39 39 M61 61 L69 69 M69 31 L61 39 M39 61 L31 69" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>';
+      case 'wind': return '<g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M26 42 H60 C68 42 68 32 60 32 C55 32 53 35 53 37"/><path d="M26 54 H68 C77 54 77 66 67 66 C62 66 60 63 60 60"/><path d="M26 66 H50"/></g>';
+      case 'gift': return '<g fill="#fff"><rect x="27" y="38" width="46" height="34" rx="4"/><rect x="24" y="30" width="52" height="11" rx="3"/></g><rect x="46" y="30" width="8" height="42" fill="#000" fill-opacity=".28"/><path d="M50 30 C40 30 36 24 40 21 C44 18 49 24 50 30 C51 24 56 18 60 21 C64 24 60 30 50 30 Z" fill="#fff"/>';
+      case 'clock': return '<circle cx="50" cy="48" r="22" fill="none" stroke="#fff" stroke-width="5"/><path d="M50 36 V48 L58 53" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>';
+      case 'spark': return '<g fill="#fff"><path d="M50 24 L55 42 L73 48 L55 54 L50 72 L45 54 L27 48 L45 42 Z"/><circle cx="30" cy="32" r="3"/><circle cx="70" cy="66" r="3"/><circle cx="68" cy="30" r="2.4"/><circle cx="32" cy="68" r="2.4"/></g>';
       default: return '';
     }
   }
@@ -6596,7 +6688,7 @@ html, body {
     };
   }
 
-  function computeEmblemState(runs, totalKm) {
+  function computeEmblemState(runs, totalKm, shoesOpt) {
     const list = (Array.isArray(runs) ? runs : [])
       .filter(r => r && typeof r === 'object' && Number(r.dist) > 0 && Number.isFinite(new Date(r.date).getTime()))
       .slice()
@@ -6630,7 +6722,7 @@ html, body {
         break;
       }
     }
-    const hid = computeHiddenState(list);
+    const hid = computeHiddenState(list, shoesOpt);
     return {
       total, unlockedCount, items, next, allDone: !next,
       hiddenItems: hid.items,
@@ -6640,67 +6732,130 @@ html, body {
     };
   }
 
-  /* ── 히든 엠블럼 16종 (달성 전에는 이름·조건을 '???'로 숨김) ── */
+  /* ── 히든 엠블럼 36종 (달성 전에는 이름·조건을 '???'로 숨김, v1.0.10) ── */
   const HIDDEN_EMBLEMS = [
     { key: 'h_streak3', group: 'streak', name: '작심삼일 돌파', reqText: '3일 연속 러닝', c1: '#FFF1F2', c2: '#9F1239', c3: '#FB7185', border: '#FB7185', tint: 'rgba(251,113,133,.18)', glow: 'rgba(159,18,57,.56)', aura: 'rgba(255,228,230,.92)', fx: 3, symbol: 'chain' },
     { key: 'h_streak7', group: 'streak', name: '일주일 개근, 일단 습관 됨', reqText: '7일 연속 러닝', c1: '#FFE4E6', c2: '#BE123C', c3: '#F43F5E', border: '#F43F5E', tint: 'rgba(244,63,94,.18)', glow: 'rgba(190,18,60,.58)', aura: 'rgba(255,228,230,.95)', fx: 4, symbol: 'flame' },
     { key: 'h_streak30', group: 'streak', name: '달리기 중독 의심', reqText: '30일 연속 러닝', c1: '#FFF7ED', c2: '#7C2D12', c3: '#EA580C', border: '#EA580C', tint: 'rgba(234,88,12,.22)', glow: 'rgba(124,45,18,.64)', aura: 'rgba(255,237,213,.98)', fx: 5, symbol: 'crown' },
+    { key: 'h_streak100', group: 'streak', name: '이쯤 되면 국가유공자', reqText: '100일 연속 러닝', c1: '#FEF3C7', c2: '#78350F', c3: '#F59E0B', border: '#F59E0B', tint: 'rgba(245,158,11,.24)', glow: 'rgba(120,53,15,.68)', aura: 'rgba(254,243,199,.98)', fx: 5, symbol: 'medal' },
     { key: 'h_dawn', group: 'time', name: '잠은 죽어서 자는 타입', reqText: '새벽 4~6시 러닝', c1: '#FEF9C3', c2: '#A16207', c3: '#FACC15', border: '#FACC15', tint: 'rgba(250,204,21,.18)', glow: 'rgba(161,98,7,.55)', aura: 'rgba(254,249,195,.92)', fx: 3, symbol: 'sunrise' },
     { key: 'h_night', group: 'time', name: '야행성 올빼미 러너', reqText: '밤 10시 이후 러닝', c1: '#E0E7FF', c2: '#312E81', c3: '#6366F1', border: '#6366F1', tint: 'rgba(99,102,241,.20)', glow: 'rgba(49,46,129,.62)', aura: 'rgba(224,231,255,.95)', fx: 3, symbol: 'owl' },
     { key: 'h_cold5', group: 'weather', name: '이 정도면 냉동 인간', reqText: '-5°C 이하 러닝', c1: '#ECFEFF', c2: '#155E75', c3: '#06B6D4', border: '#06B6D4', tint: 'rgba(6,182,212,.18)', glow: 'rgba(21,94,117,.58)', aura: 'rgba(236,254,255,.95)', fx: 3, symbol: 'ice' },
-    { key: 'h_cold10', group: 'weather', name: '냉기 저항력 강화', reqText: '-10°C 이하 러닝', c1: '#F0F9FF', c2: '#075985', c3: '#0EA5E9', border: '#0EA5E9', tint: 'rgba(14,165,233,.20)', glow: 'rgba(7,89,133,.60)', aura: 'rgba(240,249,255,.98)', fx: 4, symbol: 'icemax' },
+    { key: 'h_coldmid', group: 'weather', name: '냉기 저항력 강화', reqText: '-10°C 초과 ~ -5°C 이하 러닝', c1: '#E0F2FE', c2: '#0369A1', c3: '#38BDF8', border: '#38BDF8', tint: 'rgba(56,189,248,.20)', glow: 'rgba(3,105,161,.60)', aura: 'rgba(224,242,254,.98)', fx: 4, symbol: 'flake' },
+    { key: 'h_cold10', group: 'weather', name: '한파를 극복한 존재', reqText: '-10°C 이하 러닝', c1: '#F0F9FF', c2: '#075985', c3: '#0EA5E9', border: '#0EA5E9', tint: 'rgba(14,165,233,.20)', glow: 'rgba(7,89,133,.60)', aura: 'rgba(240,249,255,.98)', fx: 4, symbol: 'icemax' },
     { key: 'h_hot25', group: 'weather', name: '화염 저항력 강화', reqText: '25°C 이상 러닝', c1: '#FEF2F2', c2: '#991B1B', c3: '#EF4444', border: '#EF4444', tint: 'rgba(239,68,68,.18)', glow: 'rgba(153,27,27,.58)', aura: 'rgba(254,226,226,.92)', fx: 3, symbol: 'sun' },
     { key: 'h_hot30', group: 'weather', name: '아스팔트 프라이팬 위를 달림', reqText: '30°C 이상 러닝', c1: '#FFE4D6', c2: '#7F1D1D', c3: '#FF7849', border: '#F9511A', tint: 'rgba(127,29,29,.20)', glow: 'rgba(127,29,29,.66)', aura: 'rgba(255,228,214,.98)', fx: 4, symbol: 'fire' },
     { key: 'h_rain', group: 'weather', name: '우중런 낭만러', reqText: '비 오는 날 러닝', c1: '#EFF6FF', c2: '#1E40AF', c3: '#93C5FD', border: '#2563EB', tint: 'rgba(37,99,235,.24)', glow: 'rgba(30,64,175,.58)', aura: 'rgba(219,234,254,.95)', fx: 3, symbol: 'umbrella' },
+    { key: 'h_snow', group: 'weather', name: '설국열차 아니고 설국러너', reqText: '눈 오는 날 러닝', c1: '#F8FAFC', c2: '#475569', c3: '#CBD5E1', border: '#94A3B8', tint: 'rgba(148,163,184,.24)', glow: 'rgba(71,85,105,.60)', aura: 'rgba(248,250,252,.98)', fx: 4, symbol: 'snow' },
+    { key: 'h_wind', group: 'weather', name: '바람과 싸우는 돈키호테', reqText: '강풍(25km/h 이상) 러닝', c1: '#E0F2FE', c2: '#0C4A6E', c3: '#7DD3FC', border: '#38BDF8', tint: 'rgba(14,165,233,.22)', glow: 'rgba(12,74,110,.64)', aura: 'rgba(224,242,254,.98)', fx: 4, symbol: 'wind' },
     { key: 'h_single10', group: 'single', name: '이제 러너 행세 가능', reqText: '한 번에 10 km', c1: '#F0FDF4', c2: '#166534', c3: '#22C55E', border: '#22C55E', tint: 'rgba(34,197,94,.24)', glow: 'rgba(22,101,52,.58)', aura: 'rgba(220,252,231,.95)', fx: 3, symbol: 'runner' },
-    { key: 'h_single21', group: 'single', name: '하프 완주, 무릎 안녕?', reqText: '한 번에 21.1 km', c1: '#FAF5FF', c2: '#6B21A8', c3: '#A855F7', border: '#A855F7', tint: 'rgba(168,85,247,.18)', glow: 'rgba(107,33,168,.60)', aura: 'rgba(243,232,255,.95)', fx: 4, symbol: 'half' },
+    { key: 'h_single21', group: 'single', name: '하프 완주, 무릎아 안녕?', reqText: '한 번에 21.1 km', c1: '#FAF5FF', c2: '#6B21A8', c3: '#A855F7', border: '#A855F7', tint: 'rgba(168,85,247,.18)', glow: 'rgba(107,33,168,.60)', aura: 'rgba(243,232,255,.95)', fx: 4, symbol: 'half' },
     { key: 'h_single42', group: 'single', name: '풀코스 완주자', reqText: '한 번에 42.195 km', c1: '#FEFCE8', c2: '#854D0E', c3: '#EAB308', border: '#EAB308', tint: 'rgba(234,179,8,.20)', glow: 'rgba(133,77,14,.62)', aura: 'rgba(254,252,232,.98)', fx: 5, symbol: 'trophy' },
     { key: 'h_month100', group: 'month', name: '러닝화 파괴자', reqText: '월간 100 km', c1: '#FDF2F8', c2: '#9D174D', c3: '#EC4899', border: '#EC4899', tint: 'rgba(236,72,153,.18)', glow: 'rgba(157,23,77,.58)', aura: 'rgba(252,231,243,.95)', fx: 3, symbol: 'calendar' },
     { key: 'h_month200', group: 'month', name: '무릎 파괴자', reqText: '월간 200 km', c1: '#F5F3FF', c2: '#5B21B6', c3: '#8B5CF6', border: '#8B5CF6', tint: 'rgba(139,92,246,.18)', glow: 'rgba(91,33,182,.60)', aura: 'rgba(237,233,254,.95)', fx: 4, symbol: 'shoe' },
-    { key: 'h_month300', group: 'month', name: '러너', reqText: '월간 300 km', c1: '#FFF8E1', c2: '#78350F', c3: '#D97706', border: '#D97706', tint: 'rgba(217,119,6,.20)', glow: 'rgba(120,53,15,.62)', aura: 'rgba(255,248,225,.98)', fx: 5, symbol: 'medal' }
+    { key: 'h_month300', group: 'month', name: '찐러너', reqText: '월간 300 km', c1: '#FFF8E1', c2: '#78350F', c3: '#D97706', border: '#D97706', tint: 'rgba(217,119,6,.20)', glow: 'rgba(120,53,15,.62)', aura: 'rgba(255,248,225,.98)', fx: 5, symbol: 'medal' },
+    { key: 'h_newyear', group: 'day', name: '새해 첫날부터 이럴 일?', reqText: '1월 1일 러닝', c1: '#FEF9C3', c2: '#854D0E', c3: '#FACC15', border: '#FACC15', tint: 'rgba(250,204,21,.20)', glow: 'rgba(133,77,14,.60)', aura: 'rgba(254,249,195,.98)', fx: 3, symbol: 'spark' },
+    { key: 'h_xmas', group: 'day', name: '크리스마스에도 뛰는 사람', reqText: '12월 25일 러닝', c1: '#FEE2E2', c2: '#166534', c3: '#F87171', border: '#F87171', tint: 'rgba(220,38,38,.20)', glow: 'rgba(22,101,52,.62)', aura: 'rgba(254,226,226,.98)', fx: 4, symbol: 'gift' },
+    { key: 'h_fridaynight', group: 'time', name: '불금은 무슨, 불런이다', reqText: '금요일 밤 9시 이후 러닝', c1: '#EDE9FE', c2: '#4C1D95', c3: '#A78BFA', border: '#A78BFA', tint: 'rgba(167,139,250,.20)', glow: 'rgba(76,29,149,.64)', aura: 'rgba(237,233,254,.98)', fx: 4, symbol: 'moon' },
+    { key: 'h_weekend', group: 'day', name: '주말을 땀으로 탕진', reqText: '토·일 모두 러닝', c1: '#FFF7ED', c2: '#9A3412', c3: '#FB923C', border: '#FB923C', tint: 'rgba(251,146,60,.20)', glow: 'rgba(154,52,18,.62)', aura: 'rgba(255,247,237,.98)', fx: 3, symbol: 'star' },
+    { key: 'h_monthlast', group: 'day', name: '막차 탑승 성공', reqText: '매달 말일 러닝', c1: '#F1F5F9', c2: '#334155', c3: '#94A3B8', border: '#94A3B8', tint: 'rgba(148,163,184,.22)', glow: 'rgba(51,65,85,.60)', aura: 'rgba(241,245,249,.98)', fx: 3, symbol: 'calendar' },
+    { key: 'h_metronome', group: 'single', name: '인간 메트로놈', reqText: '비슷한 거리 3번 연속(±0.1km 이내)', c1: '#F0FDFA', c2: '#115E59', c3: '#2DD4BF', border: '#2DD4BF', tint: 'rgba(45,212,191,.20)', glow: 'rgba(17,94,89,.62)', aura: 'rgba(240,253,250,.98)', fx: 4, symbol: 'clock' },
+    { key: 'h_shoe500', group: 'shoe', name: '밑창과 이별할 시간', reqText: '한 러닝화 500km 돌파', c1: '#FFF7ED', c2: '#7C2D12', c3: '#F97316', border: '#F97316', tint: 'rgba(249,115,22,.22)', glow: 'rgba(124,45,18,.64)', aura: 'rgba(255,247,237,.98)', fx: 4, symbol: 'shoe' },
+    { key: 'h_shoe800', group: 'shoe', name: '영혼까지 갈아 신음', reqText: '한 러닝화 800km 돌파', c1: '#FEF2F2', c2: '#7F1D1D', c3: '#EF4444', border: '#EF4444', tint: 'rgba(239,68,68,.22)', glow: 'rgba(127,29,29,.68)', aura: 'rgba(254,226,226,.98)', fx: 5, symbol: 'shoe' },
+    { key: 'h_mondaymorning', group: 'time', name: '월요병 물리치료 완료', reqText: '월요일 아침(05~09시) 러닝', c1: '#FEFCE8', c2: '#A16207', c3: '#FDE047', border: '#FDE047', tint: 'rgba(253,224,71,.20)', glow: 'rgba(161,98,7,.58)', aura: 'rgba(254,252,232,.98)', fx: 3, symbol: 'sunrise' },
+    { key: 'h_lunch', group: 'time', name: '밥보다 뜀박질', reqText: '점심시간(11:30~13:30) 러닝', c1: '#FFFBEB', c2: '#B45309', c3: '#FBBF24', border: '#FBBF24', tint: 'rgba(245,158,11,.20)', glow: 'rgba(180,83,9,.60)', aura: 'rgba(255,251,235,.98)', fx: 3, symbol: 'clock' },
+    { key: 'h_twiceaday', group: 'single', name: '하루가 짧다 짧아', reqText: '하루에 2번 러닝', c1: '#F5F3FF', c2: '#5B21B6', c3: '#8B5CF6', border: '#8B5CF6', tint: 'rgba(139,92,246,.20)', glow: 'rgba(91,33,182,.62)', aura: 'rgba(245,243,255,.98)', fx: 4, symbol: 'bolt' },
+    { key: 'h_shoes3', group: 'shoe', name: '장비는 이미 국가대표', reqText: '러닝화 3켤레 이상 등록', c1: '#ECFEFF', c2: '#155E75', c3: '#22D3EE', border: '#22D3EE', tint: 'rgba(34,211,238,.20)', glow: 'rgba(21,94,117,.60)', aura: 'rgba(236,254,255,.98)', fx: 3, symbol: 'shoe' },
+    { key: 'h_hour1', group: 'time', name: '한 시간 순삭', reqText: '1시간 이상 러닝', c1: '#F0FDF4', c2: '#166534', c3: '#4ADE80', border: '#4ADE80', tint: 'rgba(74,222,128,.20)', glow: 'rgba(22,101,52,.60)', aura: 'rgba(240,253,244,.98)', fx: 3, symbol: 'clock' },
+    { key: 'h_hour2', group: 'time', name: '다리가 내 게 아닌 느낌', reqText: '2시간 이상 러닝', c1: '#FAF5FF', c2: '#6B21A8', c3: '#C084FC', border: '#C084FC', tint: 'rgba(192,132,252,.20)', glow: 'rgba(107,33,168,.64)', aura: 'rgba(250,245,255,.98)', fx: 4, symbol: 'clock' },
+    { key: 'h_pace4', group: 'pace', name: '발에 모터 달았나?', reqText: '평균 페이스 4분대(5km 이상)', c1: '#FFF1F2', c2: '#BE123C', c3: '#FB7185', border: '#FB7185', tint: 'rgba(251,113,133,.20)', glow: 'rgba(190,18,60,.62)', aura: 'rgba(255,241,242,.98)', fx: 4, symbol: 'speed' },
+    { key: 'h_pace3', group: 'pace', name: '도로 위 치타', reqText: '평균 페이스 3분대(5km 이상)', c1: '#FEF3C7', c2: '#92400E', c3: '#F59E0B', border: '#F59E0B', tint: 'rgba(245,158,11,.24)', glow: 'rgba(146,64,14,.68)', aura: 'rgba(254,243,199,.98)', fx: 5, symbol: 'speed' }
   ];
 
-  /* 한국 표준시(UTC+9) 기준 날짜·시각 조각 */
   function runKstParts(msInput) {
     const ms = typeof msInput === 'number' ? msInput : new Date(msInput).getTime();
     if (!Number.isFinite(ms)) return null;
     const d = new Date(ms + 9 * 3600 * 1000);
-    const year = d.getUTCFullYear(), month = d.getUTCMonth() + 1, day = d.getUTCDate(), hour = d.getUTCHours();
+    const year = d.getUTCFullYear(), month = d.getUTCMonth() + 1, day = d.getUTCDate(), hour = d.getUTCHours(), minute = d.getUTCMinutes();
     const mm = pad2(month), dd = pad2(day);
-    return { year, month, day, hour, dayKey: `${year}-${mm}-${dd}`, monthKey: `${year}-${mm}` };
+    const dow = d.getUTCDay();
+    const lastDay = new Date(Date.UTC(year, month, 0)).getUTCDate();
+    return { year, month, day, hour, minute, dow, lastDay, dayKey: `${year}-${mm}-${dd}`, monthKey: `${year}-${mm}` };
   }
-  function computeHiddenState(runs) {
+  function computeHiddenState(runs, shoesOpt) {
     const list = (Array.isArray(runs) ? runs : [])
       .filter(r => r && typeof r === 'object' && Number(r.dist) > 0 && Number.isFinite(new Date(r.date).getTime()))
       .slice()
       .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+    const shoes = Array.isArray(shoesOpt) ? shoesOpt : (typeof getShoes === 'function' ? getShoes() : []);
     const achievedAt = {};
     const mark = (key, dateIso) => { if (key && achievedAt[key] == null) achievedAt[key] = dateIso; };
     const dayIso = {};
     const monthSum = {};
+    const dayCount = {};
+    const weekDays = {};
+    let prevRun = null;
     list.forEach(r => {
       const p = runKstParts(r.date);
       if (!p) return;
       if (!dayIso[p.dayKey]) dayIso[p.dayKey] = r.date;
-      // 시간대: 새벽 04:00~05:59 / 밤 22:00~03:59
+      dayCount[p.dayKey] = (dayCount[p.dayKey] || 0) + 1;
+      if (dayCount[p.dayKey] >= 2) mark('h_twiceaday', r.date);
+      // 시간대
       if (p.hour >= 4 && p.hour < 6) mark('h_dawn', r.date);
       if (p.hour >= 22 || p.hour < 4) mark('h_night', r.date);
-      // 날씨·기온: 기록에 저장된 weather{temp, rain} (또는 최상위 temp/rain)
+      // 요일·시간
+      if (p.dow === 1 && p.hour >= 5 && p.hour < 9) mark('h_mondaymorning', r.date);
+      if (p.dow === 5 && p.hour >= 21) mark('h_fridaynight', r.date);
+      const mins = p.hour * 60 + p.minute;
+      if (mins >= 11 * 60 + 30 && mins <= 13 * 60 + 30) mark('h_lunch', r.date);
+      // 특별한 날
+      if (p.month === 1 && p.day === 1) mark('h_newyear', r.date);
+      if (p.month === 12 && p.day === 25) mark('h_xmas', r.date);
+      if (p.day === p.lastDay) mark('h_monthlast', r.date);
+      // 토·일 모두 러닝 (같은 주 월~일 기준)
+      const monUtc = Date.UTC(p.year, p.month - 1, p.day) - ((p.dow + 6) % 7) * 86400000;
+      const monD = new Date(monUtc);
+      const wk = `${monD.getUTCFullYear()}-${pad2(monD.getUTCMonth() + 1)}-${pad2(monD.getUTCDate())}`;
+      if (!weekDays[wk]) weekDays[wk] = {};
+      if (p.dow === 6 && !weekDays[wk].sat) weekDays[wk].sat = r.date;
+      if (p.dow === 0 && !weekDays[wk].sun) weekDays[wk].sun = r.date;
+      if (weekDays[wk].sat && weekDays[wk].sun) mark('h_weekend', r.date);
+      // 날씨·기온 (-5°C 이하와 -10~-5°C 구간은 겹쳐도 둘 다 달성)
       const w = (r.weather && typeof r.weather === 'object') ? r.weather : r;
       const tempRaw = (w && w.temp != null && w.temp !== '') ? Number(w.temp) : NaN;
       if (Number.isFinite(tempRaw)) {
         if (tempRaw <= -5) mark('h_cold5', r.date);
+        if (tempRaw > -10 && tempRaw <= -5) mark('h_coldmid', r.date);
         if (tempRaw <= -10) mark('h_cold10', r.date);
         if (tempRaw >= 25) mark('h_hot25', r.date);
         if (tempRaw >= 30) mark('h_hot30', r.date);
       }
       const rainVal = !!(w && (w.rain === true || w.rain === 'true' || w.rain === 1 || w.rain === '1'));
       if (rainVal || (w && w.code != null && w.code !== '' && weatherIsRain(w.code))) mark('h_rain', r.date);
-      // 단일 거리
+      const snowVal = !!(w && (w.snow === true || w.snow === 'true'));
+      if (snowVal || (w && w.code != null && w.code !== '' && weatherIsSnow(w.code))) mark('h_snow', r.date);
+      const windRaw = (w && w.wind != null && w.wind !== '') ? Number(w.wind) : NaN;
+      if (Number.isFinite(windRaw) && windRaw >= 25) mark('h_wind', r.date);
+      // 단일 거리·시간
       const dist = Number(r.dist) || 0;
+      const dur = Math.max(0, Number(r.duration) || 0);
       if (dist >= 10) mark('h_single10', r.date);
       if (dist >= 21.1) mark('h_single21', r.date);
       if (dist >= 42.195) mark('h_single42', r.date);
+      if (dur >= 3600) mark('h_hour1', r.date);
+      if (dur >= 7200) mark('h_hour2', r.date);
+      // 평균 페이스 4분대·3분대 (5km 이상)
+      if (dist >= 5 && dur > 0) {
+        const paceSec = Math.round(dur / dist);
+        if (paceSec >= 240 && paceSec < 300) mark('h_pace4', r.date);
+        if (paceSec >= 180 && paceSec < 240) mark('h_pace3', r.date);
+      }
+      // 비슷한 거리 3번 연속(±0.1km 이내)
+      if (prevRun && Math.abs(prevRun.dist - dist) <= 0.1 + 1e-9 && Math.abs(prevRun.prev - dist) <= 0.1 + 1e-9) {
+        mark('h_metronome', r.date);
+      }
+      prevRun = { dist: dist, prev: prevRun ? prevRun.dist : dist };
       // 월간 누적 거리
       monthSum[p.monthKey] = round2((monthSum[p.monthKey] || 0) + dist);
       if (monthSum[p.monthKey] >= 100) mark('h_month100', r.date);
@@ -6718,12 +6873,20 @@ html, body {
       if (streak >= 3) mark('h_streak3', dayIso[dk]);
       if (streak >= 7) mark('h_streak7', dayIso[dk]);
       if (streak >= 30) mark('h_streak30', dayIso[dk]);
+      if (streak >= 100) mark('h_streak100', dayIso[dk]);
     });
+    // 러닝화: 3켤레 이상 등록 / 한 켤레 500km·800km 돌파
+    if (Array.isArray(shoes) && shoes.length) {
+      if (shoes.length >= 3) mark('h_shoes3', '');
+      const maxShoeKm = shoes.reduce((m, s) => Math.max(m, Number(s && s.km) || 0), 0);
+      if (maxShoeKm >= 500) mark('h_shoe500', '');
+      if (maxShoeKm >= 800) mark('h_shoe800', '');
+    }
     const items = HIDDEN_EMBLEMS.map(h => {
       const unlocked = achievedAt[h.key] != null;
       return Object.assign({}, h, {
         hidden: true, unlocked,
-        achievedDate: unlocked ? achievedAt[h.key] : null,
+        achievedDate: unlocked ? (achievedAt[h.key] || null) : null,
         remaining: 0,
         label: unlocked ? h.name : '???',
         reqLabel: unlocked ? h.reqText : '???'
@@ -6857,9 +7020,9 @@ html, body {
     const key = card.getAttribute('data-emblem') || '';
     const on = toggleRepEmblem(key);
     const em = on ? resolveRepEmblem() : null;
-    renderRecords();
-    if (on && em) setRecordNotice(`<strong>대표 칭호로 장착했어요.</strong> ${esc(em.name)} — 메인 화면 상단에 표시돼요.`);
-    else setRecordNotice('대표 칭호를 해제했어요.');
+    renderEmblems();
+    if (on && em) setEmblemNotice(`<strong>대표 칭호로 장착했어요.</strong> ${esc(em.name)} — 메인 화면 상단에 표시돼요.`);
+    else setEmblemNotice('대표 칭호를 해제했어요.');
   }
   ['emblemGrid', 'hiddenEmblemGrid'].forEach(id => {
     const el = document.getElementById(id);
@@ -7216,80 +7379,26 @@ html, body {
     // ── 캘린더 (일별·주별·월별 거리) ──
     renderRecordsCalendar(runs);
 
-    const nextBox = document.getElementById('emblemNextBox');
-    if (nextBox) {
-      if (em.next) {
-        nextBox.innerHTML = `
-          <div class="emblem-next-head">
-            <span class="emblem-next-title">다음 엠블럼 · ${esc(em.next.name)}</span>
-            <span class="quiet emblem-next-remain">${fmtKm(em.next.remaining)} km 남음</span>
-          </div>
-          <div class="bar" role="progressbar" aria-label="다음 엠블럼 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${em.next.pct}">
-            <div class="bar-fill" style="width:${em.next.pct}%;"></div>
-          </div>
-          <div class="quiet emblem-next-sub">지금 ${fmtKm(stats.total.km)} km · 다음 목표 ${em.next.kmText} · ${em.next.pct}%</div>`;
-      } else {
-        nextBox.innerHTML = `
-          <div class="emblem-next-head">
-            <span class="emblem-next-title">모든 도전 엠블럼 달성!</span>
-            <span class="quiet emblem-next-remain">40,075 km · 지구 한 바퀴 완주</span>
-          </div>
-          <div class="bar" role="progressbar" aria-label="다음 엠블럼 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
-            <div class="bar-fill" style="width:100%;"></div>
-          </div>
-          <div class="quiet emblem-next-sub">지금 ${fmtKm(stats.total.km)} km · ${EMBLEMS.length}개 엠블럼 모두 획득!</div>`;
-      }
-    }
-
     // ── 최근 기록: 나의 기록 맨 상단에 최신순(startedAt/date desc)으로 배치 (v1.0.7) ──
     const latestEl = document.getElementById('recLatest');
     const recentListEl = document.getElementById('recRecentList');
     const recentCountEl = document.getElementById('recRecentCount');
     const recentRuns = recRecentRuns(runs, RECENT_RUN_LIMIT);
     if (recentCountEl) {
-      recentCountEl.textContent = stats.count ? `최신순 · 최근 ${recentRuns.length}개 / 전체 ${stats.count}개` : '';
+      recentCountEl.textContent = stats.count ? `최신순 · 최근 ${recentRuns.length}개 / 전체 ${stats.count}개 · 카드를 누르면 상세 기록` : '';
     }
     if (latestEl) {
       if (!recentRuns.length) {
         latestEl.innerHTML = `<div class="rec-label">최근 기록</div>
           <div class="quiet rec-empty">아직 러닝 기록이 없어요. GPS 러닝을 시작하거나 '기록 직접 추가'로 첫 기록을 남겨 보세요.</div>`;
       } else {
-        const r = recentRuns[0];
-        const pausedSec = Math.max(0, Math.round(Number(r.pausedSec) || 0));
-        latestEl.innerHTML = `
-          <div class="rec-latest-head">
-            <span class="rec-label">가장 최근 기록</span>
-            <span class="quiet">${esc(fmtDateTime(r.date))}</span>
-          </div>
-          <div class="rec-km rec-km-lg"><strong>${Number(r.dist).toFixed(2)}</strong><span> km</span></div>
-          <div class="rec-latest-stats">
-            <div class="run-stat"><div class="metric-label">시간</div><div class="metric-val">${fmtTime(r.duration)}</div></div>
-            <div class="run-stat"><div class="metric-label">평균 페이스</div><div class="metric-val">${fmtPace(r.pace)}/km</div></div>
-            ${pausedSec > 0 ? `<div class="run-stat rec-paused-stat"><div class="metric-label">일시정지</div><div class="metric-val">${fmtTime(pausedSec)} 제외</div></div>` : ''}
-            ${(r.sourceLabel || r.manual) ? '<span class="badge rec-manual-badge">' + esc(r.sourceLabel || '직접 추가') + '</span>' : ''}
-            ${r.hcSynced ? '<span class="badge hc-badge">삼성헬스 전송됨</span>' : ''}
-            ${r.shoeName ? `<span class="run-shoe">착용 러닝화 · <strong>${esc(r.shoeName)}</strong></span>` : ''}
-          </div>
-          ${runSplitsHtml(r)}`;
+        latestEl.innerHTML = recSummaryCardHtml(recentRuns[0], { latest: true });
       }
     }
     if (recentListEl) {
       const moreRuns = recentRuns.slice(1);
       recentListEl.innerHTML = moreRuns.length
-        ? `<div class="rec-recent-more-title quiet">이전 기록</div>` + moreRuns.map(r => {
-            const pausedSec = Math.max(0, Math.round(Number(r.pausedSec) || 0));
-            return `
-        <div class="rec-recent-item" data-run-id="${esc(r.id || '')}">
-          <div class="rec-recent-item-top">
-            <span class="rec-recent-item-date">${esc(fmtDateTime(r.date))}</span>
-            ${(r.sourceLabel || r.manual) ? '<span class="badge rec-manual-badge">' + esc(r.sourceLabel || '직접 추가') + '</span>' : ''}
-            ${r.hcSynced ? '<span class="badge hc-badge">삼성헬스 전송됨</span>' : ''}
-          </div>
-          <div class="rec-recent-item-main"><strong>${Number(r.dist).toFixed(2)} km</strong><span>${fmtTime(r.duration)}</span><span>${fmtPace(r.pace)}/km</span></div>
-          ${pausedSec > 0 ? `<div class="quiet rec-recent-item-meta">일시정지 ${fmtTime(pausedSec)} 제외</div>` : ''}
-          ${r.shoeName ? `<span class="run-shoe">착용 러닝화 · <strong>${esc(r.shoeName)}</strong></span>` : ''}
-        </div>`;
-          }).join('')
+        ? `<div class="rec-recent-more-title quiet">이전 기록</div>` + moreRuns.map(r => recSummaryCardHtml(r)).join('')
         : '';
     }
 
@@ -7317,6 +7426,160 @@ html, body {
         </div>`).join('');
     }
 
+    renderRepTitle();
+  }
+
+  /* ───────────── v1.0.10: 기록 요약 카드 · 러닝 상세 모달 ───────────── */
+  function recSummaryCardHtml(r, opts) {
+    const latest = !!(opts && opts.latest);
+    const pausedSec = Math.max(0, Math.round(Number(r.pausedSec) || 0));
+    const badges = [
+      (r.sourceLabel || r.manual) ? `<span class="badge rec-manual-badge">${esc(r.sourceLabel || '직접 추가')}</span>` : '',
+      r.hcSynced ? '<span class="badge hc-badge">삼성헬스 전송됨</span>' : '',
+      r.shoeName ? `<span class="badge rec-shoe-badge">${esc(r.shoeName)}</span>` : ''
+    ].filter(Boolean).join('');
+    const meta = [];
+    if (badges) meta.push(badges);
+    if (pausedSec > 0) meta.push(`<span class="quiet">일시정지 ${fmtTime(pausedSec)} 제외</span>`);
+    return `<button class="rec-sum-card${latest ? ' is-latest' : ''}" type="button" data-run-id="${esc(r.id || '')}" aria-label="${esc(fmtDateTime(r.date))} 러닝 기록 상세 보기">
+      <div class="rec-sum-top">
+        <span class="rec-sum-date">${latest ? '<span class="rec-label">가장 최근 기록</span> ' : ''}${esc(fmtDateTime(r.date))}</span>
+        <span class="rec-sum-chev"><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></span>
+      </div>
+      <div class="rec-sum-main">
+        <strong class="rec-sum-km">${Number(r.dist).toFixed(2)}<small> km</small></strong>
+        <span class="rec-sum-time">${fmtTime(r.duration)}</span>
+        <span class="rec-sum-pace">${fmtPace(r.pace)}/km</span>
+      </div>
+      ${meta.length ? `<div class="rec-sum-meta">${meta.join('')}</div>` : ''}
+    </button>`;
+  }
+  let runDetailId = null;
+  function buildRunDetailHtml(r) {
+    if (!r) return '';
+    const pausedSec = Math.max(0, Math.round(Number(r.pausedSec) || 0));
+    const gain = Math.round(Number(r.gain) || 0);
+    const altRange = (r.hasAlt && r.minAlt != null && r.maxAlt != null) ? `${Math.round(Number(r.minAlt))} m ~ ${Math.round(Number(r.maxAlt))} m` : '';
+    const hcText = r.hcSynced ? '삼성헬스 전송됨' : (r.manual ? '직접 추가 기록' : '전송 전');
+    const shoeText = r.shoeName ? esc(r.shoeName) : '기록 없음';
+    const noteText = r.note ? esc(r.note) : '메모 없음';
+    const pathBlock = (Array.isArray(r.path) && r.path.length > 1)
+      ? `<div class="run-detail-map">${runTrackSvg(r.path)}</div>`
+      : '<div class="quiet">GPS 경로 없이 직접 추가한 기록이에요.</div>';
+    return `
+      <div class="run-detail-date">${esc(fmtDateTime(r.date))}${r.sourceLabel ? ' · ' + esc(r.sourceLabel) : ''}</div>
+      <div class="run-detail-stats">
+        <div class="run-detail-stat"><div class="metric-label">이동 거리</div><div class="metric-val">${Number(r.dist).toFixed(2)} km</div></div>
+        <div class="run-detail-stat"><div class="metric-label">걸린 시간</div><div class="metric-val">${fmtTime(r.duration)}</div></div>
+        <div class="run-detail-stat"><div class="metric-label">평균 페이스</div><div class="metric-val">${fmtPace(r.pace)}/km</div></div>
+        <div class="run-detail-stat"><div class="metric-label">획득 고도</div><div class="metric-val">${r.hasAlt ? '+' + gain + ' m' : '정보 없음'}</div></div>
+      </div>
+      <div class="run-detail-section">
+        <div class="run-detail-section-title">경로</div>
+        ${pathBlock}
+      </div>
+      ${Array.isArray(r.splits) && r.splits.length ? `<div class="run-detail-section"><div class="run-detail-section-title">1km 구간 기록</div>${runSplitsHtml(r)}</div>` : ''}
+      <div class="run-detail-section">
+        <div class="run-detail-section-title">상세 정보</div>
+        <div class="run-detail-kv"><span>획득 고도</span><span>${r.hasAlt ? '+' + gain + ' m' + (altRange ? ' (' + altRange + ')' : '') : '정보 없음'}</span></div>
+        <div class="run-detail-kv"><span>일시정지</span><span>${pausedSec > 0 ? fmtTime(pausedSec) + ' 제외' : '없음'}</span></div>
+        <div class="run-detail-kv"><span>착용 러닝화</span><span>${shoeText}</span></div>
+        <div class="run-detail-kv"><span>삼성헬스</span><span>${hcText}</span></div>
+        <div class="run-detail-kv"><span>메모</span><span>${noteText}</span></div>
+        ${r.pointCount ? `<div class="run-detail-kv"><span>경로 지점</span><span>${Number(r.pointCount)}개</span></div>` : ''}
+      </div>`;
+  }
+  function openRunDetail(id) {
+    const run = getGpsRuns().find(r => r && String(r.id) === String(id));
+    const modal = document.getElementById('runDetailModal');
+    const body = document.getElementById('runDetailBody');
+    if (!run || !modal || !body) return false;
+    runDetailId = String(run.id);
+    body.innerHTML = buildRunDetailHtml(run);
+    modal.classList.remove('hidden');
+    modal.setAttribute('data-run-id', runDetailId);
+    return true;
+  }
+  function closeRunDetail() {
+    const modal = document.getElementById('runDetailModal');
+    if (modal) { modal.classList.add('hidden'); modal.removeAttribute('data-run-id'); }
+    runDetailId = null;
+  }
+  function deleteRunById(id) {
+    const target = String(id || '');
+    if (!target) return false;
+    const runs = getGpsRuns();
+    const next = runs.filter(r => String(r.id) !== target);
+    if (next.length === runs.length) return false;
+    saveGpsRuns(next);
+    renderInstaRunSelect();
+    renderRecords();
+    renderEmblems();
+    return true;
+  }
+  const recRecentSectionEl = document.getElementById('recRecentSection');
+  if (recRecentSectionEl) recRecentSectionEl.addEventListener('click', (e) => {
+    const card = e && e.target && e.target.closest ? e.target.closest('[data-run-id]') : null;
+    if (!card) return;
+    const id = card.getAttribute('data-run-id');
+    if (id) openRunDetail(id);
+  });
+  const recCalDayEl = document.getElementById('recCalDay');
+  if (recCalDayEl) recCalDayEl.addEventListener('click', (e) => {
+    const item = e && e.target && e.target.closest ? e.target.closest('[data-run]') : null;
+    if (!item) return;
+    const id = item.getAttribute('data-run');
+    if (id) openRunDetail(id);
+  });
+  const runDetailModalEl = document.getElementById('runDetailModal');
+  if (runDetailModalEl) runDetailModalEl.addEventListener('click', (e) => { if (e.target === runDetailModalEl) closeRunDetail(); });
+  const runDetailCloseEl = document.getElementById('runDetailClose');
+  if (runDetailCloseEl) runDetailCloseEl.addEventListener('click', closeRunDetail);
+  const runDetailCloseBtnEl = document.getElementById('runDetailCloseBtn');
+  if (runDetailCloseBtnEl) runDetailCloseBtnEl.addEventListener('click', closeRunDetail);
+  const runDetailDeleteEl = document.getElementById('runDetailDelete');
+  if (runDetailDeleteEl) runDetailDeleteEl.addEventListener('click', () => {
+    if (!runDetailId) return;
+    const id = runDetailId;
+    deleteRunById(id);
+    closeRunDetail();
+  });
+
+  /* ───────────── v1.0.10: 엠블럼 탭 (나의 기록에서 분리) ───────────── */
+  function setEmblemNotice(html) {
+    const el = document.getElementById('emblemNotice');
+    if (!el) return;
+    el.innerHTML = html || '';
+    el.classList.toggle('hidden', !html);
+  }
+  function emblemNextBoxHtml(em, stats) {
+    if (em.next) {
+      return `
+          <div class="emblem-next-head">
+            <span class="emblem-next-title">다음 엠블럼 · ${esc(em.next.name)}</span>
+            <span class="quiet emblem-next-remain">${fmtKm(em.next.remaining)} km 남음</span>
+          </div>
+          <div class="bar" role="progressbar" aria-label="다음 엠블럼 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${em.next.pct}">
+            <div class="bar-fill" style="width:${em.next.pct}%;"></div>
+          </div>
+          <div class="quiet emblem-next-sub">지금 ${fmtKm(stats.total.km)} km · 다음 목표 ${em.next.kmText} · ${em.next.pct}%</div>`;
+    }
+    return `
+          <div class="emblem-next-head">
+            <span class="emblem-next-title">모든 도전 엠블럼 달성!</span>
+            <span class="quiet emblem-next-remain">40,075 km · 지구 한 바퀴 완주</span>
+          </div>
+          <div class="bar" role="progressbar" aria-label="다음 엠블럼 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+            <div class="bar-fill" style="width:100%;"></div>
+          </div>
+          <div class="quiet emblem-next-sub">지금 ${fmtKm(stats.total.km)} km · ${EMBLEMS.length}개 엠블럼 모두 획득!</div>`;
+  }
+  function renderEmblems() {
+    const runs = getGpsRuns();
+    const stats = computeRunStats(runs);
+    const em = computeEmblemState(runs, stats.total.km);
+    const nextBox = document.getElementById('emblemNextBox');
+    if (nextBox) nextBox.innerHTML = emblemNextBoxHtml(em, stats);
     const countEl = document.getElementById('emblemCount');
     if (countEl) countEl.textContent = `${em.unlockedCount} / ${EMBLEMS.length} 획득`;
     const grid = document.getElementById('emblemGrid');
@@ -7326,6 +7589,7 @@ html, body {
     const hgrid = document.getElementById('hiddenEmblemGrid');
     if (hgrid) hgrid.innerHTML = em.hiddenItems.map(emblemCardHtml).join('');
     renderRepTitle();
+    return em;
   }
 
   /* 기록 직접 추가 (GPS 없이 뛴 트레드밀·삼성헬스 기록용) */
@@ -7784,7 +8048,8 @@ html, body {
     const lat = Number(fix.lat), lng = Number(fix.lng);
     if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
     const hasAlt = !!fix.hasAlt && fix.alt != null && Number.isFinite(Number(fix.alt));
-    handleGpsFix(lat, lng, Number(fix.acc) || 999, hasAlt, hasAlt ? Number(fix.alt) : NaN, Number(fix.time) || Date.now());
+    const vertAcc = (fix.vertAcc != null && Number.isFinite(Number(fix.vertAcc))) ? Number(fix.vertAcc) : NaN;
+    handleGpsFix(lat, lng, Number(fix.acc) || 999, hasAlt, hasAlt ? Number(fix.alt) : NaN, Number(fix.time) || Date.now(), vertAcc);
   };
   window.__urirunNative.onImageSaved = function (res) {
     if (!res) return;
@@ -7814,1008 +8079,317 @@ html, body {
     hcRefreshStatus();
   }
 
-  /* ───────────── 대회준비 탭 ───────────── */
-  const PREP_EVENTS = [
-    { key: 'full', label: '풀', dist: 42.195, name: '풀 42.195km' },
-    { key: 'half', label: '하프', dist: 21.0975, name: '하프 21.0975km' },
-    { key: '10k', label: '10K', dist: 10, name: '10K 10km' },
-    { key: '5k', label: '5K', dist: 5, name: '5K 5km' }
-  ];
-  const PREP_EVENT_MAP = {};
-  PREP_EVENTS.forEach(e => { PREP_EVENT_MAP[e.key] = e; });
-  const PREP_UNITS = ['5km', '1km'];
-  const PREP_DEFAULT_PLAN = { event: 'full', targetSec: 4 * 3600, paceSec: 341, unit: '5km' };
-  const GEL_TIME_OPTIONS = [30, 35, 40, 45];
-  const GEL_KM_OPTIONS = [5, 7, 8, 10];
-  const DRINK_STEPS = [2.5, 5, 1];
-  const DRINK_KIND_DEFS = [
-    { key: 'water', label: '물', glyph: 'droplet' },
-    { key: 'sports', label: '스포츠음료', glyph: 'glass' },
-    { key: 'elec', label: '전해질', glyph: 'plus' }
-  ];
-  const PREP_CHECKLIST_DEFAULT_TEXTS = [
-    '배번호·기록칩',
-    '안전핀 (배번호 고정)',
-    '러닝화',
-    '레이스복 (상·하의)',
-    '양말',
-    '에너지젤',
-    '물·스포츠음료',
-    '바셀린·패치 (쓸림 방지)',
-    'GPS 워치·충전 케이블',
-    '신분증',
-    '모자·선글라스',
-    '우비·비닐백',
-    '교통카드·현금',
-    '에너지바·아침 식사'
-  ];
-  const PREP_LONG_OPTIONS = [10, 15, 20, 30];
-  const PREP_DAYS = ['일', '월', '화', '수', '목', '금', '토'];
+  /* ───────────── 음성안내 탭 (v1.0.10: 대회준비 탭을 심플한 음성안내로 개편) ───────────── */
+  const VOICE_GUIDE_KEY = 'rc_voice_guide_v1';
+  const VOICE_GUIDE_DIST_OPTIONS = [1, 2, 3, 5, 10];
+  const VOICE_GUIDE_TIME_OPTIONS = [5, 10, 15, 30, 60];
+  const VOICE_GUIDE_DIST_ITEM_KEYS = ['dist', 'time', 'pace', 'split', 'elev'];
+  const VOICE_GUIDE_TIME_ITEM_KEYS = ['time', 'dist', 'pace', 'elev'];
+  const VOICE_GUIDE_DEFAULT = { distOn: true, distKm: 1, distItems: ['dist', 'pace'], timeOn: false, timeMin: 10, timeItems: ['time', 'dist', 'pace'] };
+  const RUN_GOAL_KEY = 'rc_run_goal';
+  const RUN_GOAL_DEFAULT = { distKm: null, timeMin: null, autoStop: false };
+  const VOICE_GUIDE_DIST_ITEM_LABELS = { dist: '거리', time: '시간', pace: '평균 페이스', split: '구간 페이스', elev: '획득 고도' };
+  const VOICE_GUIDE_TIME_ITEM_LABELS = { time: '시간', dist: '거리', pace: '평균 페이스', elev: '획득 고도' };
 
-  function prepReadJson(key) {
-    try {
-      const raw = localStorage.getItem(key);
-      return raw ? JSON.parse(raw) : null;
-    } catch (_) { return null; }
-  }
-  function prepWriteJson(key, val) {
-    try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
-  }
-  function prepFmtPaceInput(sec) {
-    const s = Math.round(Number(sec) || 0);
-    if (s <= 0) return '';
-    return `${Math.floor(s / 60)}:${pad2(s % 60)}`;
-  }
-  function parsePrepTime(str) {
-    const t = String(str == null ? '' : str).trim().replace(/\s+/g, '');
-    if (!/^\d{1,2}:\d{2}$/.test(t) && !/^\d{1,2}:\d{2}:\d{2}$/.test(t)) return NaN;
-    const parts = t.split(':').map(Number);
-    let h = 0, m = 0, s = 0;
-    if (parts.length === 2) { m = parts[0]; s = parts[1]; }
-    else { h = parts[0]; m = parts[1]; s = parts[2]; }
-    if (m >= 60 || s >= 60) return NaN;
-    const sec = h * 3600 + m * 60 + s;
-    if (sec <= 0 || sec > 48 * 3600) return NaN;
-    return sec;
-  }
-  function parsePrepPace(str) {
-    const t = String(str == null ? '' : str).replace(/[^0-9:]/g, '');
-    if (!t) return NaN;
-    let m, s;
-    if (/^\d{1,2}$/.test(t)) { m = Number(t); s = 0; }
-    else if (/^\d{1,2}:\d{2}$/.test(t)) { const p = t.split(':'); m = Number(p[0]); s = Number(p[1]); }
-    else return NaN;
-    if (s >= 60) return NaN;
-    const sec = m * 60 + s;
-    if (sec < 100 || sec > 1800) return NaN;
-    return sec;
-  }
-
-  function getPrepPlan() {
-    const p = prepReadJson('rc_prep_plan');
-    const out = { event: PREP_DEFAULT_PLAN.event, targetSec: PREP_DEFAULT_PLAN.targetSec, paceSec: PREP_DEFAULT_PLAN.paceSec, unit: PREP_DEFAULT_PLAN.unit };
-    let hasTarget = false, hasPace = false;
-    if (p && typeof p === 'object') {
-      if (PREP_EVENT_MAP[p.event]) out.event = p.event;
-      const tg = Number(p.targetSec), pc = Number(p.paceSec);
-      if (tg > 0 && Number.isFinite(tg)) { out.targetSec = Math.round(tg); hasTarget = true; }
-      if (pc > 0 && Number.isFinite(pc)) { out.paceSec = Math.round(pc); hasPace = true; }
-      if (PREP_UNITS.indexOf(p.unit) >= 0) out.unit = p.unit;
-    }
-    const dist = PREP_EVENT_MAP[out.event].dist;
-    if (!hasTarget && hasPace) out.targetSec = Math.max(1, Math.round(out.paceSec * dist));
-    if (!hasPace && hasTarget) out.paceSec = Math.max(1, Math.round(out.targetSec / dist));
-    if (hasTarget && hasPace && Math.abs(out.paceSec - out.targetSec / dist) > 2) out.paceSec = Math.max(1, Math.round(out.targetSec / dist));
-    return out;
-  }
-  function savePrepPlan(plan) { prepWriteJson('rc_prep_plan', plan); }
-
-  function buildPrepSplits(eventKey, targetSec, unit) {
-    const ev = PREP_EVENT_MAP[eventKey] || PREP_EVENTS[0];
-    const dist = ev.dist;
-    const total = Math.max(1, Math.round(Number(targetSec) || 0));
-    const pts = [];
-    const push = (km, kind) => {
-      let label;
-      if (kind === 'half') label = '하프 21.0975 km';
-      else if (kind === 'finish') label = '완주 ' + dist + ' km';
-      else label = km + ' km';
-      pts.push({ km, label, kind, timeSec: kind === 'finish' ? total : Math.round(total * km / dist) });
+  function voiceGuideSanitize(input) {
+    const src = (input && typeof input === 'object') ? input : {};
+    const distKm = VOICE_GUIDE_DIST_OPTIONS.indexOf(Number(src.distKm)) >= 0 ? Number(src.distKm) : VOICE_GUIDE_DEFAULT.distKm;
+    const timeMin = VOICE_GUIDE_TIME_OPTIONS.indexOf(Number(src.timeMin)) >= 0 ? Number(src.timeMin) : VOICE_GUIDE_DEFAULT.timeMin;
+    const pickItems = (arr, allowedKeys, fallback) => {
+      if (!Array.isArray(arr)) return fallback.slice();
+      const out = [];
+      allowedKeys.forEach(k => { if (arr.indexOf(k) >= 0 && out.indexOf(k) < 0) out.push(k); });
+      return out;
     };
-    const half = 21.0975;
-    if (unit === '1km') {
-      for (let k = 1; k < dist - 1e-9; k++) {
-        if (eventKey === 'full' && k === 22) push(half, 'half');
-        push(k, 'split');
-      }
-    } else {
-      for (let k = 5; k < dist - 1e-9; k += 5) {
-        if (eventKey === 'full' && k === 25) push(half, 'half');
-        push(k, 'split');
-      }
-    }
-    if (eventKey === 'full' && !pts.some(p => p.kind === 'half')) push(half, 'half');
-    push(dist, 'finish');
-    return pts;
-  }
-
-  function getPrepGels() {
-    const g = prepReadJson('rc_prep_gels');
-    const out = { mode: 'time', timeEvery: 35, kmEvery: 5, memos: {} };
-    if (g && typeof g === 'object') {
-      if (g.mode === 'time' || g.mode === 'km') out.mode = g.mode;
-      if (GEL_TIME_OPTIONS.indexOf(Number(g.timeEvery)) >= 0) out.timeEvery = Number(g.timeEvery);
-      if (GEL_KM_OPTIONS.indexOf(Number(g.kmEvery)) >= 0) out.kmEvery = Number(g.kmEvery);
-      if (g.memos && typeof g.memos === 'object' && !Array.isArray(g.memos)) {
-        Object.keys(g.memos).forEach(k => { if (typeof g.memos[k] === 'string') out.memos[k] = g.memos[k]; });
-      }
-    }
-    return out;
-  }
-  function savePrepGels(gels) { prepWriteJson('rc_prep_gels', gels); }
-  function buildPrepGels(plan, gels) {
-    const ev = PREP_EVENT_MAP[plan.event] || PREP_EVENTS[0];
-    const dist = ev.dist;
-    const target = Math.max(1, Math.round(Number(plan.targetSec) || 0));
-    const list = [];
-    if (gels.mode === 'km') {
-      const step = Number(gels.kmEvery) || 5;
-      for (let k = step; k <= dist - 0.5; k += step) {
-        const km = round2(k);
-        const key = 'k' + km;
-        list.push({ key, index: list.length + 1, km, timeSec: Math.round(target * km / dist), memo: gels.memos[key] || '' });
-      }
-    } else {
-      const stepSec = (Number(gels.timeEvery) || 35) * 60;
-      for (let t = stepSec; t < target; t += stepSec) {
-        const key = 't' + t;
-        list.push({ key, index: list.length + 1, timeSec: t, km: round2(dist * t / target), memo: gels.memos[key] || '' });
-      }
-    }
-    return list;
-  }
-
-  function getPrepDrinks() {
-    const d = prepReadJson('rc_prep_drinks');
-    const out = { stepKm: 5, stations: {} };
-    if (d && typeof d === 'object') {
-      if (DRINK_STEPS.indexOf(Number(d.stepKm)) >= 0) out.stepKm = Number(d.stepKm);
-      if (d.stations && typeof d.stations === 'object' && !Array.isArray(d.stations)) {
-        Object.keys(d.stations).forEach(k => {
-          const s = d.stations[k];
-          if (s && typeof s === 'object') out.stations[k] = { water: !!s.water, sports: !!s.sports, elec: !!s.elec };
-        });
-      }
-    }
-    return out;
-  }
-  function savePrepDrinks(drinks) { prepWriteJson('rc_prep_drinks', drinks); }
-  function buildPrepDrinks(plan, drinks) {
-    const ev = PREP_EVENT_MAP[plan.event] || PREP_EVENTS[0];
-    const dist = ev.dist;
-    const step = Number(drinks.stepKm) || 5;
-    const target = Math.max(1, Math.round(Number(plan.targetSec) || 0));
-    const count = Math.floor((dist - 0.5) / step);
-    const list = [];
-    for (let i = 1; i <= count; i++) {
-      const km = round2(i * step);
-      const key = String(km);
-      const st = drinks.stations[key] || { water: true, sports: false, elec: false };
-      list.push({ key, km, timeSec: Math.round(target * km / dist), water: !!st.water, sports: !!st.sports, elec: !!st.elec });
-    }
-    return list;
-  }
-
-  /* ── 보급 음성 안내 (젤·급수 구간별 ON/OFF · 멘트 · 미리듣기 · 러닝 자동 발화) ── */
-  const PREP_VOICE_MASTER_KEY = 'rc_prep_voice_master';
-  const PREP_VOICE_GEL_KEY = 'rc_prep_voice_gel';
-  const PREP_VOICE_DRINK_KEY = 'rc_prep_voice_drink';
-
-  function prepReadVoiceMap(key) {
-    const m = prepReadJson(key);
-    const out = {};
-    if (m && typeof m === 'object' && !Array.isArray(m)) {
-      Object.keys(m).forEach(k => {
-        const it = m[k];
-        if (it && typeof it === 'object') {
-          out[k] = { on: it.on !== false, text: typeof it.text === 'string' ? it.text.slice(0, 80) : '' };
-        }
-      });
-    }
-    return out;
-  }
-  function getPrepVoiceMaster() {
-    try {
-      const raw = localStorage.getItem(PREP_VOICE_MASTER_KEY);
-      if (raw === '0') return false;
-      if (raw === '1') return true;
-    } catch (_) {}
-    return true;
-  }
-  function savePrepVoiceMaster(on) {
-    try { localStorage.setItem(PREP_VOICE_MASTER_KEY, on ? '1' : '0'); } catch (_) {}
-  }
-  function prepFmtVoiceKm(km) {
-    const v = Math.round(((Number(km) || 0) * 10) + 1e-7) / 10;
-    return String(v);
-  }
-  function prepGelDefaultVoiceText(g) {
-    return `${prepFmtVoiceKm(g.km)}킬로미터 지점입니다. 에너지 젤을 섭취하세요.`;
-  }
-  function prepDrinkKindPhrase(s) {
-    const kinds = [];
-    if (s.water) kinds.push('물');
-    if (s.sports) kinds.push('스포츠음료');
-    if (s.elec) kinds.push('전해질');
-    if (!kinds.length) return '수분을 보급하세요.';
-    if (kinds.length === 1) return kinds[0] + (kinds[0] === '물' ? '을' : '를') + ' 보급하세요.';
-    if (kinds.length === 2) {
-      const a = kinds[0] === '스포츠음료' ? '스포츠음료와' : (kinds[0] === '전해질' ? '전해질과' : '물과');
-      const b = kinds[1] === '스포츠음료' ? '스포츠음료를' : (kinds[1] === '전해질' ? '전해질을' : '물을');
-      return a + ' ' + b + ' 보급하세요.';
-    }
-    return '물, 스포츠음료, 전해질을 보급하세요.';
-  }
-  function prepDrinkDefaultVoiceText(s) {
-    return `${prepFmtVoiceKm(s.km)}킬로미터 급수 구간입니다. ${prepDrinkKindPhrase(s)}`;
-  }
-  let prepVoiceMasterOn = getPrepVoiceMaster();
-  let prepVoiceGel = prepReadVoiceMap(PREP_VOICE_GEL_KEY);
-  let prepVoiceDrink = prepReadVoiceMap(PREP_VOICE_DRINK_KEY);
-  let prepVoiceLastText = '';
-
-  function prepVoiceEntry(kind, key) {
-    const map = kind === 'gel' ? prepVoiceGel : prepVoiceDrink;
-    return map && map[key] && typeof map[key] === 'object' ? map[key] : null;
-  }
-  function prepVoiceOn(kind, key) {
-    const e = prepVoiceEntry(kind, key);
-    return !e || e.on !== false;
-  }
-  function prepVoiceSetOn(kind, key, on) {
-    const map = kind === 'gel' ? prepVoiceGel : prepVoiceDrink;
-    const cur = map[key] && typeof map[key] === 'object' ? map[key] : { on: true, text: '' };
-    cur.on = !!on;
-    map[key] = cur;
-    prepWriteJson(kind === 'gel' ? PREP_VOICE_GEL_KEY : PREP_VOICE_DRINK_KEY, map);
-  }
-  function prepVoiceTextFor(kind, item) {
-    const e = prepVoiceEntry(kind, item.key);
-    const custom = e && typeof e.text === 'string' ? e.text.trim() : '';
-    if (custom) return custom;
-    return kind === 'gel' ? prepGelDefaultVoiceText(item) : prepDrinkDefaultVoiceText(item);
-  }
-  function prepVoiceSetText(kind, key, text) {
-    const map = kind === 'gel' ? prepVoiceGel : prepVoiceDrink;
-    const cur = map[key] && typeof map[key] === 'object' ? map[key] : { on: true, text: '' };
-    cur.text = String(text == null ? '' : text).slice(0, 80);
-    map[key] = cur;
-    prepWriteJson(kind === 'gel' ? PREP_VOICE_GEL_KEY : PREP_VOICE_DRINK_KEY, map);
-  }
-  function prepFindGelByKey(key) {
-    return buildPrepGels(prepPlan, prepGels).find(g => g.key === key) || null;
-  }
-  function prepFindDrinkByKey(key) {
-    return buildPrepDrinks(prepPlan, prepDrinks).find(s => String(s.key) === String(key)) || null;
-  }
-  function prepVoiceTextNow(kind, key) {
-    const item = kind === 'gel' ? prepFindGelByKey(key) : prepFindDrinkByKey(key);
-    if (!item) return '';
-    return prepVoiceTextFor(kind, item);
-  }
-
-  function prepNativeVoiceBridge() {
-    try {
-      if (typeof window !== 'undefined' && window.AndroidHealth && typeof window.AndroidHealth.speak === 'function') return window.AndroidHealth;
-    } catch (_) {}
-    return null;
-  }
-  function prepVoiceSpeak(text) {
-    const msg = String(text == null ? '' : text).trim();
-    if (!msg) return 'none';
-    prepVoiceLastText = msg;
-    try { if (window.__rcPrep) window.__rcPrep.lastSpoken = msg; } catch (_) {}
-    const bridge = prepNativeVoiceBridge();
-    if (bridge) {
-      try { bridge.speak(msg); return 'native'; } catch (_) {}
-    }
-    try {
-      if (typeof window !== 'undefined' && window.speechSynthesis && typeof window.SpeechSynthesisUtterance !== 'undefined') {
-        if (typeof window.speechSynthesis.cancel === 'function') window.speechSynthesis.cancel();
-        const u = new window.SpeechSynthesisUtterance(msg);
-        u.lang = 'ko-KR';
-        u.rate = 1.0;
-        u.pitch = 1.0;
-        window.speechSynthesis.speak(u);
-        return 'web';
-      }
-    } catch (_) {}
-    return 'none';
-  }
-  let prepVoiceToastTimer = null;
-  function prepShowToast(html) {
-    const el = document.getElementById('prepVoiceToast');
-    if (!el) return;
-    el.innerHTML = html || '';
-    el.classList.toggle('hidden', !html);
-    if (prepVoiceToastTimer) { try { clearTimeout(prepVoiceToastTimer); } catch (_) {} }
-    if (html && typeof setTimeout === 'function') {
-      prepVoiceToastTimer = setTimeout(() => { el.classList.add('hidden'); }, 2800);
-    }
-  }
-  function prepVoicePreview(kind, key) {
-    const text = prepVoiceTextNow(kind, key);
-    if (!text) return;
-    const mode = prepVoiceSpeak(text);
-    if (mode === 'native') {
-      prepShowToast('🔊 미리듣기: ' + esc(text));
-    } else if (mode === 'web') {
-      prepShowToast('🔊 웹 미리보기 음성으로 미리듣기: ' + esc(text));
-    } else {
-      prepShowToast('이 환경에서는 음성 재생을 지원하지 않아요. Android 앱에서는 한국어 TTS로 읽어 드려요.');
-    }
-  }
-
-  function renderPrepVoiceMaster() {
-    const btn = document.getElementById('prepVoiceMaster');
-    const label = document.getElementById('prepVoiceMasterLabel');
-    const summary = document.getElementById('prepVoiceSummary');
-    if (btn) {
-      btn.classList.toggle('on', prepVoiceMasterOn);
-      btn.setAttribute('aria-checked', prepVoiceMasterOn ? 'true' : 'false');
-    }
-    if (label) label.textContent = prepVoiceMasterOn ? '전체 음성 안내 ON' : '전체 음성 안내 OFF';
-    const card = document.getElementById('prepVoiceCard');
-    if (card) card.classList.toggle('is-off', !prepVoiceMasterOn);
-    if (summary) {
-      const gels = buildPrepGels(prepPlan, prepGels);
-      const drinks = buildPrepDrinks(prepPlan, prepDrinks);
-      const gOn = gels.filter(g => prepVoiceOn('gel', g.key)).length;
-      const dOn = drinks.filter(s => prepVoiceOn('drink', String(s.key))).length;
-      summary.innerHTML = prepVoiceMasterOn
-        ? `러닝 중 <strong>젤 ${gOn}개</strong> · <strong>급수 ${dOn}곳</strong>에서 음성으로 알려 드려요.`
-        : `전체 음성 안내가 꺼져 있어요. 켜면 러닝 중 설정한 구간에서 소리로 알려 드려요.`;
-    }
-  }
-
-  // 러닝 시작(GPS 측정) 중 누적 거리(km) 또는 경과 시간(분)이 음성 ON 구간에 도달하면 1회만 자동 발화
-  function prepCheckVoiceTriggers() {
-    if (typeof gps === 'undefined' || !gps) return [];
-    if (!prepVoiceMasterOn) return [];
-    if (gps.nativeState) return []; // 네이티브 서비스가 화면 꺼짐 중에도 직접 발화
-    if (gps.paused) return []; // 일시정지 중에는 경과 시간·거리 모두 멈춤
-    if (!gps.voiceDone || typeof gps.voiceDone !== 'object') gps.voiceDone = {};
-    const elapsedSec = Math.max(0, Math.floor((typeof gpsActiveMs === 'function' ? gpsActiveMs(gps) : (Date.now() - gps.startedAt)) / 1000));
-    const distKm = Math.max(0, Number(gps.distM) || 0) / 1000;
-    const fired = [];
-    buildPrepGels(prepPlan, prepGels).forEach(g => {
-      const key = 'gel:' + g.key;
-      if (gps.voiceDone[key] || !prepVoiceOn('gel', g.key)) return;
-      const reachedTime = elapsedSec >= Number(g.timeSec);
-      const reachedKm = distKm >= Number(g.km);
-      if (!reachedTime && !reachedKm) return;
-      gps.voiceDone[key] = true;
-      const text = prepVoiceTextFor('gel', g);
-      prepVoiceSpeak(text);
-      prepShowToast('🔊 ' + esc(text));
-      fired.push({ kind: 'gel', key: g.key, km: g.km, timeSec: g.timeSec, text });
-    });
-    buildPrepDrinks(prepPlan, prepDrinks).forEach(s => {
-      const k = String(s.key);
-      const key = 'drink:' + k;
-      if (gps.voiceDone[key] || !prepVoiceOn('drink', k)) return;
-      const reachedTime = elapsedSec >= Number(s.timeSec);
-      const reachedKm = distKm >= Number(s.km);
-      if (!reachedTime && !reachedKm) return;
-      gps.voiceDone[key] = true;
-      const text = prepVoiceTextFor('drink', s);
-      prepVoiceSpeak(text);
-      prepShowToast('🔊 ' + esc(text));
-      fired.push({ kind: 'drink', key: k, km: s.km, timeSec: s.timeSec, text });
-    });
-    return fired;
-  }
-
-  function prepDefaultChecklist() {
-    return PREP_CHECKLIST_DEFAULT_TEXTS.map((text, i) => ({ id: 'def_' + (i + 1), text, checked: false }));
-  }
-  function getPrepChecklist() {
-    let arr = null;
-    try {
-      const raw = localStorage.getItem('rc_prep_checklist');
-      arr = raw != null ? JSON.parse(raw) : null;
-    } catch (_) { arr = null; }
-    if (!Array.isArray(arr)) return prepDefaultChecklist();
-    return arr.filter(it => it && typeof it === 'object' && typeof it.text === 'string' && it.text.trim()).map((it, i) => ({
-      id: String(it.id || ('chk_' + i)),
-      text: String(it.text).slice(0, 60),
-      checked: !!it.checked
-    }));
-  }
-  function savePrepChecklist(list) { prepWriteJson('rc_prep_checklist', list); }
-
-  function prepGetRuns() {
-    const merged = [];
-    const seen = {};
-    const add = (arr) => {
-      if (!Array.isArray(arr)) return;
-      arr.forEach(r => {
-        if (!r || typeof r !== 'object') return;
-        const d = Number(r.dist);
-        if (!(d > 0) || !Number.isFinite(new Date(r.date).getTime())) return;
-        const id = r.id != null ? String(r.id) : (String(r.date) + '|' + d);
-        if (seen[id]) return;
-        seen[id] = true;
-        merged.push(r);
-      });
-    };
-    add(getGpsRuns());
-    add(prepReadJson('rc_runs'));
-    return merged.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-  }
-
-  function getPrepLongPrefs() {
-    const p = prepReadJson('rc_prep_long');
-    let minKm = 10;
-    if (p && typeof p === 'object' && PREP_LONG_OPTIONS.indexOf(Number(p.minKm)) >= 0) minKm = Number(p.minKm);
-    return { minKm };
-  }
-  function savePrepLongPrefs(prefs) { prepWriteJson('rc_prep_long', prefs); }
-  function computePrepLongSummary(runs, minKm, nowInput) {
-    const now = nowInput instanceof Date ? new Date(nowInput.getTime()) : new Date();
-    const list = (Array.isArray(runs) ? runs : [])
-      .filter(r => r && Number(r.dist) > 0 && Number.isFinite(new Date(r.date).getTime()))
-      .slice()
-      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-    const paceOf = r => {
-      const dur = Math.max(0, Number(r.duration) || 0);
-      const p = Number(r.pace) > 0 ? Number(r.pace) : (dur > 0 ? dur / Number(r.dist) : 0);
-      return Math.round(p);
-    };
-    const longs = list.filter(r => Number(r.dist) >= minKm);
-    const y = now.getFullYear(), m = now.getMonth();
-    const monthly = [];
-    for (let i = 0; i < 6; i++) {
-      const ms = new Date(y, m - i, 1, 0, 0, 0, 0);
-      const me = new Date(y, m - i + 1, 1, 0, 0, 0, 0);
-      const inM = list.filter(r => { const t = new Date(r.date).getTime(); return t >= ms.getTime() && t < me.getTime(); });
-      const inMLong = inM.filter(r => Number(r.dist) >= minKm);
-      let km = 0, dur = 0, lkm = 0;
-      inM.forEach(r => { km += Number(r.dist) || 0; dur += Math.max(0, Number(r.duration) || 0); });
-      inMLong.forEach(r => { lkm += Number(r.dist) || 0; });
-      monthly.push({
-        key: `${ms.getFullYear()}-${pad2(ms.getMonth() + 1)}`,
-        label: `${ms.getFullYear()}.${pad2(ms.getMonth() + 1)}`,
-        isCurrent: i === 0,
-        km: round2(km), count: inM.length, duration: Math.round(dur),
-        pace: km > 0 ? Math.round(dur / km) : 0,
-        longCount: inMLong.length, longKm: round2(lkm)
-      });
-    }
-    const latest = longs[0] || null;
-    const prev = longs[1] || null;
-    const latestPace = latest ? paceOf(latest) : 0;
-    const prevPace = prev ? paceOf(prev) : 0;
     return {
-      now, minKm, monthKey: `${y}-${pad2(m + 1)}`,
-      month: monthly[0], monthly,
-      longs, longCount: longs.length,
-      longKm: round2(longs.reduce((s, r) => s + Number(r.dist), 0)),
-      latestLong: latest, prevLong: prev,
-      latestLongPace: latestPace, prevLongPace: prevPace,
-      trendSec: (latest && prev) ? (prevPace - latestPace) : null,
-      totalCount: list.length
+      distOn: src.distOn == null ? VOICE_GUIDE_DEFAULT.distOn : !!src.distOn,
+      distKm: distKm,
+      distItems: pickItems(src.distItems, VOICE_GUIDE_DIST_ITEM_KEYS, VOICE_GUIDE_DEFAULT.distItems),
+      timeOn: src.timeOn == null ? VOICE_GUIDE_DEFAULT.timeOn : !!src.timeOn,
+      timeMin: timeMin,
+      timeItems: pickItems(src.timeItems, VOICE_GUIDE_TIME_ITEM_KEYS, VOICE_GUIDE_DEFAULT.timeItems)
     };
   }
+  function getVoiceGuide() {
+    try {
+      const raw = localStorage.getItem(VOICE_GUIDE_KEY);
+      if (!raw) return voiceGuideSanitize(null);
+      return voiceGuideSanitize(JSON.parse(raw));
+    } catch (_) { return voiceGuideSanitize(null); }
+  }
+  function saveVoiceGuide(g) {
+    const clean = voiceGuideSanitize(g);
+    try { localStorage.setItem(VOICE_GUIDE_KEY, JSON.stringify(clean)); } catch (_) {}
+    return clean;
+  }
+  function voiceDurSpeech(sec) {
+    const s = Math.max(0, Math.round(Number(sec) || 0));
+    const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+    const parts = [];
+    if (h > 0) parts.push(`${h}시간`);
+    if (m > 0 || h === 0) parts.push(`${m}분`);
+    if (r > 0 && h === 0) parts.push(`${r}초`);
+    return parts.join(' ');
+  }
+  function voiceGuideDistText(km, elapsedSec, paceSec, splitSec, gainM, items) {
+    const on = k => Array.isArray(items) && items.indexOf(k) >= 0;
+    const parts = [];
+    if (on('dist')) parts.push(`${km}킬로미터.`);
+    if (on('time')) parts.push(`누적 시간은 ${voiceDurSpeech(elapsedSec)}입니다.`);
+    if (on('pace') && Number(paceSec) > 0) parts.push(`현재 평균 페이스는 ${splitPaceSpeech(paceSec)}입니다.`);
+    if (on('split') && Number(splitSec) > 0) parts.push(`구간 페이스는 ${splitPaceSpeech(splitSec)}입니다.`);
+    if (on('elev')) parts.push(`획득 고도는 ${Math.round(Number(gainM) || 0)}미터입니다.`);
+    return parts.join(' ');
+  }
+  function voiceGuideTimeText(min, elapsedSec, distKm, paceSec, gainM, items) {
+    const on = k => Array.isArray(items) && items.indexOf(k) >= 0;
+    const parts = [];
+    if (on('time')) parts.push(`${min}분 경과.`);
+    if (on('dist')) parts.push(`현재 거리는 ${Number(distKm || 0).toFixed(2)}킬로미터입니다.`);
+    if (on('pace') && Number(paceSec) > 0) parts.push(`현재 평균 페이스는 ${splitPaceSpeech(paceSec)}입니다.`);
+    if (on('elev')) parts.push(`획득 고도는 ${Math.round(Number(gainM) || 0)}미터입니다.`);
+    return parts.join(' ');
+  }
+  function voiceGuideSampleText() {
+    const g = getVoiceGuide();
+    if (g.distOn) {
+      return voiceGuideDistText(g.distKm, Math.round(330 * g.distKm), 330, 332, 12, g.distItems) || '거리별 음성 안내가 준비됐습니다.';
+    }
+    if (g.timeOn) {
+      return voiceGuideTimeText(g.timeMin, g.timeMin * 60, (g.timeMin * 60) / 330, 330, 12, g.timeItems) || '시간별 음성 안내가 준비됐습니다.';
+    }
+    return '음성 안내가 모두 꺼져 있어요. 거리별이나 시간별 안내를 켜면 러닝 중 알려드릴게요.';
+  }
+  function voiceGuideSpeak(text) {
+    const msg = String(text || '');
+    if (!msg) return 'none';
+    return splitTtsSpeak(msg);
+  }
+  function voiceGuideSummaryText(g) {
+    const dItems = g.distItems.map(k => VOICE_GUIDE_DIST_ITEM_LABELS[k]).filter(Boolean).join('·') || '읽을 항목 없음';
+    const tItems = g.timeItems.map(k => VOICE_GUIDE_TIME_ITEM_LABELS[k]).filter(Boolean).join('·') || '읽을 항목 없음';
+    const bits = [];
+    bits.push(g.distOn ? `거리별 ${g.distKm}km마다 (${dItems})` : '거리별 OFF');
+    bits.push(g.timeOn ? `시간별 ${g.timeMin}분마다 (${tItems})` : '시간별 OFF');
+    return `지금 설정: ${bits.join(' · ')}.`;
+  }
+  function renderVoiceGuide() {
+    const g = getVoiceGuide();
+    const distOn = document.getElementById('vgDistOn');
+    const timeOn = document.getElementById('vgTimeOn');
+    if (distOn) distOn.checked = !!g.distOn;
+    if (timeOn) timeOn.checked = !!g.timeOn;
+    const distChips = document.getElementById('vgDistChips');
+    if (distChips) distChips.querySelectorAll('[data-vg-dist]').forEach(btn => {
+      const on = Number(btn.getAttribute('data-vg-dist')) === g.distKm;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    const distItems = document.getElementById('vgDistItems');
+    if (distItems) distItems.querySelectorAll('[data-vg-ditem]').forEach(btn => {
+      const on = g.distItems.indexOf(btn.getAttribute('data-vg-ditem')) >= 0;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    const timeChips = document.getElementById('vgTimeChips');
+    if (timeChips) timeChips.querySelectorAll('[data-vg-time]').forEach(btn => {
+      const on = Number(btn.getAttribute('data-vg-time')) === g.timeMin;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    const timeItems = document.getElementById('vgTimeItems');
+    if (timeItems) timeItems.querySelectorAll('[data-vg-titem]').forEach(btn => {
+      const on = g.timeItems.indexOf(btn.getAttribute('data-vg-titem')) >= 0;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    const sum = document.getElementById('vgSummary');
+    if (sum) sum.textContent = voiceGuideSummaryText(g);
+    return g;
+  }
+  function voiceGuideChanged(patch) {
+    const merged = Object.assign(getVoiceGuide(), patch || {});
+    const saved = saveVoiceGuide(merged);
+    renderVoiceGuide();
+    if (gps && gps.native) { try { gpsPushVoiceConfig(); } catch (_) {} }
+    return saved;
+  }
+  function voiceGuideToggleItem(kind, itemKey) {
+    const g = getVoiceGuide();
+    const isDist = kind === 'dist';
+    const listKey = isDist ? 'distItems' : 'timeItems';
+    const canonical = isDist ? VOICE_GUIDE_DIST_ITEM_KEYS : VOICE_GUIDE_TIME_ITEM_KEYS;
+    const cur = g[listKey] || [];
+    const has = cur.indexOf(itemKey) >= 0;
+    const next = canonical.filter(k => (has ? (k !== itemKey && cur.indexOf(k) >= 0) : (cur.indexOf(k) >= 0 || k === itemKey)));
+    const patch = {};
+    patch[listKey] = next;
+    return voiceGuideChanged(patch);
+  }
+  const vgDistOnEl = document.getElementById('vgDistOn');
+  if (vgDistOnEl) vgDistOnEl.addEventListener('change', () => voiceGuideChanged({ distOn: !!vgDistOnEl.checked }));
+  const vgTimeOnEl = document.getElementById('vgTimeOn');
+  if (vgTimeOnEl) vgTimeOnEl.addEventListener('change', () => voiceGuideChanged({ timeOn: !!vgTimeOnEl.checked }));
+  const vgDistChipsEl = document.getElementById('vgDistChips');
+  if (vgDistChipsEl) vgDistChipsEl.addEventListener('click', (e) => {
+    const chip = e && e.target && e.target.closest ? e.target.closest('[data-vg-dist]') : null;
+    if (!chip) return;
+    voiceGuideChanged({ distKm: Number(chip.getAttribute('data-vg-dist')) });
+  });
+  const vgTimeChipsEl = document.getElementById('vgTimeChips');
+  if (vgTimeChipsEl) vgTimeChipsEl.addEventListener('click', (e) => {
+    const chip = e && e.target && e.target.closest ? e.target.closest('[data-vg-time]') : null;
+    if (!chip) return;
+    voiceGuideChanged({ timeMin: Number(chip.getAttribute('data-vg-time')) });
+  });
+  const vgDistItemsEl = document.getElementById('vgDistItems');
+  if (vgDistItemsEl) vgDistItemsEl.addEventListener('click', (e) => {
+    const chip = e && e.target && e.target.closest ? e.target.closest('[data-vg-ditem]') : null;
+    if (!chip) return;
+    voiceGuideToggleItem('dist', chip.getAttribute('data-vg-ditem'));
+  });
+  const vgTimeItemsEl = document.getElementById('vgTimeItems');
+  if (vgTimeItemsEl) vgTimeItemsEl.addEventListener('click', (e) => {
+    const chip = e && e.target && e.target.closest ? e.target.closest('[data-vg-titem]') : null;
+    if (!chip) return;
+    voiceGuideToggleItem('time', chip.getAttribute('data-vg-titem'));
+  });
+  const vgTestBtnEl = document.getElementById('vgTestBtn');
+  if (vgTestBtnEl) vgTestBtnEl.addEventListener('click', () => {
+    const text = voiceGuideSampleText();
+    voiceGuideSpeak(text);
+    const sum = document.getElementById('vgSummary');
+    if (sum) sum.textContent = voiceGuideSummaryText(getVoiceGuide()) + ` (테스트: ${text})`;
+  });
 
-  const prepTimeInput = document.getElementById('prepTargetTime');
-  const prepPaceInput = document.getElementById('prepTargetPace');
-  const prepPaceNotice = document.getElementById('prepPaceNotice');
-  const prepCheckNotice = document.getElementById('prepCheckNotice');
-  const prepCheckInput = document.getElementById('prepCheckInput');
-  let prepPlan = getPrepPlan();
-  let prepGels = getPrepGels();
-  let prepDrinks = getPrepDrinks();
-  let prepChecklist = getPrepChecklist();
-  let prepLongPrefs = getPrepLongPrefs();
-
-  function setPrepNotice(el, msg) {
-    if (!el) return;
-    el.textContent = msg || '';
-    el.classList.toggle('hidden', !msg);
+  /* ── 목표 거리·시간 설정 & 자동 종료 ── */
+  function runGoalSanitize(input) {
+    const src = (input && typeof input === 'object') ? input : {};
+    let distKm = (src.distKm == null || src.distKm === '') ? NaN : Number(src.distKm);
+    if (!Number.isFinite(distKm) || distKm <= 0) distKm = null;
+    else distKm = Math.min(100, Math.max(1, Math.round(distKm)));
+    let timeMin = (src.timeMin == null || src.timeMin === '') ? NaN : Number(src.timeMin);
+    if (!Number.isFinite(timeMin) || timeMin <= 0) timeMin = null;
+    else timeMin = Math.min(6000, Math.max(5, Math.round(timeMin / 5) * 5));
+    return { distKm: distKm, timeMin: timeMin, autoStop: !!src.autoStop };
   }
-  function renderPrepEventChips() {
-    const box = document.getElementById('prepEventChips');
-    if (box) box.querySelectorAll('button[data-prep-event]').forEach(b => {
-      const on = b.getAttribute('data-prep-event') === prepPlan.event;
-      b.classList.toggle('active', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    const unitBox = document.getElementById('prepUnitChips');
-    if (unitBox) unitBox.querySelectorAll('button[data-prep-unit]').forEach(b => {
-      const on = b.getAttribute('data-prep-unit') === prepPlan.unit;
-      b.classList.toggle('active', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
+  function getRunGoal() {
+    try {
+      const raw = localStorage.getItem(RUN_GOAL_KEY);
+      return runGoalSanitize(raw ? JSON.parse(raw) : null);
+    } catch (_) { return runGoalSanitize(null); }
   }
-  function renderPrepPlan(syncInputs) {
-    const ev = PREP_EVENT_MAP[prepPlan.event] || PREP_EVENTS[0];
-    if (syncInputs) {
-      if (prepTimeInput) prepTimeInput.value = fmtTime(prepPlan.targetSec);
-      if (prepPaceInput) prepPaceInput.value = prepFmtPaceInput(prepPlan.paceSec);
-    }
-    renderPrepEventChips();
-    const summary = document.getElementById('prepPaceSummary');
-    if (summary) summary.innerHTML = `${esc(ev.name)} · 목표 <strong>${fmtTime(prepPlan.targetSec)}</strong> · 페이스 <strong>${fmtPace(prepPlan.paceSec)}/km</strong>`;
-    const splitsEl = document.getElementById('prepSplits');
-    if (splitsEl) {
-      const pts = buildPrepSplits(prepPlan.event, prepPlan.targetSec, prepPlan.unit);
-      splitsEl.innerHTML = pts.map(p => `
-        <div class="prep-split-row ${p.kind}" data-km="${p.km}">
-          <span class="prep-split-km">${esc(p.label)}</span>
-          <span class="prep-split-time">${fmtTime(p.timeSec)}</span>
-        </div>`).join('');
-    }
+  function saveRunGoal(g) {
+    const clean = runGoalSanitize(g);
+    try { localStorage.setItem(RUN_GOAL_KEY, JSON.stringify(clean)); } catch (_) {}
+    return clean;
   }
-  function renderPrepGels() {
-    const modeBox = document.getElementById('prepGelModeChips');
-    if (modeBox) modeBox.querySelectorAll('button[data-gel-mode]').forEach(b => {
-      const on = b.getAttribute('data-gel-mode') === prepGels.mode;
-      b.classList.toggle('active', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    const everyBox = document.getElementById('prepGelEveryChips');
-    const cur = prepGels.mode === 'km' ? prepGels.kmEvery : prepGels.timeEvery;
-    if (everyBox) {
-      const opts = prepGels.mode === 'km' ? GEL_KM_OPTIONS : GEL_TIME_OPTIONS;
-      everyBox.innerHTML = opts.map(v => {
-        const label = prepGels.mode === 'km' ? `${v}km마다` : `${v}분마다`;
-        const on = v === cur;
-        return `<button class="chip${on ? ' active' : ''}" type="button" data-gel-every="${v}" aria-pressed="${on ? 'true' : 'false'}">${label}</button>`;
-      }).join('');
-    }
-    const ev = PREP_EVENT_MAP[prepPlan.event] || PREP_EVENTS[0];
-    const list = buildPrepGels(prepPlan, prepGels);
-    const summary = document.getElementById('prepGelSummary');
-    if (summary) {
-      const everyText = prepGels.mode === 'km' ? `${prepGels.kmEvery}km마다` : `${prepGels.timeEvery}분마다`;
-      summary.innerHTML = `${esc(ev.name)} · 목표 <strong>${fmtTime(prepPlan.targetSec)}</strong> · ${everyText} · 총 <strong>${list.length}개</strong>`;
-    }
-    const listEl = document.getElementById('prepGelList');
-    if (!listEl) return;
-    if (!list.length) {
-      listEl.innerHTML = `<div class="prep-empty">이 주기에는 섭취할 젤 구간이 없어요. 주기를 짧게 바꾸거나, 짧은 종목은 젤 없이 달려도 괜찮아요.</div>`;
-      return;
-    }
-    listEl.innerHTML = list.map(g => {
-      const whenMain = prepGels.mode === 'km' ? `${g.km} km` : fmtTime(g.timeSec);
-      const whenSub = prepGels.mode === 'km' ? `약 ${fmtTime(g.timeSec)}` : `약 ${g.km.toFixed(1)} km 지점`;
-      const voiceOn = prepVoiceOn('gel', g.key);
-      const voiceText = prepVoiceTextFor('gel', g);
-      const voiceDefault = prepGelDefaultVoiceText(g);
-      return `
-        <div class="prep-gel-item" data-gel-key="${esc(g.key)}">
-          <div class="prep-gel-main">
-            <span class="prep-gel-num">${g.index}</span>
-            <div class="prep-gel-when">
-              <strong>${esc(whenMain)}</strong>
-              <span class="quiet">${esc(whenSub)}</span>
-            </div>
-            <input class="input prep-gel-memo" type="text" maxlength="30" data-gel-memo="${esc(g.key)}" value="${esc(g.memo)}" placeholder="메모 (예: 카페인 젤)" aria-label="젤 ${g.index} 메모">
-          </div>
-          <div class="prep-voice-row" data-voice-kind="gel" data-voice-key="${esc(g.key)}">
-            <button type="button" class="prep-voice-toggle${voiceOn ? ' on' : ''}" role="switch" aria-checked="${voiceOn ? 'true' : 'false'}" data-voice-toggle="gel" data-voice-key="${esc(g.key)}" aria-label="젤 ${g.index} 음성 안내 ${voiceOn ? '끄기' : '켜기'}">
-              <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"></path></svg>
-              <span>${voiceOn ? '음성 ON' : '음성 OFF'}</span>
-            </button>
-            <button type="button" class="prep-voice-test" data-voice-test="gel" data-voice-key="${esc(g.key)}" aria-label="젤 ${g.index} 음성 미리듣기">🔊 테스트</button>
-            <input class="input prep-voice-text" type="text" maxlength="80" data-voice-text-kind="gel" data-voice-text-key="${esc(g.key)}" value="${esc(voiceText)}" placeholder="${esc(voiceDefault)}" aria-label="젤 ${g.index} 음성 멘트">
-          </div>
-        </div>`;
-    }).join('');
+  function runGoalSummaryText(g) {
+    if (!g || (g.distKm == null && g.timeMin == null)) return '목표 없이 측정해요. 목표 거리(1~100km)나 목표 시간(5~6000분, 5분 단위)을 넣으면 먼저 도달한 쪽에서 음성으로 알려드려요.';
+    const parts = [];
+    if (g.distKm != null) parts.push(`목표 거리 ${g.distKm}km`);
+    if (g.timeMin != null) parts.push(`목표 시간 ${g.timeMin}분`);
+    return `${parts.join(' · ')}${g.autoStop ? ' · 달성 시 자동 종료·저장' : ' · 달성 시 음성 안내만 하고 계속 측정'}`;
   }
-  function renderPrepDrinks() {
-    const stepBox = document.getElementById('prepDrinkStepChips');
-    if (stepBox) stepBox.querySelectorAll('button[data-drink-step]').forEach(b => {
-      const on = Number(b.getAttribute('data-drink-step')) === Number(prepDrinks.stepKm);
-      b.classList.toggle('active', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    const st = buildPrepDrinks(prepPlan, prepDrinks);
-    const counts = { water: 0, sports: 0, elec: 0 };
-    st.forEach(s => { DRINK_KIND_DEFS.forEach(k => { if (s[k.key]) counts[k.key]++; }); });
-    const summary = document.getElementById('prepDrinkSummary');
-    if (summary) {
-      summary.innerHTML = st.length
-        ? `급수 포인트 <strong>${st.length}곳</strong> · 물 <strong>${counts.water}</strong> · 스포츠음료 <strong>${counts.sports}</strong> · 전해질 <strong>${counts.elec}</strong>`
-        : `고른 간격에는 급수 포인트가 없어요. 간격을 2.5km나 1km로 바꿔 보세요.`;
+  function renderRunGoal() {
+    const g = getRunGoal();
+    const dEl = document.getElementById('goalDistInput');
+    const tEl = document.getElementById('goalTimeInput');
+    const aEl = document.getElementById('goalAutoStop');
+    if (dEl) dEl.value = g.distKm == null ? '' : String(g.distKm);
+    if (tEl) tEl.value = g.timeMin == null ? '' : String(g.timeMin);
+    if (aEl) aEl.checked = !!g.autoStop;
+    const hint = document.getElementById('goalHint');
+    if (hint) hint.textContent = runGoalSummaryText(g);
+    return g;
+  }
+  function gpsCheckGoal() {
+    const out = { spoken: '', autoStop: false };
+    if (!gps || gps.nativeState) return out;
+    const goal = getRunGoal();
+    if (goal.distKm == null && goal.timeMin == null) return out;
+    if (!gps.goalAnnounced) gps.goalAnnounced = {};
+    const elapsedMs = gpsActiveMs(gps);
+    let reached = '';
+    if (goal.distKm != null && !gps.goalAnnounced.dist && gps.distM >= goal.distKm * 1000) {
+      gps.goalAnnounced.dist = true;
+      reached = `목표 거리 ${goal.distKm}킬로미터를 달성했습니다.`;
+    } else if (goal.timeMin != null && !gps.goalAnnounced.time && elapsedMs >= goal.timeMin * 60000) {
+      gps.goalAnnounced.time = true;
+      reached = `목표 시간 ${goal.timeMin}분을 달성했습니다.`;
     }
-    const listEl = document.getElementById('prepDrinkList');
-    if (!listEl) return;
-    if (!st.length) {
-      listEl.innerHTML = `<div class="prep-empty">이번 종목·간격에서는 급수 포인트가 없어요. 간격을 2.5km나 1km로 바꿔 보세요.</div>`;
-      return;
-    }
-    listEl.innerHTML = st.map(s => {
-      const sk = String(s.key);
-      const vOn = prepVoiceOn('drink', sk);
-      const vText = prepVoiceTextFor('drink', s);
-      const vDefault = prepDrinkDefaultVoiceText(s);
-      return `
-      <div class="prep-drink-item" data-drink-km="${s.key}">
-        <div class="prep-drink-top">
-          <div class="prep-drink-when">
-            <strong>${s.km} km</strong>
-            <span class="quiet">${fmtTime(s.timeSec)}</span>
-          </div>
-          <div class="prep-drink-toggles">
-            ${DRINK_KIND_DEFS.map(k => {
-              const on = !!s[k.key];
-              return `<button type="button" class="prep-toggle${on ? ' on' : ''}" data-drink-km="${s.key}" data-drink-kind="${k.key}" aria-pressed="${on ? 'true' : 'false'}">
-                <svg class="glyph" aria-hidden="true"><use href="#glyph-${k.glyph}"></use></svg><span>${k.label}</span>
-              </button>`;
-            }).join('')}
-          </div>
-        </div>
-        <div class="prep-voice-row" data-voice-kind="drink" data-voice-key="${sk}">
-          <button type="button" class="prep-voice-toggle${vOn ? ' on' : ''}" role="switch" aria-checked="${vOn ? 'true' : 'false'}" data-voice-toggle="drink" data-voice-key="${sk}" aria-label="${s.km}킬로미터 급수 음성 안내 ${vOn ? '끄기' : '켜기'}">
-            <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"></path></svg>
-            <span>${vOn ? '음성 ON' : '음성 OFF'}</span>
-          </button>
-          <button type="button" class="prep-voice-test" data-voice-test="drink" data-voice-key="${sk}" aria-label="${s.km}킬로미터 급수 음성 미리듣기">🔊 테스트</button>
-          <input class="input prep-voice-text" type="text" maxlength="80" data-voice-text-kind="drink" data-voice-text-key="${sk}" value="${esc(vText)}" placeholder="${esc(vDefault)}" aria-label="${s.km}킬로미터 급수 음성 멘트">
-        </div>
-      </div>`;
-    }).join('');
+    if (!reached) return out;
+    out.spoken = goal.autoStop ? reached + ' 기록을 종료합니다.' : reached + ' 계속 달려볼게요.';
+    out.autoStop = !!goal.autoStop;
+    splitTtsSpeak(out.spoken);
+    return out;
   }
-  function renderPrepChecklist() {
-    const total = prepChecklist.length;
-    const done = prepChecklist.filter(it => it.checked).length;
-    const pct = total ? Math.round((done / total) * 100) : 0;
-    const summary = document.getElementById('prepCheckSummary');
-    if (summary) summary.innerHTML = total
-      ? `준비물 <strong>${done} / ${total}</strong> 체크 · 남은 <strong>${total - done}</strong>개`
-      : `준비물이 아직 없어요. 아래에서 직접 추가해 보세요.`;
-    const bar = document.getElementById('prepCheckBar');
-    if (bar) bar.setAttribute('aria-valuenow', String(pct));
-    const fill = document.getElementById('prepCheckBarFill');
-    if (fill) fill.setAttribute('style', `width:${pct}%;`);
-    const listEl = document.getElementById('prepCheckList');
-    if (!listEl) return;
-    if (!total) { listEl.innerHTML = `<div class="prep-empty">목록이 비어 있어요. 아래에서 직접 추가해 보세요.</div>`; return; }
-    listEl.innerHTML = prepChecklist.map(it => `
-      <div class="prep-check-item${it.checked ? ' done' : ''}" data-check-id="${esc(it.id)}">
-        <button type="button" class="prep-check-main" role="checkbox" aria-checked="${it.checked ? 'true' : 'false'}" data-check-toggle="${esc(it.id)}" aria-label="${esc(it.text)}">
-          <span class="prep-check-box"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
-          <span class="prep-check-text">${esc(it.text)}</span>
-        </button>
-        <button type="button" class="icon-btn prep-check-del" data-check-del="${esc(it.id)}" aria-label="${esc(it.text)} 삭제">
-          <svg class="glyph" aria-hidden="true"><use href="#glyph-trash"></use></svg>
-        </button>
-      </div>`).join('');
-  }
-  function prepFmtDate(iso) {
-    const d = new Date(iso);
-    if (isNaN(d.getTime())) return '';
-    return `${d.getFullYear()}.${pad2(d.getMonth() + 1)}.${pad2(d.getDate())} (${PREP_DAYS[d.getDay()]})`;
-  }
-  function renderPrepLong() {
-    const minBox = document.getElementById('prepLongMinChips');
-    if (minBox) minBox.querySelectorAll('button[data-long-min]').forEach(b => {
-      const on = Number(b.getAttribute('data-long-min')) === Number(prepLongPrefs.minKm);
-      b.classList.toggle('active', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    const sum = computePrepLongSummary(prepGetRuns(), prepLongPrefs.minKm, new Date());
-    const metricsEl = document.getElementById('prepLongMetrics');
-    if (metricsEl) {
-      const latest = sum.latestLong;
-      let trendTxt = '비교할 이전 기록 없음';
-      if (sum.trendSec != null) {
-        if (sum.trendSec > 0) trendTxt = `이전보다 ${sum.trendSec}초 빨라짐`;
-        else if (sum.trendSec < 0) trendTxt = `이전보다 ${Math.abs(sum.trendSec)}초 느려짐`;
-        else trendTxt = '이전과 같은 페이스';
+  function gpsCheckVoiceGuide() {
+    if (!gps || gps.nativeState || gps.paused) return [];
+    if (!splitTtsEnabled()) return [];
+    const guide = getVoiceGuide();
+    const spoken = [];
+    const elapsedMs = gpsActiveMs(gps);
+    const elapsedSec = elapsedMs / 1000;
+    const distKm = gps.distM / 1000;
+    if (guide.distOn && guide.distKm > 0) {
+      while (distKm >= (gps.guideKm || 0) + guide.distKm) {
+        gps.guideKm = (gps.guideKm || 0) + guide.distKm;
+        const km = gps.guideKm;
+        const paceSec = km > 0 ? elapsedSec / km : 0;
+        const sp = gps.splits.length ? gps.splits[gps.splits.length - 1] : null;
+        const splitSec = (sp && Number(sp.km) === km) ? (Number(sp.splitSec) || 0) : 0;
+        const text = voiceGuideDistText(km, elapsedSec, paceSec, splitSec, gps.gainM, guide.distItems);
+        if (text) { splitTtsSpeak(text); spoken.push(text); }
       }
-      metricsEl.innerHTML = `
-        <div class="prep-metric">
-          <div class="metric-label">이번 달 총 거리</div>
-          <div class="metric-val">${fmtKm(sum.month.km)} km</div>
-          <div class="prep-metric-sub">${sum.month.count}회 · 장거리 ${sum.month.longCount}회</div>
-        </div>
-        <div class="prep-metric">
-          <div class="metric-label">장거리 훈련 (${sum.minKm}km+)</div>
-          <div class="metric-val">${sum.longCount}회</div>
-          <div class="prep-metric-sub">총 ${fmtKm(sum.longKm)} km</div>
-        </div>
-        <div class="prep-metric">
-          <div class="metric-label">최근 장거리 페이스</div>
-          <div class="metric-val">${latest ? fmtPace(sum.latestLongPace) + '/km' : '-'}</div>
-          <div class="prep-metric-sub">${latest ? trendTxt : '장거리 기록 없음'}</div>
-        </div>`;
     }
-    const monthlyEl = document.getElementById('prepLongMonthly');
-    if (monthlyEl) {
-      const maxKm = Math.max.apply(null, sum.monthly.map(m => m.km).concat([1]));
-      monthlyEl.innerHTML = `<div class="rec-monthly-title">최근 6개월 월간 거리</div>` + sum.monthly.map(m => `
-        <div class="prep-long-month" data-month="${m.key}">
-          <div class="prep-long-month-top">
-            <span class="prep-month-label">${m.label}</span>
-            <span class="prep-long-month-val">${fmtKm(m.km)} km</span>
-            <span class="prep-long-month-long">장거리 ${m.longCount}회</span>
-            <span class="quiet">평균 ${m.pace > 0 ? fmtPace(m.pace) + '/km' : '-'}</span>
-          </div>
-          <div class="bar"><div class="bar-fill" style="width:${m.km > 0 ? Math.max(4, Math.round((m.km / maxKm) * 100)) : 0}%;"></div></div>
-        </div>`).join('');
+    if (guide.timeOn && guide.timeMin > 0) {
+      const stepSec = guide.timeMin * 60;
+      while (elapsedSec >= (gps.guideTimeSec || 0) + stepSec) {
+        gps.guideTimeSec = (gps.guideTimeSec || 0) + stepSec;
+        const min = Math.round(gps.guideTimeSec / 60);
+        const paceSec = distKm > 0 ? elapsedSec / distKm : 0;
+        const text = voiceGuideTimeText(min, elapsedSec, distKm, paceSec, gps.gainM, guide.timeItems);
+        if (text) { splitTtsSpeak(text); spoken.push(text); }
+      }
     }
-    const countEl = document.getElementById('prepLongCount');
-    if (countEl) countEl.textContent = `${sum.longCount}회 · ${fmtKm(sum.longKm)} km`;
-    const listEl = document.getElementById('prepLongList');
-    if (!listEl) return;
-    if (!sum.longs.length) {
-      listEl.innerHTML = `<div class="prep-empty">${sum.minKm}km 이상 장거리 기록이 아직 없어요. 기준을 낮추거나 러닝을 기록하면 여기에 모여요.</div>`;
-      return;
+    const goalOut = gpsCheckGoal();
+    if (goalOut.spoken) spoken.push(goalOut.spoken);
+    if (goalOut.autoStop) {
+      try { stopGps(); } catch (_) {}
     }
-    listEl.innerHTML = sum.longs.map(r => {
-      const dur = Math.max(0, Number(r.duration) || 0);
-      const pace = Number(r.pace) > 0 ? Math.round(Number(r.pace)) : (dur > 0 ? Math.round(dur / Number(r.dist)) : 0);
-      return `
-        <div class="prep-long-item" data-run-id="${esc(r.id || '')}">
-          <div class="prep-long-item-top">
-            <span class="run-date">${esc(prepFmtDate(r.date))}</span>
-            <span class="prep-long-dist">${Number(r.dist).toFixed(2)} km</span>
-          </div>
-          <div class="prep-long-item-sub quiet">${fmtTime(dur)} · ${pace > 0 ? fmtPace(pace) + '/km' : '-'}${r.shoeName ? ' · ' + esc(r.shoeName) : ''}${r.note ? ' · ' + esc(r.note) : ''}</div>
-        </div>`;
-    }).join('');
+    return spoken;
   }
-  function renderPrep() {
-    renderPrepPlan(true);
-    renderPrepGels();
-    renderPrepDrinks();
-    renderPrepVoiceMaster();
-    renderPrepChecklist();
-    renderPrepLong();
-  }
-  function renderPrepPlanDeps() {
-    renderPrepPlan(false);
-    renderPrepGels();
-    renderPrepDrinks();
-    renderPrepVoiceMaster();
-  }
-
-  const prepEventBox = document.getElementById('prepEventChips');
-  if (prepEventBox) prepEventBox.addEventListener('click', (e) => {
-    const btn = e.target.closest('button[data-prep-event]');
-    if (!btn) return;
-    const key = btn.getAttribute('data-prep-event');
-    if (!PREP_EVENT_MAP[key]) return;
-    prepPlan.event = key;
-    prepPlan.targetSec = Math.max(1, Math.round(prepPlan.paceSec * PREP_EVENT_MAP[key].dist));
-    savePrepPlan(prepPlan);
-    setPrepNotice(prepPaceNotice, '');
-    if (prepTimeInput) prepTimeInput.value = fmtTime(prepPlan.targetSec);
-    if (prepPaceInput) prepPaceInput.value = prepFmtPaceInput(prepPlan.paceSec);
-    renderPrepPlanDeps();
+  const goalDistInputEl = document.getElementById('goalDistInput');
+  if (goalDistInputEl) goalDistInputEl.addEventListener('change', () => {
+    const raw = String(goalDistInputEl.value == null ? '' : goalDistInputEl.value).trim();
+    const cur = getRunGoal();
+    let distKm = raw === '' ? null : Number(raw);
+    if (distKm != null && Number.isFinite(distKm) && distKm > 0) {
+      if (distKm < 1) distKm = 1; else if (distKm > 100) distKm = 100; else distKm = Math.round(distKm);
+    } else distKm = null;
+    saveRunGoal({ distKm: distKm, timeMin: cur.timeMin, autoStop: cur.autoStop });
+    renderRunGoal();
+    if (gps && gps.native) { try { gpsPushVoiceConfig(); } catch (_) {} }
   });
-  const prepUnitBox = document.getElementById('prepUnitChips');
-  if (prepUnitBox) prepUnitBox.addEventListener('click', (e) => {
-    const btn = e.target.closest('button[data-prep-unit]');
-    if (!btn) return;
-    const u = btn.getAttribute('data-prep-unit');
-    if (PREP_UNITS.indexOf(u) < 0) return;
-    prepPlan.unit = u;
-    savePrepPlan(prepPlan);
-    renderPrepPlan(false);
+  const goalTimeInputEl = document.getElementById('goalTimeInput');
+  if (goalTimeInputEl) goalTimeInputEl.addEventListener('change', () => {
+    const raw = String(goalTimeInputEl.value == null ? '' : goalTimeInputEl.value).trim();
+    const cur = getRunGoal();
+    let timeMin = raw === '' ? null : Number(raw);
+    if (timeMin != null && Number.isFinite(timeMin) && timeMin > 0) {
+      timeMin = Math.min(6000, Math.max(5, Math.round(timeMin / 5) * 5));
+    } else timeMin = null;
+    saveRunGoal({ distKm: cur.distKm, timeMin: timeMin, autoStop: cur.autoStop });
+    renderRunGoal();
+    if (gps && gps.native) { try { gpsPushVoiceConfig(); } catch (_) {} }
   });
-  if (prepTimeInput) {
-    prepTimeInput.addEventListener('input', () => {
-      const sec = parsePrepTime(prepTimeInput.value);
-      if (!Number.isFinite(sec)) return;
-      prepPlan.targetSec = sec;
-      prepPlan.paceSec = Math.max(1, Math.round(sec / PREP_EVENT_MAP[prepPlan.event].dist));
-      if (prepPaceInput) prepPaceInput.value = prepFmtPaceInput(prepPlan.paceSec);
-      savePrepPlan(prepPlan);
-      setPrepNotice(prepPaceNotice, '');
-      renderPrepPlanDeps();
-    });
-    prepTimeInput.addEventListener('change', () => {
-      if (!Number.isFinite(parsePrepTime(prepTimeInput.value))) {
-        setPrepNotice(prepPaceNotice, '목표 완주 시간을 "3:30:00" 또는 "25:00" 형식으로 입력해 주세요.');
-      } else {
-        setPrepNotice(prepPaceNotice, '');
-      }
-    });
-  }
-  if (prepPaceInput) {
-    prepPaceInput.addEventListener('input', () => {
-      const p = parsePrepPace(prepPaceInput.value);
-      if (!Number.isFinite(p)) return;
-      prepPlan.paceSec = p;
-      prepPlan.targetSec = Math.max(1, Math.round(p * PREP_EVENT_MAP[prepPlan.event].dist));
-      if (prepTimeInput) prepTimeInput.value = fmtTime(prepPlan.targetSec);
-      savePrepPlan(prepPlan);
-      setPrepNotice(prepPaceNotice, '');
-      renderPrepPlanDeps();
-    });
-    prepPaceInput.addEventListener('change', () => {
-      if (!Number.isFinite(parsePrepPace(prepPaceInput.value))) {
-        setPrepNotice(prepPaceNotice, '목표 페이스를 "4:58" 형식(분:초/km)으로 입력해 주세요.');
-      } else {
-        setPrepNotice(prepPaceNotice, '');
-      }
-    });
-  }
-
-  const prepGelModeBox = document.getElementById('prepGelModeChips');
-  if (prepGelModeBox) prepGelModeBox.addEventListener('click', (e) => {
-    const btn = e.target.closest('button[data-gel-mode]');
-    if (!btn) return;
-    const m = btn.getAttribute('data-gel-mode');
-    if (m !== 'time' && m !== 'km') return;
-    prepGels.mode = m;
-    savePrepGels(prepGels);
-    renderPrepGels();
-  });
-  const prepGelEveryBox = document.getElementById('prepGelEveryChips');
-  if (prepGelEveryBox) prepGelEveryBox.addEventListener('click', (e) => {
-    const btn = e.target.closest('button[data-gel-every]');
-    if (!btn) return;
-    const v = Number(btn.getAttribute('data-gel-every'));
-    if (prepGels.mode === 'km') {
-      if (GEL_KM_OPTIONS.indexOf(v) < 0) return;
-      prepGels.kmEvery = v;
-    } else {
-      if (GEL_TIME_OPTIONS.indexOf(v) < 0) return;
-      prepGels.timeEvery = v;
-    }
-    savePrepGels(prepGels);
-    renderPrepGels();
-  });
-  const prepGelList = document.getElementById('prepGelList');
-  if (prepGelList) prepGelList.addEventListener('input', (e) => {
-    const input = e.target && e.target.closest ? e.target.closest('.prep-gel-memo') : null;
-    if (!input) return;
-    const key = input.getAttribute('data-gel-memo');
-    if (!key) return;
-    const val = String(input.value || '').slice(0, 30);
-    if (val.trim()) prepGels.memos[key] = val;
-    else delete prepGels.memos[key];
-    savePrepGels(prepGels);
-  });
-
-  if (prepGelList) {
-    prepGelList.addEventListener('click', (e) => {
-      const tgl = e.target && e.target.closest ? e.target.closest('button[data-voice-toggle]') : null;
-      if (tgl) {
-        const kind = tgl.getAttribute('data-voice-toggle');
-        const key = tgl.getAttribute('data-voice-key');
-        if (kind !== 'gel' || !key) return;
-        prepVoiceSetOn('gel', key, !prepVoiceOn('gel', key));
-        renderPrepGels();
-        renderPrepVoiceMaster();
-        return;
-      }
-      const tst = e.target && e.target.closest ? e.target.closest('button[data-voice-test]') : null;
-      if (tst) {
-        const kind = tst.getAttribute('data-voice-test');
-        const key = tst.getAttribute('data-voice-key');
-        if (kind === 'gel' && key) prepVoicePreview('gel', key);
-      }
-    });
-    prepGelList.addEventListener('input', (e) => {
-      const input = e.target && e.target.closest ? e.target.closest('.prep-voice-text') : null;
-      if (!input) return;
-      const kind = input.getAttribute('data-voice-text-kind');
-      const key = input.getAttribute('data-voice-text-key');
-      if (kind !== 'gel' || !key) return;
-      prepVoiceSetText('gel', key, input.value);
-    });
-  }
-
-  const prepVoiceMasterBtn = document.getElementById('prepVoiceMaster');
-  if (prepVoiceMasterBtn) prepVoiceMasterBtn.addEventListener('click', () => {
-    prepVoiceMasterOn = !prepVoiceMasterOn;
-    savePrepVoiceMaster(prepVoiceMasterOn);
-    renderPrepVoiceMaster();
-  });
-
-  const prepDrinkStepBox = document.getElementById('prepDrinkStepChips');
-  if (prepDrinkStepBox) prepDrinkStepBox.addEventListener('click', (e) => {
-    const btn = e.target.closest('button[data-drink-step]');
-    if (!btn) return;
-    const v = Number(btn.getAttribute('data-drink-step'));
-    if (DRINK_STEPS.indexOf(v) < 0) return;
-    prepDrinks.stepKm = v;
-    savePrepDrinks(prepDrinks);
-    renderPrepDrinks();
-  });
-  const prepDrinkList = document.getElementById('prepDrinkList');
-  if (prepDrinkList) prepDrinkList.addEventListener('click', (e) => {
-    const btn = e.target.closest('button[data-drink-kind]');
-    if (!btn) return;
-    const kmKey = btn.getAttribute('data-drink-km');
-    const kind = btn.getAttribute('data-drink-kind');
-    if (!kmKey || ['water', 'sports', 'elec'].indexOf(kind) < 0) return;
-    const cur = prepDrinks.stations[kmKey]
-      ? { water: !!prepDrinks.stations[kmKey].water, sports: !!prepDrinks.stations[kmKey].sports, elec: !!prepDrinks.stations[kmKey].elec }
-      : { water: true, sports: false, elec: false };
-    cur[kind] = !cur[kind];
-    prepDrinks.stations[kmKey] = cur;
-    savePrepDrinks(prepDrinks);
-    renderPrepDrinks();
-  });
-
-  if (prepDrinkList) {
-    prepDrinkList.addEventListener('click', (e) => {
-      const tgl = e.target && e.target.closest ? e.target.closest('button[data-voice-toggle]') : null;
-      if (tgl) {
-        const kind = tgl.getAttribute('data-voice-toggle');
-        const key = tgl.getAttribute('data-voice-key');
-        if (kind !== 'drink' || !key) return;
-        prepVoiceSetOn('drink', key, !prepVoiceOn('drink', key));
-        renderPrepDrinks();
-        renderPrepVoiceMaster();
-        return;
-      }
-      const tst = e.target && e.target.closest ? e.target.closest('button[data-voice-test]') : null;
-      if (tst) {
-        const kind = tst.getAttribute('data-voice-test');
-        const key = tst.getAttribute('data-voice-key');
-        if (kind === 'drink' && key) prepVoicePreview('drink', key);
-      }
-    });
-    prepDrinkList.addEventListener('input', (e) => {
-      const input = e.target && e.target.closest ? e.target.closest('.prep-voice-text') : null;
-      if (!input) return;
-      const kind = input.getAttribute('data-voice-text-kind');
-      const key = input.getAttribute('data-voice-text-key');
-      if (kind !== 'drink' || !key) return;
-      prepVoiceSetText('drink', key, input.value);
-    });
-  }
-
-  const prepCheckList = document.getElementById('prepCheckList');
-  if (prepCheckList) prepCheckList.addEventListener('click', (e) => {
-    const del = e.target.closest('button[data-check-del]');
-    if (del) {
-      const id = del.getAttribute('data-check-del');
-      prepChecklist = prepChecklist.filter(it => it.id !== id);
-      savePrepChecklist(prepChecklist);
-      setPrepNotice(prepCheckNotice, '');
-      renderPrepChecklist();
-      return;
-    }
-    const tog = e.target.closest('button[data-check-toggle]');
-    if (!tog) return;
-    const id = tog.getAttribute('data-check-toggle');
-    const item = prepChecklist.find(it => it.id === id);
-    if (!item) return;
-    item.checked = !item.checked;
-    savePrepChecklist(prepChecklist);
-    renderPrepChecklist();
-  });
-  const prepCheckForm = document.getElementById('prepCheckForm');
-  if (prepCheckForm) prepCheckForm.addEventListener('submit', (e) => {
-    if (e.preventDefault) e.preventDefault();
-    const text = String(prepCheckInput ? prepCheckInput.value : '').trim().replace(/\s+/g, ' ').slice(0, 40);
-    if (!text) { setPrepNotice(prepCheckNotice, '준비물 이름을 입력해 주세요.'); return; }
-    if (prepChecklist.some(it => it.text === text)) { setPrepNotice(prepCheckNotice, '이미 목록에 있는 준비물이에요.'); return; }
-    prepChecklist.push({ id: 'chk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), text, checked: false });
-    savePrepChecklist(prepChecklist);
-    if (prepCheckInput) prepCheckInput.value = '';
-    setPrepNotice(prepCheckNotice, '');
-    renderPrepChecklist();
-  });
-
-  const prepLongMinBox = document.getElementById('prepLongMinChips');
-  if (prepLongMinBox) prepLongMinBox.addEventListener('click', (e) => {
-    const btn = e.target.closest('button[data-long-min]');
-    if (!btn) return;
-    const v = Number(btn.getAttribute('data-long-min'));
-    if (PREP_LONG_OPTIONS.indexOf(v) < 0) return;
-    prepLongPrefs.minKm = v;
-    savePrepLongPrefs(prepLongPrefs);
-    renderPrepLong();
+  const goalAutoStopEl = document.getElementById('goalAutoStop');
+  if (goalAutoStopEl) goalAutoStopEl.addEventListener('change', () => {
+    const cur = getRunGoal();
+    saveRunGoal({ distKm: cur.distKm, timeMin: cur.timeMin, autoStop: !!goalAutoStopEl.checked });
+    renderRunGoal();
+    if (gps && gps.native) { try { gpsPushVoiceConfig(); } catch (_) {} }
   });
 
   /* ───────────── 마라톤 대회 탭 (2026.12.23 기준 공개 일정) ─────────────
@@ -9660,7 +9234,7 @@ html, body {
     const jobs = [
       () => renderRegionFilters(), () => render(), () => renderShoes(), () => renderGpsShoeSelect(),
       () => renderRecordShoeSelect(), () => renderRecords(), () => renderInstaRunSelect(), () => renderInstaFeed(),
-      () => renderRaces(), () => renderRaceNews(), () => renderPrep(), () => renderHeroDday(), () => renderRepTitle(),
+      () => renderRaces(), () => renderRaceNews(), () => renderVoiceGuide(), () => renderRunGoal(), () => renderHeroDday(), () => renderRepTitle(), () => renderEmblems(),
       () => renderGpsSplitToggle(), () => updateInstaPreview()
     ];
     jobs.forEach(fn => { try { fn(); } catch (_) {} });
@@ -9778,6 +9352,12 @@ html, body {
     chartDistSvg: recChartDistSvg,
     chartPaceSvg: recChartPaceSvg,
     renderCalendar: renderRecordsCalendar,
+    renderEmblems: renderEmblems,
+    openDetail: openRunDetail,
+    closeDetail: closeRunDetail,
+    deleteRun: deleteRunById,
+    summaryCard: recSummaryCardHtml,
+    detailHtml: buildRunDetailHtml,
     calState: function () { return REC_CAL_STATE; },
     heat: recCalHeat,
     recentRuns: recRecentRuns,
@@ -9826,24 +9406,29 @@ html, body {
     maybeRefresh: maybeRefreshRaceData,
     statusText: function () { var el = document.getElementById('raceDataStatus'); return el ? el.textContent : ''; }
   };
-  window.__rcPrep = {
-    events: PREP_EVENTS,
-    parseTime: parsePrepTime,
-    parsePace: parsePrepPace,
-    fmtPaceInput: prepFmtPaceInput,
-    buildSplits: buildPrepSplits,
-    buildGels: buildPrepGels,
-    buildDrinks: buildPrepDrinks,
-    defaultChecklist: prepDefaultChecklist,
-    allRuns: prepGetRuns,
-    longSummary: computePrepLongSummary,
-    voiceMaster: function () { return prepVoiceMasterOn; },
-    voiceOn: prepVoiceOn,
-    voiceText: prepVoiceTextNow,
-    gelDefaultText: prepGelDefaultVoiceText,
-    drinkDefaultText: prepDrinkDefaultVoiceText,
-    voiceSpeak: prepVoiceSpeak,
-    checkVoiceTriggers: prepCheckVoiceTriggers,
+  window.__rcVoiceGuide = {
+    key: VOICE_GUIDE_KEY,
+    defaultConfig: VOICE_GUIDE_DEFAULT,
+    distOptions: VOICE_GUIDE_DIST_OPTIONS,
+    timeOptions: VOICE_GUIDE_TIME_OPTIONS,
+    distItems: VOICE_GUIDE_DIST_ITEM_KEYS,
+    timeItems: VOICE_GUIDE_TIME_ITEM_KEYS,
+    get: getVoiceGuide,
+    save: saveVoiceGuide,
+    render: renderVoiceGuide,
+    distText: voiceGuideDistText,
+    timeText: voiceGuideTimeText,
+    sample: voiceGuideSampleText,
+    summary: voiceGuideSummaryText,
+    checkTriggers: gpsCheckVoiceGuide,
+    goalKey: RUN_GOAL_KEY,
+    goalDefault: RUN_GOAL_DEFAULT,
+    getGoal: getRunGoal,
+    saveGoal: saveRunGoal,
+    renderGoal: renderRunGoal,
+    goalSummary: runGoalSummaryText,
+    checkGoal: gpsCheckGoal,
+    speak: voiceGuideSpeak,
     lastSpoken: ''
   };
   window.__rcGps = {
@@ -9862,7 +9447,9 @@ html, body {
     signal: function () { return gpsSignalInfo(gps ? gps.lastAcc : null); },
     applyNativeState: applyNativeState,
     pushVoiceConfig: gpsPushVoiceConfig,
-    collectVoiceTriggers: collectNativeVoiceTriggers,
+    collectVoiceGuide: collectNativeVoiceGuide,
+    collectGoal: collectNativeGoal,
+    checkGuide: gpsCheckVoiceGuide,
     ingestPending: ingestPendingNativeRun,
     recordSplits: gpsRecordSplits,
     buildRecord: buildRunRecord,
@@ -9893,6 +9480,9 @@ html, body {
   renderGpsSplitToggle();
   backupInit();
   renderRepTitle();
+  renderVoiceGuide();
+  renderRunGoal();
+  renderEmblems();
   seedEmblemNotified();
   bootNativeTracking();
 })();

@@ -10,14 +10,19 @@ import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.media.AudioAttributes
+import android.media.AudioFocusRequest
+import android.media.AudioManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
+import android.os.Handler
+import android.os.Looper
 import android.os.PowerManager
 import android.provider.MediaStore
 import android.provider.Settings
 import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
 import android.util.Base64
 import android.util.Log
 import android.view.View
@@ -77,6 +82,13 @@ class MainActivity : AppCompatActivity() {
     private var tts: TextToSpeech? = null
     private var ttsReady: Boolean = false
     private var pendingTtsText: String? = null
+
+    // v1.0.10: TTS 발화 중 미디어 볼륨 자동 낮춤(오디오 포커스 더킹)
+    private val duckHandler = Handler(Looper.getMainLooper())
+    private var audioManager: AudioManager? = null
+    private var duckFocusRequest: AudioFocusRequest? = null
+    private var duckFocusHeld: Boolean = false
+    private val duckTimeoutRunnable = Runnable { releaseDuck() }
 
     // 런타임 권한 처리 상태
     private var pendingGeoCallback: GeolocationPermissions.Callback? = null
@@ -182,6 +194,7 @@ class MainActivity : AppCompatActivity() {
         webView = findViewById(R.id.webView)
         progressBar = findViewById(R.id.progressBar)
         healthManager = HealthConnectManager(applicationContext)
+        audioManager = getSystemService(Context.AUDIO_SERVICE) as? AudioManager
         initTts()
 
         RunningForegroundService.onLocation = { payload ->
@@ -243,6 +256,17 @@ class MainActivity : AppCompatActivity() {
                             )
                         } catch (_: Exception) {
                         }
+                        try {
+                            engine?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+                                override fun onStart(utteranceId: String?) {}
+                                override fun onDone(utteranceId: String?) { releaseDuck() }
+                                @Deprecated("Deprecated in Java")
+                                override fun onError(utteranceId: String?) { releaseDuck() }
+                                override fun onError(utteranceId: String?, errorCode: Int) { releaseDuck() }
+                                override fun onStop(utteranceId: String?, interrupted: Boolean) { releaseDuck() }
+                            })
+                        } catch (_: Exception) {
+                        }
                         val pending = pendingTtsText
                         pendingTtsText = null
                         if (!pending.isNullOrBlank()) speakNow(pending)
@@ -274,9 +298,52 @@ class MainActivity : AppCompatActivity() {
 
     private fun speakNow(text: String) {
         try {
+            requestDuckForSpeech(text)
             tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "urirun_tts_${System.currentTimeMillis()}")
         } catch (e: Exception) {
+            releaseDuck()
             Log.w(TAG, "TextToSpeech speak failed", e)
+        }
+    }
+
+    /* ───────────── v1.0.10: 음성 안내 중 미디어 볼륨 자동 낮춤(오디오 포커스 더킹) ───────────── */
+
+    private fun requestDuckForSpeech(text: String) {
+        try {
+            val am = audioManager ?: (getSystemService(Context.AUDIO_SERVICE) as? AudioManager)?.also { audioManager = it } ?: return
+            if (!duckFocusHeld && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                val req = duckFocusRequest ?: AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
+                    .setAudioAttributes(
+                        AudioAttributes.Builder()
+                            .setUsage(AudioAttributes.USAGE_MEDIA)
+                            .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                            .build()
+                    )
+                    .setAcceptsDelayedFocusGain(false)
+                    .setWillPauseWhenDucked(false)
+                    .setOnAudioFocusChangeListener { }
+                    .build()
+                    .also { duckFocusRequest = it }
+                duckFocusHeld = am.requestAudioFocus(req) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
+            }
+            duckHandler.removeCallbacks(duckTimeoutRunnable)
+            val timeout = (4000L + text.length * 180L).coerceAtMost(15_000L)
+            duckHandler.postDelayed(duckTimeoutRunnable, timeout)
+        } catch (_: Exception) {
+        }
+    }
+
+    private fun releaseDuck() {
+        try {
+            duckHandler.removeCallbacks(duckTimeoutRunnable)
+            if (duckFocusHeld && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                val am = audioManager
+                val req = duckFocusRequest
+                if (am != null && req != null) am.abandonAudioFocusRequest(req)
+            }
+        } catch (_: Exception) {
+        } finally {
+            duckFocusHeld = false
         }
     }
 
@@ -291,6 +358,7 @@ class MainActivity : AppCompatActivity() {
             tts?.shutdown()
         } catch (_: Exception) {
         }
+        releaseDuck()
         tts = null
         ttsReady = false
         pendingTtsText = null
@@ -869,7 +937,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        /** 보급 음성 안내 문장을 한국어 TTS로 또박또박 읽어 줌 */
+        /** 음성 안내 문장을 한국어 TTS로 읽어 줌 (발화 중에는 미디어 볼륨을 자동으로 낮춤) */
         @JavascriptInterface
         fun speak(text: String) {
             runOnUiThread { speakWithTts(text) }

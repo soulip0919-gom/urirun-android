@@ -14,6 +14,8 @@ import android.content.pm.ServiceInfo
 import android.location.Location
 import android.location.LocationManager
 import android.media.AudioAttributes
+import android.media.AudioFocusRequest
+import android.media.AudioManager
 import android.os.Build
 import android.os.Handler
 import android.os.IBinder
@@ -21,6 +23,7 @@ import android.os.Looper
 import android.os.PowerManager
 import android.os.SystemClock
 import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
@@ -79,6 +82,34 @@ class RunningForegroundService : Service() {
     private var lastAcc = 0.0
     private var lastProvider = ""
     private var fixCount = 0
+    // v1.0.10: 거리·고도 필터 상태
+    private var fixElapsedMs = 0L          // 마지막으로 거리 누적에 채택한 위치의 elapsedRealtimeNanos(ms)
+    private var lastGpsFixRealtime = 0L    // 마지막 GPS_PROVIDER 위치 수신 시각(elapsedRealtime)
+    private var altSmooth: Double? = null  // 고도 EMA
+    private var altRef: Double? = null     // dead-band 기준 고도
+    private var smoothLat = 0.0             // 거리 누적용 α-β 필터 좌표
+    private var smoothLng = 0.0
+    private var hasSmooth = false
+    private var velLat = 0.0                // 필터 속도 성분(위치/스텝)
+    private var velLng = 0.0
+    private var velReady = false
+    // v1.0.10: 음성 안내·목표 설정
+    private var guideDistOn = true
+    private var guideDistKm = 1
+    private var guideDistItems = listOf("dist", "pace")
+    private var guideTimeOn = false
+    private var guideTimeMin = 10
+    private var guideTimeItems = listOf("time", "dist", "pace")
+    private var guideKmDone = 0
+    private var guideTimeSecDone = 0L
+    private var goalDistKm = 0.0
+    private var goalTimeMin = 0
+    private var goalAutoStop = false
+    // v1.0.10: TTS 발화 중 미디어 볼륨 더킹
+    private var audioManager: AudioManager? = null
+    private var focusRequest: AudioFocusRequest? = null
+    private var focusHeld = false
+    private val duckTimeoutRunnable = Runnable { releaseDuck() }
     private var lastSplitKm = 0
     private var lastSplitElapsedMs = 0L
     private val track = ArrayList<DoubleArray>()   // [lat, lng]
@@ -90,7 +121,7 @@ class RunningForegroundService : Service() {
     private var shoeName = ""
     private var lastPersistRealtime = 0L
 
-    private data class SplitPoint(val km: Int, val distKm: Double, val splitSec: Int, val paceSec: Int, val elapsedSec: Int)
+    private data class SplitPoint(val km: Int, val distKm: Double, val splitSec: Int, val paceSec: Int, val elapsedSec: Int, val elapsedMs: Long = 0L, val splitMs: Long = 0L)
 
     private val locationListener = object : LocationListenerCompat {
         override fun onLocationChanged(location: Location) {
@@ -124,6 +155,7 @@ class RunningForegroundService : Service() {
         super.onCreate()
         instance = this
         locationManager = getSystemService(Context.LOCATION_SERVICE) as LocationManager
+        audioManager = getSystemService(Context.AUDIO_SERVICE) as? AudioManager
         executor = ContextCompat.getMainExecutor(this)
         createNotificationChannel()
         initTts()
@@ -210,11 +242,21 @@ class RunningForegroundService : Service() {
         lastAlt = null
         lastLat = null
         lastLng = null
+        hasSmooth = false
+        velLat = 0.0
+        velLng = 0.0
+        velReady = false
         lastFixAtRealtime = 0L
         lastFixWall = 0L
         lastAcc = 0.0
         lastProvider = ""
         fixCount = 0
+        fixElapsedMs = 0L
+        lastGpsFixRealtime = 0L
+        altSmooth = null
+        altRef = null
+        guideKmDone = 0
+        guideTimeSecDone = 0L
         lastSplitKm = 0
         lastSplitElapsedMs = 0L
         track.clear()
@@ -252,6 +294,8 @@ class RunningForegroundService : Service() {
             lastFixWall = o.optLong("lastFixWall", 0L)
             fixCount = o.optInt("fixCount", 0)
             lastSplitKm = o.optInt("lastSplitKm", 0)
+            guideKmDone = o.optInt("guideKm", 0)
+            guideTimeSecDone = o.optLong("guideTimeSec", 0L)
             shoeId = o.optString("shoeId", "")
             shoeName = o.optString("shoeName", "")
             track.clear()
@@ -267,7 +311,7 @@ class RunningForegroundService : Service() {
             o.optJSONArray("splits")?.let { arr ->
                 for (i in 0 until arr.length()) {
                     val s = arr.optJSONObject(i) ?: continue
-                    splits.add(SplitPoint(s.optInt("km"), s.optDouble("distKm", 1.0), s.optInt("splitSec"), s.optInt("paceSec"), s.optInt("elapsedSec")))
+                    splits.add(SplitPoint(s.optInt("km"), s.optDouble("distKm", 1.0), s.optInt("splitSec"), s.optInt("paceSec"), s.optInt("elapsedSec"), s.optLong("elapsedMs", 0L), s.optLong("splitMs", 0L)))
                 }
             }
             lastSplitElapsedMs = (splits.lastOrNull()?.elapsedSec ?: 0) * 1000L
@@ -290,7 +334,7 @@ class RunningForegroundService : Service() {
         }
     }
 
-    private fun finishSession(savePending: Boolean) {
+    private fun finishSession(savePending: Boolean, delayStopMs: Long = 0L) {
         val hadSession = sessionId.isNotEmpty() && (distM > 0.0 || track.isNotEmpty())
         if (hadSession) {
             val finalState = buildStateJson(false, true, includeTrack = true)
@@ -309,6 +353,14 @@ class RunningForegroundService : Service() {
         paused = false
         isRunning = false
         if (wasRunning) notifyState(false)
+        if (delayStopMs > 0L) {
+            handler.postDelayed({ stopForegroundAndStopSelf() }, delayStopMs)
+        } else {
+            stopForegroundAndStopSelf()
+        }
+    }
+
+    private fun stopForegroundAndStopSelf() {
         try {
             ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
         } catch (_: Exception) {
@@ -352,64 +404,105 @@ class RunningForegroundService : Service() {
         val lng = location.longitude
         val acc = if (location.hasAccuracy()) location.accuracy.toDouble() else 999.0
         val accuracy = if (acc.isFinite()) acc else 999.0
+        val provider = location.provider ?: ""
+        // v1.0.10: GPS 위치가 최근 10초 안에 들어왔으면 정확도가 낮은 네트워크 위치는 거리 누적에서 제외
+        if (provider == LocationManager.NETWORK_PROVIDER && lastGpsFixRealtime > 0L && nowRealtime - lastGpsFixRealtime < GPS_FIX_FRESH_MS) {
+            return
+        }
+        if (provider == LocationManager.GPS_PROVIDER) lastGpsFixRealtime = nowRealtime
         lastAcc = accuracy
         lastFixWall = nowWall
-        lastProvider = location.provider ?: ""
+        lastProvider = provider
         fixCount += 1
 
+        // 위치 자체의 시각(elapsedRealtimeNanos)으로 dt 계산 — 화면 꺼짐으로 위치가 몰려서 도착해도
+        // 실제 이동 시간으로 속도를 판정해 정상 이동이 점프로 버려지지 않게 합니다.
+        val fixMs = location.elapsedRealtimeNanos / 1_000_000L
         val prevLat = lastLat
         val prevLng = lastLng
+        var moved = false
+        var splitPrevDistM = distM
+        var splitPrevElapsedMs = activeElapsedMs()
+
         if (prevLat == null || prevLng == null) {
             lastLat = lat
             lastLng = lng
+            smoothLat = lat
+            smoothLng = lng
+            hasSmooth = true
+            velLat = 0.0
+            velLng = 0.0
+            velReady = false
+            fixElapsedMs = fixMs
             lastFixAtRealtime = nowRealtime
             appendTrack(lat, lng)
         } else if (paused) {
-            // 일시정지 중에는 거리를 더하지 않고 현재 위치만 갱신 (재개하면 여기서부터 이어서 측정)
+            // 일시정지 중에는 거리를 더하지 않고 현재 위치만 앵커로 갱신 (재개하면 여기서부터 이어서 측정)
             lastLat = lat
             lastLng = lng
+            smoothLat = lat
+            smoothLng = lng
+            hasSmooth = true
+            velLat = 0.0
+            velLng = 0.0
+            velReady = false
+            fixElapsedMs = fixMs
             lastFixAtRealtime = nowRealtime
-        } else if (accuracy <= 80) {
+            altSmooth = null
+            altRef = null
+            lastAlt = null
+        } else if (fixMs > fixElapsedMs && accuracy <= MAX_ACC_M) {
+            val dtRaw = (fixMs - fixElapsedMs) / 1000.0
+            val dt = maxOf(DT_MIN_S, dtRaw)
             val step = haversineM(prevLat, prevLng, lat, lng)
-            val dt = maxOf(1L, nowRealtime - lastFixAtRealtime) / 1000.0
-            if (step < 0.8) {
-                lastFixAtRealtime = nowRealtime // 미세한 흔들림은 이동으로 보지 않음
-            } else if (step / dt > 12) {
-                lastLat = lat
-                lastLng = lng
-                lastFixAtRealtime = nowRealtime // 비정상 점프는 거리에 더하지 않음
+            val minStep = maxOf(MIN_STEP_M, accuracy * 0.1)
+            if (step < minStep) {
+                // 미세한 흔들림: 앵커·시각 유지 → 다음 실제 이동의 dt가 경과 시간을 그대로 반영
+            } else if (step / dt > MAX_SPEED_MPS) {
+                // 비정상 점프: 앵커를 옮기지 않아 다음 정상 위치에서 이어서 누적 (구간 통째 손실 방지)
             } else {
-                distM += step
+                // 거리 누적은 정확도에 따라 좌표를 가볍게 α-β(위치+속도) 필터로 다듬은 경로로(1Hz 흔들림 억제, 일정 속도에서 지연 없음),
+                // 점프·최소 이동 판정은 원시 위치(앵커) 기준으로 해 필터 지연이 점프로 오판되지 않게 함
+                val alpha = if (accuracy <= 10.0) EMA_STRONG else if (accuracy <= 25.0) EMA_MID else EMA_WEAK
+                val baseLat = if (hasSmooth) smoothLat else prevLat
+                val baseLng = if (hasSmooth) smoothLng else prevLng
+                var sLat: Double
+                var sLng: Double
+                if (!velReady) {
+                    // 두 번째 채택 위치: 첫 구간을 온전히 반영하고 속도 성분을 초기화
+                    sLat = lat
+                    sLng = lng
+                    velLat = lat - baseLat
+                    velLng = lng - baseLng
+                    velReady = true
+                } else {
+                    val predLat = baseLat + velLat
+                    val predLng = baseLng + velLng
+                    sLat = predLat + alpha * (lat - predLat)
+                    sLng = predLng + alpha * (lng - predLng)
+                    velLat = sLat - baseLat
+                    velLng = sLng - baseLng
+                }
+                val sStep = haversineM(baseLat, baseLng, sLat, sLng)
+                splitPrevDistM = distM
+                splitPrevElapsedMs = maxOf(0L, activeElapsedMs() - (fixMs - fixElapsedMs))
+                distM += sStep
+                smoothLat = sLat
+                smoothLng = sLng
+                hasSmooth = true
                 lastLat = lat
                 lastLng = lng
+                fixElapsedMs = fixMs
                 lastFixAtRealtime = nowRealtime
                 appendTrack(lat, lng)
-                recordSplits()
+                moved = true
             }
         }
+        if (moved) recordSplits(splitPrevDistM, splitPrevElapsedMs)
 
-        if (location.hasAltitude()) {
-            val alt = location.altitude
-            hasAlt = true
-            minAlt = if (minAlt == null) alt else minOf(minAlt!!, alt)
-            maxAlt = if (maxAlt == null) alt else maxOf(maxAlt!!, alt)
-            val prev = lastAlt
-            if (prev != null) {
-                val dAlt = alt - prev
-                if (dAlt >= 1) {
-                    gainM += minOf(dAlt, 20.0)
-                    lastAlt = alt
-                } else if (dAlt <= -1) {
-                    lastAlt = alt
-                }
-            } else {
-                lastAlt = alt
-            }
-            if (alts.size < MAX_ALT_SAMPLES) alts.add(alt)
-        }
-
+        applyAltitude(location, accuracy)
         checkVoiceTriggers()
-        emitLocation(lat, lng, accuracy, nowWall)
+        emitLocation(lat, lng, accuracy, nowWall, location)
         emitState(false)
         val now2 = SystemClock.elapsedRealtime()
         if (now2 - lastPersistRealtime >= PERSIST_INTERVAL_MS) {
@@ -417,6 +510,42 @@ class RunningForegroundService : Service() {
             persistSession()
             updateNotification()
         }
+    }
+
+    /** v1.0.10: 고도 필터 — 정확도 기준 + 점프 필터 + EMA 스무딩 + dead-band(상승 5m 이상만 누적) */
+    private fun applyAltitude(location: Location, accuracy: Double) {
+        if (!location.hasAltitude()) return
+        if (accuracy > ALT_MAX_ACC_M) return
+        if (location.hasVerticalAccuracy() && location.verticalAccuracyMeters > ALT_MAX_VERT_ACC_M) return
+        val alt = location.altitude
+        if (!alt.isFinite()) return
+        val smooth = altSmooth
+        if (smooth == null) {
+            altSmooth = alt
+            altRef = alt
+            lastAlt = alt
+            hasAlt = true
+            minAlt = if (minAlt == null) alt else minOf(minAlt!!, alt)
+            maxAlt = if (maxAlt == null) alt else maxOf(maxAlt!!, alt)
+            if (alts.size < MAX_ALT_SAMPLES) alts.add(Math.round(alt * 10) / 10.0)
+            return
+        }
+        if (Math.abs(alt - smooth) > ALT_JUMP_M) return // 비현실적 고도 점프는 버림
+        val next = smooth + ALT_SMOOTH_ALPHA * (alt - smooth)
+        altSmooth = next
+        val ref = altRef ?: next
+        val d = next - ref
+        if (d >= ALT_DEADBAND_M) {
+            gainM += d
+            altRef = next
+        } else if (d <= -ALT_DEADBAND_M) {
+            altRef = next
+        }
+        lastAlt = next
+        hasAlt = true
+        minAlt = if (minAlt == null) next else minOf(minAlt!!, next)
+        maxAlt = if (maxAlt == null) next else maxOf(maxAlt!!, next)
+        if (alts.size < MAX_ALT_SAMPLES) alts.add(Math.round(next * 10) / 10.0)
     }
 
     private fun appendTrack(lat: Double, lng: Double) {
@@ -434,20 +563,27 @@ class RunningForegroundService : Service() {
         }
     }
 
-    private fun recordSplits() {
+    private fun recordSplits(prevDistM: Double, prevElapsedMs: Long) {
         val kmNow = (distM / 1000.0).toInt()
+        if (kmNow <= lastSplitKm) return
+        val curElapsedMs = activeElapsedMs()
         while (lastSplitKm < kmNow) {
             lastSplitKm += 1
-            val elapsedMs = activeElapsedMs()
-            val elapsedSec = maxOf(1, Math.round(elapsedMs / 1000.0).toInt())
-            val prevElapsed = splits.lastOrNull()?.elapsedSec ?: 0
-            val splitSec = maxOf(1, elapsedSec - prevElapsed)
-            splits.add(SplitPoint(lastSplitKm, 1.0, splitSec, splitSec, elapsedSec))
-            lastSplitElapsedMs = elapsedMs
-            if (splitTtsEnabled()) {
-                val avgPaceSec = elapsedSec.toDouble() / lastSplitKm
-                speakTts("${lastSplitKm}킬로미터. 현재 평균 페이스는 ${paceSpeech(avgPaceSec)}입니다.")
+            val targetM = lastSplitKm * 1000.0
+            var crossMs = curElapsedMs.toDouble()
+            // v1.0.10: 직전 양호 위치와 이번 위치 사이에서 1km 지점을 선형 보간해 통과 시각을 계산
+            if (distM > prevDistM && targetM >= prevDistM && targetM <= distM) {
+                crossMs = prevElapsedMs + ((targetM - prevDistM) / (distM - prevDistM)) * (curElapsedMs - prevElapsedMs)
             }
+            crossMs = maxOf(1.0, crossMs)
+            val prevSplit = splits.lastOrNull()
+            val lastMs = prevSplit?.let { if (it.elapsedMs > 0L) it.elapsedMs else it.elapsedSec * 1000L } ?: 0L
+            val splitMs = maxOf(1.0, crossMs - lastMs)
+            val elapsedSec = maxOf(1, Math.round(crossMs / 1000.0).toInt())
+            val splitSec = maxOf(1, Math.round(splitMs / 1000.0).toInt())
+            splits.add(SplitPoint(lastSplitKm, 1.0, splitSec, splitSec, elapsedSec, Math.round(crossMs), Math.round(splitMs)))
+            lastSplitElapsedMs = Math.round(crossMs)
+            // v1.0.10: 1km 구간 발화는 checkVoiceTriggers()의 거리별 음성 안내가 담당
         }
     }
 
@@ -507,6 +643,7 @@ class RunningForegroundService : Service() {
         val raw = prefs().getString(KEY_VOICE_CONFIG, null)
         if (raw.isNullOrBlank()) {
             voiceConfig = null
+            resetGuideAndGoalToDefault()
             return
         }
         try {
@@ -514,8 +651,63 @@ class RunningForegroundService : Service() {
             voiceConfig = o
             shoeId = o.optString("shoeId", shoeId)
             shoeName = o.optString("shoeName", shoeName)
+            applyGuideAndGoalFromConfig(o)
         } catch (_: Exception) {
             voiceConfig = null
+            resetGuideAndGoalToDefault()
+        }
+    }
+
+    private fun resetGuideAndGoalToDefault() {
+        guideDistOn = true
+        guideDistKm = 1
+        guideDistItems = listOf("dist", "pace")
+        guideTimeOn = false
+        guideTimeMin = 10
+        guideTimeItems = listOf("time", "dist", "pace")
+        goalDistKm = 0.0
+        goalTimeMin = 0
+        goalAutoStop = false
+    }
+
+    private fun readItemList(arr: JSONArray?): List<String> {
+        val out = ArrayList<String>()
+        if (arr != null) {
+            for (i in 0 until arr.length()) {
+                val v = arr.optString(i, "")
+                if (v.isNotEmpty() && !out.contains(v)) out.add(v)
+            }
+        }
+        return out
+    }
+
+    private fun applyGuideAndGoalFromConfig(o: JSONObject) {
+        val g = o.optJSONObject("guide")
+        if (g != null) {
+            guideDistOn = g.optBoolean("distOn", true)
+            guideDistKm = g.optInt("distKm", 1).coerceIn(1, 50)
+            guideDistItems = if (g.has("distItems")) readItemList(g.optJSONArray("distItems")) else listOf("dist", "pace")
+            guideTimeOn = g.optBoolean("timeOn", false)
+            guideTimeMin = g.optInt("timeMin", 10).coerceIn(1, 600)
+            guideTimeItems = if (g.has("timeItems")) readItemList(g.optJSONArray("timeItems")) else listOf("time", "dist", "pace")
+        } else {
+            guideDistOn = true
+            guideDistKm = 1
+            guideDistItems = listOf("dist", "pace")
+            guideTimeOn = false
+            guideTimeMin = 10
+            guideTimeItems = listOf("time", "dist", "pace")
+        }
+        val goal = o.optJSONObject("goal")
+        if (goal != null) {
+            val d = goal.optDouble("distKm", 0.0)
+            goalDistKm = if (d.isNaN() || d <= 0.0) 0.0 else minOf(d, 100.0)
+            goalTimeMin = goal.optInt("timeMin", 0).coerceIn(0, 6000)
+            goalAutoStop = goal.optBoolean("autoStop", false)
+        } else {
+            goalDistKm = 0.0
+            goalTimeMin = 0
+            goalAutoStop = false
         }
     }
 
@@ -527,31 +719,94 @@ class RunningForegroundService : Service() {
             voiceConfig = o
             shoeId = o.optString("shoeId", shoeId)
             shoeName = o.optString("shoeName", shoeName)
+            applyGuideAndGoalFromConfig(o)
         } catch (_: Exception) {
         }
     }
 
     private fun splitTtsEnabled(): Boolean = voiceConfig?.optBoolean("splitTts", true) ?: true
 
+    private fun voiceDurSpeech(sec: Double): String {
+        val s = maxOf(0, Math.round(sec).toInt())
+        val h = s / 3600
+        val m = (s % 3600) / 60
+        val r = s % 60
+        val parts = ArrayList<String>()
+        if (h > 0) parts.add("${h}시간")
+        if (m > 0 || h == 0) parts.add("${m}분")
+        if (r > 0 && h == 0) parts.add("${r}초")
+        return parts.joinToString(" ")
+    }
+
+    private fun guideDistText(km: Int, elapsedSec: Double, paceSec: Double, splitSec: Double): String {
+        val parts = ArrayList<String>()
+        if (guideDistItems.contains("dist")) parts.add("${km}킬로미터.")
+        if (guideDistItems.contains("time")) parts.add("누적 시간은 ${voiceDurSpeech(elapsedSec)}입니다.")
+        if (guideDistItems.contains("pace") && paceSec > 0) parts.add("현재 평균 페이스는 ${paceSpeech(paceSec)}입니다.")
+        if (guideDistItems.contains("split") && splitSec > 0) parts.add("구간 페이스는 ${paceSpeech(splitSec)}입니다.")
+        if (guideDistItems.contains("elev")) parts.add("획득 고도는 ${Math.round(gainM)}미터입니다.")
+        return parts.joinToString(" ")
+    }
+
+    private fun guideTimeText(min: Int, elapsedSec: Double, distKm: Double, paceSec: Double): String {
+        val parts = ArrayList<String>()
+        if (guideTimeItems.contains("time")) parts.add("${min}분 경과.")
+        if (guideTimeItems.contains("dist")) parts.add("현재 거리는 ${String.format(Locale.US, "%.2f", distKm)}킬로미터입니다.")
+        if (guideTimeItems.contains("pace") && paceSec > 0) parts.add("현재 평균 페이스는 ${paceSpeech(paceSec)}입니다.")
+        if (guideTimeItems.contains("elev")) parts.add("획득 고도는 ${Math.round(gainM)}미터입니다.")
+        return parts.joinToString(" ")
+    }
+
+    private fun fmtGoalKm(v: Double): String =
+        if (Math.abs(v - Math.round(v)) < 1e-9) Math.round(v).toString() else String.format(Locale.US, "%.1f", v)
+
     private fun checkVoiceTriggers() {
         if (!running || paused) return
-        val cfg = voiceConfig ?: return
-        val triggers = cfg.optJSONArray("triggers") ?: return
-        if (triggers.length() == 0) return
-        val elapsedSec = activeElapsedMs() / 1000.0
+        if (!splitTtsEnabled()) return
+        val elapsedMs = activeElapsedMs()
+        val elapsedSec = elapsedMs / 1000.0
         val distKm = distM / 1000.0
-        for (i in 0 until triggers.length()) {
-            val t = triggers.optJSONObject(i) ?: continue
-            val key = t.optString("key")
-            if (key.isEmpty() || firedTriggers.contains(key)) continue
-            val km = t.optDouble("km", Double.NaN)
-            val timeSec = t.optDouble("timeSec", Double.NaN)
-            val reachedKm = !km.isNaN() && km > 0 && distKm >= km
-            val reachedTime = !timeSec.isNaN() && timeSec > 0 && elapsedSec >= timeSec
-            if (!reachedKm && !reachedTime) continue
-            firedTriggers.add(key)
-            val text = t.optString("text")
-            if (text.isNotBlank()) speakTts(text)
+        // v1.0.10: 거리별·시간별 음성 안내 (보급 젤·급수 트리거는 제거)
+        if (guideDistOn && guideDistKm > 0) {
+            while (distKm >= (guideKmDone + guideDistKm).toDouble()) {
+                guideKmDone += guideDistKm
+                val km = guideKmDone
+                val paceSec = if (km > 0) elapsedSec / km else 0.0
+                val lastSplit = splits.lastOrNull()
+                val splitSec = if (lastSplit != null && lastSplit.km == km) lastSplit.splitSec.toDouble() else 0.0
+                val text = guideDistText(km, elapsedSec, paceSec, splitSec)
+                if (text.isNotBlank()) speakTts(text)
+            }
+        }
+        if (guideTimeOn && guideTimeMin > 0) {
+            val stepSec = guideTimeMin * 60L
+            while (elapsedMs >= (guideTimeSecDone + stepSec) * 1000L) {
+                guideTimeSecDone += stepSec
+                val min = Math.round(guideTimeSecDone / 60.0).toInt()
+                val paceSec = if (distKm > 0) elapsedSec / distKm else 0.0
+                val text = guideTimeText(min, elapsedSec, distKm, paceSec)
+                if (text.isNotBlank()) speakTts(text)
+            }
+        }
+        checkGoalReached(elapsedSec)
+    }
+
+    /** v1.0.10: 목표 거리·시간 도달 감지 — 음성 안내 후 autoStop 이면 자동 종료·저장 */
+    private fun checkGoalReached(elapsedSec: Double) {
+        var reached: String? = null
+        if (goalDistKm > 0.0 && !firedTriggers.contains("goal:dist") && distM >= goalDistKm * 1000.0) {
+            firedTriggers.add("goal:dist")
+            reached = "목표 거리 ${fmtGoalKm(goalDistKm)}킬로미터를 달성했습니다."
+        } else if (goalTimeMin > 0 && !firedTriggers.contains("goal:time") && elapsedSec >= goalTimeMin * 60.0) {
+            firedTriggers.add("goal:time")
+            reached = "목표 시간 ${goalTimeMin}분을 달성했습니다."
+        }
+        if (reached == null) return
+        val line = if (goalAutoStop) "$reached 기록을 종료합니다." else "$reached 계속 달려볼게요."
+        speakTts(line)
+        if (goalAutoStop) {
+            // 자동 종료: pending_run 으로 저장돼 앱 복귀 시 기록에 반영. 발화가 끝날 시간을 둔 뒤 서비스를 멈춥니다.
+            finishSession(savePending = true, delayStopMs = AUTO_STOP_STOP_DELAY_MS)
         }
     }
 
@@ -577,6 +832,17 @@ class RunningForegroundService : Service() {
                             )
                         } catch (_: Exception) {
                         }
+                        try {
+                            engine?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+                                override fun onStart(utteranceId: String?) {}
+                                override fun onDone(utteranceId: String?) { releaseDuck() }
+                                @Deprecated("Deprecated in Java")
+                                override fun onError(utteranceId: String?) { releaseDuck() }
+                                override fun onError(utteranceId: String?, errorCode: Int) { releaseDuck() }
+                                override fun onStop(utteranceId: String?, interrupted: Boolean) { releaseDuck() }
+                            })
+                        } catch (_: Exception) {
+                        }
                         val pending = pendingSpeech
                         pendingSpeech = null
                         if (!pending.isNullOrBlank()) speakTts(pending)
@@ -600,12 +866,59 @@ class RunningForegroundService : Service() {
         val engine = tts
         if (engine != null && ttsReady) {
             try {
+                requestDuckForSpeech(msg)
                 engine.speak(msg, TextToSpeech.QUEUE_ADD, null, "urirun_svc_tts_${System.currentTimeMillis()}")
             } catch (e: Exception) {
+                releaseDuck()
                 Log.w(TAG, "TextToSpeech speak failed", e)
             }
         } else {
             pendingSpeech = msg
+        }
+    }
+
+    /* ───────────── v1.0.10: 음성 안내 중 미디어 볼륨 자동 낮춤(오디오 포커스 더킹) ───────────── */
+
+    private fun requestDuckForSpeech(text: String) {
+        try {
+            val am = audioManager ?: (getSystemService(Context.AUDIO_SERVICE) as? AudioManager)?.also { audioManager = it } ?: return
+            if (!focusHeld) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    val req = focusRequest ?: AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
+                        .setAudioAttributes(
+                            AudioAttributes.Builder()
+                                .setUsage(AudioAttributes.USAGE_MEDIA)
+                                .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                                .build()
+                        )
+                        .setAcceptsDelayedFocusGain(false)
+                        .setWillPauseWhenDucked(false)
+                        .setOnAudioFocusChangeListener { }
+                        .build()
+                        .also { focusRequest = it }
+                    val res = am.requestAudioFocus(req)
+                    focusHeld = res == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
+                }
+            }
+            handler.removeCallbacks(duckTimeoutRunnable)
+            // 문장 길이에 맞춘 안전 타임아웃(최소 4초, 최대 15초) — 콜백이 끝내 오지 않아도 볼륨을 원복
+            val timeout = (4000L + text.length * 180L).coerceAtMost(AUTO_DUCK_TIMEOUT_MS)
+            handler.postDelayed(duckTimeoutRunnable, timeout)
+        } catch (_: Exception) {
+        }
+    }
+
+    private fun releaseDuck() {
+        try {
+            handler.removeCallbacks(duckTimeoutRunnable)
+            if (focusHeld && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                val am = audioManager
+                val req = focusRequest
+                if (am != null && req != null) am.abandonAudioFocusRequest(req)
+            }
+        } catch (_: Exception) {
+        } finally {
+            focusHeld = false
         }
     }
 
@@ -633,6 +946,8 @@ class RunningForegroundService : Service() {
         root.put("lastFixWall", lastFixWall)
         root.put("fixCount", fixCount)
         root.put("lastSplitKm", lastSplitKm)
+        root.put("guideKm", guideKmDone)
+        root.put("guideTimeSec", guideTimeSecDone)
         root.put("shoeId", shoeId)
         root.put("shoeName", shoeName)
         root.put("provider", lastProvider)
@@ -644,6 +959,8 @@ class RunningForegroundService : Service() {
                 put("splitSec", s.splitSec)
                 put("paceSec", s.paceSec)
                 put("elapsedSec", s.elapsedSec)
+                put("elapsedMs", s.elapsedMs)
+                put("splitMs", s.splitMs)
             })
         }
         root.put("splits", splitsArr)
@@ -670,12 +987,13 @@ class RunningForegroundService : Service() {
         return root.toString()
     }
 
-    private fun emitLocation(lat: Double, lng: Double, acc: Double, wall: Long) {
+    private fun emitLocation(lat: Double, lng: Double, acc: Double, wall: Long, location: Location) {
         val payload = JSONObject().apply {
             put("lat", lat)
             put("lng", lng)
             put("hasAlt", hasAlt)
             put("alt", if (hasAlt && lastAlt != null) lastAlt else JSONObject.NULL)
+            put("vertAcc", if (location.hasVerticalAccuracy()) location.verticalAccuracyMeters.toDouble() else JSONObject.NULL)
             put("acc", acc)
             put("time", wall)
             put("provider", lastProvider)
@@ -823,6 +1141,7 @@ class RunningForegroundService : Service() {
         isRunning = false
         if (instance === this) instance = null
         if (wasRunning) notifyState(false)
+        releaseDuck()
         try {
             tts?.stop()
             tts?.shutdown()
@@ -851,6 +1170,22 @@ class RunningForegroundService : Service() {
         private const val MAX_TRACK_POINTS = 4000
         private const val MAX_ALT_SAMPLES = 2000
         private const val STATE_MAX_TRACK_POINTS = 600
+        // v1.0.10: GPS 거리·고도 필터 (JS GPS_FILTER 와 동일 규칙)
+        private const val MAX_ACC_M = 60.0
+        private const val ALT_MAX_ACC_M = 25.0
+        private const val ALT_MAX_VERT_ACC_M = 15.0
+        private const val MIN_STEP_M = 0.8
+        private const val MAX_SPEED_MPS = 12.0
+        private const val DT_MIN_S = 0.2
+        private const val ALT_SMOOTH_ALPHA = 0.08
+        private const val ALT_DEADBAND_M = 5.0
+        private const val ALT_JUMP_M = 20.0
+        private const val GPS_FIX_FRESH_MS = 10_000L
+        private const val AUTO_DUCK_TIMEOUT_MS = 15_000L
+        private const val AUTO_STOP_STOP_DELAY_MS = 4_000L
+        private const val EMA_STRONG = 0.45
+        private const val EMA_MID = 0.3
+        private const val EMA_WEAK = 0.2
 
         private const val PREFS_NAME = "urirun_tracking_v106"
         private const val KEY_SESSION = "session_state"
