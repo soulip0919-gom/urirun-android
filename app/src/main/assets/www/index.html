@@ -867,6 +867,40 @@ html, body {
 .emblem-next-remain { font-weight: 700; color: var(--text); }
 .emblem-next .bar { height: 10px; }
 .emblem-next-sub { font-size: 12px; }
+/* ── v1.0.12: 러너 레벨 배지(공통 헤더 1줄) · 상세 레벨 카드(엠블럼 탭 맨 위) ── */
+.hero-level { appearance: none; -webkit-appearance: none; width: 100%; margin-top: 12px; display: flex; align-items: center; gap: 8px; text-align: left; background: rgb(216 255 62 / .10); color: var(--hero-text); border: 1px solid rgb(216 255 62 / .32); border-radius: 14px; padding: 7px 10px 7px 12px; font-family: inherit; cursor: pointer; min-width: 0; min-height: 44px; transition: transform 120ms ease-out, background 140ms ease; }
+.hero-level:active { transform: scale(.985); }
+.hero-level:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hero-level-lv { flex-shrink: 0; font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 12px; font-weight: 800; letter-spacing: -0.01em; color: var(--accent); white-space: nowrap; }
+.hero-level-title { flex: 1 1 auto; min-width: 0; font-size: 11.5px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hero-level-tier { font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 11px; font-weight: 800; letter-spacing: .02em; color: var(--accent); }
+.hero-level-quip { color: rgb(255 255 255 / .82); }
+.hero-level-bar { flex: 0 0 46px; height: 6px; border-radius: 999px; background: rgb(255 255 255 / .16); overflow: hidden; }
+.hero-level-bar > i { display: block; height: 100%; border-radius: 999px; background: var(--accent); transition: width 240ms ease-out; }
+.hero-level-remain { flex-shrink: 0; font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 11px; font-weight: 800; color: var(--accent); white-space: nowrap; }
+.hero-level-arrow { width: 13px; height: 13px; flex-shrink: 0; opacity: .6; }
+@media (max-width: 380px) {
+  .hero-level { gap: 6px; padding: 7px 8px 7px 10px; }
+  .hero-level-bar { flex-basis: 36px; }
+}
+.level-card { display: flex; flex-direction: column; gap: 12px; background: var(--card); border-radius: 24px; padding: 18px; min-width: 0; }
+.level-top { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.level-badge { flex-shrink: 0; font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; color: var(--on-key); background: var(--key); border-radius: 14px; padding: 8px 12px; line-height: 1.1; white-space: nowrap; }
+.level-titles { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.level-tier { font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 25px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+.level-quip { font-size: 13px; font-weight: 700; color: var(--amber); line-height: 1.35; }
+.level-xp-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.level-xp { font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+.level-remain { font-size: 12px; font-weight: 700; color: var(--quiet); }
+.level-bar { height: 12px; }
+.level-bar .bar-fill { background: var(--green); }
+.level-range { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; }
+.level-breakdown { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.level-cell { background: var(--fill); border-radius: 14px; padding: 10px 10px 9px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.level-cell-label { font-size: 11px; font-weight: 700; color: var(--quiet); }
+.level-cell-value { font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 14px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
+.level-cell-sub { font-size: 10.5px; line-height: 1.35; }
+.level-cell.level-cell-emblem .level-cell-value { color: var(--green); }
 .rec-latest { background: var(--fill); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .rec-latest-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .rec-label { font-size: 12px; font-weight: 700; color: var(--quiet); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -1514,6 +1548,13 @@ html, body {
       </span>
       <span class="hero-date" id="heroDate">2026.12.20 · 일</span>
     </div>
+    <button class="hero-level" id="heroLevelBadge" type="button" aria-label="러너 레벨 상세 보기 — 엠블럼 탭으로 이동">
+      <span class="hero-level-lv" id="heroLevelLv">Lv.1</span>
+      <span class="hero-level-title"><span class="hero-level-tier" id="heroLevelTier">STARTER</span> · <span class="hero-level-quip" id="heroLevelQuip">신발 끈 묶는 중</span></span>
+      <span class="hero-level-bar" aria-hidden="true"><i id="heroLevelFill" style="width:0%"></i></span>
+      <span class="hero-level-remain" id="heroLevelRemain">-50</span>
+      <svg class="glyph hero-level-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
     <h1 class="hero-title">오늘은 <em>어디로</em><br>달릴까.</h1>
     <p class="hero-sub">동네 코스부터 대회 소식, 러닝 기록까지.<br>러너의 하루를 한 곳에.</p>
     <span class="hero-rep hidden" id="heroRepTitle" aria-live="polite"></span>
@@ -2339,6 +2380,43 @@ html, body {
   </section>
 
   <section class="tab-panel hidden" id="panelEmblems" role="tabpanel" aria-labelledby="tabBtnEmblems">
+  <div class="card level-card" id="levelCard" aria-label="러너 레벨 상세">
+    <div class="level-top">
+      <span class="level-badge" id="levelBadge">Lv.1</span>
+      <div class="level-titles">
+        <div class="level-tier" id="levelTier">STARTER</div>
+        <div class="level-quip" id="levelQuip">신발 끈 묶는 중</div>
+      </div>
+    </div>
+    <div class="level-xp-row">
+      <strong class="level-xp" id="levelXpTotal">0 XP</strong>
+      <span class="level-remain" id="levelRemain">다음 레벨까지 50 XP</span>
+    </div>
+    <div class="bar level-bar" id="levelBar" role="progressbar" aria-label="레벨 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="bar-fill" id="levelBarFill" style="width:0%;"></div>
+    </div>
+    <div class="level-range">
+      <span class="quiet" id="levelStartXp">Lv.1 (0 XP)</span>
+      <span class="quiet" id="levelNextXp">Lv.2 (50 XP)</span>
+    </div>
+    <div class="level-breakdown">
+      <div class="level-cell">
+        <span class="level-cell-label">누적 거리</span>
+        <strong class="level-cell-value" id="levelDistXp">0 XP</strong>
+        <span class="quiet level-cell-sub" id="levelDistSub">0.0km × 10</span>
+      </div>
+      <div class="level-cell level-cell-emblem">
+        <span class="level-cell-label">일반 엠블럼</span>
+        <strong class="level-cell-value" id="levelEmblemXp">+0 XP</strong>
+        <span class="quiet level-cell-sub" id="levelEmblemSub">0 / 20개 획득</span>
+      </div>
+      <div class="level-cell">
+        <span class="level-cell-label">히든 엠블럼</span>
+        <strong class="level-cell-value" id="levelHiddenXp">0 XP</strong>
+        <span class="quiet level-cell-sub" id="levelHiddenSub">점수 미반영</span>
+      </div>
+    </div>
+  </div>
   <div class="card records-card emblem-panel-card" id="emblemsCard">
     <div class="gps-head">
       <div>
@@ -2470,7 +2548,7 @@ html, body {
     </div>
     <div class="brand-slogan">JUST RUN. JUST ENJOY.</div>
     <div class="brand-slogan-sub">달리는 사람을 위한, 달리는 사람의 앱.</div>
-    <div class="quiet app-info-ver" id="appVersionText">저스트 런 v1.0.11 · Android 앱</div>
+    <div class="quiet app-info-ver" id="appVersionText">저스트 런 v1.0.12 · Android 앱</div>
   </div>
   </section>
 </div>
@@ -3155,6 +3233,7 @@ html, body {
   }
   function saveGpsRuns(runs) {
     try { localStorage.setItem('rc_gps_runs', JSON.stringify(runs)); } catch (_) {}
+    if (typeof renderLevel === 'function') renderLevel();
   }
   function getReviews() {
     try {
@@ -7510,6 +7589,7 @@ html, body {
     }
 
     renderRepTitle();
+    if (typeof renderLevel === 'function') renderLevel();
   }
 
   /* ───────────── v1.0.10: 기록 요약 카드 · 러닝 상세 모달 ───────────── */
@@ -7672,8 +7752,126 @@ html, body {
     const hgrid = document.getElementById('hiddenEmblemGrid');
     if (hgrid) hgrid.innerHTML = em.hiddenItems.map(emblemCardHtml).join('');
     renderRepTitle();
+    if (typeof renderLevel === 'function') renderLevel();
     return em;
   }
+
+  /* ───────────── 러너 레벨 시스템 (v1.0.12 · Lv.1 ~ Lv.100) ───────────── */
+  const LEVEL_KM_XP = 10;        // 누적 1km = 10 XP (소수점 반영)
+  const LEVEL_EMBLEM_XP = 50;    // 일반 엠블럼 1개 = 50 XP (히든 엠블럼 = 0 XP)
+  const LEVEL_MAX = 100;
+  const LEVEL_MAX_XP = 39950;    // Lv.100 시작 누적 XP
+  const LEVEL_TIERS = [
+    { min: 1, max: 9, tier: 'STARTER', quip: '신발 끈 묶는 중', step: 50, startXp: 0 },
+    { min: 10, max: 19, tier: 'JOGGER', quip: '일단 나가긴 했음', step: 100, startXp: 450 },
+    { min: 20, max: 34, tier: 'STRIDER', quip: '동네 한 바퀴 고인물', step: 200, startXp: 1450 },
+    { min: 35, max: 49, tier: 'PACER', quip: '새벽 도로 지박령', step: 300, startXp: 4450 },
+    { min: 50, max: 69, tier: 'MARATHONER', quip: '무릎이 버티는게 신기', step: 450, startXp: 8950 },
+    { min: 70, max: 89, tier: 'ELITE', quip: '회사보다 러닝이 먼저', step: 650, startXp: 17950 },
+    { min: 90, max: 99, tier: 'MASTER', quip: '현관문이 자동 개방', step: 900, startXp: 30950 },
+    { min: 100, max: 100, tier: 'LEGEND', quip: 'GPS가 존경하는 자', step: 0, startXp: 39950 }
+  ];
+  let LEVEL_LAST = null;
+
+  function levelFmtXp(n) {
+    const v = Math.max(0, Math.floor(Number(n) || 0));
+    return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function levelDistXp(km) {
+    const centiKm = Math.round((Number(km) || 0) * 100);   // 0.01km 단위 정수
+    return centiKm > 0 ? Math.floor(centiKm / 10) : 0;      // 1km = 10 XP, 0.1km 미만 버림
+  }
+  function levelXpFromParts(km, emblemCount) {
+    const distXp = levelDistXp(km);
+    const earned = Math.max(0, Math.min(EMBLEMS.length, Math.floor(Number(emblemCount) || 0)));
+    const emblemXp = earned * LEVEL_EMBLEM_XP;
+    return { distXp: distXp, emblemXp: emblemXp, earned: earned, xp: distXp + emblemXp };
+  }
+  function levelInfoFromXp(xpInput) {
+    const xp = Math.max(0, Math.floor(Number(xpInput) || 0));
+    const top = LEVEL_TIERS[LEVEL_TIERS.length - 1];
+    if (xp >= LEVEL_MAX_XP) {
+      return { xp: xp, level: top.min, tier: top.tier, quip: top.quip, tierMin: top.min, tierMax: top.max, levelStartXp: LEVEL_MAX_XP, nextLevelXp: LEVEL_MAX_XP, remain: 0, pct: 100, isMax: true };
+    }
+    let t = LEVEL_TIERS[0];
+    for (let i = 0; i < LEVEL_TIERS.length; i++) {
+      if (xp >= LEVEL_TIERS[i].startXp) t = LEVEL_TIERS[i]; else break;
+    }
+    const step = t.step > 0 ? t.step : 1;
+    const lvOffset = Math.max(0, Math.min(t.max - t.min, Math.floor((xp - t.startXp) / step)));
+    const level = t.min + lvOffset;
+    const levelStartXp = t.startXp + lvOffset * step;
+    const nextLevelXp = level >= LEVEL_MAX ? LEVEL_MAX_XP : levelStartXp + step;
+    const gained = Math.max(0, Math.min(step, xp - levelStartXp));
+    const pct = level >= LEVEL_MAX ? 100 : Math.max(0, Math.min(99, Math.floor((gained / step) * 100)));
+    return { xp: xp, level: level, tier: t.tier, quip: t.quip, tierMin: t.min, tierMax: t.max, levelStartXp: levelStartXp, nextLevelXp: nextLevelXp, remain: Math.max(0, nextLevelXp - xp), pct: pct, isMax: false };
+  }
+  function computeLevelState(runs) {
+    const list = Array.isArray(runs) ? runs : [];
+    const stats = computeRunStats(list);
+    const km = stats.total ? stats.total.km : 0;
+    const em = computeEmblemState(list, km);
+    const parts = levelXpFromParts(km, em.unlockedCount);
+    const info = levelInfoFromXp(parts.xp);
+    return Object.assign({
+      km: km,
+      distXp: parts.distXp,
+      emblemXp: parts.emblemXp,
+      earned: parts.earned,
+      normalTotal: EMBLEMS.length,
+      hiddenCount: em.hiddenUnlockedCount,
+      hiddenTotal: HIDDEN_EMBLEMS.length
+    }, info);
+  }
+  function levelSetText(id, text) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = text;
+  }
+  function renderLevel() {
+    const lv = computeLevelState(getGpsRuns());
+    LEVEL_LAST = lv;
+    const remainTxt = lv.isMax ? 'MAX' : '-' + levelFmtXp(lv.remain);
+    // ① 공통 상단 헤더 1줄 레벨 배지
+    levelSetText('heroLevelLv', 'Lv.' + lv.level);
+    levelSetText('heroLevelTier', lv.tier);
+    levelSetText('heroLevelQuip', lv.quip);
+    levelSetText('heroLevelRemain', remainTxt);
+    const heroFill = document.getElementById('heroLevelFill');
+    if (heroFill) heroFill.style.width = lv.pct + '%';
+    const heroBadge = document.getElementById('heroLevelBadge');
+    if (heroBadge) heroBadge.setAttribute('aria-label', '러너 레벨 Lv.' + lv.level + ' ' + lv.tier + ' · ' + lv.quip + '. 엠블럼 탭에서 상세 보기');
+    // ② 엠블럼 탭 맨 위 상세 레벨 카드
+    levelSetText('levelBadge', 'Lv.' + lv.level);
+    levelSetText('levelTier', lv.tier);
+    levelSetText('levelQuip', lv.quip);
+    levelSetText('levelXpTotal', levelFmtXp(lv.xp) + ' XP');
+    levelSetText('levelRemain', lv.isMax ? 'MAX LEVEL' : '다음 레벨까지 ' + levelFmtXp(lv.remain) + ' XP');
+    levelSetText('levelStartXp', 'Lv.' + lv.level + ' (' + levelFmtXp(lv.levelStartXp) + ' XP)');
+    levelSetText('levelNextXp', lv.isMax ? 'MAX LEVEL' : 'Lv.' + (lv.level + 1) + ' (' + levelFmtXp(lv.nextLevelXp) + ' XP)');
+    levelSetText('levelDistXp', levelFmtXp(lv.distXp) + ' XP');
+    levelSetText('levelDistSub', fmtKm(lv.km) + 'km × 10');
+    levelSetText('levelEmblemXp', '+' + levelFmtXp(lv.emblemXp) + ' XP');
+    levelSetText('levelEmblemSub', lv.earned + ' / ' + lv.normalTotal + '개 획득');
+    levelSetText('levelHiddenXp', '0 XP');
+    levelSetText('levelHiddenSub', '점수 미반영');
+    const bar = document.getElementById('levelBar');
+    if (bar) bar.setAttribute('aria-valuenow', String(lv.pct));
+    const barFill = document.getElementById('levelBarFill');
+    if (barFill) barFill.style.width = lv.pct + '%';
+    return lv;
+  }
+  function openLevelCard() {
+    try { if (typeof setActiveTab === 'function') setActiveTab('emblems', { keepScroll: true }); } catch (_) {}
+    renderLevel();
+    const card = document.getElementById('levelCard');
+    if (card && typeof card.scrollIntoView === 'function') {
+      try { card.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (_) { try { card.scrollIntoView(); } catch (_) {} }
+    }
+    return true;
+  }
+  const heroLevelBadgeEl = document.getElementById('heroLevelBadge');
+  if (heroLevelBadgeEl) heroLevelBadgeEl.addEventListener('click', openLevelCard);
+
 
   /* 기록 직접 추가 (GPS 없이 뛴 트레드밀·삼성헬스 기록용) */
   const recordFormWrap = document.getElementById('recordFormWrap');
@@ -9847,6 +10045,21 @@ html, body {
     recentRuns: recRecentRuns,
     recentLimit: RECENT_RUN_LIMIT,
     sortTimeMs: runSortTimeMs
+  };
+  window.__rcLevel = {
+    kmXp: LEVEL_KM_XP,
+    emblemXp: LEVEL_EMBLEM_XP,
+    maxLevel: LEVEL_MAX,
+    maxXp: LEVEL_MAX_XP,
+    tiers: LEVEL_TIERS,
+    fmtXp: levelFmtXp,
+    distXp: levelDistXp,
+    fromParts: levelXpFromParts,
+    fromXp: levelInfoFromXp,
+    state: computeLevelState,
+    render: renderLevel,
+    open: openLevelCard,
+    last: function () { return LEVEL_LAST; }
   };
   window.__rcInsta = {
     buildSpec: buildInstaSpec,
