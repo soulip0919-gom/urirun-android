@@ -867,28 +867,103 @@ html, body {
 .emblem-next-remain { font-weight: 700; color: var(--text); }
 .emblem-next .bar { height: 10px; }
 .emblem-next-sub { font-size: 12px; }
-/* ── v1.0.12: 러너 레벨 배지(공통 헤더) · v1.0.13: 2줄 컴팩트(등급명·위트 칭호 말줄임 없음) · 상세 레벨 카드(엠블럼 탭 맨 위) ── */
-.hero-level { appearance: none; -webkit-appearance: none; width: 100%; margin-top: 12px; display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 3px; text-align: left; background: rgb(216 255 62 / .10); color: var(--hero-text); border: 1px solid rgb(216 255 62 / .32); border-radius: 14px; padding: 8px 10px 8px 12px; font-family: inherit; cursor: pointer; min-width: 0; min-height: 44px; white-space: normal; overflow: visible; text-overflow: clip; transition: transform 120ms ease-out, background 140ms ease; }
+/* ── v1.0.12: 러너 레벨 배지(공통 헤더) · v1.0.14: 컴팩트 1줄 필 배지(Lv.{lv} {TIER}만 · 위트 칭호 제거) + 12단계 티어 이펙트 · 상세 레벨 카드(엠블럼 탭 맨 위) ── */
+.hero-level { appearance: none; -webkit-appearance: none; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 7px; max-width: 100%; margin-top: 10px; padding: 8px 15px; min-height: 44px; border-radius: 999px; border: 1.5px solid #5B6673; background: #2B303B; color: #D5DCE4; font-family: inherit; font-size: 13px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; white-space: nowrap; cursor: pointer; overflow: hidden; text-overflow: clip; transition: transform 120ms ease-out, box-shadow 160ms ease; }
 .hero-level:active { transform: scale(.985); }
 .hero-level:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.hero-level-top { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; flex-wrap: nowrap; }
-.hero-level-lv { flex-shrink: 0; font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 12px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; color: var(--accent); white-space: nowrap; overflow: visible; text-overflow: clip; }
-.hero-level-tier { flex-shrink: 0; font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 11px; font-weight: 800; letter-spacing: .02em; line-height: 1.2; color: var(--accent); white-space: nowrap; overflow: visible; text-overflow: clip; }
-.hero-level-bar { flex: 1 1 24px; min-width: 20px; max-width: 72px; margin-left: auto; height: 6px; border-radius: 999px; background: rgb(255 255 255 / .16); overflow: hidden; }
-.hero-level-bar > i { display: block; height: 100%; border-radius: 999px; background: var(--accent); transition: width 240ms ease-out; }
-.hero-level-remain { flex-shrink: 0; font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 11px; font-weight: 800; line-height: 1.2; color: var(--accent); white-space: nowrap; overflow: visible; text-overflow: clip; }
-.hero-level-arrow { width: 13px; height: 13px; flex-shrink: 0; opacity: .6; }
-.hero-level-quip { display: block; width: 100%; min-width: 0; font-size: 12px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; color: rgb(255 255 255 / .86); white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; word-break: keep-all; }
+.hero-level-lv { flex-shrink: 0; font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 13px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; color: inherit; white-space: nowrap; overflow: visible; text-overflow: clip; }
+.hero-level-tier { flex-shrink: 0; font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 12px; font-weight: 800; letter-spacing: .04em; line-height: 1.15; color: inherit; white-space: nowrap; overflow: visible; text-overflow: clip; }
 @media (max-width: 380px) {
-  .hero-level { padding: 8px 9px 8px 10px; }
-  .hero-level-top { gap: 6px; }
+  .hero-level { padding: 8px 13px; gap: 6px; }
 }
-.level-card { display: flex; flex-direction: column; gap: 12px; background: var(--card); border-radius: 24px; padding: 18px; min-width: 0; }
+/* 12단계 티어 이펙트 (상단 필 배지 #heroLevelBadge + 엠블럼 탭 상세 카드 #levelCard 동기화 · prefers-reduced-motion 존중) */
+@keyframes lvCyanGlow { 0%, 100% { box-shadow: 0 0 5px 0 rgb(56 189 248 / .45); } 50% { box-shadow: 0 0 18px 3px rgb(56 189 248 / .8); } }
+@keyframes lvShimmerSlide { 0% { background-position: 130% 0; } 100% { background-position: -130% 0; } }
+@keyframes lvNeonPulse { 0%, 100% { box-shadow: 0 0 6px 0 rgb(167 139 250 / .5); } 50% { box-shadow: 0 0 20px 4px rgb(167 139 250 / .9); } }
+@keyframes lvCardNeon { 0%, 100% { box-shadow: inset 0 0 0 1.5px #7C3AED, 0 0 10px -4px rgb(124 58 237 / .45); } 50% { box-shadow: inset 0 0 0 1.5px #A78BFA, 0 0 22px -2px rgb(124 58 237 / .8); } }
+@keyframes lvFireShift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes lvMetalSheen { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes lvGoldGlow { 0%, 100% { box-shadow: 0 0 6px 0 rgb(245 158 11 / .45); } 50% { box-shadow: 0 0 20px 4px rgb(245 158 11 / .85); } }
+@keyframes lvEliteCard { 0%, 100% { box-shadow: inset 0 0 0 1.5px #D97706, 0 0 10px -4px rgb(245 158 11 / .45); } 50% { box-shadow: inset 0 0 0 1.5px #FDE047, 0 0 22px -2px rgb(245 158 11 / .85); } }
+@keyframes lvAuraPulse { 0%, 100% { box-shadow: 0 0 0 1px rgb(250 204 21 / .55), 0 0 10px 1px rgb(220 38 38 / .5); } 50% { box-shadow: 0 0 0 1px rgb(250 204 21 / .95), 0 0 24px 6px rgb(220 38 38 / .8); } }
+@keyframes lvMasterCard { 0%, 100% { box-shadow: inset 0 0 0 1.5px #B91C1C, 0 0 8px -4px rgb(250 204 21 / .5); } 50% { box-shadow: inset 0 0 0 1.5px #FACC15, 0 0 22px 0 rgb(250 204 21 / .55); } }
+@keyframes lvPrismShift { 0% { background-position: 0 0, 0% 50%; } 100% { background-position: 0 0, 200% 50%; } }
+@keyframes lvSparkle { 0%, 100% { opacity: .25; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.08); } }
+/* 1 ROOKIE — 무광 슬레이트 그레이 (정적) */
+.hero-level.lv-tier-rookie { background: #2B303B; border-color: #5B6673; color: #D5DCE4; }
+.level-card.lv-tier-rookie { --lv-card-ink: #475569; box-shadow: inset 0 0 0 1.5px #64748B; }
+.level-card.lv-tier-rookie .level-badge { background: #475569; color: #F1F5F9; }
+/* 2 STARTER — 라임 그린 테두리 */
+.hero-level.lv-tier-starter { background: rgb(216 255 62 / .10); border-color: #D8FF3E; color: #D8FF3E; }
+.level-card.lv-tier-starter { --lv-card-ink: #3F6212; box-shadow: inset 0 0 0 1.5px #A3C400; }
+.level-card.lv-tier-starter .level-badge { background: #0E1116; color: #D8FF3E; }
+/* 3 JOGGER — 민트/에메랄드 그라데이션 + 은은한 글로우 */
+.hero-level.lv-tier-jogger { background: linear-gradient(135deg, #115E59, #10B981); border-color: #34D399; color: #ECFDF5; box-shadow: 0 0 12px -2px rgb(16 185 129 / .6); }
+.level-card.lv-tier-jogger { --lv-card-ink: #047857; background: linear-gradient(160deg, rgb(16 185 129 / .16), var(--card) 60%); box-shadow: inset 0 0 0 1.5px #10B981, 0 10px 24px -14px rgb(16 185 129 / .75); }
+.level-card.lv-tier-jogger .level-badge { background: #047857; color: #ECFDF5; }
+/* 4 STRIDER — 스카이 블루·시안 테두리 광 */
+.hero-level.lv-tier-strider { background: linear-gradient(135deg, #0C4A6E, #0284C7); border-color: #38BDF8; color: #E0F2FE; animation: lvCyanGlow 2.8s ease-in-out infinite; }
+.level-card.lv-tier-strider { --lv-card-ink: #0369A1; background: linear-gradient(160deg, rgb(14 165 233 / .14), var(--card) 62%); box-shadow: inset 0 0 0 1.5px #0EA5E9, 0 0 20px -6px rgb(14 165 233 / .7); }
+.level-card.lv-tier-strider .level-badge { background: #0369A1; color: #F0F9FF; }
+/* 5 CRUISER — 코발트 블루 + 미세 사선 광택(쉬머) */
+.hero-level.lv-tier-cruiser { background: linear-gradient(110deg, #1E3A8A 0%, #2563EB 40%, #93C5FD 50%, #2563EB 60%, #1E3A8A 100%); background-size: 250% 100%; border-color: #60A5FA; color: #EFF6FF; animation: lvShimmerSlide 4.4s linear infinite; }
+.level-card.lv-tier-cruiser { --lv-card-ink: #1D4ED8; background: linear-gradient(110deg, var(--card) 32%, rgb(37 99 235 / .16) 46%, rgb(147 197 253 / .28) 50%, rgb(37 99 235 / .16) 54%, var(--card) 68%); background-size: 250% 100%; box-shadow: inset 0 0 0 1.5px #2563EB; animation: lvShimmerSlide 5.2s linear infinite; }
+.level-card.lv-tier-cruiser .level-badge { background: #1D4ED8; color: #EFF6FF; }
+/* 6 PACER — 바이올렛/퍼플 네온 펄스 글로우 */
+.hero-level.lv-tier-pacer { background: linear-gradient(135deg, #4C1D95, #7C3AED); border-color: #A78BFA; color: #F5F3FF; animation: lvNeonPulse 2.2s ease-in-out infinite; }
+.level-card.lv-tier-pacer { --lv-card-ink: #6D28D9; background: linear-gradient(160deg, rgb(124 58 237 / .14), var(--card) 62%); animation: lvCardNeon 2.6s ease-in-out infinite; }
+.level-card.lv-tier-pacer .level-badge { background: #6D28D9; color: #F5F3FF; }
+/* 7 CHALLENGER — 앰버/오렌지 파이어 그라데이션 + 쉬머 */
+.hero-level.lv-tier-challenger { background: linear-gradient(110deg, #B45309, #EA580C 30%, #FBBF24 50%, #EA580C 70%, #B45309); background-size: 260% 100%; border-color: #FBBF24; color: #FFF7ED; animation: lvFireShift 3.4s ease-in-out infinite; }
+.level-card.lv-tier-challenger { --lv-card-ink: #C2410C; background: linear-gradient(110deg, var(--card) 30%, rgb(251 146 60 / .20) 46%, rgb(251 191 36 / .30) 50%, rgb(251 146 60 / .20) 54%, var(--card) 70%); background-size: 250% 100%; box-shadow: inset 0 0 0 1.5px #EA580C; animation: lvShimmerSlide 4s linear infinite; }
+.level-card.lv-tier-challenger .level-badge { background: #C2410C; color: #FFF7ED; }
+/* 8 MARATHONER — 브론즈/로즈골드 메탈릭 광택 */
+.hero-level.lv-tier-marathoner { background: linear-gradient(115deg, #7C2D12 0%, #B45309 28%, #F0A5A0 48%, #FDE3D8 52%, #B45309 72%, #7C2D12 100%); background-size: 240% 100%; border-color: #E8B4A0; color: #2A1206; animation: lvMetalSheen 5s ease-in-out infinite; }
+.level-card.lv-tier-marathoner { --lv-card-ink: #9A3412; background: linear-gradient(120deg, rgb(180 83 9 / .16) 0%, rgb(240 165 160 / .30) 50%, rgb(180 83 9 / .16) 100%); background-size: 220% 100%; box-shadow: inset 0 0 0 1.5px #B45309; animation: lvMetalSheen 6s ease-in-out infinite; }
+.level-card.lv-tier-marathoner .level-badge { background: #9A3412; color: #FFF5EE; }
+/* 9 IRON RUNNER — 실버/플래티넘 크롬 반사광 */
+.hero-level.lv-tier-iron-runner { background: linear-gradient(115deg, #64748B 0%, #CBD5E1 30%, #F8FAFC 50%, #94A3B8 68%, #64748B 100%); background-size: 240% 100%; border-color: #E2E8F0; color: #0F172A; animation: lvMetalSheen 4.6s ease-in-out infinite; }
+.level-card.lv-tier-iron-runner { --lv-card-ink: #334155; background: linear-gradient(120deg, rgb(148 163 184 / .16) 0%, rgb(226 232 240 / .55) 50%, rgb(148 163 184 / .16) 100%); background-size: 220% 100%; box-shadow: inset 0 0 0 1.5px #94A3B8; animation: lvMetalSheen 5.6s ease-in-out infinite; }
+.level-card.lv-tier-iron-runner .level-badge { background: #334155; color: #F8FAFC; }
+/* 10 ELITE — 딥 골드 쉬머 + 글로우 */
+.hero-level.lv-tier-elite { background: linear-gradient(110deg, #78350F 0%, #B45309 30%, #FDE047 50%, #B45309 70%, #78350F 100%); background-size: 250% 100%; border-color: #FDE047; color: #FFFBEB; animation: lvGoldGlow 3s ease-in-out infinite, lvShimmerSlide 4.2s linear infinite; }
+.level-card.lv-tier-elite { --lv-card-ink: #92400E; background: linear-gradient(110deg, var(--card) 30%, rgb(245 158 11 / .20) 46%, rgb(253 224 71 / .34) 50%, rgb(245 158 11 / .20) 54%, var(--card) 70%); background-size: 250% 100%; animation: lvShimmerSlide 4.6s linear infinite, lvEliteCard 2.8s ease-in-out infinite; }
+.level-card.lv-tier-elite .level-badge { background: #92400E; color: #FFFBEB; }
+/* 11 MASTER — 크림슨 + 로얄 골드 오라 펄스 */
+.hero-level.lv-tier-master { background: linear-gradient(135deg, #7F1D1D, #B91C1C 55%, #DC2626); border-color: #FACC15; color: #FEF2F2; animation: lvAuraPulse 2.4s ease-in-out infinite; }
+.level-card.lv-tier-master { --lv-card-ink: #991B1B; background: linear-gradient(160deg, rgb(185 28 28 / .14), var(--card) 60%); animation: lvMasterCard 2.6s ease-in-out infinite; }
+.level-card.lv-tier-master .level-badge { background: #991B1B; color: #FEF2F2; }
+/* 12 LEGEND — 홀로그램 프리즘 레인보우 테두리 + 골드 글로우 + 스파클 */
+.hero-level.lv-tier-legend { border: 2px solid transparent; background: linear-gradient(#1C1917, #1C1917) padding-box, linear-gradient(90deg, #FF2D95, #FF9A3C, #FFE94A, #4ADE80, #38BDF8, #A78BFA, #FF2D95) border-box; background-size: auto, 300% 100%; color: #FFF7ED; animation: lvPrismShift 3.6s linear infinite, lvGoldGlow 2.6s ease-in-out infinite; }
+.hero-level.lv-tier-legend::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 16% 30%, rgb(255 255 255 / .95) 0 1.6px, transparent 2.6px), radial-gradient(circle at 82% 24%, rgb(255 255 255 / .9) 0 1.5px, transparent 2.5px), radial-gradient(circle at 64% 78%, rgb(255 255 255 / .85) 0 1.5px, transparent 2.5px), radial-gradient(circle at 28% 76%, rgb(255 255 255 / .8) 0 1.2px, transparent 2.2px); animation: lvSparkle 1.8s ease-in-out infinite; }
+.level-card.lv-tier-legend { background: linear-gradient(var(--card), var(--card)) padding-box, linear-gradient(90deg, #FF2D95, #FF9A3C, #FFE94A, #4ADE80, #38BDF8, #A78BFA, #FF2D95) border-box; border: 2px solid transparent; background-size: auto, 300% 100%; animation: lvPrismShift 4s linear infinite, lvGoldGlow 2.8s ease-in-out infinite; }
+.level-card.lv-tier-legend::after { content: ''; position: absolute; inset: 8px; border-radius: 18px; pointer-events: none; background: radial-gradient(circle at 10% 16%, #FF2D95 0 2px, transparent 3px), radial-gradient(circle at 90% 12%, #38BDF8 0 1.8px, transparent 2.8px), radial-gradient(circle at 94% 82%, #F59E0B 0 2px, transparent 3px), radial-gradient(circle at 14% 86%, #A78BFA 0 1.6px, transparent 2.6px); animation: lvSparkle 2s ease-in-out infinite; }
+.level-card.lv-tier-legend .level-badge { background: linear-gradient(135deg, #FF2D95, #FF9A3C, #FFE94A, #4ADE80, #38BDF8, #A78BFA); color: #0E1116; }
+.level-card.lv-tier-legend .level-tier { background: linear-gradient(90deg, #E11D48, #C2410C, #A16207, #15803D, #0369A1, #6D28D9); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.level-card .level-tier { color: var(--lv-card-ink, var(--text)); }
+@media (prefers-color-scheme: dark) {
+  .level-card.lv-tier-rookie { --lv-card-ink: #CBD5E1; }
+  .level-card.lv-tier-starter { --lv-card-ink: #BEF264; }
+  .level-card.lv-tier-jogger { --lv-card-ink: #6EE7B7; }
+  .level-card.lv-tier-strider { --lv-card-ink: #7DD3FC; }
+  .level-card.lv-tier-cruiser { --lv-card-ink: #93C5FD; }
+  .level-card.lv-tier-pacer { --lv-card-ink: #C4B5FD; }
+  .level-card.lv-tier-challenger { --lv-card-ink: #FDBA74; }
+  .level-card.lv-tier-marathoner { --lv-card-ink: #FDBA74; }
+  .level-card.lv-tier-iron-runner { --lv-card-ink: #E2E8F0; }
+  .level-card.lv-tier-elite { --lv-card-ink: #FDE047; }
+  .level-card.lv-tier-master { --lv-card-ink: #FCA5A5; }
+  .level-card.lv-tier-legend .level-tier { background: linear-gradient(90deg, #FB7185, #FDBA74, #FDE047, #86EFAC, #7DD3FC, #C4B5FD); -webkit-background-clip: text; background-clip: text; color: transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-level[class*="lv-tier-"], .level-card[class*="lv-tier-"], .hero-level[class*="lv-tier-"]::before, .level-card[class*="lv-tier-"]::after { animation: none !important; }
+  .level-card[class*="lv-tier-"]::after { opacity: .8; }
+}
+.level-card { position: relative; display: flex; flex-direction: column; gap: 12px; background: var(--card); border-radius: 24px; padding: 18px; min-width: 0; }
 .level-top { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .level-badge { flex-shrink: 0; font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; color: var(--on-key); background: var(--key); border-radius: 14px; padding: 8px 12px; line-height: 1.1; white-space: nowrap; }
 .level-titles { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .level-tier { font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 25px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
-.level-quip { font-size: 13px; font-weight: 700; color: var(--amber); line-height: 1.35; }
 .level-xp-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .level-xp { font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
 .level-remain { font-size: 12px; font-weight: 700; color: var(--quiet); }
@@ -901,6 +976,60 @@ html, body {
 .level-cell-value { font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 14px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
 .level-cell-sub { font-size: 10.5px; line-height: 1.35; }
 .level-cell.level-cell-emblem .level-cell-value { color: var(--green); }
+/* ── v1.0.14: 러닝베어 탭 (10단계 곰돌이 러닝 메이트) ── */
+.bear-card { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.bear-head { display: flex; flex-direction: column; gap: 8px; }
+.bear-name-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.bear-title { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; min-width: 0; overflow-wrap: anywhere; }
+.bear-rename-btn { flex-shrink: 0; appearance: none; border: 0; background: var(--fill); color: var(--text); font-family: inherit; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 8px 12px; min-height: 36px; cursor: pointer; }
+.bear-rename-form { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.bear-name-input { flex: 1 1 120px; min-width: 0; }
+.bear-name-save, .bear-name-cancel { flex: 0 0 auto; padding: 9px 14px; font-size: 12.5px; }
+.bear-stage-wrap { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px 12px 10px; background: radial-gradient(circle at 50% 38%, #1E2530 0%, #10151B 68%); border-radius: 22px; overflow: hidden; }
+.bear-bubble { position: relative; max-width: 92%; background: #FFFFFF; color: #0E1116; font-size: 13px; font-weight: 700; line-height: 1.4; padding: 9px 13px; border-radius: 16px; text-align: center; word-break: keep-all; box-shadow: 0 4px 12px rgb(0 0 0 / .25); }
+.bear-bubble::after { content: ''; position: absolute; left: 50%; bottom: -6px; width: 12px; height: 12px; margin-left: -6px; background: #FFFFFF; transform: rotate(45deg); border-radius: 2px; }
+.bear-figure { display: flex; align-items: flex-end; justify-content: center; min-height: 236px; width: 100%; transform-origin: 50% 100%; }
+.bear-img { display: block; width: auto; height: 236px; max-width: 100%; object-fit: contain; border-radius: 16px; filter: drop-shadow(0 10px 16px rgb(0 0 0 / .45)); }
+.bear-figure.is-chubby { animation: bearBreathe 3.2s ease-in-out infinite; }
+.bear-figure.is-resting { animation: bearBob 2.8s ease-in-out infinite; }
+.bear-figure.is-justran { animation: bearBounce 1.5s ease-in-out infinite; }
+.bear-figure.is-slim { animation: bearBob 2.4s ease-in-out infinite; }
+.bear-figure.is-champion { animation: bearCheer 1.9s ease-in-out infinite; }
+@keyframes bearBreathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.025, .975); } }
+@keyframes bearBob { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-7px) rotate(1deg); } }
+@keyframes bearBounce { 0%, 100% { transform: translateY(0) scale(1, 1); } 35% { transform: translateY(-16px) scale(.98, 1.03); } 60% { transform: translateY(0) scale(1.04, .96); } }
+@keyframes bearCheer { 0%, 100% { transform: translateY(0) rotate(-2.5deg); } 50% { transform: translateY(-11px) rotate(2.5deg); } }
+@media (max-width: 380px) { .bear-img { height: 200px; } .bear-figure { min-height: 200px; } }
+.bear-gauge-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.bear-stage-pill { display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px; background: var(--key); color: var(--on-key); font-size: 12px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; }
+.bear-weight-wrap { display: inline-flex; align-items: baseline; gap: 2px; font-family: 'JetBrains Mono', Pretendard, monospace; }
+.bear-weight-val { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+.bear-weight-wrap small { font-size: 11px; font-weight: 700; color: var(--quiet); }
+.bear-bar { height: 12px; }
+.bear-bar .bar-fill { background: linear-gradient(90deg, #F59E0B, #EAB308 45%, var(--green)); }
+.bear-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 11.5px; }
+.bear-dex-btn { width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.bear-dex-count { font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 11.5px; font-weight: 800; }
+.bear-hint { font-size: 11.5px; line-height: 1.5; }
+.bear-dex-modal { position: fixed; inset: 0; z-index: 90; background: rgba(8, 10, 14, .62); display: flex; align-items: center; justify-content: center; padding: 18px; }
+.bear-dex-card { width: 100%; max-width: 420px; max-height: 88vh; overflow: auto; background: var(--card); border-radius: 26px; padding: 20px 18px 18px; box-shadow: 0 24px 60px rgba(0,0,0,.35); display: flex; flex-direction: column; gap: 12px; text-align: center; }
+.bear-dex-kicker { font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 10px; font-weight: 800; letter-spacing: .14em; color: var(--quiet); }
+.bear-dex-title { font-size: 19px; font-weight: 800; letter-spacing: -0.03em; }
+.bear-dex-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.bear-dex-item { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; background: var(--fill); border-radius: 16px; padding: 8px 6px 9px; min-width: 0; text-align: center; }
+.bear-dex-item img { width: 100%; max-width: 120px; height: auto; aspect-ratio: 1 / 1; object-fit: contain; border-radius: 12px; }
+.bear-dex-item.current { box-shadow: inset 0 0 0 1.5px var(--green); }
+.bear-dex-item.locked { opacity: .82; }
+.bear-dex-item.locked img { filter: brightness(0) opacity(.28); }
+.bear-dex-item.locked .bear-dex-name { color: var(--quiet); }
+.bear-dex-lock { position: absolute; top: 8px; right: 8px; width: 22px; height: 22px; border-radius: 50%; background: var(--card); color: var(--quiet); display: inline-flex; align-items: center; justify-content: center; }
+.bear-dex-lock .glyph { width: 13px; height: 13px; }
+.bear-dex-stage { font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 10px; font-weight: 800; letter-spacing: .08em; color: var(--quiet); }
+.bear-dex-name { font-size: 12.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+.bear-dex-range { font-size: 10.5px; color: var(--quiet); }
+@media (prefers-reduced-motion: reduce) {
+  .bear-figure.is-chubby, .bear-figure.is-resting, .bear-figure.is-justran, .bear-figure.is-slim, .bear-figure.is-champion { animation: none !important; }
+}
 .rec-latest { background: var(--fill); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .rec-latest-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .rec-label { font-size: 12px; font-weight: 700; color: var(--quiet); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -1548,15 +1677,9 @@ html, body {
       </span>
       <span class="hero-date" id="heroDate">2026.12.20 · 일</span>
     </div>
-    <button class="hero-level" id="heroLevelBadge" type="button" aria-label="러너 레벨 상세 보기 — 엠블럼 탭으로 이동">
-      <span class="hero-level-top">
-        <span class="hero-level-lv" id="heroLevelLv">Lv.1</span>
-        <span class="hero-level-tier" id="heroLevelTier">STARTER</span>
-        <span class="hero-level-bar" aria-hidden="true"><i id="heroLevelFill" style="width:0%"></i></span>
-        <span class="hero-level-remain" id="heroLevelRemain">-50</span>
-        <svg class="glyph hero-level-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-      </span>
-      <span class="hero-level-quip" id="heroLevelQuip">신발 끈 묶는 중</span>
+    <button class="hero-level lv-tier-rookie" id="heroLevelBadge" type="button" aria-label="러너 레벨 Lv.1 ROOKIE · 엠블럼 탭에서 상세 보기">
+      <span class="hero-level-lv" id="heroLevelLv">Lv.1</span>
+      <span class="hero-level-tier" id="heroLevelTier">ROOKIE</span>
     </button>
     <h1 class="hero-title">오늘은 <em>어디로</em><br>달릴까.</h1>
     <p class="hero-sub">동네 코스부터 대회 소식, 러닝 기록까지.<br>러너의 하루를 한 곳에.</p>
@@ -1605,9 +1728,9 @@ html, body {
       <svg class="glyph tab-ico" aria-hidden="true"><use href="#glyph-flag"></use></svg>
       <span class="tab-label">대회소식</span>
     </button>
-    <button class="tab-btn" id="tabBtnPrep" data-tab="prep" role="tab" aria-selected="false" aria-controls="panelPrep" aria-label="음성안내" type="button">
-      <svg class="glyph tab-ico" aria-hidden="true"><use href="#glyph-calendar"></use></svg>
-      <span class="tab-label">음성안내</span>
+    <button class="tab-btn" id="tabBtnBear" data-tab="bear" role="tab" aria-selected="false" aria-controls="panelBear" aria-label="러닝베어" type="button">
+      <svg class="glyph tab-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.1" cy="6.1" r="2.1" fill="currentColor"></circle><circle cx="17.9" cy="6.1" r="2.1" fill="currentColor"></circle><path d="M4.6 14.2c0-3.2 3.2-5.7 7.4-5.7s7.4 2.5 7.4 5.7c0 3.1-2.8 5.3-7.4 5.3s-7.4-2.2-7.4-5.3z" fill="currentColor"></path><circle cx="9.7" cy="13.6" r="1" fill="#fff"></circle><circle cx="14.3" cy="13.6" r="1" fill="#fff"></circle><ellipse cx="12" cy="16.3" rx="1.4" ry="1" fill="#fff"></ellipse></svg>
+      <span class="tab-label">러닝베어</span>
     </button>
     <button class="tab-btn" id="tabBtnRecords" data-tab="records" role="tab" aria-selected="false" aria-controls="panelRecords" aria-label="나의기록" type="button">
       <svg class="glyph tab-ico" aria-hidden="true"><use href="#glyph-chart-bar"></use></svg>
@@ -1846,108 +1969,40 @@ html, body {
   </div>
   </section>
 
-  <section class="tab-panel hidden" id="panelPrep" role="tabpanel" aria-labelledby="tabBtnPrep">
-  <div class="card prep-card" id="voiceGuideCard">
-    <div class="gps-head">
-      <div>
-        <div class="gps-title">
-          <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"></path><path d="M16.5 8.5a5 5 0 0 1 0 7"></path><path d="M19.5 5.5a9 9 0 0 1 0 13"></path></svg>
-          <span>음성안내</span>
-        </div>
-        <div class="gps-sub">러닝 중 설정한 간격마다 거리·시간·페이스를 음성으로 알려드려요. 안내가 나오는 동안에는 음악 볼륨이 자동으로 낮아졌다가 끝나면 원래대로 돌아와요.</div>
+  <section class="tab-panel hidden" id="panelBear" role="tabpanel" aria-labelledby="tabBtnBear">
+  <div class="card bear-card" id="bearCard">
+    <div class="bear-head">
+      <div class="bear-name-row">
+        <h2 class="bear-title" id="bearTitle">러닝베어</h2>
+        <button class="bear-rename-btn" id="bearRenameBtn" type="button" aria-label="러닝베어 이름 바꾸기">✎ 이름 바꾸기</button>
+      </div>
+      <div class="bear-rename-form hidden" id="bearRenameForm">
+        <input class="input bear-name-input" id="bearNameInput" type="text" maxlength="12" placeholder="러닝베어" aria-label="러닝베어 애칭">
+        <button class="btn key-btn bear-name-save" id="bearNameSave" type="button">저장</button>
+        <button class="btn fill-btn bear-name-cancel" id="bearNameCancel" type="button">취소</button>
       </div>
     </div>
-
-    <div class="vg-block" id="vgDistBlock">
-      <label class="hc-toggle vg-toggle" for="vgDistOn">
-        <input type="checkbox" id="vgDistOn" checked>
-        <span class="hc-toggle-track" aria-hidden="true"><span class="hc-toggle-thumb"></span></span>
-        <span class="hc-toggle-text">거리별 음성 안내</span>
-      </label>
-      <div class="region-level">
-        <div class="region-label">안내 간격</div>
-        <div class="seg" id="vgDistChips" role="group" aria-label="거리별 음성 안내 간격">
-          <button class="chip" type="button" data-vg-dist="1" aria-pressed="true">1km</button>
-          <button class="chip" type="button" data-vg-dist="2" aria-pressed="false">2km</button>
-          <button class="chip" type="button" data-vg-dist="3" aria-pressed="false">3km</button>
-          <button class="chip" type="button" data-vg-dist="5" aria-pressed="false">5km</button>
-          <button class="chip" type="button" data-vg-dist="10" aria-pressed="false">10km</button>
-        </div>
-      </div>
-      <div class="region-level">
-        <div class="region-label">읽을 항목</div>
-        <div class="seg" id="vgDistItems" role="group" aria-label="거리별 음성 안내 읽을 항목">
-          <button class="chip" type="button" data-vg-ditem="dist" aria-pressed="true">거리</button>
-          <button class="chip" type="button" data-vg-ditem="time" aria-pressed="false">시간</button>
-          <button class="chip" type="button" data-vg-ditem="pace" aria-pressed="true">평균 페이스</button>
-          <button class="chip" type="button" data-vg-ditem="split" aria-pressed="false">구간 페이스</button>
-          <button class="chip" type="button" data-vg-ditem="elev" aria-pressed="false">획득 고도</button>
-        </div>
+    <div class="bear-stage-wrap" id="bearStageWrap">
+      <div class="bear-bubble" id="bearBubble" role="status" aria-live="polite">오늘 한 걸음만 나가볼까?</div>
+      <div class="bear-figure is-chubby" id="bearFigure" data-mood="chubby">
+        <img class="bear-img" id="bearImage" src="bear/stage_01.webp" alt="러닝베어 1단계 동면 곰돌이" width="279" height="307">
       </div>
     </div>
-
-    <div class="vg-block" id="vgTimeBlock">
-      <label class="hc-toggle vg-toggle" for="vgTimeOn">
-        <input type="checkbox" id="vgTimeOn">
-        <span class="hc-toggle-track" aria-hidden="true"><span class="hc-toggle-thumb"></span></span>
-        <span class="hc-toggle-text">시간별 음성 안내</span>
-      </label>
-      <div class="region-level">
-        <div class="region-label">안내 간격</div>
-        <div class="seg" id="vgTimeChips" role="group" aria-label="시간별 음성 안내 간격">
-          <button class="chip" type="button" data-vg-time="5" aria-pressed="false">5분</button>
-          <button class="chip" type="button" data-vg-time="10" aria-pressed="true">10분</button>
-          <button class="chip" type="button" data-vg-time="15" aria-pressed="false">15분</button>
-          <button class="chip" type="button" data-vg-time="30" aria-pressed="false">30분</button>
-          <button class="chip" type="button" data-vg-time="60" aria-pressed="false">60분</button>
-        </div>
-      </div>
-      <div class="region-level">
-        <div class="region-label">읽을 항목</div>
-        <div class="seg" id="vgTimeItems" role="group" aria-label="시간별 음성 안내 읽을 항목">
-          <button class="chip" type="button" data-vg-titem="time" aria-pressed="true">시간</button>
-          <button class="chip" type="button" data-vg-titem="dist" aria-pressed="true">거리</button>
-          <button class="chip" type="button" data-vg-titem="pace" aria-pressed="true">평균 페이스</button>
-          <button class="chip" type="button" data-vg-titem="elev" aria-pressed="false">획득 고도</button>
-        </div>
-      </div>
+    <div class="bear-gauge-row">
+      <span class="bear-stage-pill" id="bearStagePill">1단계 · 동면 곰돌이</span>
+      <span class="bear-weight-wrap"><span class="bear-weight-val" id="bearWeightVal">100.0</span><small> / 100</small></span>
     </div>
-
-    <div class="vg-block" id="vgSupplyBlock">
-      <label class="hc-toggle vg-toggle" for="vgSupplyOn">
-        <input type="checkbox" id="vgSupplyOn">
-        <span class="hc-toggle-track" aria-hidden="true"><span class="hc-toggle-thumb"></span></span>
-        <span class="hc-toggle-text">보급·커스텀 음성 안내</span>
-      </label>
-      <div class="quiet vg-supply-hint">거리(km)나 시간(분)을 정하고 원하는 문구를 넣으면 러닝 중 그 지점에서 한 번만 읽어 드려요. 기본값은 꺼짐이고, 켜기 전에는 러닝 중 안내하지 않아요.</div>
-      <div class="seg" id="vgSupplyPresets" role="group" aria-label="보급 안내 프리셋">
-        <button class="chip" type="button" data-vg-supply-preset="gel">에너지젤 5km</button>
-        <button class="chip" type="button" data-vg-supply-preset="gel10">에너지젤 10km</button>
-        <button class="chip" type="button" data-vg-supply-preset="water">물 2.5km</button>
-        <button class="chip" type="button" data-vg-supply-preset="water30">물 30분</button>
-      </div>
-      <div class="vg-supply-list" id="vgSupplyList"></div>
-      <div class="vg-supply-add">
-        <div class="vg-supply-add-row">
-          <select id="vgSupplyAddMode" aria-label="보급 안내 조건 종류">
-            <option value="dist">거리(km)</option>
-            <option value="time">시간(분)</option>
-          </select>
-          <input class="vg-supply-num" id="vgSupplyAddValue" type="number" inputmode="decimal" min="0.01" max="100" step="0.5" value="5" aria-label="보급 안내 조건 값">
-          <input class="vg-supply-text" id="vgSupplyAddText" type="text" maxlength="80" placeholder="예: 에너지젤 섭취하세요" aria-label="보급 안내 문구">
-          <button class="vg-mini-btn" id="vgSupplyAddBtn" type="button">추가</button>
-        </div>
-      </div>
-      <div class="vg-actions">
-        <button class="btn key-btn" id="vgSupplyTestAllBtn" type="button">보급 안내 전체 테스트 듣기</button>
-      </div>
+    <div class="bar bear-bar" id="bearBar" role="progressbar" aria-label="러닝베어 몸무게 게이지" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+      <div class="bar-fill" id="bearBarFill" style="width:100%;"></div>
     </div>
-
-    <div class="vg-actions">
-      <button class="btn key-btn" id="vgTestBtn" type="button">기본 안내 테스트 듣기</button>
+    <div class="bear-meta">
+      <span class="quiet" id="bearMetaLeft">달리면 몸무게가 줄어요 · 1km = -1.5</span>
+      <span class="quiet" id="bearMetaRight">다음 단계까지 6.7km</span>
     </div>
-    <div class="quiet vg-summary" id="vgSummary"></div>
-    <div class="quiet vg-summary" id="vgSupplyStatus"></div>
+    <div class="bear-actions">
+      <button class="btn fill-btn bear-dex-btn" id="bearDexBtn" type="button">10단계 도감 보기 <span class="bear-dex-count" id="bearDexCount">1 / 10</span></button>
+    </div>
+    <div class="quiet bear-hint" id="bearHint">마지막 러닝 후 2일은 그대로, 3일째부터는 하루 +2.0씩 천천히 돌아와요.</div>
   </div>
   </section>
 
@@ -2383,12 +2438,11 @@ html, body {
   </section>
 
   <section class="tab-panel hidden" id="panelEmblems" role="tabpanel" aria-labelledby="tabBtnEmblems">
-  <div class="card level-card" id="levelCard" aria-label="러너 레벨 상세">
+  <div class="card level-card lv-tier-rookie" id="levelCard" aria-label="러너 레벨 상세">
     <div class="level-top">
       <span class="level-badge" id="levelBadge">Lv.1</span>
       <div class="level-titles">
-        <div class="level-tier" id="levelTier">STARTER</div>
-        <div class="level-quip" id="levelQuip">신발 끈 묶는 중</div>
+        <div class="level-tier" id="levelTier">ROOKIE</div>
       </div>
     </div>
     <div class="level-xp-row">
@@ -2454,7 +2508,7 @@ html, body {
           <svg class="glyph" aria-hidden="true"><use href="#glyph-settings"></use></svg>
           <span>설정</span>
         </div>
-        <div class="gps-sub">삼성헬스 앱의 운동 기록을 Health Connect로 주고받고, 탭 순서도 여기서 설정해요. 저스트 런의 GPS 러닝 기록을 삼성헬스로 보내거나, 삼성헬스에 저장된 최근 러닝을 이 앱의 기록으로 불러올 수 있어요.</div>
+        <div class="gps-sub">삼성헬스 앱의 운동 기록을 Health Connect로 주고받고, 음성안내와 탭 순서도 여기서 설정해요. 저스트 런의 GPS 러닝 기록을 삼성헬스로 보내거나, 삼성헬스에 저장된 최근 러닝을 이 앱의 기록으로 불러올 수 있어요.</div>
       </div>
       <span class="hc-status" id="hcStatusHealth">연결 상태를 확인하는 중…</span>
     </div>
@@ -2499,6 +2553,109 @@ html, body {
     </div>
     <div class="battery-note quiet" id="batteryOptNote"></div>
   </div>
+  <div class="card prep-card" id="voiceGuideCard">
+    <div class="gps-head">
+      <div>
+        <div class="gps-title">
+          <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"></path><path d="M16.5 8.5a5 5 0 0 1 0 7"></path><path d="M19.5 5.5a9 9 0 0 1 0 13"></path></svg>
+          <span>음성안내</span>
+        </div>
+        <div class="gps-sub">러닝 중 설정한 간격마다 거리·시간·페이스를 음성으로 알려드려요. 안내가 나오는 동안에는 음악 볼륨이 자동으로 낮아졌다가 끝나면 원래대로 돌아와요.</div>
+      </div>
+    </div>
+
+    <div class="vg-block" id="vgDistBlock">
+      <label class="hc-toggle vg-toggle" for="vgDistOn">
+        <input type="checkbox" id="vgDistOn" checked>
+        <span class="hc-toggle-track" aria-hidden="true"><span class="hc-toggle-thumb"></span></span>
+        <span class="hc-toggle-text">거리별 음성 안내</span>
+      </label>
+      <div class="region-level">
+        <div class="region-label">안내 간격</div>
+        <div class="seg" id="vgDistChips" role="group" aria-label="거리별 음성 안내 간격">
+          <button class="chip" type="button" data-vg-dist="1" aria-pressed="true">1km</button>
+          <button class="chip" type="button" data-vg-dist="2" aria-pressed="false">2km</button>
+          <button class="chip" type="button" data-vg-dist="3" aria-pressed="false">3km</button>
+          <button class="chip" type="button" data-vg-dist="5" aria-pressed="false">5km</button>
+          <button class="chip" type="button" data-vg-dist="10" aria-pressed="false">10km</button>
+        </div>
+      </div>
+      <div class="region-level">
+        <div class="region-label">읽을 항목</div>
+        <div class="seg" id="vgDistItems" role="group" aria-label="거리별 음성 안내 읽을 항목">
+          <button class="chip" type="button" data-vg-ditem="dist" aria-pressed="true">거리</button>
+          <button class="chip" type="button" data-vg-ditem="time" aria-pressed="false">시간</button>
+          <button class="chip" type="button" data-vg-ditem="pace" aria-pressed="true">평균 페이스</button>
+          <button class="chip" type="button" data-vg-ditem="split" aria-pressed="false">구간 페이스</button>
+          <button class="chip" type="button" data-vg-ditem="elev" aria-pressed="false">획득 고도</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="vg-block" id="vgTimeBlock">
+      <label class="hc-toggle vg-toggle" for="vgTimeOn">
+        <input type="checkbox" id="vgTimeOn">
+        <span class="hc-toggle-track" aria-hidden="true"><span class="hc-toggle-thumb"></span></span>
+        <span class="hc-toggle-text">시간별 음성 안내</span>
+      </label>
+      <div class="region-level">
+        <div class="region-label">안내 간격</div>
+        <div class="seg" id="vgTimeChips" role="group" aria-label="시간별 음성 안내 간격">
+          <button class="chip" type="button" data-vg-time="5" aria-pressed="false">5분</button>
+          <button class="chip" type="button" data-vg-time="10" aria-pressed="true">10분</button>
+          <button class="chip" type="button" data-vg-time="15" aria-pressed="false">15분</button>
+          <button class="chip" type="button" data-vg-time="30" aria-pressed="false">30분</button>
+          <button class="chip" type="button" data-vg-time="60" aria-pressed="false">60분</button>
+        </div>
+      </div>
+      <div class="region-level">
+        <div class="region-label">읽을 항목</div>
+        <div class="seg" id="vgTimeItems" role="group" aria-label="시간별 음성 안내 읽을 항목">
+          <button class="chip" type="button" data-vg-titem="time" aria-pressed="true">시간</button>
+          <button class="chip" type="button" data-vg-titem="dist" aria-pressed="true">거리</button>
+          <button class="chip" type="button" data-vg-titem="pace" aria-pressed="true">평균 페이스</button>
+          <button class="chip" type="button" data-vg-titem="elev" aria-pressed="false">획득 고도</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="vg-block" id="vgSupplyBlock">
+      <label class="hc-toggle vg-toggle" for="vgSupplyOn">
+        <input type="checkbox" id="vgSupplyOn">
+        <span class="hc-toggle-track" aria-hidden="true"><span class="hc-toggle-thumb"></span></span>
+        <span class="hc-toggle-text">보급·커스텀 음성 안내</span>
+      </label>
+      <div class="quiet vg-supply-hint">거리(km)나 시간(분)을 정하고 원하는 문구를 넣으면 러닝 중 그 지점에서 한 번만 읽어 드려요. 기본값은 꺼짐이고, 켜기 전에는 러닝 중 안내하지 않아요.</div>
+      <div class="seg" id="vgSupplyPresets" role="group" aria-label="보급 안내 프리셋">
+        <button class="chip" type="button" data-vg-supply-preset="gel">에너지젤 5km</button>
+        <button class="chip" type="button" data-vg-supply-preset="gel10">에너지젤 10km</button>
+        <button class="chip" type="button" data-vg-supply-preset="water">물 2.5km</button>
+        <button class="chip" type="button" data-vg-supply-preset="water30">물 30분</button>
+      </div>
+      <div class="vg-supply-list" id="vgSupplyList"></div>
+      <div class="vg-supply-add">
+        <div class="vg-supply-add-row">
+          <select id="vgSupplyAddMode" aria-label="보급 안내 조건 종류">
+            <option value="dist">거리(km)</option>
+            <option value="time">시간(분)</option>
+          </select>
+          <input class="vg-supply-num" id="vgSupplyAddValue" type="number" inputmode="decimal" min="0.01" max="100" step="0.5" value="5" aria-label="보급 안내 조건 값">
+          <input class="vg-supply-text" id="vgSupplyAddText" type="text" maxlength="80" placeholder="예: 에너지젤 섭취하세요" aria-label="보급 안내 문구">
+          <button class="vg-mini-btn" id="vgSupplyAddBtn" type="button">추가</button>
+        </div>
+      </div>
+      <div class="vg-actions">
+        <button class="btn key-btn" id="vgSupplyTestAllBtn" type="button">보급 안내 전체 테스트 듣기</button>
+      </div>
+    </div>
+
+    <div class="vg-actions">
+      <button class="btn key-btn" id="vgTestBtn" type="button">기본 안내 테스트 듣기</button>
+    </div>
+    <div class="quiet vg-summary" id="vgSummary"></div>
+    <div class="quiet vg-summary" id="vgSupplyStatus"></div>
+  </div>
+
   <div class="card tab-order-card" id="tabOrderCard">
     <div class="tab-order-head">
       <strong>탭 순서 설정</strong>
@@ -2551,10 +2708,19 @@ html, body {
     </div>
     <div class="brand-slogan">JUST RUN. JUST ENJOY.</div>
     <div class="brand-slogan-sub">달리는 사람을 위한, 달리는 사람의 앱.</div>
-    <div class="quiet app-info-ver" id="appVersionText">저스트 런 v1.0.13 · Android 앱</div>
+    <div class="quiet app-info-ver" id="appVersionText">저스트 런 v1.0.14 · Android 앱</div>
   </div>
   </section>
 </div>
+<div class="bear-dex-modal hidden" id="bearDexModal" role="dialog" aria-modal="true" aria-labelledby="bearDexTitle">
+  <div class="bear-dex-card">
+    <div class="bear-dex-kicker">RUNNING BEAR COLLECTION</div>
+    <div class="bear-dex-title" id="bearDexTitle">러닝베어 10단계 도감</div>
+    <div class="bear-dex-grid" id="bearDexGrid"></div>
+    <button class="btn key-btn" id="bearDexClose" type="button">닫기</button>
+  </div>
+</div>
+
 <div class="emblem-modal hidden" id="emblemModal" role="dialog" aria-modal="true" aria-labelledby="emblemModalTitle">
   <div class="emblem-modal-card">
     <div class="emblem-modal-kicker">NEW EMBLEM</div>
@@ -3210,8 +3376,9 @@ html, body {
       return Array.isArray(arr) ? arr : [];
     } catch (_) { return []; }
   }
+  let BUILTIN_ACTIVE = BUILTIN.slice();
   function allCourses() {
-    return [...getCustomCourses(), ...BUILTIN];
+    return [...getCustomCourses(), ...BUILTIN_ACTIVE];
   }
   function getLikes() {
     try {
@@ -3237,6 +3404,7 @@ html, body {
   function saveGpsRuns(runs) {
     try { localStorage.setItem('rc_gps_runs', JSON.stringify(runs)); } catch (_) {}
     if (typeof renderLevel === 'function') renderLevel();
+    if (typeof renderBearTab === 'function') renderBearTab();
   }
   function getReviews() {
     try {
@@ -3268,8 +3436,208 @@ html, body {
   }
   function round2(n) { return Math.round((Number(n) || 0) * 100) / 100; }
 
-  const KNOWN_SIGUNGUS = Array.from(new Set(BUILTIN.map(c => c.sigungu)));
-  const KNOWN_DONGS = Array.from(new Set(BUILTIN.map(c => c.dong)));
+  /* ───────────── 코스 데이터 자동 업데이트 (v1.0.14) ─────────────
+     GitHub raw(data/courses.json)에서 최신 코스 추천을 받아 localStorage(rc_remote_courses_v1)에 캐시한다.
+     네트워크가 없거나 Pickle 미니앱처럼 외부 요청이 막힌 환경에서는 내장/캐시 데이터를 조용히 유지한다. */
+  const COURSE_REMOTE_URL = 'https://raw.githubusercontent.com/soulip0919-gom/urirun-android/main/data/courses.json';
+  const COURSE_REMOTE_CACHE_KEY = 'rc_remote_courses_v1';
+  const COURSE_REMOTE_SCHEMA_VERSION = 1;
+  const COURSE_REMOTE_STALE_MS = 12 * 60 * 60 * 1000;
+  const COURSE_DATA_BUNDLED_UPDATED_AT = '2026-12-26';
+  const COURSE_LEVELS = ['초급', '중급', '상급'];
+  let COURSE_DATA_UPDATED_AT = COURSE_DATA_BUNDLED_UPDATED_AT;
+  let COURSE_DATA_SOURCE = 'bundled';
+  const COURSE_REMOTE_STATE = { loading: false, lastAttemptAt: 0, fetchedAt: 0, lastError: '', lastResult: '' };
+  let KNOWN_SIGUNGUS = Array.from(new Set(BUILTIN.map(c => c.sigungu)));
+  let KNOWN_DONGS = Array.from(new Set(BUILTIN.map(c => c.dong)));
+
+  function courseDateValid(s) {
+    if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+    const p = s.split('-').map(Number);
+    const d = new Date(p[0], p[1] - 1, p[2]);
+    return d.getFullYear() === p[0] && d.getMonth() === p[1] - 1 && d.getDate() === p[2];
+  }
+  function normalizeRemoteCourse(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+    const id = typeof raw.id === 'string' ? raw.id.trim() : '';
+    const name = typeof raw.name === 'string' ? raw.name.trim() : '';
+    const sido = typeof raw.sido === 'string' ? raw.sido.trim() : '';
+    const dist = Number(raw.dist);
+    if (!id || !name || !sido) return null;
+    if (!Number.isFinite(dist) || dist <= 0 || dist > 300) return null;
+    if (COURSE_LEVELS.indexOf(raw.level) < 0) return null;
+    if (raw.pts != null && !Array.isArray(raw.pts)) return null;
+    const pts = Array.isArray(raw.pts) ? raw.pts.map(Number) : [];
+    if (pts.some(n => !Number.isFinite(n))) return null;
+    const num = (v) => (Number.isFinite(Number(v)) ? Number(v) : 0);
+    const str = (v) => (typeof v === 'string' ? v : '');
+    const sigungu = str(raw.sigungu);
+    const out = {
+      id: id,
+      sido: sido,
+      sigungu: sigungu,
+      dong: str(raw.dong),
+      region: str(raw.region) || (sido + (sigungu ? ' ' + sigungu : '')),
+      name: name,
+      dist: dist,
+      level: raw.level,
+      gain: Math.max(0, num(raw.gain)),
+      minAlt: num(raw.minAlt),
+      maxAlt: num(raw.maxAlt),
+      surface: str(raw.surface),
+      start: str(raw.start),
+      note: str(raw.note),
+      pts: pts
+    };
+    ['purpose', 'detail'].forEach(k => { if (typeof raw[k] === 'string' && raw[k]) out[k] = raw[k]; });
+    return out;
+  }
+  function validateRemoteCourseData(data) {
+    if (!data || typeof data !== 'object' || Array.isArray(data)) return null;
+    if (Number(data.schemaVersion) !== COURSE_REMOTE_SCHEMA_VERSION) return null;
+    if (!Array.isArray(data.courses) || data.courses.length === 0 || data.courses.length > 500) return null;
+    const updatedAt = typeof data.updatedAt === 'string' && courseDateValid(data.updatedAt.trim()) ? data.updatedAt.trim() : '';
+    if (!updatedAt) return null;
+    const courses = [];
+    const seen = {};
+    for (let i = 0; i < data.courses.length; i++) {
+      const c = normalizeRemoteCourse(data.courses[i]);
+      if (!c || seen[c.id]) return null;
+      seen[c.id] = true;
+      courses.push(c);
+    }
+    return {
+      schemaVersion: COURSE_REMOTE_SCHEMA_VERSION,
+      updatedAt: updatedAt,
+      source: typeof data.source === 'string' ? data.source : '',
+      courses: courses
+    };
+  }
+  function replaceCourseList(target, items) {
+    target.splice(0, target.length);
+    for (let i = 0; i < items.length; i++) target.push(items[i]);
+  }
+  function rebuildKnownRegions() {
+    KNOWN_SIGUNGUS = Array.from(new Set(BUILTIN_ACTIVE.map(c => c.sigungu).filter(Boolean)));
+    KNOWN_DONGS = Array.from(new Set(BUILTIN_ACTIVE.map(c => c.dong).filter(Boolean)));
+  }
+  function applyCoursePayload(payload, sourceLabel) {
+    replaceCourseList(BUILTIN_ACTIVE, payload.courses);
+    COURSE_DATA_UPDATED_AT = payload.updatedAt || COURSE_DATA_BUNDLED_UPDATED_AT;
+    COURSE_DATA_SOURCE = sourceLabel || 'remote';
+    rebuildKnownRegions();
+    try { renderRegionFilters(); } catch (_) {}
+    try { render(); } catch (_) {}
+  }
+  function readRemoteCourseCache() {
+    try {
+      const raw = localStorage.getItem(COURSE_REMOTE_CACHE_KEY);
+      if (!raw) return null;
+      const obj = JSON.parse(raw);
+      const payload = validateRemoteCourseData(obj);
+      if (!payload) return null;
+      return { payload: payload, fetchedAt: Date.parse(obj.fetchedAt) || 0 };
+    } catch (_) { return null; }
+  }
+  function writeRemoteCourseCache(payload) {
+    try {
+      localStorage.setItem(COURSE_REMOTE_CACHE_KEY, JSON.stringify({
+        schemaVersion: payload.schemaVersion,
+        updatedAt: payload.updatedAt,
+        source: payload.source || 'justrun-github',
+        fetchedAt: new Date(Date.now()).toISOString(),
+        courses: payload.courses
+      }));
+    } catch (_) {}
+  }
+  function courseFetchWithTimeout(req) {
+    let timer = null;
+    const timeout = new Promise((resolve, reject) => {
+      if (typeof setTimeout === 'function') timer = setTimeout(() => reject(new Error('timeout')), 8000);
+    });
+    return Promise.race([Promise.resolve(req), timeout]).then((res) => {
+      if (timer !== null && typeof clearTimeout === 'function') clearTimeout(timer);
+      return res;
+    }, (err) => {
+      if (timer !== null && typeof clearTimeout === 'function') clearTimeout(timer);
+      throw err;
+    });
+  }
+  function fetchRemoteCourses() {
+    if (COURSE_REMOTE_STATE.loading) return Promise.resolve({ ok: false, applied: false, error: 'busy' });
+    COURSE_REMOTE_STATE.loading = true;
+    COURSE_REMOTE_STATE.lastAttemptAt = Date.now();
+    COURSE_REMOTE_STATE.lastError = '';
+    COURSE_REMOTE_STATE.lastResult = '';
+    const fail = (reason) => {
+      COURSE_REMOTE_STATE.loading = false;
+      COURSE_REMOTE_STATE.lastError = reason || 'network';
+      COURSE_REMOTE_STATE.lastResult = 'fallback';
+      return { ok: false, applied: false, error: COURSE_REMOTE_STATE.lastError };
+    };
+    if (typeof fetch !== 'function') return Promise.resolve(fail('no-fetch'));
+    let req;
+    try {
+      req = fetch(COURSE_REMOTE_URL + '?t=' + Date.now(), { cache: 'no-store' });
+    } catch (_) {
+      return Promise.resolve(fail('fetch-error'));
+    }
+    return courseFetchWithTimeout(req).then((res) => {
+      if (!res || res.ok === false || (typeof res.status === 'number' && res.status >= 400)) throw new Error('http');
+      if (typeof res.json !== 'function') throw new Error('json');
+      return res.json();
+    }).then((raw) => {
+      const payload = validateRemoteCourseData(raw);
+      if (!payload) throw new Error('invalid');
+      writeRemoteCourseCache(payload);
+      COURSE_REMOTE_STATE.fetchedAt = Date.now();
+      COURSE_REMOTE_STATE.loading = false;
+      COURSE_REMOTE_STATE.lastResult = 'updated';
+      applyCoursePayload(payload, 'remote');
+      return { ok: true, applied: true, updatedAt: payload.updatedAt, courses: BUILTIN_ACTIVE.length };
+    }).catch((err) => {
+      const msg = err && err.message;
+      return fail(msg === 'invalid' ? 'invalid' : (msg === 'http' ? 'http' : 'network'));
+    });
+  }
+  function coursesDataStale() {
+    if (!COURSE_REMOTE_STATE.fetchedAt) return true;
+    return (Date.now() - COURSE_REMOTE_STATE.fetchedAt) > COURSE_REMOTE_STALE_MS;
+  }
+  function maybeRefreshCourseData() {
+    if (COURSE_REMOTE_STATE.loading) return;
+    if (!coursesDataStale()) return;
+    fetchRemoteCourses();
+  }
+  function initCourseDataAutoUpdate() {
+    const cache = readRemoteCourseCache();
+    if (cache) {
+      COURSE_REMOTE_STATE.fetchedAt = cache.fetchedAt;
+      // 내장 기본 데이터와 같거나 더 새로울 때만 캐시로 덮어쓴다 — 더 오래된 캐시가 최신 내장 데이터를 가리지 않도록.
+      if (cache.payload.updatedAt >= COURSE_DATA_BUNDLED_UPDATED_AT) {
+        applyCoursePayload(cache.payload, 'cache');
+      }
+    }
+    fetchRemoteCourses();
+  }
+  window.__rcCourses = {
+    bundled: BUILTIN,
+    all: allCourses,
+    active: function () { return BUILTIN_ACTIVE.slice(); },
+    updatedAt: function () { return COURSE_DATA_UPDATED_AT; },
+    dataSource: function () { return COURSE_DATA_SOURCE; },
+    remoteUrl: COURSE_REMOTE_URL,
+    cacheKey: COURSE_REMOTE_CACHE_KEY,
+    state: function () { return { loading: COURSE_REMOTE_STATE.loading, lastAttemptAt: COURSE_REMOTE_STATE.lastAttemptAt, fetchedAt: COURSE_REMOTE_STATE.fetchedAt, lastError: COURSE_REMOTE_STATE.lastError, lastResult: COURSE_REMOTE_STATE.lastResult }; },
+    validate: validateRemoteCourseData,
+    normalize: normalizeRemoteCourse,
+    refresh: fetchRemoteCourses,
+    readCache: readRemoteCourseCache,
+    maybeRefresh: maybeRefreshCourseData,
+    init: initCourseDataAutoUpdate,
+    knownSigungus: function () { return KNOWN_SIGUNGUS.slice(); },
+    knownDongs: function () { return KNOWN_DONGS.slice(); }
+  };
 
   function inferFields(c) {
     if (c.sido) return { sido: c.sido, sigungu: c.sigungu || '', dong: c.dong || '' };
@@ -3341,14 +3709,14 @@ html, body {
     return null;
   }
   const WEATHER_COMMENTS = [
-    { min: 30, text: '열적응은 포기,뇌가 녹는중 그래도 달리자' },
-    { min: 25, text: '너무 덥지만 열적응 가자' },
+    { min: 30, text: '열적응은 포기,뛰면서 뇌가 녹는중' },
+    { min: 25, text: '열적응 하기 딱 좋은 날씨야' },
     { min: 20, text: '이런 날씨에 입을라고 싱글렛 샀잖아' },
-    { min: 10, text: '안뛰면 범죄인 날씨,뭐해 안나가고' },
+    { min: 10, text: '안뛰면 범죄인 날씨야 뭐해 안나가고' },
     { min: 0, text: '가장 완벽한 날씨야,안나가고 뭐함?' },
-    { min: -5, text: '아직 싱글렛도 가능해,춥다고 안나갈거야?' },
-    { min: -10, text: '뛰면 더움,심박도 낮출수 있어' },
-    { min: -Infinity, text: '손과 귀만 보호하면 한 여름' }
+    { min: -5, text: '아직 싱글렛도 가능한 날씨,빨리 나가!!' },
+    { min: -10, text: '뛰면 더워,더불어 심박도 낮출수 있다구!' },
+    { min: -Infinity, text: '손과 귀만 보호하면 한 여름이야, 트레드밀로 도망칠 생각마!' }
   ];
   function weatherComment(temp) {
     const t = Number(temp);
@@ -3356,7 +3724,7 @@ html, body {
     for (let i = 0; i < WEATHER_COMMENTS.length; i++) {
       if (t >= WEATHER_COMMENTS[i].min) return WEATHER_COMMENTS[i].text;
     }
-    return '손과 귀만 보호하면 한 여름';
+    return '손과 귀만 보호하면 한 여름이야, 트레드밀로 도망칠 생각마!';
   }
   function weatherCodeInfo(code) {
     const c = Number(code);
@@ -3482,14 +3850,14 @@ html, body {
     startDefault();
   }
 
-  /* ───────────── 8탭 (앞 7개 순서 변경 가능 · 설정은 항상 마지막 고정) ───────────── */
-  const MOVABLE_TABS = ['explore', 'races', 'prep', 'records', 'emblems', 'shoes', 'insta', 'gps'];
+  /* ───────────── 9탭 (앞 8개 순서 변경 가능 · 설정은 항상 마지막 고정) ───────────── */
+  const MOVABLE_TABS = ['explore', 'races', 'bear', 'records', 'emblems', 'shoes', 'insta', 'gps'];
   const FIXED_LAST_TAB = 'health';
   const TAB_ORDER_STORAGE_KEY = 'rc_tab_order';
   const TAB_LABELS = {
     explore: '코스추천',
     races: '대회소식',
-    prep: '음성안내',
+    bear: '러닝베어',
     records: '나의기록',
     emblems: '엠블럼',
     shoes: '러닝화 마일리지',
@@ -3501,7 +3869,7 @@ html, body {
   const tabBtns = {
     explore: document.getElementById('tabBtnExplore'),
     races: document.getElementById('tabBtnRaces'),
-    prep: document.getElementById('tabBtnPrep'),
+    bear: document.getElementById('tabBtnBear'),
     records: document.getElementById('tabBtnRecords'),
     emblems: document.getElementById('tabBtnEmblems'),
     shoes: document.getElementById('tabBtnShoes'),
@@ -3512,7 +3880,7 @@ html, body {
   const tabPanels = {
     explore: document.getElementById('panelExplore'),
     races: document.getElementById('panelRaces'),
-    prep: document.getElementById('panelPrep'),
+    bear: document.getElementById('panelBear'),
     records: document.getElementById('panelRecords'),
     emblems: document.getElementById('panelEmblems'),
     shoes: document.getElementById('panelShoes'),
@@ -3522,10 +3890,13 @@ html, body {
   };
   let activeTab = 'explore';
 
+  // v1.0.14: 저장된 탭 순서에 남은 옛 '음성안내' 탭(prep/voice)은 새 '러닝베어'(bear) 탭 자리로 자동 이전
+  const LEGACY_TAB_ALIASES = { prep: 'bear', voice: 'bear' };
   function normalizeTabOrder(input) {
     const seen = {};
     const out = [];
-    (Array.isArray(input) ? input : []).forEach(k => {
+    (Array.isArray(input) ? input : []).forEach(raw => {
+      const k = LEGACY_TAB_ALIASES[raw] || raw;
       if (MOVABLE_TABS.indexOf(k) >= 0 && !seen[k]) { seen[k] = true; out.push(k); }
     });
     MOVABLE_TABS.forEach(k => { if (!seen[k]) out.push(k); });
@@ -3606,8 +3977,9 @@ html, body {
       if (typeof renderRaces === 'function') renderRaces();
       if (typeof maybeRefreshRaceData === 'function') maybeRefreshRaceData();
     }
-    if (name === 'prep' && typeof renderVoiceGuide === 'function') renderVoiceGuide();
+    if (name === 'bear' && typeof renderBearTab === 'function') renderBearTab();
     if (name === 'health' && typeof hcRefreshStatus === 'function') hcRefreshStatus();
+    if (name === 'health' && typeof renderVoiceGuide === 'function') renderVoiceGuide();
     if (name === 'gps' && typeof onGpsTabEnter === 'function') onGpsTabEnter();
   }
   MOVABLE_TABS.concat([FIXED_LAST_TAB]).forEach(t => {
@@ -6742,6 +7114,7 @@ html, body {
       case 'gift': return '<g fill="#fff"><rect x="27" y="38" width="46" height="34" rx="4"/><rect x="24" y="30" width="52" height="11" rx="3"/></g><rect x="46" y="30" width="8" height="42" fill="#000" fill-opacity=".28"/><path d="M50 30 C40 30 36 24 40 21 C44 18 49 24 50 30 C51 24 56 18 60 21 C64 24 60 30 50 30 Z" fill="#fff"/>';
       case 'clock': return '<circle cx="50" cy="48" r="22" fill="none" stroke="#fff" stroke-width="5"/><path d="M50 36 V48 L58 53" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>';
       case 'spark': return '<g fill="#fff"><path d="M50 24 L55 42 L73 48 L55 54 L50 72 L45 54 L27 48 L45 42 Z"/><circle cx="30" cy="32" r="3"/><circle cx="70" cy="66" r="3"/><circle cx="68" cy="30" r="2.4"/><circle cx="32" cy="68" r="2.4"/></g>';
+      case 'mountain': return '<path d="M20 72 L42 34 L54 54 L63 42 L80 72 Z" fill="#fff"/><path d="M35 45 L42 34 L49 45 L42 49 Z" fill="#000" fill-opacity=".22"/><path d="M57 51 L63 42 L69 51 L63 55 Z" fill="#000" fill-opacity=".18"/>';
       default: return '';
     }
   }
@@ -6897,32 +7270,37 @@ html, body {
     };
   }
 
-  /* ── 히든 엠블럼 36종 (달성 전에는 이름·조건을 '???'로 숨김, v1.0.10) ── */
+  /* ── 히든 엠블럼 40종 (달성 전에는 이름·조건을 '???'로 숨김 · v1.0.14 개편, 히든 엠블럼 XP는 0) ── */
   const HIDDEN_EMBLEMS = [
     { key: 'h_streak3', group: 'streak', name: '작심삼일 돌파', reqText: '3일 연속 러닝', c1: '#FFF1F2', c2: '#9F1239', c3: '#FB7185', border: '#FB7185', tint: 'rgba(251,113,133,.18)', glow: 'rgba(159,18,57,.56)', aura: 'rgba(255,228,230,.92)', fx: 3, symbol: 'chain' },
     { key: 'h_streak7', group: 'streak', name: '일주일 개근, 일단 습관 됨', reqText: '7일 연속 러닝', c1: '#FFE4E6', c2: '#BE123C', c3: '#F43F5E', border: '#F43F5E', tint: 'rgba(244,63,94,.18)', glow: 'rgba(190,18,60,.58)', aura: 'rgba(255,228,230,.95)', fx: 4, symbol: 'flame' },
     { key: 'h_streak30', group: 'streak', name: '달리기 중독 의심', reqText: '30일 연속 러닝', c1: '#FFF7ED', c2: '#7C2D12', c3: '#EA580C', border: '#EA580C', tint: 'rgba(234,88,12,.22)', glow: 'rgba(124,45,18,.64)', aura: 'rgba(255,237,213,.98)', fx: 5, symbol: 'crown' },
-    { key: 'h_streak100', group: 'streak', name: '이쯤 되면 국가유공자', reqText: '100일 연속 러닝', c1: '#FEF3C7', c2: '#78350F', c3: '#F59E0B', border: '#F59E0B', tint: 'rgba(245,158,11,.24)', glow: 'rgba(120,53,15,.68)', aura: 'rgba(254,243,199,.98)', fx: 5, symbol: 'medal' },
     { key: 'h_dawn', group: 'time', name: '잠은 죽어서 자는 타입', reqText: '새벽 4~6시 러닝', c1: '#FEF9C3', c2: '#A16207', c3: '#FACC15', border: '#FACC15', tint: 'rgba(250,204,21,.18)', glow: 'rgba(161,98,7,.55)', aura: 'rgba(254,249,195,.92)', fx: 3, symbol: 'sunrise' },
     { key: 'h_night', group: 'time', name: '야행성 올빼미 러너', reqText: '밤 10시 이후 러닝', c1: '#E0E7FF', c2: '#312E81', c3: '#6366F1', border: '#6366F1', tint: 'rgba(99,102,241,.20)', glow: 'rgba(49,46,129,.62)', aura: 'rgba(224,231,255,.95)', fx: 3, symbol: 'owl' },
-    { key: 'h_cold5', group: 'weather', name: '이 정도면 냉동 인간', reqText: '-5°C 이하 러닝', c1: '#ECFEFF', c2: '#155E75', c3: '#06B6D4', border: '#06B6D4', tint: 'rgba(6,182,212,.18)', glow: 'rgba(21,94,117,.58)', aura: 'rgba(236,254,255,.95)', fx: 3, symbol: 'ice' },
-    { key: 'h_coldmid', group: 'weather', name: '냉기 저항력 강화', reqText: '-10°C 초과 ~ -5°C 이하 러닝', c1: '#E0F2FE', c2: '#0369A1', c3: '#38BDF8', border: '#38BDF8', tint: 'rgba(56,189,248,.20)', glow: 'rgba(3,105,161,.60)', aura: 'rgba(224,242,254,.98)', fx: 4, symbol: 'flake' },
-    { key: 'h_cold10', group: 'weather', name: '한파를 극복한 존재', reqText: '-10°C 이하 러닝', c1: '#F0F9FF', c2: '#075985', c3: '#0EA5E9', border: '#0EA5E9', tint: 'rgba(14,165,233,.20)', glow: 'rgba(7,89,133,.60)', aura: 'rgba(240,249,255,.98)', fx: 4, symbol: 'icemax' },
+    { key: 'h_cold5', group: 'weather', name: '이 정도면 냉동 인간', reqText: '0°C ~ -5°C 러닝', c1: '#ECFEFF', c2: '#155E75', c3: '#06B6D4', border: '#06B6D4', tint: 'rgba(6,182,212,.18)', glow: 'rgba(21,94,117,.58)', aura: 'rgba(236,254,255,.95)', fx: 3, symbol: 'ice' },
+    { key: 'h_coldmid', group: 'weather', name: '냉기 저항력 강화', reqText: '-6°C ~ -10°C 러닝', c1: '#E0F2FE', c2: '#0369A1', c3: '#38BDF8', border: '#38BDF8', tint: 'rgba(56,189,248,.20)', glow: 'rgba(3,105,161,.60)', aura: 'rgba(224,242,254,.98)', fx: 4, symbol: 'flake' },
+    { key: 'h_cold10', group: 'weather', name: '한파를 극복한 존재', reqText: '-11°C 이하 러닝', c1: '#F0F9FF', c2: '#075985', c3: '#0EA5E9', border: '#0EA5E9', tint: 'rgba(14,165,233,.20)', glow: 'rgba(7,89,133,.60)', aura: 'rgba(240,249,255,.98)', fx: 4, symbol: 'icemax' },
     { key: 'h_hot25', group: 'weather', name: '화염 저항력 강화', reqText: '25°C 이상 러닝', c1: '#FEF2F2', c2: '#991B1B', c3: '#EF4444', border: '#EF4444', tint: 'rgba(239,68,68,.18)', glow: 'rgba(153,27,27,.58)', aura: 'rgba(254,226,226,.92)', fx: 3, symbol: 'sun' },
     { key: 'h_hot30', group: 'weather', name: '아스팔트 프라이팬 위를 달림', reqText: '30°C 이상 러닝', c1: '#FFE4D6', c2: '#7F1D1D', c3: '#FF7849', border: '#F9511A', tint: 'rgba(127,29,29,.20)', glow: 'rgba(127,29,29,.66)', aura: 'rgba(255,228,214,.98)', fx: 4, symbol: 'fire' },
     { key: 'h_rain', group: 'weather', name: '우중런 낭만러', reqText: '비 오는 날 러닝', c1: '#EFF6FF', c2: '#1E40AF', c3: '#93C5FD', border: '#2563EB', tint: 'rgba(37,99,235,.24)', glow: 'rgba(30,64,175,.58)', aura: 'rgba(219,234,254,.95)', fx: 3, symbol: 'umbrella' },
     { key: 'h_snow', group: 'weather', name: '설국열차 아니고 설국러너', reqText: '눈 오는 날 러닝', c1: '#F8FAFC', c2: '#475569', c3: '#CBD5E1', border: '#94A3B8', tint: 'rgba(148,163,184,.24)', glow: 'rgba(71,85,105,.60)', aura: 'rgba(248,250,252,.98)', fx: 4, symbol: 'snow' },
     { key: 'h_wind', group: 'weather', name: '바람과 싸우는 돈키호테', reqText: '강풍(25km/h 이상) 러닝', c1: '#E0F2FE', c2: '#0C4A6E', c3: '#7DD3FC', border: '#38BDF8', tint: 'rgba(14,165,233,.22)', glow: 'rgba(12,74,110,.64)', aura: 'rgba(224,242,254,.98)', fx: 4, symbol: 'wind' },
+    { key: 'h_single5', group: 'single', name: '오키로, 이제 산책급', reqText: '한 번에 5 km', c1: '#F0FDF4', c2: '#15803D', c3: '#4ADE80', border: '#4ADE80', tint: 'rgba(74,222,128,.20)', glow: 'rgba(21,128,61,.56)', aura: 'rgba(240,253,244,.95)', fx: 2, symbol: 'step' },
     { key: 'h_single10', group: 'single', name: '이제 러너 행세 가능', reqText: '한 번에 10 km', c1: '#F0FDF4', c2: '#166534', c3: '#22C55E', border: '#22C55E', tint: 'rgba(34,197,94,.24)', glow: 'rgba(22,101,52,.58)', aura: 'rgba(220,252,231,.95)', fx: 3, symbol: 'runner' },
+    { key: 'h_single15', group: 'single', name: '15km는 이제 몸풀기', reqText: '한 번에 15 km', c1: '#FAF5FF', c2: '#7E22CE', c3: '#C084FC', border: '#C084FC', tint: 'rgba(192,132,252,.18)', glow: 'rgba(126,34,206,.58)', aura: 'rgba(245,243,255,.95)', fx: 4, symbol: 'runner' },
     { key: 'h_single21', group: 'single', name: '하프 완주, 무릎아 안녕?', reqText: '한 번에 21.1 km', c1: '#FAF5FF', c2: '#6B21A8', c3: '#A855F7', border: '#A855F7', tint: 'rgba(168,85,247,.18)', glow: 'rgba(107,33,168,.60)', aura: 'rgba(243,232,255,.95)', fx: 4, symbol: 'half' },
+    { key: 'h_single30', group: 'single', name: '이제 풀코스가 눈앞', reqText: '한 번에 30 km', c1: '#F0FDFA', c2: '#0F766E', c3: '#2DD4BF', border: '#2DD4BF', tint: 'rgba(45,212,191,.20)', glow: 'rgba(15,118,110,.60)', aura: 'rgba(240,253,250,.98)', fx: 5, symbol: 'flag' },
     { key: 'h_single42', group: 'single', name: '풀코스 완주자', reqText: '한 번에 42.195 km', c1: '#FEFCE8', c2: '#854D0E', c3: '#EAB308', border: '#EAB308', tint: 'rgba(234,179,8,.20)', glow: 'rgba(133,77,14,.62)', aura: 'rgba(254,252,232,.98)', fx: 5, symbol: 'trophy' },
+    { key: 'h_gain100', group: 'elevation', name: '업힐 매니아', reqText: '한 번에 획득 고도 100 m', c1: '#FFF7ED', c2: '#9A3412', c3: '#FB923C', border: '#FB923C', tint: 'rgba(251,146,60,.20)', glow: 'rgba(154,52,18,.62)', aura: 'rgba(255,247,237,.98)', fx: 3, symbol: 'mountain' },
+    { key: 'h_gain1000', group: 'elevation', name: '산타클로스', reqText: '누적 획득 고도 1,000 m', c1: '#EFF6FF', c2: '#1D4ED8', c3: '#60A5FA', border: '#60A5FA', tint: 'rgba(37,99,235,.20)', glow: 'rgba(29,78,216,.60)', aura: 'rgba(239,246,255,.98)', fx: 4, symbol: 'mountain' },
+    { key: 'h_gain8848', group: 'elevation', name: '에베레스트 정복', reqText: '누적 획득 고도 8,848 m', c1: '#ECFEFF', c2: '#0E7490', c3: '#67E8F9', border: '#FDE047', tint: 'rgba(6,182,212,.20)', glow: 'rgba(14,116,144,.62)', aura: 'rgba(236,254,255,.98)', fx: 5, symbol: 'mountain' },
     { key: 'h_month100', group: 'month', name: '러닝화 파괴자', reqText: '월간 100 km', c1: '#FDF2F8', c2: '#9D174D', c3: '#EC4899', border: '#EC4899', tint: 'rgba(236,72,153,.18)', glow: 'rgba(157,23,77,.58)', aura: 'rgba(252,231,243,.95)', fx: 3, symbol: 'calendar' },
     { key: 'h_month200', group: 'month', name: '무릎 파괴자', reqText: '월간 200 km', c1: '#F5F3FF', c2: '#5B21B6', c3: '#8B5CF6', border: '#8B5CF6', tint: 'rgba(139,92,246,.18)', glow: 'rgba(91,33,182,.60)', aura: 'rgba(237,233,254,.95)', fx: 4, symbol: 'shoe' },
     { key: 'h_month300', group: 'month', name: '찐러너', reqText: '월간 300 km', c1: '#FFF8E1', c2: '#78350F', c3: '#D97706', border: '#D97706', tint: 'rgba(217,119,6,.20)', glow: 'rgba(120,53,15,.62)', aura: 'rgba(255,248,225,.98)', fx: 5, symbol: 'medal' },
-    { key: 'h_newyear', group: 'day', name: '새해 첫날부터 이럴 일?', reqText: '1월 1일 러닝', c1: '#FEF9C3', c2: '#854D0E', c3: '#FACC15', border: '#FACC15', tint: 'rgba(250,204,21,.20)', glow: 'rgba(133,77,14,.60)', aura: 'rgba(254,249,195,.98)', fx: 3, symbol: 'spark' },
-    { key: 'h_xmas', group: 'day', name: '크리스마스에도 뛰는 사람', reqText: '12월 25일 러닝', c1: '#FEE2E2', c2: '#166534', c3: '#F87171', border: '#F87171', tint: 'rgba(220,38,38,.20)', glow: 'rgba(22,101,52,.62)', aura: 'rgba(254,226,226,.98)', fx: 4, symbol: 'gift' },
+    { key: 'h_month10count', group: 'month', name: '이번 달도 출석 도장 쾅', reqText: '한 달 10회 이상 러닝', c1: '#FDF2F8', c2: '#BE185D', c3: '#F472B6', border: '#F472B6', tint: 'rgba(244,114,182,.18)', glow: 'rgba(190,24,93,.58)', aura: 'rgba(253,242,248,.95)', fx: 3, symbol: 'calendar' },
     { key: 'h_fridaynight', group: 'time', name: '불금은 무슨, 불런이다', reqText: '금요일 밤 9시 이후 러닝', c1: '#EDE9FE', c2: '#4C1D95', c3: '#A78BFA', border: '#A78BFA', tint: 'rgba(167,139,250,.20)', glow: 'rgba(76,29,149,.64)', aura: 'rgba(237,233,254,.98)', fx: 4, symbol: 'moon' },
     { key: 'h_weekend', group: 'day', name: '주말을 땀으로 탕진', reqText: '토·일 모두 러닝', c1: '#FFF7ED', c2: '#9A3412', c3: '#FB923C', border: '#FB923C', tint: 'rgba(251,146,60,.20)', glow: 'rgba(154,52,18,.62)', aura: 'rgba(255,247,237,.98)', fx: 3, symbol: 'star' },
+    { key: 'h_week4days', group: 'streak', name: '일주일에 반 이상 뛰었다', reqText: '한 주 4일 이상 러닝', c1: '#ECFCCB', c2: '#4D7C0F', c3: '#A3E635', border: '#A3E635', tint: 'rgba(163,230,53,.20)', glow: 'rgba(77,124,15,.60)', aura: 'rgba(236,252,203,.98)', fx: 4, symbol: 'chain' },
     { key: 'h_monthlast', group: 'day', name: '막차 탑승 성공', reqText: '매달 말일 러닝', c1: '#F1F5F9', c2: '#334155', c3: '#94A3B8', border: '#94A3B8', tint: 'rgba(148,163,184,.22)', glow: 'rgba(51,65,85,.60)', aura: 'rgba(241,245,249,.98)', fx: 3, symbol: 'calendar' },
     { key: 'h_metronome', group: 'single', name: '인간 메트로놈', reqText: '비슷한 거리 3번 연속(±0.1km 이내)', c1: '#F0FDFA', c2: '#115E59', c3: '#2DD4BF', border: '#2DD4BF', tint: 'rgba(45,212,191,.20)', glow: 'rgba(17,94,89,.62)', aura: 'rgba(240,253,250,.98)', fx: 4, symbol: 'clock' },
     { key: 'h_shoe500', group: 'shoe', name: '밑창과 이별할 시간', reqText: '한 러닝화 500km 돌파', c1: '#FFF7ED', c2: '#7C2D12', c3: '#F97316', border: '#F97316', tint: 'rgba(249,115,22,.22)', glow: 'rgba(124,45,18,.64)', aura: 'rgba(255,247,237,.98)', fx: 4, symbol: 'shoe' },
@@ -6933,8 +7311,7 @@ html, body {
     { key: 'h_shoes3', group: 'shoe', name: '장비는 이미 국가대표', reqText: '러닝화 3켤레 이상 등록', c1: '#ECFEFF', c2: '#155E75', c3: '#22D3EE', border: '#22D3EE', tint: 'rgba(34,211,238,.20)', glow: 'rgba(21,94,117,.60)', aura: 'rgba(236,254,255,.98)', fx: 3, symbol: 'shoe' },
     { key: 'h_hour1', group: 'time', name: '한 시간 순삭', reqText: '1시간 이상 러닝', c1: '#F0FDF4', c2: '#166534', c3: '#4ADE80', border: '#4ADE80', tint: 'rgba(74,222,128,.20)', glow: 'rgba(22,101,52,.60)', aura: 'rgba(240,253,244,.98)', fx: 3, symbol: 'clock' },
     { key: 'h_hour2', group: 'time', name: '다리가 내 게 아닌 느낌', reqText: '2시간 이상 러닝', c1: '#FAF5FF', c2: '#6B21A8', c3: '#C084FC', border: '#C084FC', tint: 'rgba(192,132,252,.20)', glow: 'rgba(107,33,168,.64)', aura: 'rgba(250,245,255,.98)', fx: 4, symbol: 'clock' },
-    { key: 'h_pace4', group: 'pace', name: '발에 모터 달았나?', reqText: '평균 페이스 4분대(5km 이상)', c1: '#FFF1F2', c2: '#BE123C', c3: '#FB7185', border: '#FB7185', tint: 'rgba(251,113,133,.20)', glow: 'rgba(190,18,60,.62)', aura: 'rgba(255,241,242,.98)', fx: 4, symbol: 'speed' },
-    { key: 'h_pace3', group: 'pace', name: '도로 위 치타', reqText: '평균 페이스 3분대(5km 이상)', c1: '#FEF3C7', c2: '#92400E', c3: '#F59E0B', border: '#F59E0B', tint: 'rgba(245,158,11,.24)', glow: 'rgba(146,64,14,.68)', aura: 'rgba(254,243,199,.98)', fx: 5, symbol: 'speed' }
+    { key: 'h_hour3', group: 'time', name: '워치 배터리가 먼저 긴장함', reqText: '3시간 이상 러닝', c1: '#E0E7FF', c2: '#3730A3', c3: '#818CF8', border: '#818CF8', tint: 'rgba(129,140,248,.20)', glow: 'rgba(55,48,163,.64)', aura: 'rgba(224,231,255,.98)', fx: 5, symbol: 'watch' }
   ];
 
   function runKstParts(msInput) {
@@ -6957,8 +7334,10 @@ html, body {
     const mark = (key, dateIso) => { if (key && achievedAt[key] == null) achievedAt[key] = dateIso; };
     const dayIso = {};
     const monthSum = {};
+    const monthCount = {};
     const dayCount = {};
     const weekDays = {};
+    let totalGain = 0;
     let prevRun = null;
     list.forEach(r => {
       const p = runKstParts(r.date);
@@ -6975,24 +7354,25 @@ html, body {
       const mins = p.hour * 60 + p.minute;
       if (mins >= 11 * 60 + 30 && mins <= 13 * 60 + 30) mark('h_lunch', r.date);
       // 특별한 날
-      if (p.month === 1 && p.day === 1) mark('h_newyear', r.date);
-      if (p.month === 12 && p.day === 25) mark('h_xmas', r.date);
       if (p.day === p.lastDay) mark('h_monthlast', r.date);
       // 토·일 모두 러닝 (같은 주 월~일 기준)
       const monUtc = Date.UTC(p.year, p.month - 1, p.day) - ((p.dow + 6) % 7) * 86400000;
       const monD = new Date(monUtc);
       const wk = `${monD.getUTCFullYear()}-${pad2(monD.getUTCMonth() + 1)}-${pad2(monD.getUTCDate())}`;
-      if (!weekDays[wk]) weekDays[wk] = {};
+      if (!weekDays[wk]) weekDays[wk] = { days: {} };
+      weekDays[wk].days[p.dayKey] = true;
+      if (Object.keys(weekDays[wk].days).length >= 4) mark('h_week4days', r.date);
       if (p.dow === 6 && !weekDays[wk].sat) weekDays[wk].sat = r.date;
       if (p.dow === 0 && !weekDays[wk].sun) weekDays[wk].sun = r.date;
       if (weekDays[wk].sat && weekDays[wk].sun) mark('h_weekend', r.date);
-      // 날씨·기온 (-5°C 이하와 -10~-5°C 구간은 겹쳐도 둘 다 달성)
+      // 날씨·기온 (v1.0.14: 반올림 정수 기온 기준 — 0~-5°C / -6~-10°C / -11°C 이하, 경계 빈틈 없음)
       const w = (r.weather && typeof r.weather === 'object') ? r.weather : r;
       const tempRaw = (w && w.temp != null && w.temp !== '') ? Number(w.temp) : NaN;
       if (Number.isFinite(tempRaw)) {
-        if (tempRaw <= -5) mark('h_cold5', r.date);
-        if (tempRaw > -10 && tempRaw <= -5) mark('h_coldmid', r.date);
-        if (tempRaw <= -10) mark('h_cold10', r.date);
+        const tempRound = Math.round(tempRaw);
+        if (tempRound <= 0 && tempRound >= -5) mark('h_cold5', r.date);
+        if (tempRound <= -6 && tempRound >= -10) mark('h_coldmid', r.date);
+        if (tempRound <= -11) mark('h_cold10', r.date);
         if (tempRaw >= 25) mark('h_hot25', r.date);
         if (tempRaw >= 30) mark('h_hot30', r.date);
       }
@@ -7005,23 +7385,29 @@ html, body {
       // 단일 거리·시간
       const dist = Number(r.dist) || 0;
       const dur = Math.max(0, Number(r.duration) || 0);
+      if (dist >= 5) mark('h_single5', r.date);
       if (dist >= 10) mark('h_single10', r.date);
+      if (dist >= 15) mark('h_single15', r.date);
       if (dist >= 21.1) mark('h_single21', r.date);
+      if (dist >= 30) mark('h_single30', r.date);
       if (dist >= 42.195) mark('h_single42', r.date);
       if (dur >= 3600) mark('h_hour1', r.date);
       if (dur >= 7200) mark('h_hour2', r.date);
-      // 평균 페이스 4분대·3분대 (5km 이상)
-      if (dist >= 5 && dur > 0) {
-        const paceSec = Math.round(dur / dist);
-        if (paceSec >= 240 && paceSec < 300) mark('h_pace4', r.date);
-        if (paceSec >= 180 && paceSec < 240) mark('h_pace3', r.date);
-      }
+      if (dur >= 10800) mark('h_hour3', r.date);
+      // 획득 고도 (v1.0.14): 한 번에 100m / 누적 1,000m / 누적 8,848m
+      const gainM = Math.max(0, Number(r.gain) || 0);
+      totalGain = round2(totalGain + gainM);
+      if (gainM >= 100) mark('h_gain100', r.date);
+      if (totalGain >= 1000) mark('h_gain1000', r.date);
+      if (totalGain >= 8848) mark('h_gain8848', r.date);
       // 비슷한 거리 3번 연속(±0.1km 이내)
       if (prevRun && Math.abs(prevRun.dist - dist) <= 0.1 + 1e-9 && Math.abs(prevRun.prev - dist) <= 0.1 + 1e-9) {
         mark('h_metronome', r.date);
       }
       prevRun = { dist: dist, prev: prevRun ? prevRun.dist : dist };
       // 월간 누적 거리
+      monthCount[p.monthKey] = (monthCount[p.monthKey] || 0) + 1;
+      if (monthCount[p.monthKey] >= 10) mark('h_month10count', r.date);
       monthSum[p.monthKey] = round2((monthSum[p.monthKey] || 0) + dist);
       if (monthSum[p.monthKey] >= 100) mark('h_month100', r.date);
       if (monthSum[p.monthKey] >= 200) mark('h_month200', r.date);
@@ -7038,7 +7424,6 @@ html, body {
       if (streak >= 3) mark('h_streak3', dayIso[dk]);
       if (streak >= 7) mark('h_streak7', dayIso[dk]);
       if (streak >= 30) mark('h_streak30', dayIso[dk]);
-      if (streak >= 100) mark('h_streak100', dayIso[dk]);
     });
     // 러닝화: 3켤레 이상 등록 / 한 켤레 500km·800km 돌파
     if (Array.isArray(shoes) && shoes.length) {
@@ -7759,21 +8144,26 @@ html, body {
     return em;
   }
 
-  /* ───────────── 러너 레벨 시스템 (v1.0.12 · Lv.1 ~ Lv.100) ───────────── */
+  /* ───────────── 러너 레벨 시스템 (v1.0.12 · v1.0.14 12단계 100,000 XP 곡선 · 위트 칭호 제거) ───────────── */
   const LEVEL_KM_XP = 10;        // 누적 1km = 10 XP (소수점 반영)
   const LEVEL_EMBLEM_XP = 50;    // 일반 엠블럼 1개 = 50 XP (히든 엠블럼 = 0 XP)
   const LEVEL_MAX = 100;
-  const LEVEL_MAX_XP = 39950;    // Lv.100 시작 누적 XP
+  const LEVEL_MAX_XP = 100000;   // Lv.100 LEGEND 시작 누적 XP (정확히 10만 XP)
   const LEVEL_TIERS = [
-    { min: 1, max: 9, tier: 'STARTER', quip: '신발 끈 묶는 중', step: 50, startXp: 0 },
-    { min: 10, max: 19, tier: 'JOGGER', quip: '일단 나가긴 했음', step: 100, startXp: 450 },
-    { min: 20, max: 34, tier: 'STRIDER', quip: '동네 한 바퀴 고인물', step: 200, startXp: 1450 },
-    { min: 35, max: 49, tier: 'PACER', quip: '새벽 도로 지박령', step: 300, startXp: 4450 },
-    { min: 50, max: 69, tier: 'MARATHONER', quip: '무릎이 버티는게 신기', step: 450, startXp: 8950 },
-    { min: 70, max: 89, tier: 'ELITE', quip: '회사보다 러닝이 먼저', step: 650, startXp: 17950 },
-    { min: 90, max: 99, tier: 'MASTER', quip: '현관문이 자동 개방', step: 900, startXp: 30950 },
-    { min: 100, max: 100, tier: 'LEGEND', quip: 'GPS가 존경하는 자', step: 0, startXp: 39950 }
+    { min: 1, max: 5, tier: 'ROOKIE', step: 100, startXp: 0 },
+    { min: 6, max: 10, tier: 'STARTER', step: 150, startXp: 500 },
+    { min: 11, max: 19, tier: 'JOGGER', step: 250, startXp: 1250 },
+    { min: 20, max: 29, tier: 'STRIDER', step: 400, startXp: 3500 },
+    { min: 30, max: 39, tier: 'CRUISER', step: 600, startXp: 7500 },
+    { min: 40, max: 49, tier: 'PACER', step: 800, startXp: 13500 },
+    { min: 50, max: 59, tier: 'CHALLENGER', step: 1000, startXp: 21500 },
+    { min: 60, max: 69, tier: 'MARATHONER', step: 1200, startXp: 31500 },
+    { min: 70, max: 79, tier: 'IRON RUNNER', step: 1500, startXp: 43500 },
+    { min: 80, max: 89, tier: 'ELITE', step: 1800, startXp: 58500 },
+    { min: 90, max: 99, tier: 'MASTER', step: 2350, startXp: 76500 },
+    { min: 100, max: 100, tier: 'LEGEND', step: 0, startXp: 100000 }
   ];
+  const LEVEL_TIER_CLASSES = ['rookie', 'starter', 'jogger', 'strider', 'cruiser', 'pacer', 'challenger', 'marathoner', 'iron-runner', 'elite', 'master', 'legend'];
   let LEVEL_LAST = null;
 
   function levelFmtXp(n) {
@@ -7792,14 +8182,16 @@ html, body {
   }
   function levelInfoFromXp(xpInput) {
     const xp = Math.max(0, Math.floor(Number(xpInput) || 0));
-    const top = LEVEL_TIERS[LEVEL_TIERS.length - 1];
+    const topIdx = LEVEL_TIERS.length - 1;
+    const top = LEVEL_TIERS[topIdx];
     if (xp >= LEVEL_MAX_XP) {
-      return { xp: xp, level: top.min, tier: top.tier, quip: top.quip, tierMin: top.min, tierMax: top.max, levelStartXp: LEVEL_MAX_XP, nextLevelXp: LEVEL_MAX_XP, remain: 0, pct: 100, isMax: true };
+      return { xp: xp, level: top.min, tier: top.tier, tierIdx: topIdx, tierMin: top.min, tierMax: top.max, levelStartXp: LEVEL_MAX_XP, nextLevelXp: LEVEL_MAX_XP, remain: 0, pct: 100, isMax: true };
     }
-    let t = LEVEL_TIERS[0];
+    let ti = 0;
     for (let i = 0; i < LEVEL_TIERS.length; i++) {
-      if (xp >= LEVEL_TIERS[i].startXp) t = LEVEL_TIERS[i]; else break;
+      if (xp >= LEVEL_TIERS[i].startXp) ti = i; else break;
     }
+    const t = LEVEL_TIERS[ti];
     const step = t.step > 0 ? t.step : 1;
     const lvOffset = Math.max(0, Math.min(t.max - t.min, Math.floor((xp - t.startXp) / step)));
     const level = t.min + lvOffset;
@@ -7807,7 +8199,7 @@ html, body {
     const nextLevelXp = level >= LEVEL_MAX ? LEVEL_MAX_XP : levelStartXp + step;
     const gained = Math.max(0, Math.min(step, xp - levelStartXp));
     const pct = level >= LEVEL_MAX ? 100 : Math.max(0, Math.min(99, Math.floor((gained / step) * 100)));
-    return { xp: xp, level: level, tier: t.tier, quip: t.quip, tierMin: t.min, tierMax: t.max, levelStartXp: levelStartXp, nextLevelXp: nextLevelXp, remain: Math.max(0, nextLevelXp - xp), pct: pct, isMax: false };
+    return { xp: xp, level: level, tier: t.tier, tierIdx: ti, tierMin: t.min, tierMax: t.max, levelStartXp: levelStartXp, nextLevelXp: nextLevelXp, remain: Math.max(0, nextLevelXp - xp), pct: pct, isMax: false };
   }
   function computeLevelState(runs) {
     const list = Array.isArray(runs) ? runs : [];
@@ -7830,23 +8222,28 @@ html, body {
     const el = document.getElementById(id);
     if (el) el.textContent = text;
   }
+  function levelApplyTier(el, tierIdx) {
+    if (!el || !el.classList) return;
+    for (let i = 0; i < LEVEL_TIER_CLASSES.length; i++) el.classList.remove('lv-tier-' + LEVEL_TIER_CLASSES[i]);
+    const idx = Math.max(0, Math.min(LEVEL_TIER_CLASSES.length - 1, Number(tierIdx) || 0));
+    el.classList.add('lv-tier-' + LEVEL_TIER_CLASSES[idx]);
+  }
   function renderLevel() {
     const lv = computeLevelState(getGpsRuns());
     LEVEL_LAST = lv;
-    const remainTxt = lv.isMax ? 'MAX' : '-' + levelFmtXp(lv.remain);
-    // ① 공통 상단 헤더 2줄 컴팩트 레벨 배지 (v1.0.13 — 등급명 행 + 위트 칭호 행, 말줄임 없음)
+    // ① 공통 상단 헤더 컴팩트 1줄 필 배지 — Lv.{lv} {TIER} 만 표시 (위트 칭호 없음)
     levelSetText('heroLevelLv', 'Lv.' + lv.level);
     levelSetText('heroLevelTier', lv.tier);
-    levelSetText('heroLevelQuip', lv.quip);
-    levelSetText('heroLevelRemain', remainTxt);
-    const heroFill = document.getElementById('heroLevelFill');
-    if (heroFill) heroFill.style.width = lv.pct + '%';
     const heroBadge = document.getElementById('heroLevelBadge');
-    if (heroBadge) heroBadge.setAttribute('aria-label', '러너 레벨 Lv.' + lv.level + ' ' + lv.tier + ' · ' + lv.quip + '. 엠블럼 탭에서 상세 보기');
-    // ② 엠블럼 탭 맨 위 상세 레벨 카드
+    if (heroBadge) {
+      heroBadge.setAttribute('aria-label', '러너 레벨 Lv.' + lv.level + ' ' + lv.tier + ' · 엠블럼 탭에서 상세 보기');
+      levelApplyTier(heroBadge, lv.tierIdx);
+    }
+    // ② 엠블럼 탭 맨 위 상세 레벨 카드 — Lv.{lv} {TIER} + 12단계 티어 이펙트
     levelSetText('levelBadge', 'Lv.' + lv.level);
     levelSetText('levelTier', lv.tier);
-    levelSetText('levelQuip', lv.quip);
+    const levelCard = document.getElementById('levelCard');
+    if (levelCard) levelApplyTier(levelCard, lv.tierIdx);
     levelSetText('levelXpTotal', levelFmtXp(lv.xp) + ' XP');
     levelSetText('levelRemain', lv.isMax ? 'MAX LEVEL' : '다음 레벨까지 ' + levelFmtXp(lv.remain) + ' XP');
     levelSetText('levelStartXp', 'Lv.' + lv.level + ' (' + levelFmtXp(lv.levelStartXp) + ' XP)');
@@ -7875,6 +8272,266 @@ html, body {
   const heroLevelBadgeEl = document.getElementById('heroLevelBadge');
   if (heroLevelBadgeEl) heroLevelBadgeEl.addEventListener('click', openLevelCard);
 
+  /* ───────────── 러닝베어 (v1.0.14 · 10단계 곰돌이 러닝 메이트) ───────────── */
+  const BEAR_STORAGE_KEY = 'rc_bear_v1';
+  const BEAR_DEFAULT_NAME = '러닝베어';
+  const BEAR_MAX_NAME_LEN = 12;
+  const BEAR_WEIGHT_MAX = 100;
+  const BEAR_KM_LOSS = 1.5;          // 1km = -1.5
+  const BEAR_REST_GRACE_DAYS = 2;    // 마지막 러닝 후 2일까지 유지
+  const BEAR_MISSED_DAY_GAIN = 2.0;  // 3일째부터 하루 +2.0
+  const BEAR_STAGES = [
+    { stage: 1, min: 91, max: 100, name: '동면 곰돌이' },
+    { stage: 2, min: 81, max: 90, name: '기지개 곰돌이' },
+    { stage: 3, min: 71, max: 80, name: '산책 러너' },
+    { stage: 4, min: 61, max: 70, name: '워밍업 베어' },
+    { stage: 5, min: 51, max: 60, name: '입문 러너' },
+    { stage: 6, min: 41, max: 50, name: '조깅 베어' },
+    { stage: 7, min: 31, max: 40, name: '스트라이드 베어' },
+    { stage: 8, min: 21, max: 30, name: '슬림 러너' },
+    { stage: 9, min: 11, max: 20, name: '에이스 베어' },
+    { stage: 10, min: 0, max: 10, name: '마라토너 베어' }
+  ];
+  const BEAR_MOOD_CLASSES = ['is-chubby', 'is-resting', 'is-justran', 'is-slim', 'is-champion'];
+  let BEAR_LAST = null;
+
+  function bearClampWeight(w) {
+    const n = Number(w);
+    if (!Number.isFinite(n)) return BEAR_WEIGHT_MAX;
+    return Math.max(0, Math.min(BEAR_WEIGHT_MAX, Math.round(n * 10) / 10));
+  }
+  function bearStageOfWeight(weight) {
+    const w = Math.round(bearClampWeight(weight));
+    const idx = Math.max(1, Math.min(10, 10 - Math.floor((w - 1) / 10)));
+    return BEAR_STAGES[idx - 1];
+  }
+  function bearSanitizeName(raw) {
+    const s = String(raw == null ? '' : raw).replace(/[\r\n\t]+/g, ' ').trim().slice(0, BEAR_MAX_NAME_LEN).trim();
+    return s || BEAR_DEFAULT_NAME;
+  }
+  function bearImagePath(stage) {
+    return 'bear/stage_' + pad2(Math.max(1, Math.min(10, Number(stage) || 1))) + '.webp';
+  }
+  function readBearStore() {
+    try {
+      const raw = localStorage.getItem(BEAR_STORAGE_KEY);
+      const obj = raw ? JSON.parse(raw) : null;
+      if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return null;
+      return obj;
+    } catch (_) { return null; }
+  }
+  function saveBearStore(obj) {
+    try { localStorage.setItem(BEAR_STORAGE_KEY, JSON.stringify(obj)); } catch (_) {}
+  }
+  // 마지막 러닝(KST 날짜) 이후 지난 날짜 수 — 당일 0, 다음 날 1 …
+  function bearRestDays(lastDateInput, nowInput) {
+    const lastMs = new Date(lastDateInput).getTime();
+    if (!Number.isFinite(lastMs)) return 0;
+    const p = runKstParts(lastMs);
+    if (!p) return 0;
+    const now = nowInput ? new Date(nowInput) : new Date();
+    const nowKst = new Date(now.getTime() + 9 * 3600 * 1000);
+    const todayUtc = Date.UTC(nowKst.getUTCFullYear(), nowKst.getUTCMonth(), nowKst.getUTCDate());
+    const lastUtc = Date.UTC(p.year, p.month - 1, p.day);
+    return Math.max(0, Math.round((todayUtc - lastUtc) / 86400000));
+  }
+  function computeBearState(runsInput, savedInput, nowInput) {
+    const list = (Array.isArray(runsInput) ? runsInput : [])
+      .filter(r => r && typeof r === 'object' && Number(r.dist) > 0 && Number.isFinite(new Date(r.date).getTime()))
+      .slice().sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    const saved = savedInput && typeof savedInput === 'object' ? savedInput : {};
+    const now = nowInput ? new Date(nowInput) : new Date();
+    let totalKm = 0;
+    list.forEach(r => { totalKm += Number(r.dist) || 0; });
+    totalKm = round2(totalKm);
+    const latest = list[0] || null;
+    const restDays = latest ? bearRestDays(latest.date, now) : 0;
+    const missedDays = latest ? Math.max(0, restDays - BEAR_REST_GRACE_DAYS) : 0;
+    const loss = Math.round(totalKm * BEAR_KM_LOSS * 10) / 10;
+    const gain = Math.round(missedDays * BEAR_MISSED_DAY_GAIN * 10) / 10;
+    const weight = bearClampWeight(BEAR_WEIGHT_MAX - loss + gain);
+    const stageInfo = bearStageOfWeight(weight);
+    const nextThreshold = stageInfo.stage >= 10 ? null : 100 - stageInfo.stage * 10;
+    const nextInfo = stageInfo.stage >= 10 ? null : BEAR_STAGES[stageInfo.stage];
+    const kmToNext = nextThreshold == null ? 0 : Math.max(0, Math.ceil(((weight - nextThreshold) / BEAR_KM_LOSS) * 10 - 1e-9) / 10);
+    const prevBest = Math.max(1, Math.min(10, Math.floor(Number(saved.bestStage) || 1)));
+    const bestStage = Math.max(prevBest, stageInfo.stage);
+    return {
+      name: bearSanitizeName(saved.name),
+      weight: weight, stage: stageInfo.stage, stageName: stageInfo.name, stageMin: stageInfo.min, stageMax: stageInfo.max,
+      totalKm: totalKm, restDays: restDays, missedDays: missedDays, loss: loss, gain: gain,
+      lastRunAt: latest ? latest.date : null, lastRunKm: latest ? round2(Number(latest.dist) || 0) : 0,
+      nextStage: nextInfo ? nextInfo.stage : 0, nextStageName: nextInfo ? nextInfo.name : '',
+      nextThreshold: nextThreshold, kmToNext: kmToNext,
+      bestStage: bestStage, unlockedStages: bestStage, totalStages: BEAR_STAGES.length,
+      updatedAt: now.toISOString()
+    };
+  }
+  function bearMood(state) {
+    if (state.restDays === 0 && state.lastRunAt) return 'justran';
+    if (state.stage >= 10) return 'champion';
+    if (state.missedDays > 0) return 'resting';
+    if (state.stage <= 3) return 'chubby';
+    if (state.stage >= 8) return 'slim';
+    return 'active';
+  }
+  function bearKmText(n) {
+    const v = Math.round((Number(n) || 0) * 10) / 10;
+    return Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : v.toFixed(1);
+  }
+  function bearSpeech(state, nowInput) {
+    const now = nowInput ? new Date(nowInput) : new Date();
+    const p = runKstParts(now.getTime());
+    const seed = p ? parseInt(p.dayKey.replace(/-/g, ''), 10) || 0 : 0;
+    const pick = arr => arr[Math.abs(seed) % arr.length];
+    const mood = bearMood(state);
+    if (mood === 'justran') {
+      return pick([
+        '방금 ' + bearKmText(state.lastRunKm) + 'km! 뱃살 쏙 빠진 기분이야!',
+        '하트 러닝화 신으니까 날아갈 것 같아!',
+        '오늘 ' + bearKmText(state.lastRunKm) + 'km 완료! 물 한 잔 마시고 스트레칭하자!'
+      ]);
+    }
+    if (mood === 'champion') return pick(['완주 메달은 내 거야! 이 페이스 쭉 가자!', '마라토너 베어 출전! 오늘도 달릴 준비 완료야!', '여기까지 온 너가 정말 자랑스러워!']);
+    if (mood === 'resting') return pick([state.restDays + '일째 쉬는 중… 몸이 근질근질해!', '오늘 한 걸음만 나가볼까?', '간식 먹었더니 배가 좀 나왔엉…', '러닝화 끈 묶는 소리 들린다!']);
+    if (mood === 'chubby') return pick(['오늘 한 걸음만 나가볼까?', '간식 먹었더니 배가 좀 나왔엉…', '천천히 시작해도 괜찮아. 같이 가자!', '러닝화 끈 묶는 소리 들린다!']);
+    if (mood === 'slim') return pick(['몸이 날렵해졌어! 오늘도 달려볼까?', '이 페이스라면 멀리도 가겠는데?', '슬슬 마라토너 베어가 눈앞이야!']);
+    return pick(['오늘도 함께 달려볼까? 난 준비됐어!', '한 걸음 더 나아가는 너를 응원해!', '물 챙기고 천천히 페이스 맞춰 가자!']);
+  }
+  function renderBearDex(state) {
+    const grid = document.getElementById('bearDexGrid');
+    if (!grid) return;
+    const unlockedUpTo = Math.max(state.stage, state.bestStage);
+    grid.innerHTML = BEAR_STAGES.map(s => {
+      const unlocked = s.stage <= unlockedUpTo;
+      const isCurrent = s.stage === state.stage;
+      const cls = 'bear-dex-item' + (unlocked ? ' unlocked' : ' locked') + (isCurrent ? ' current' : '');
+      const nm = unlocked ? s.name : '???';
+      const lock = unlocked ? '' : '<span class="bear-dex-lock" aria-hidden="true"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>';
+      return '<div class="' + cls + '" data-stage="' + s.stage + '" aria-label="' + s.stage + '단계 ' + esc(nm) + (unlocked ? ' 획득' : ' 잠김') + '">' +
+        '<img src="' + bearImagePath(s.stage) + '" alt="" loading="lazy" width="279" height="307">' + lock +
+        '<span class="bear-dex-stage">STAGE ' + s.stage + '</span>' +
+        '<span class="bear-dex-name">' + esc(nm) + '</span>' +
+        '<span class="bear-dex-range">' + s.min + '~' + s.max + '</span>' +
+        '</div>';
+    }).join('');
+  }
+  function renderBearTab(nowInput) {
+    const saved = readBearStore();
+    const st = computeBearState(getGpsRuns(), saved, nowInput);
+    BEAR_LAST = st;
+    const snapshot = {
+      v: 1, name: st.name, weight: st.weight, stage: st.stage, bestStage: st.bestStage,
+      lastRunAt: st.lastRunAt, totalKm: st.totalKm, restDays: st.restDays, updatedAt: st.updatedAt
+    };
+    const prev = saved || {};
+    if (!saved || prev.v !== 1 || prev.name !== snapshot.name || prev.weight !== snapshot.weight || prev.stage !== snapshot.stage || prev.bestStage !== snapshot.bestStage || prev.lastRunAt !== snapshot.lastRunAt || prev.restDays !== snapshot.restDays) {
+      saveBearStore(snapshot);
+    }
+    const mood = bearMood(st);
+    const bubble = document.getElementById('bearBubble');
+    if (bubble) bubble.textContent = bearSpeech(st, nowInput);
+    const title = document.getElementById('bearTitle');
+    if (title) title.textContent = st.name;
+    const img = document.getElementById('bearImage');
+    if (img) {
+      const src = bearImagePath(st.stage);
+      if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+      img.setAttribute('alt', st.name + ' ' + st.stage + '단계 ' + st.stageName);
+    }
+    const fig = document.getElementById('bearFigure');
+    if (fig) {
+      BEAR_MOOD_CLASSES.forEach(c => fig.classList.remove(c));
+      fig.classList.add(mood === 'justran' ? 'is-justran' : mood === 'champion' ? 'is-champion' : mood === 'resting' ? 'is-resting' : mood === 'chubby' ? 'is-chubby' : 'is-slim');
+      fig.setAttribute('data-mood', mood);
+    }
+    const pill = document.getElementById('bearStagePill');
+    if (pill) pill.textContent = st.stage + '단계 · ' + st.stageName;
+    const wv = document.getElementById('bearWeightVal');
+    if (wv) wv.textContent = st.weight.toFixed(1);
+    const bar = document.getElementById('bearBar');
+    if (bar) bar.setAttribute('aria-valuenow', String(st.weight));
+    const fill = document.getElementById('bearBarFill');
+    if (fill) fill.style.width = st.weight + '%';
+    const metaL = document.getElementById('bearMetaLeft');
+    if (metaL) metaL.textContent = '달리면 몸무게가 줄어요 · 1km = -1.5' + (st.missedDays > 0 ? ' · 휴식 ' + st.missedDays + '일 +' + st.gain.toFixed(1) : '');
+    const metaR = document.getElementById('bearMetaRight');
+    if (metaR) metaR.textContent = st.stage >= 10 ? '최고 단계 달성!' : '다음 단계까지 ' + st.kmToNext.toFixed(1) + 'km';
+    const dexCount = document.getElementById('bearDexCount');
+    if (dexCount) dexCount.textContent = st.unlockedStages + ' / ' + st.totalStages;
+    renderBearDex(st);
+    return st;
+  }
+  function bearOpenRename() {
+    const form = document.getElementById('bearRenameForm');
+    const input = document.getElementById('bearNameInput');
+    const st = readBearStore();
+    if (input) input.value = (BEAR_LAST && BEAR_LAST.name) || (st && st.name) || BEAR_DEFAULT_NAME;
+    if (form) form.classList.remove('hidden');
+    if (input && typeof input.focus === 'function') { try { input.focus(); } catch (_) {} }
+    return true;
+  }
+  function bearCloseRename() {
+    const form = document.getElementById('bearRenameForm');
+    if (form) form.classList.add('hidden');
+    return true;
+  }
+  function bearSaveName(raw) {
+    const name = bearSanitizeName(raw);
+    const saved = readBearStore() || {};
+    saved.v = 1;
+    saved.name = name;
+    saveBearStore(saved);
+    bearCloseRename();
+    renderBearTab();
+    return name;
+  }
+  function openBearDex() {
+    const m = document.getElementById('bearDexModal');
+    if (BEAR_LAST) renderBearDex(BEAR_LAST); else renderBearTab();
+    if (m) m.classList.remove('hidden');
+    return true;
+  }
+  function closeBearDex() {
+    const m = document.getElementById('bearDexModal');
+    if (m) m.classList.add('hidden');
+    return true;
+  }
+  const bearRenameBtnEl = document.getElementById('bearRenameBtn');
+  if (bearRenameBtnEl) bearRenameBtnEl.addEventListener('click', bearOpenRename);
+  const bearRenameCancelEl = document.getElementById('bearNameCancel');
+  if (bearRenameCancelEl) bearRenameCancelEl.addEventListener('click', bearCloseRename);
+  const bearRenameSaveEl = document.getElementById('bearNameSave');
+  if (bearRenameSaveEl) bearRenameSaveEl.addEventListener('click', () => { const inp = document.getElementById('bearNameInput'); bearSaveName(inp ? inp.value : ''); });
+  const bearNameInputEl = document.getElementById('bearNameInput');
+  if (bearNameInputEl) bearNameInputEl.addEventListener('keydown', (e) => { if (e && e.key === 'Enter') { if (typeof e.preventDefault === 'function') e.preventDefault(); bearSaveName(bearNameInputEl.value); } });
+  const bearDexBtnEl = document.getElementById('bearDexBtn');
+  if (bearDexBtnEl) bearDexBtnEl.addEventListener('click', openBearDex);
+  const bearDexCloseEl = document.getElementById('bearDexClose');
+  if (bearDexCloseEl) bearDexCloseEl.addEventListener('click', closeBearDex);
+  const bearDexModalEl = document.getElementById('bearDexModal');
+  if (bearDexModalEl) bearDexModalEl.addEventListener('click', (e) => { if (e.target === bearDexModalEl) closeBearDex(); });
+  window.__rcBear = {
+    key: BEAR_STORAGE_KEY,
+    defaultName: BEAR_DEFAULT_NAME,
+    maxNameLen: BEAR_MAX_NAME_LEN,
+    kmLoss: BEAR_KM_LOSS,
+    restGraceDays: BEAR_REST_GRACE_DAYS,
+    missedDayGain: BEAR_MISSED_DAY_GAIN,
+    stages: BEAR_STAGES,
+    stageOfWeight: bearStageOfWeight,
+    restDays: bearRestDays,
+    compute: computeBearState,
+    mood: bearMood,
+    speech: bearSpeech,
+    render: renderBearTab,
+    saveName: bearSaveName,
+    openRename: bearOpenRename,
+    closeRename: bearCloseRename,
+    openDex: openBearDex,
+    closeDex: closeBearDex,
+    last: function () { return BEAR_LAST; }
+  };
 
   /* 기록 직접 추가 (GPS 없이 뛴 트레드밀·삼성헬스 기록용) */
   const recordFormWrap = document.getElementById('recordFormWrap');
@@ -9919,7 +10576,7 @@ html, body {
     const jobs = [
       () => renderRegionFilters(), () => render(), () => renderShoes(), () => renderGpsShoeSelect(),
       () => renderRecordShoeSelect(), () => renderRecords(), () => renderInstaRunSelect(), () => renderInstaFeed(),
-      () => renderRaces(), () => renderRaceNews(), () => renderVoiceGuide(), () => renderRunGoal(), () => renderHeroDday(), () => renderRepTitle(), () => renderEmblems(),
+      () => renderRaces(), () => renderRaceNews(), () => renderVoiceGuide(), () => renderRunGoal(), () => renderHeroDday(), () => renderRepTitle(), () => renderEmblems(), () => renderBearTab(),
       () => renderGpsSplitToggle(), () => updateInstaPreview()
     ];
     jobs.forEach(fn => { try { fn(); } catch (_) {} });
@@ -9990,6 +10647,7 @@ html, body {
     lastExport: null
   };
   window.__rcWeather = {
+    comments: WEATHER_COMMENTS,
     comment: weatherComment,
     codeInfo: weatherCodeInfo,
     isRain: weatherIsRain,
@@ -10197,6 +10855,8 @@ html, body {
   renderRaceNews();
   renderHeroDday();
   initRaceDataAutoUpdate();
+  initCourseDataAutoUpdate();
+  renderBearTab();
   renderGpsSplitToggle();
   backupInit();
   renderRepTitle();
