@@ -1646,6 +1646,33 @@ html, body {
   .run-detail-actions { display: flex; gap: 8px; }
   .run-detail-actions .btn { flex: 1 1 0; }
   .run-detail-del { background: rgb(217 45 32 / .12); color: var(--red); }
+/* ── v1.0.16: 공유 카드 저장 버튼 · 러닝화 수명 알림 배지 · 첫 실행 온보딩 ── */
+.share-card-btn { width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--fill); color: var(--text); font-weight: 800; }
+.bear-actions { display: flex; flex-direction: column; gap: 8px; }
+.bear-share-btn { width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.share-card-note { font-size: 12px; line-height: 1.45; word-break: keep-all; }
+.share-card-note strong { color: var(--text); }
+.bear-shoe-badge { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: rgb(216 255 62 / .16); color: var(--text); font-size: 12px; font-weight: 800; box-shadow: inset 0 0 0 1px rgb(216 255 62 / .45); word-break: keep-all; }
+.bear-bubble.is-shoe-alert { background: var(--accent); color: var(--accent-ink); }
+.bear-bubble.is-shoe-alert::after { background: var(--accent); }
+.app-intro-btn { width: 100%; margin-top: 10px; }
+.onboarding-modal { position: fixed; inset: 0; z-index: 130; background: rgba(4, 7, 12, .78); display: flex; align-items: center; justify-content: center; padding: 18px; }
+.onboarding-card { position: relative; width: 100%; max-width: 380px; max-height: 92vh; overflow: auto; background: linear-gradient(180deg, #1C2430 0%, #10151C 100%); color: #EEF2F6; border-radius: 28px; padding: 20px 18px 18px; box-shadow: 0 26px 70px rgba(0,0,0,.58), inset 0 0 0 1px rgba(255,255,255,.08); display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.onboarding-top { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.onboarding-step { font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 11px; font-weight: 800; letter-spacing: .12em; color: #8FA0B3; }
+.onboarding-skip { appearance: none; border: 0; background: rgba(255,255,255,.08); color: #D5DCE4; font-family: inherit; font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 8px 13px; min-height: 36px; cursor: pointer; }
+.onboarding-art { width: 100%; margin-top: 6px; padding: 26px 12px; border-radius: 22px; background: radial-gradient(circle at 50% 42%, #2B3646 0%, #141B24 72%); font-size: 72px; line-height: 1; display: flex; align-items: center; justify-content: center; }
+.onboarding-kicker { font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 10px; font-weight: 800; letter-spacing: .14em; color: #D8FF3E; }
+.onboarding-title { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.25; word-break: keep-all; }
+.onboarding-desc { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.6; color: #D5DCE4; word-break: keep-all; }
+.onboarding-badges { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.onboarding-badge { display: inline-flex; align-items: center; padding: 6px 11px; border-radius: 999px; background: rgba(216,255,62,.14); color: #D8FF3E; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+.onboarding-dots { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 2px; }
+.onboarding-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.22); }
+.onboarding-dot.active { width: 22px; border-radius: 999px; background: #D8FF3E; }
+.onboarding-actions { width: 100%; display: flex; gap: 8px; margin-top: 4px; }
+.onboarding-actions .btn { flex: 1 1 0; }
+@media (max-width: 380px) { .onboarding-art { font-size: 60px; padding: 20px 10px; } }
 </style>
 </head>
 <body>
@@ -1998,6 +2025,7 @@ html, body {
         <button class="btn fill-btn bear-name-cancel" id="bearNameCancel" type="button">취소</button>
       </div>
     </div>
+    <div class="bear-shoe-badge hidden" id="bearShoeBadge" role="status" aria-live="polite"></div>
     <div class="bear-stage-wrap" id="bearStageWrap">
       <div class="bear-bubble" id="bearBubble" role="status" aria-live="polite">오늘 한 걸음만 나가볼까?</div>
       <div class="bear-figure is-chubby" id="bearFigure" data-mood="chubby">
@@ -2017,7 +2045,9 @@ html, body {
     </div>
     <div class="bear-actions">
       <button class="btn fill-btn bear-dex-btn" id="bearDexBtn" type="button">10단계 도감 보기 <span class="bear-dex-count" id="bearDexCount">1 / 10</span></button>
+      <button class="btn key-btn bear-share-btn" id="bearShareBtn" type="button">공유 카드 저장</button>
     </div>
+    <div class="quiet share-card-note hidden" id="bearShareNote" role="status" aria-live="polite"></div>
     <div class="quiet bear-hint" id="bearHint">마지막 러닝 후 2일은 그대로, 3일째부터는 하루 +1.0씩 돌아와요. 1단계 20km · 10단계 완주 200km!</div>
   </div>
   </section>
@@ -2724,7 +2754,8 @@ html, body {
     </div>
     <div class="brand-slogan">JUST RUN. JUST ENJOY.</div>
     <div class="brand-slogan-sub">달리는 사람을 위한, 달리는 사람의 앱.</div>
-    <div class="quiet app-info-ver" id="appVersionText">저스트 런 v1.0.15 · Android 앱</div>
+    <div class="quiet app-info-ver" id="appVersionText">저스트 런 v1.0.16 · Android 앱</div>
+    <button class="btn fill-btn app-intro-btn" id="onboardingReopenBtn" type="button">앱 소개 다시 보기</button>
   </div>
   </section>
 </div>
@@ -2770,6 +2801,8 @@ html, body {
       </button>
     </div>
     <div class="run-detail-body" id="runDetailBody"></div>
+    <button class="btn share-card-btn" id="runDetailShare" type="button">공유 카드 저장</button>
+    <div class="quiet share-card-note hidden" id="runDetailShareNote" role="status" aria-live="polite"></div>
     <div class="run-detail-actions">
       <button class="btn key-btn" id="runDetailCloseBtn" type="button">닫기</button>
       <button class="btn run-detail-del" id="runDetailDelete" type="button">이 기록 삭제</button>
@@ -2800,6 +2833,25 @@ html, body {
   <div class="run-countdown-num" id="runCountdownNum">5</div>
   <div class="run-countdown-label" id="runCountdownLabel">곧 러닝을 시작해요</div>
   <button class="run-countdown-cancel" id="runCountdownCancel" type="button" aria-label="카운트다운 취소">취소</button>
+</div>
+
+<div class="onboarding-modal hidden" id="onboardingModal" role="dialog" aria-modal="true" aria-labelledby="onboardingTitle">
+  <div class="onboarding-card">
+    <div class="onboarding-top">
+      <span class="onboarding-step" id="onboardingStep">1 / 3</span>
+      <button class="onboarding-skip" id="onboardingSkip" type="button">건너뛰기</button>
+    </div>
+    <div class="onboarding-art" id="onboardingArt" aria-hidden="true">📍</div>
+    <div class="onboarding-kicker" id="onboardingKicker">STEP 1 · COURSE &amp; RACE</div>
+    <h2 class="onboarding-title" id="onboardingTitle">코스 &amp; 대회 자동 업데이트</h2>
+    <p class="onboarding-desc" id="onboardingDesc"></p>
+    <div class="onboarding-badges" id="onboardingBadges"></div>
+    <div class="onboarding-dots" id="onboardingDots" aria-hidden="true"></div>
+    <div class="onboarding-actions">
+      <button class="btn key-btn onboarding-next" id="onboardingNext" type="button">다음</button>
+      <button class="btn key-btn onboarding-start hidden" id="onboardingStart" type="button">시작하기</button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -3461,6 +3513,7 @@ html, body {
   }
   function saveShoes(shoes) {
     try { localStorage.setItem('rc_shoes', JSON.stringify(shoes)); } catch (_) {}
+    if (typeof renderBearTab === 'function') { try { renderBearTab(); } catch (_) {} }
   }
   function round2(n) { return Math.round((Number(n) || 0) * 100) / 100; }
 
@@ -8407,7 +8460,51 @@ html, body {
     const v = Math.round((Number(n) || 0) * 10) / 10;
     return Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : v.toFixed(1);
   }
-  function bearSpeech(state, nowInput) {
+  /* v1.0.16: 러닝화 수명 80%+ 알림 — 활성(은퇴 아님) 러닝화의 사용률이 가장 높은 한 켤레 */
+  const BEAR_SHOE_ALERT_PCT = 80;
+  const BEAR_SHOE_DEFAULT_GOAL_KM = 500;
+  function readShoesRawList() {
+    try {
+      const raw = localStorage.getItem('rc_shoes');
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr.filter(s => s && typeof s === 'object') : [];
+    } catch (_) { return []; }
+  }
+  function computeShoeUsageAlerts(shoesInput) {
+    const list = Array.isArray(shoesInput) ? shoesInput : readShoesRawList();
+    const alerts = [];
+    list.forEach(s => {
+      if (!s || typeof s !== 'object') return;
+      if (s.retired === true || s.retiredAt) return; // 은퇴한 러닝화는 제외
+      const name = String(s.name == null ? '' : s.name).trim() || '러닝화';
+      const km = Math.max(0, Number(s.km) || 0);
+      const g = Number(s.goalKm);
+      const goalKm = Number.isFinite(g) && g > 0 ? g : BEAR_SHOE_DEFAULT_GOAL_KM;
+      const pctRaw = (km / goalKm) * 100;
+      if (pctRaw < BEAR_SHOE_ALERT_PCT) return;
+      alerts.push({
+        id: s.id != null ? String(s.id) : '', name: name, km: km, goalKm: goalKm,
+        pctRaw: pctRaw, pct: Math.round(pctRaw), over: pctRaw >= 100, worn: !!s.worn
+      });
+    });
+    alerts.sort((a, b) => (b.pctRaw - a.pctRaw) || (b.km - a.km) || String(a.id).localeCompare(String(b.id)));
+    return alerts;
+  }
+  function bearShoeAlert(shoesInput) {
+    const alerts = computeShoeUsageAlerts(shoesInput);
+    if (!alerts.length) return null;
+    const top = alerts[0];
+    const text = top.over
+      ? top.name + ' 수명이 ' + top.pct + '%를 넘었어요! 발을 위해 교체를 추천해요 👟'
+      : top.name + ' 수명이 ' + top.pct + '%예요! 슬슬 교체 준비해 볼까요? 👟';
+    return {
+      id: top.id, name: top.name, km: top.km, goalKm: top.goalKm, pct: top.pct, pctRaw: top.pctRaw,
+      over: top.over, worn: top.worn, text: text, count: alerts.length, all: alerts
+    };
+  }
+  function bearSpeech(state, nowInput, shoeAlertInput) {
+    const alert = shoeAlertInput === undefined ? bearShoeAlert() : shoeAlertInput;
+    if (alert && alert.text) return alert.text;
     const now = nowInput ? new Date(nowInput) : new Date();
     const p = runKstParts(now.getTime());
     const seed = p ? parseInt(p.dayKey.replace(/-/g, ''), 10) || 0 : 0;
@@ -8458,8 +8555,22 @@ html, body {
       saveBearStore(snapshot);
     }
     const mood = bearMood(st);
+    const shoeAlert = bearShoeAlert();
     const bubble = document.getElementById('bearBubble');
-    if (bubble) bubble.textContent = bearSpeech(st, nowInput);
+    if (bubble) {
+      bubble.textContent = bearSpeech(st, nowInput, shoeAlert);
+      if (bubble.classList) bubble.classList.toggle('is-shoe-alert', !!shoeAlert);
+    }
+    const shoeBadge = document.getElementById('bearShoeBadge');
+    if (shoeBadge) {
+      if (shoeAlert) {
+        shoeBadge.textContent = '👟 ' + shoeAlert.name + ' 수명 ' + shoeAlert.pct + '%' + (shoeAlert.over ? ' · 교체 추천' : ' · 교체 임박');
+        shoeBadge.classList.remove('hidden');
+      } else {
+        shoeBadge.textContent = '';
+        shoeBadge.classList.add('hidden');
+      }
+    }
     const title = document.getElementById('bearTitle');
     if (title) title.textContent = st.name;
     const img = document.getElementById('bearImage');
@@ -8635,7 +8746,584 @@ html, body {
     closeDex: closeBearDex,
     openDetail: openBearDetail,
     closeDetail: closeBearDetail,
+    shoeAlert: bearShoeAlert,
+    shoeAlerts: computeShoeUsageAlerts,
+    shoeAlertPct: BEAR_SHOE_ALERT_PCT,
+    shoeDefaultGoalKm: BEAR_SHOE_DEFAULT_GOAL_KM,
     last: function () { return BEAR_LAST; }
+  };
+
+
+  /* ───────────── v1.0.16: 공유 카드 (기록 + 러닝베어 + 레벨 · 1080×1350 4:5 PNG) ───────────── */
+  const SHARE_CARD_W = 1080;
+  const SHARE_CARD_H = 1350;
+  const SHARE_CARD_LIME = '#D8FF3E';
+  const SHARE_CARD_INK = '#0E1116';
+  const SHARE_CARD_WHITE = '#F4F7F3';
+  const SHARE_CARD_MUTED = '#93A0AE';
+  const SHARE_CARD_FONT = 'Pretendard, "Noto Sans KR", sans-serif';
+  const SHARE_CARD_MONO = '"JetBrains Mono", Pretendard, monospace';
+  let SHARE_LAST_SPEC = null;
+  let SHARE_LAST_DATA_URL = '';
+  let SHARE_LAST_DOWNLOAD = null;
+  let SHARE_LAST_RESULT = null;
+
+  function shareCardClip(text, maxLen) {
+    const s = String(text == null ? '' : text).replace(/\s+/g, ' ').trim();
+    const n = Math.max(1, Number(maxLen) || 1);
+    return s.length > n ? s.slice(0, n - 1) + '…' : s;
+  }
+  function shareCardDayLabel(dateInput) {
+    const ms = dateInput instanceof Date ? dateInput.getTime() : dateInput;
+    const p = runKstParts(ms == null ? Date.now() : ms);
+    if (!p) return '';
+    return p.year + '.' + pad2(p.month) + '.' + pad2(p.day) + ' (' + GPS_DAYS[p.dow] + ')';
+  }
+  function shareCardStamp(dateInput) {
+    const ms = dateInput instanceof Date ? dateInput.getTime() : (dateInput == null ? Date.now() : dateInput);
+    const p = runKstParts(isNaN(new Date(ms).getTime()) ? Date.now() : ms);
+    if (!p) return 'card';
+    return '' + p.year + pad2(p.month) + pad2(p.day) + '_' + pad2(p.hour) + pad2(p.minute);
+  }
+  function shareCardLevelInfo(runs) {
+    const lv = computeLevelState(Array.isArray(runs) ? runs : getGpsRuns());
+    return {
+      level: lv.level, tier: lv.tier, tierIdx: lv.tierIdx, xp: lv.xp, pct: lv.pct,
+      badge: 'Lv.' + lv.level + ' ' + lv.tier
+    };
+  }
+  function shareCardBearInfo(saved, runs, nowInput) {
+    const st = computeBearState(Array.isArray(runs) ? runs : getGpsRuns(), saved || readBearStore() || {}, nowInput);
+    return {
+      name: st.name, stage: st.stage, stageName: st.stageName, weight: st.weight,
+      image: bearImagePath(st.stage), stageLabel: st.stage + '단계 · ' + st.stageName
+    };
+  }
+  function buildRunShareSpec(runInput, nowInput) {
+    const run = runInput && typeof runInput === 'object' ? runInput : null;
+    if (!run) return null;
+    const now = nowInput ? new Date(nowInput) : new Date();
+    const runs = getGpsRuns();
+    const lv = shareCardLevelInfo(runs);
+    const bear = shareCardBearInfo(null, runs, now);
+    const dist = Number(run.dist) || 0;
+    const duration = Math.max(0, Math.round(Number(run.duration) || 0));
+    const pace = Number(run.pace) > 0 ? Number(run.pace) : (dist > 0 ? duration / dist : 0);
+    const metrics = [
+      { key: 'dist', label: '거리', value: dist.toFixed(2), unit: 'km' },
+      { key: 'time', label: '시간', value: fmtTime(duration), unit: '' },
+      { key: 'pace', label: '평균 페이스', value: fmtPace(pace), unit: pace > 0 ? '/km' : '' }
+    ];
+    if (run.hasAlt) metrics.push({ key: 'elev', label: '획득 고도', value: '+' + Math.round(Number(run.gain) || 0), unit: 'm' });
+    const dateTitle = fmtDateTime(run.date) || shareCardDayLabel(now);
+    const subBits = [];
+    if (run.note) subBits.push(String(run.note));
+    if (run.shoeName) subBits.push(String(run.shoeName));
+    const dateLabel = shareCardClip(subBits.length ? subBits.join(' · ') : '러닝 기록', 44);
+    const stamp = shareCardStamp(run.date || now);
+    return {
+      kind: 'run', runId: run.id != null ? String(run.id) : '',
+      brand: 'JUST RUN', kicker: 'RUN CARD', title: dateTitle, dateLabel: dateLabel,
+      metrics: metrics, bear: bear, level: lv,
+      filename: 'justrun_run_' + stamp + '.png',
+      shareText: 'JUST RUN · ' + dist.toFixed(2) + 'km · ' + fmtTime(duration) + ' · ' + fmtPace(pace) + '/km'
+    };
+  }
+  function buildBearShareSpec(runsInput, nowInput) {
+    const now = nowInput ? new Date(nowInput) : new Date();
+    const runs = Array.isArray(runsInput) ? runsInput : getGpsRuns();
+    const stats = computeRunStats(runs, now);
+    const lv = shareCardLevelInfo(runs);
+    const bear = shareCardBearInfo(null, runs, now);
+    const total = stats.total;
+    const metrics = [
+      { key: 'dist', label: '누적 거리', value: fmtKm(total.km), unit: 'km' },
+      { key: 'count', label: '러닝 횟수', value: String(total.count), unit: '회' },
+      { key: 'time', label: '총 시간', value: fmtTime(total.duration), unit: '' },
+      { key: 'pace', label: '평균 페이스', value: fmtPace(total.pace), unit: total.pace > 0 ? '/km' : '' }
+    ];
+    const dateLabel = shareCardDayLabel(now) + ' 기준 · ' + bear.name + '의 누적 기록';
+    return {
+      kind: 'bear', brand: 'JUST RUN', kicker: 'BEAR CARD', title: '누적 러닝 기록', dateLabel: dateLabel,
+      metrics: metrics, bear: bear, level: lv,
+      filename: 'justrun_bear_' + shareCardStamp(now) + '.png',
+      shareText: 'JUST RUN · ' + bear.name + ' ' + bear.stage + '단계 (' + bear.stageName + ') · 누적 ' + fmtKm(total.km) + 'km'
+    };
+  }
+  function shareCardTextWidth(ctx, text, px) {
+    try {
+      if (ctx && typeof ctx.measureText === 'function') {
+        const m = ctx.measureText(String(text));
+        if (m && Number.isFinite(m.width)) return m.width;
+      }
+    } catch (_) {}
+    return String(text == null ? '' : text).length * (Number(px) || 16) * 0.62;
+  }
+  function shareCardFitFont(ctx, text, maxPx, minPx, weight, family, maxW) {
+    let px = maxPx;
+    while (px > minPx) {
+      ctx.font = weight + ' ' + px + 'px ' + family;
+      if (shareCardTextWidth(ctx, text, px) <= maxW) break;
+      px -= 2;
+    }
+    ctx.font = weight + ' ' + px + 'px ' + family;
+    return px;
+  }
+  function drawShareCard(ctx, spec, img) {
+    if (!ctx || !spec) return false;
+    const W = SHARE_CARD_W, H = SHARE_CARD_H;
+    const bear = spec.bear || {};
+    const level = spec.level || { badge: 'Lv.1 ROOKIE', xp: 0 };
+    const metrics = Array.isArray(spec.metrics) ? spec.metrics : [];
+    ctx.save();
+    // ① 배경: 다크 그라데이션 + 라임 포인트
+    let bg = null;
+    try {
+      if (typeof ctx.createLinearGradient === 'function') {
+        bg = ctx.createLinearGradient(0, 0, 0, H);
+        if (bg && typeof bg.addColorStop === 'function') {
+          bg.addColorStop(0, '#111A24');
+          bg.addColorStop(0.55, '#0A0F15');
+          bg.addColorStop(1, '#06090C');
+        }
+      }
+    } catch (_) { bg = null; }
+    ctx.fillStyle = bg || '#0A0F15';
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(216,255,62,0.075)';
+    ctx.beginPath();
+    ctx.arc(W - 40, 20, 260, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = SHARE_CARD_LIME;
+    ctx.fillRect(0, 0, W, 14);
+    // ② 헤더 브랜드
+    ctx.textBaseline = 'alphabetic';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = SHARE_CARD_LIME;
+    ctx.font = '900 46px ' + SHARE_CARD_MONO;
+    ctx.fillText('JUST RUN', 64, 120);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = SHARE_CARD_MUTED;
+    ctx.font = '800 26px ' + SHARE_CARD_MONO;
+    ctx.fillText(spec.kicker || 'RUN CARD', W - 64, 114);
+    ctx.strokeStyle = 'rgba(255,255,255,0.10)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(64, 152);
+    ctx.lineTo(W - 64, 152);
+    ctx.stroke();
+    // ③ 제목 · 날짜/부제
+    ctx.textAlign = 'left';
+    ctx.fillStyle = SHARE_CARD_WHITE;
+    ctx.font = '900 60px ' + SHARE_CARD_FONT;
+    ctx.fillText(shareCardClip(spec.title || '', 22), 64, 244);
+    ctx.fillStyle = SHARE_CARD_MUTED;
+    ctx.font = '600 29px ' + SHARE_CARD_FONT;
+    ctx.fillText(shareCardClip(spec.dateLabel || '', 40), 64, 296);
+    // ④ 지표 타일 (4개: 2×2 / 3개: 1줄 3열)
+    const cols = metrics.length >= 4 ? 2 : Math.max(1, metrics.length);
+    const rows = Math.max(1, Math.ceil(metrics.length / cols));
+    const gap = 18;
+    const tilesTop = 340;
+    const tileW = (W - 128 - gap * (cols - 1)) / cols;
+    const tileH = rows > 1 ? 118 : 132;
+    metrics.forEach((m, i) => {
+      const cx = i % cols, cy = Math.floor(i / cols);
+      const x = 64 + cx * (tileW + gap);
+      const y = tilesTop + cy * (tileH + gap);
+      roundRectPath(ctx, x, y, tileW, tileH, 26);
+      ctx.fillStyle = 'rgba(255,255,255,0.065)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.10)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.textAlign = 'left';
+      ctx.fillStyle = SHARE_CARD_MUTED;
+      ctx.font = '700 24px ' + SHARE_CARD_FONT;
+      ctx.fillText(String(m.label || ''), x + 28, y + 44);
+      const valPx = cols >= 3 ? 50 : 58;
+      const valTxt = String(m.value == null ? '' : m.value);
+      ctx.fillStyle = m.highlight ? SHARE_CARD_LIME : SHARE_CARD_WHITE;
+      ctx.font = '900 ' + valPx + 'px ' + SHARE_CARD_MONO;
+      ctx.fillText(valTxt, x + 28, y + tileH - 28);
+      if (m.unit) {
+        const vw = shareCardTextWidth(ctx, valTxt, valPx);
+        ctx.fillStyle = SHARE_CARD_MUTED;
+        ctx.font = '700 26px ' + SHARE_CARD_FONT;
+        ctx.fillText(String(m.unit), x + 28 + vw + 10, y + tileH - 30);
+      }
+    });
+    // ⑤ 러닝베어 패널
+    const panelTop = tilesTop + rows * tileH + (rows - 1) * gap + 20;
+    const panelBottom = 1230;
+    const panelH = panelBottom - panelTop;
+    roundRectPath(ctx, 64, panelTop, W - 128, panelH, 34);
+    ctx.fillStyle = 'rgba(255,255,255,0.045)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(216,255,62,0.22)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    // 일러스트 (로컬 stage_XX.webp · 안 맞으면 박스만)
+    const boxX = 96, boxY = panelTop + 30, boxW = 420, boxH = panelH - 60;
+    const iw = img ? Number(img.naturalWidth || img.width || 0) : 0;
+    const ih = img ? Number(img.naturalHeight || img.height || 0) : 0;
+    if (img && iw > 0 && ih > 0 && typeof ctx.drawImage === 'function') {
+      const sc = Math.min(boxW / iw, boxH / ih);
+      const dw = iw * sc, dh = ih * sc;
+      const dx = boxX + (boxW - dw) / 2;
+      const dy = boxY + (boxH - dh) / 2;
+      try { ctx.drawImage(img, dx, dy, dw, dh); } catch (_) {}
+    }
+    // 오른쪽 정보 열
+    const rx = 560;
+    const cy = panelTop + panelH / 2;
+    ctx.textAlign = 'left';
+    ctx.fillStyle = SHARE_CARD_MUTED;
+    ctx.font = '800 22px ' + SHARE_CARD_MONO;
+    ctx.fillText('RUNNING BEAR', rx, cy - 172);
+    ctx.fillStyle = SHARE_CARD_WHITE;
+    shareCardFitFont(ctx, bear.name || '러닝베어', 54, 30, 900, SHARE_CARD_FONT, 420);
+    ctx.fillText(String(bear.name || '러닝베어'), rx, cy - 104);
+    // 단계 pill
+    const stageText = (Number(bear.stage) || 1) + '단계 · ' + (bear.stageName || '');
+    ctx.font = '800 30px ' + SHARE_CARD_FONT;
+    const stw = Math.min(456, shareCardTextWidth(ctx, stageText, 30) + 44);
+    roundRectPath(ctx, rx, cy - 76, stw, 56, 28);
+    ctx.fillStyle = 'rgba(216,255,62,0.14)';
+    ctx.fill();
+    ctx.fillStyle = SHARE_CARD_LIME;
+    ctx.fillText(stageText, rx + 22, cy - 37);
+    // 몸무게 게이지
+    const weight = Math.max(0, Math.min(100, Number(bear.weight) || 0));
+    ctx.fillStyle = SHARE_CARD_MUTED;
+    ctx.font = '700 24px ' + SHARE_CARD_FONT;
+    ctx.fillText('몸무게 게이지 ' + weight.toFixed(1) + ' / 100', rx, cy + 24);
+    const barW = 400, barH = 18, barY = cy + 42;
+    roundRectPath(ctx, rx, barY, barW, barH, 9);
+    ctx.fillStyle = 'rgba(255,255,255,0.10)';
+    ctx.fill();
+    const fillW = Math.max(barH, Math.round(barW * weight / 100));
+    roundRectPath(ctx, rx, barY, fillW, barH, 9);
+    ctx.fillStyle = SHARE_CARD_LIME;
+    ctx.fill();
+    // 레벨 컴팩트 배지
+    const lvText = level.badge || 'Lv.1 ROOKIE';
+    ctx.font = '900 34px ' + SHARE_CARD_MONO;
+    const lw = Math.min(456, shareCardTextWidth(ctx, lvText, 34) + 48);
+    roundRectPath(ctx, rx, cy + 92, lw, 64, 32);
+    ctx.fillStyle = SHARE_CARD_LIME;
+    ctx.fill();
+    ctx.fillStyle = SHARE_CARD_INK;
+    ctx.fillText(lvText, rx + 24, cy + 137);
+    ctx.fillStyle = SHARE_CARD_MUTED;
+    ctx.font = '700 22px ' + SHARE_CARD_FONT;
+    ctx.fillText('러너 레벨 · ' + levelFmtXp(level.xp || 0) + ' XP', rx, cy + 190);
+    // ⑥ 푸터
+    ctx.strokeStyle = 'rgba(255,255,255,0.10)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(64, 1262);
+    ctx.lineTo(W - 64, 1262);
+    ctx.stroke();
+    ctx.textAlign = 'left';
+    ctx.fillStyle = SHARE_CARD_LIME;
+    ctx.font = '900 30px ' + SHARE_CARD_MONO;
+    ctx.fillText('JUST RUN. JUST ENJOY.', 64, 1308);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = SHARE_CARD_MUTED;
+    ctx.font = '700 22px ' + SHARE_CARD_FONT;
+    ctx.fillText('달리는 사람을 위한, 달리는 사람의 앱.', W - 64, 1306);
+    ctx.restore();
+    return true;
+  }
+  function shareCardCreateCanvas() {
+    try {
+      if (typeof document === 'undefined' || !document || typeof document.createElement !== 'function') return null;
+      const cvs = document.createElement('canvas');
+      if (!cvs) return null;
+      cvs.width = SHARE_CARD_W;
+      cvs.height = SHARE_CARD_H;
+      return cvs;
+    } catch (_) { return null; }
+  }
+  // 오프스크린 canvas → PNG data URL. 로컬 자산(stage_XX.webp)은 same-origin 이라 taint 없음.
+  // 혹시 taint(예외)가 나면 일러스트를 빼고 한 번 더 그려 data URL을 만든다.
+  function shareCardRenderDataUrl(spec, img, canvasOverride) {
+    if (!spec) return '';
+    const cvs = canvasOverride || shareCardCreateCanvas();
+    if (!cvs || typeof cvs.getContext !== 'function') return '';
+    let ctx = null;
+    try { ctx = cvs.getContext('2d'); } catch (_) { ctx = null; }
+    if (!ctx) return '';
+    try { drawShareCard(ctx, spec, img || null); } catch (_) {}
+    let url = '';
+    try { url = cvs.toDataURL('image/png'); } catch (_) { url = ''; }
+    if ((!url || url.indexOf('data:image/png') !== 0) && img) {
+      try {
+        drawShareCard(ctx, spec, null);
+        url = cvs.toDataURL('image/png');
+      } catch (_) { url = ''; }
+    }
+    return (url && url.indexOf('data:image/png') === 0) ? url : '';
+  }
+  function shareCardLoadImage(src) {
+    return new Promise(resolve => {
+      try {
+        if (!src || typeof Image !== 'function') return resolve(null);
+        const img = new Image();
+        img.onload = function () { resolve(img); };
+        img.onerror = function () { resolve(null); };
+        img.src = src;
+      } catch (_) { resolve(null); }
+    });
+  }
+  function shareCardDataUrlBytes(dataUrl) {
+    try {
+      const s = String(dataUrl || '');
+      const comma = s.indexOf(',');
+      if (comma < 0) return null;
+      if (typeof atob !== 'function') return null;
+      const bin = atob(s.slice(comma + 1));
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    } catch (_) { return null; }
+  }
+  function shareCardDownload(dataUrl, filename) {
+    try {
+      let href = dataUrl;
+      let revokeHref = null;
+      try {
+        if (typeof Blob === 'function' && typeof URL !== 'undefined' && URL && typeof URL.createObjectURL === 'function') {
+          const bytes = shareCardDataUrlBytes(dataUrl);
+          if (bytes) {
+            const blob = new Blob([bytes], { type: 'image/png' });
+            const u = URL.createObjectURL(blob);
+            if (u) { href = u; revokeHref = u; }
+          }
+        }
+      } catch (_) {}
+      const a = document.createElement('a');
+      a.href = href;
+      a.setAttribute('download', filename);
+      if (a.style) a.style.display = 'none';
+      if (document.body && document.body.appendChild) document.body.appendChild(a);
+      a.click();
+      if (a.remove) a.remove();
+      if (revokeHref && typeof setTimeout === 'function') {
+        setTimeout(function () { try { URL.revokeObjectURL(revokeHref); } catch (_) {} }, 1500);
+      }
+      SHARE_LAST_DOWNLOAD = { filename: filename, href: href };
+      return { ok: true, mode: 'download', message: '공유 카드를 저장했어요. 다운로드 폴더에서 확인하세요.' };
+    } catch (_) {
+      return { ok: false, mode: 'none', message: '이미지 저장을 시작하지 못했어요.' };
+    }
+  }
+  function shareCardTryShare(dataUrl, filename, spec) {
+    return new Promise(resolve => {
+      try {
+        if (typeof navigator === 'undefined' || !navigator || typeof navigator.share !== 'function') return resolve(null);
+        if (typeof File !== 'function') return resolve(null);
+        const bytes = shareCardDataUrlBytes(dataUrl);
+        if (!bytes) return resolve(null);
+        const file = new File([bytes], filename, { type: 'image/png' });
+        if (typeof navigator.canShare === 'function' && !navigator.canShare({ files: [file] })) return resolve(null);
+        const payload = {
+          files: [file],
+          title: 'JUST RUN' + (spec && spec.title ? ' · ' + spec.title : ''),
+          text: (spec && spec.shareText) || 'JUST RUN 러닝 카드'
+        };
+        const p = navigator.share(payload);
+        if (p && typeof p.then === 'function') {
+          p.then(() => resolve({ ok: true, mode: 'share', message: '공유 카드를 공유했어요.' }))
+            .catch(err => {
+              const canceled = !!(err && err.name === 'AbortError');
+              resolve({ ok: false, mode: 'share', canceled: canceled, message: canceled ? '공유를 취소했어요.' : '공유하지 못했어요. 다시 시도해 주세요.' });
+            });
+        } else {
+          resolve({ ok: true, mode: 'share', message: '공유 카드를 공유했어요.' });
+        }
+      } catch (_) { resolve(null); }
+    });
+  }
+  // 저장 순서: Android 브리지(갤러리 Pictures/저스트 런) → Web Share API(files) → <a download> blob/dataURL 폴백
+  function shareCardSave(dataUrl, filename, spec, opts) {
+    opts = opts || {};
+    if (!dataUrl) return Promise.resolve({ ok: false, mode: 'none', message: '공유 카드를 만들지 못했어요.' });
+    const bridge = opts.bridge !== undefined ? opts.bridge : (typeof nativeBridge === 'function' ? nativeBridge() : null);
+    if (bridge && typeof bridge.saveImage === 'function') {
+      try {
+        bridge.saveImage(filename, dataUrl);
+        return Promise.resolve({ ok: true, mode: 'native', message: '공유 카드를 저장했어요. 갤러리(사진)의 Pictures/저스트 런 폴더에서 확인하세요.' });
+      } catch (_) {}
+    }
+    if (opts.share !== false) {
+      return shareCardTryShare(dataUrl, filename, spec).then(res => res || shareCardDownload(dataUrl, filename));
+    }
+    return Promise.resolve(shareCardDownload(dataUrl, filename));
+  }
+  function shareCardExport(kind, run, opts) {
+    const now = new Date();
+    const spec = kind === 'run' ? buildRunShareSpec(run, now) : buildBearShareSpec(null, now);
+    if (!spec) return Promise.resolve({ ok: false, mode: 'none', message: '공유할 러닝 기록이 없어요.' });
+    SHARE_LAST_SPEC = spec;
+    return shareCardLoadImage(spec.bear.image).then(img => {
+      const dataUrl = shareCardRenderDataUrl(spec, img);
+      if (!dataUrl) return { ok: false, mode: 'none', message: '공유 카드를 만들지 못했어요. 잠시 후 다시 시도해 주세요.' };
+      SHARE_LAST_DATA_URL = dataUrl;
+      return shareCardSave(dataUrl, spec.filename, spec, opts).then(res => {
+        SHARE_LAST_RESULT = Object.assign({ kind: kind, filename: spec.filename }, res || {});
+        return SHARE_LAST_RESULT;
+      });
+    });
+  }
+  function shareCardSetNote(kind, html) {
+    const el = document.getElementById(kind === 'run' ? 'runDetailShareNote' : 'bearShareNote');
+    if (!el) return;
+    el.innerHTML = html || '';
+    el.classList.toggle('hidden', !html);
+  }
+  function shareCardOnNativeSaved(res) {
+    const ok = !!(res && res.ok);
+    const html = ok
+      ? '<strong>공유 카드를 저장했어요.</strong> ' + esc((res && res.message) || 'Pictures/저스트 런 폴더에서 확인할 수 있어요.')
+      : '<strong>공유 카드 저장에 실패했어요.</strong> ' + esc((res && res.message) || '');
+    const m = document.getElementById('runDetailModal');
+    if (m && !m.classList.contains('hidden')) shareCardSetNote('run', html);
+    else shareCardSetNote('bear', html);
+  }
+  function shareCardHandleClick(kind, run) {
+    shareCardSetNote(kind, '공유 카드를 만드는 중이에요…');
+    return shareCardExport(kind, run).then(res => {
+      if (res && res.ok) {
+        const html = res.canceled
+          ? '공유를 취소했어요.'
+          : '<strong>' + esc(res.message || '공유 카드를 저장했어요.') + '</strong>';
+        shareCardSetNote(kind, html);
+      } else {
+        shareCardSetNote(kind, '<strong>' + esc((res && res.message) || '공유 카드를 만들지 못했어요.') + '</strong>');
+      }
+      return res;
+    });
+  }
+  const runDetailShareEl = document.getElementById('runDetailShare');
+  if (runDetailShareEl) runDetailShareEl.addEventListener('click', () => {
+    let run = null;
+    try { run = getGpsRuns().find(r => r && String(r.id) === String(runDetailId)) || null; } catch (_) {}
+    shareCardHandleClick('run', run);
+  });
+  const bearShareBtnEl = document.getElementById('bearShareBtn');
+  if (bearShareBtnEl) bearShareBtnEl.addEventListener('click', () => { shareCardHandleClick('bear', null); });
+  window.__rcShare = {
+    width: SHARE_CARD_W, height: SHARE_CARD_H,
+    buildRunSpec: buildRunShareSpec,
+    buildBearSpec: buildBearShareSpec,
+    draw: drawShareCard,
+    renderDataUrl: shareCardRenderDataUrl,
+    loadImage: shareCardLoadImage,
+    save: shareCardSave,
+    download: shareCardDownload,
+    exportCard: shareCardExport,
+    handleClick: shareCardHandleClick,
+    dataUrlBytes: shareCardDataUrlBytes,
+    noteHtml: function (kind) { const el = document.getElementById(kind === 'run' ? 'runDetailShareNote' : 'bearShareNote'); return el ? el.innerHTML : ''; },
+    lastSpec: function () { return SHARE_LAST_SPEC; },
+    lastDataUrl: function () { return SHARE_LAST_DATA_URL; },
+    lastDownload: function () { return SHARE_LAST_DOWNLOAD; },
+    lastResult: function () { return SHARE_LAST_RESULT; }
+  };
+
+  /* ───────────── v1.0.16: 첫 실행 3초 온보딩 카드 (rc_onboarding_done_v1) ───────────── */
+  const ONBOARDING_KEY = 'rc_onboarding_done_v1';
+  const ONBOARDING_SLIDES = [
+    { art: '📍', kicker: 'STEP 1 · COURSE & RACE', title: '코스 & 대회 자동 업데이트', desc: '우리동네 523개 러닝코스와 마라톤 대회·소식을 앱이 자동으로 최신 상태로 갱신해요.', badges: ['러닝코스 523개', '대회·소식 자동 갱신'] },
+    { art: '📈', kicker: 'STEP 2 · GPS & LEVEL', title: '정확한 GPS 기록 & 레벨·엠블럼', desc: '실시간 거리·페이스·고도를 잡아 주고, 12단계 레벨과 일반 20·히든 40 엠블럼으로 성장을 남겨요.', badges: ['실시간 거리·페이스·고도', '레벨 12단계', '엠블럼 일반 20 + 히든 40'] },
+    { art: '🐻', kicker: 'STEP 3 · RUNNING BEAR', title: '나만의 러닝베어 10단계', desc: '달릴수록 살이 빠지는 애착 곰돌이 메이트! 1단계 20km, 10단계 완주 200km를 함께 달려요.', badges: ['10단계 성장', '애착 곰돌이 메이트'] }
+  ];
+  const ONBOARDING_STATE = { index: 0, open: false };
+  let ONBOARDING_BOUND = false;
+
+  function onboardingIsDone() {
+    try { return localStorage.getItem(ONBOARDING_KEY) !== null; } catch (_) { return true; }
+  }
+  function onboardingMarkDone() {
+    try { localStorage.setItem(ONBOARDING_KEY, '1'); } catch (_) {}
+  }
+  function onboardingSlide() {
+    return ONBOARDING_SLIDES[ONBOARDING_STATE.index] || ONBOARDING_SLIDES[0];
+  }
+  function onboardingRender() {
+    const s = onboardingSlide();
+    const idx = ONBOARDING_STATE.index;
+    const last = idx >= ONBOARDING_SLIDES.length - 1;
+    const setText = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
+    setText('onboardingStep', (idx + 1) + ' / ' + ONBOARDING_SLIDES.length);
+    setText('onboardingArt', s.art);
+    setText('onboardingKicker', s.kicker);
+    setText('onboardingTitle', s.title);
+    setText('onboardingDesc', s.desc);
+    const badges = document.getElementById('onboardingBadges');
+    if (badges) badges.innerHTML = (s.badges || []).map(b => '<span class="onboarding-badge">' + esc(b) + '</span>').join('');
+    const dots = document.getElementById('onboardingDots');
+    if (dots) dots.innerHTML = ONBOARDING_SLIDES.map((_, i) => '<span class="onboarding-dot' + (i === idx ? ' active' : '') + '"></span>').join('');
+    const next = document.getElementById('onboardingNext');
+    const start = document.getElementById('onboardingStart');
+    if (next) next.classList.toggle('hidden', last);
+    if (start) start.classList.toggle('hidden', !last);
+    return s;
+  }
+  function onboardingOpen(startIndex) {
+    const n = Number(startIndex);
+    ONBOARDING_STATE.index = Number.isFinite(n) ? Math.max(0, Math.min(ONBOARDING_SLIDES.length - 1, Math.floor(n))) : 0;
+    ONBOARDING_STATE.open = true;
+    const m = document.getElementById('onboardingModal');
+    if (m) m.classList.remove('hidden');
+    onboardingRender();
+    return true;
+  }
+  function onboardingClose(markDone) {
+    ONBOARDING_STATE.open = false;
+    if (markDone) onboardingMarkDone();
+    const m = document.getElementById('onboardingModal');
+    if (m) m.classList.add('hidden');
+    return true;
+  }
+  function onboardingSkip() { return onboardingClose(true); }
+  function onboardingStart() { return onboardingClose(true); }
+  function onboardingNext() {
+    if (ONBOARDING_STATE.index >= ONBOARDING_SLIDES.length - 1) return onboardingStart();
+    ONBOARDING_STATE.index += 1;
+    onboardingRender();
+    return true;
+  }
+  function onboardingReopen() { return onboardingOpen(0); }
+  function onboardingInit() {
+    if (!ONBOARDING_BOUND) {
+      ONBOARDING_BOUND = true;
+      const bind = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener('click', fn); };
+      bind('onboardingSkip', onboardingSkip);
+      bind('onboardingNext', onboardingNext);
+      bind('onboardingStart', onboardingStart);
+      bind('onboardingReopenBtn', onboardingReopen);
+      const m = document.getElementById('onboardingModal');
+      if (m) m.addEventListener('click', (e) => { if (e.target === m) onboardingSkip(); });
+    }
+    if (!onboardingIsDone()) onboardingOpen(0);
+    return ONBOARDING_STATE.open;
+  }
+  window.__rcOnboarding = {
+    key: ONBOARDING_KEY,
+    slides: ONBOARDING_SLIDES,
+    state: function () { return { index: ONBOARDING_STATE.index, open: ONBOARDING_STATE.open }; },
+    isDone: onboardingIsDone,
+    open: onboardingOpen,
+    close: onboardingClose,
+    skip: onboardingSkip,
+    next: onboardingNext,
+    start: onboardingStart,
+    reopen: onboardingReopen,
+    render: onboardingRender,
+    init: onboardingInit
   };
 
   /* 기록 직접 추가 (GPS 없이 뛴 트레드밀·삼성헬스 기록용) */
@@ -9099,6 +9787,7 @@ html, body {
   };
   window.__urirunNative.onImageSaved = function (res) {
     if (!res) return;
+    if (typeof shareCardOnNativeSaved === 'function') { try { shareCardOnNativeSaved(res); } catch (_) {} }
     if (res.ok) setInstaMsg('<strong>인증샷을 저장했어요.</strong> ' + esc(res.message || 'Pictures/저스트 런 폴더에서 확인할 수 있어요.'));
     else setInstaMsg('<strong>이미지 저장에 실패했어요.</strong> ' + esc(res.message || ''));
   };
@@ -10964,6 +11653,7 @@ html, body {
   renderBearTab();
   renderGpsSplitToggle();
   backupInit();
+  onboardingInit();
   renderRepTitle();
   renderVoiceGuide();
   initGoalWheels();

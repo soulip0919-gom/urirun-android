@@ -20,13 +20,13 @@
     <string name="rationale_rights_body">Health Connect 앱(또는 Android 14 이상의 설정 → 보안 및 개인정보 보호 → Health Connect)에서 언제든지 권한을 철회할 수 있습니다. 앱을 삭제하면 앱 저장소의 기록도 함께 삭제됩니다. Health Connect에 저장된 기록은 Health Connect 앱에서 직접 삭제할 수 있습니다.</string>
 
     <string name="rationale_contact_title">5. 문의</string>
-    <string name="rationale_contact_body">개인정보 관련 문의: YOUR_EMAIL@example.com</string>
+    <string name="rationale_contact_body">개인정보 관련 문의: soulip0919@gmail.com</string>
 
     <string name="rationale_open_privacy">전체 개인정보처리방침 보기</string>
     <string name="rationale_close">확인</string>
     <string name="rationale_no_browser">개인정보처리방침을 열 수 있는 브라우저가 없어요.</string>
     <string name="rationale_url_placeholder">개인정보처리방침 URL이 아직 설정되지 않았어요. README의 안내에 따라 strings.xml의 privacy_policy_url을 바꿔 주세요.</string>
 
-    <!-- 출시 전 반드시 본인이 운영하는 개인정보처리방침 페이지 URL로 바꾸세요. -->
-    <string name="privacy_policy_url" translatable="false">https://YOUR-DOMAIN.example/urirun/privacy</string>
+    <!-- v1.0.16: GitHub Pages 에 게시한 개인정보처리방침 URL -->
+    <string name="privacy_policy_url" translatable="false">https://soulip0919-gom.github.io/urirun-android/privacy-policy.html</string>
 </resources>

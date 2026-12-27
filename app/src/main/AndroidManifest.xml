@@ -4,19 +4,11 @@
     <!-- ───── 네트워크 ───── -->
     <uses-permission android:name="android.permission.INTERNET" />
 
-    <!-- ───── 위치 (GPS 러닝 측정) ───── -->
+    <!-- ───── 위치 (GPS 러닝 측정) ─────
+         위치는 사용자가 'GPS 러닝 시작'을 누른 동안 포그라운드 서비스(foregroundServiceType="location")로만 사용합니다.
+         ACCESS_BACKGROUND_LOCATION 은 선언하지 않습니다 (v1.0.16 정리 · 백그라운드 상시 추적 없음). -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-    <!--
-        ACCESS_BACKGROUND_LOCATION 안내:
-        이 앱은 사용자가 'GPS 러닝 시작'을 누른 동안에만 위치를 사용하고,
-        화면이 꺼져도 RunningForegroundService(foregroundServiceType="location")로 측정을 이어 갑니다.
-        포그라운드 서비스만으로 백그라운드 측정이 가능하므로 이 권한은 필수는 아닙니다.
-        앱을 완전히 벗어난 뒤에도 계속 측정하는 기능을 추가할 때만 사용하세요.
-        (Play Console 에 백그라운드 위치 사용 선언이 필요할 수 있으니, 쓰지 않는다면 이 줄을 지워도 됩니다.)
-        런타임 요청은 하지 않습니다.
-    -->
-    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
 
     <!-- ───── 포그라운드 서비스 (화면 꺼짐에도 GPS 측정 유지) ───── -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
@@ -26,12 +18,10 @@
     <!-- 배터리 최적화 제외 요청 (화면 꺼짐·장시간 백그라운드에서도 GPS 기록 유지) -->
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
-    <!-- ───── 카메라 / 이미지 (오운완 인증샷 탭) ───── -->
+    <!-- ───── 카메라 (오운완 인증샷 '카메라로 찍기' 촬영 시에만) ─────
+         앨범 선택은 시스템 파일 선택기(ACTION_GET_CONTENT)를 쓰므로 저장소/미디어 권한이 필요 없습니다.
+         v1.0.16: 사용하지 않던 READ_MEDIA_IMAGES · READ_EXTERNAL_STORAGE 권한을 제거했습니다. -->
     <uses-permission android:name="android.permission.CAMERA" />
-    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
-    <uses-permission
-        android:name="android.permission.READ_EXTERNAL_STORAGE"
-        android:maxSdkVersion="32" />
 
     <!-- ───── Health Connect (삼성헬스 연동) ───── -->
     <uses-permission android:name="android.permission.health.READ_EXERCISE" />

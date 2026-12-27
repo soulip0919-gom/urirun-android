@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E1116">
+<title>개인정보처리방침 · 저스트 런 (Just Run)</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #0B0E13; color: #E8ECEF; font-family: Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", system-ui, -apple-system, sans-serif; line-height: 1.72; word-break: keep-all; overflow-wrap: break-word; -webkit-text-size-adjust: 100%; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 28px 18px calc(48px + env(safe-area-inset-bottom)); }
+  header { border-bottom: 1px solid rgba(255,255,255,.1); padding-bottom: 18px; margin-bottom: 22px; }
+  .brand { display: inline-flex; align-items: center; gap: 8px; font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 800; letter-spacing: .08em; font-size: 13px; color: #D8FF3E; }
+  h1 { margin: 10px 0 6px; font-size: 26px; line-height: 1.3; letter-spacing: -0.02em; color: #F4F7F3; }
+  .meta { font-size: 13px; color: #97A3B0; }
+  .pill { display: inline-block; padding: 3px 10px; margin-right: 6px; border-radius: 999px; background: rgba(216,255,62,.14); color: #D8FF3E; font-size: 12px; font-weight: 800; }
+  h2 { margin: 30px 0 10px; font-size: 18px; letter-spacing: -0.01em; color: #F4F7F3; }
+  h2 .no { color: #D8FF3E; font-family: "JetBrains Mono", ui-monospace, monospace; margin-right: 6px; }
+  p { margin: 8px 0; font-size: 15px; color: #D5DCE4; }
+  ul { margin: 8px 0; padding-left: 20px; }
+  li { margin: 5px 0; font-size: 15px; color: #D5DCE4; }
+  strong { color: #F4F7F3; }
+  .card { background: #121821; border: 1px solid rgba(255,255,255,.08); border-radius: 18px; padding: 14px 16px; margin: 12px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 8px; border-bottom: 1px solid rgba(255,255,255,.08); }
+  th { color: #97A3B0; font-weight: 700; white-space: nowrap; }
+  a { color: #D8FF3E; text-decoration: underline; text-underline-offset: 3px; }
+  footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.1); font-size: 13px; color: #97A3B0; }
+  code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; background: rgba(255,255,255,.07); border-radius: 6px; padding: 1px 6px; }
+  @media (max-width: 420px) { h1 { font-size: 23px; } th { white-space: normal; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="brand">JUST RUN · 저스트 런</span>
+    <h1>개인정보처리방침</h1>
+    <div class="meta">
+      <span class="pill">시행일 2026-12-28</span>
+      <span class="pill">최종 수정일 2026-12-28</span><br>
+      앱 이름: 저스트 런 (Just Run) · 패키지: <code>com.urirun.app</code> · 개발자 문의: <a href="mailto:soulip0919@gmail.com">soulip0919@gmail.com</a>
+    </div>
+  </header>
+
+  <p>「저스트 런(Just Run)」(이하 "앱")은 달리는 사람을 위한 러닝 코스·대회 소식·GPS 기록·러닝베어 서비스를 제공하는 무료 앱입니다. 본 개인정보처리방침은 앱이 어떤 정보를 어떤 목적으로, 어디에 저장하고 처리하는지 투명하게 설명합니다.</p>
+
+  <div class="card">
+    <strong>한 줄 요약</strong>
+    <p style="margin:6px 0 0;">앱은 <strong>회원가입·로그인이 없고, 개발자의 중앙 서버가 없습니다.</strong> 러닝 기록·러닝화·후기·엠블럼·러닝베어 등 모든 기록은 <strong>사용자 기기 안에만</strong> 저장됩니다. 위치(GPS)는 사용자가 직접 러닝 기록을 시작한 동안에만 사용하며, 활성 러닝 없이 백그라운드에서 위치를 수집하지 않습니다. 광고·분석(추적) SDK가 없습니다.</p>
+  </div>
+
+  <h2><span class="no">1</span>수집·이용하는 정보</h2>
+  <table>
+    <thead><tr><th>항목</th><th>이용 목적</th><th>저장·전송 위치</th></tr></thead>
+    <tbody>
+      <tr><td>위치 정보(GPS 좌표·정확도·고도)</td><td>사용자가 <strong>'러닝 시작'을 눌러 기록하는 동안에만</strong> 이동 거리·경로·페이스·획득 고도 계산. 화면이 꺼져도 기록이 이어지도록 포그라운드 서비스(GPS 측정 중 알림 표시)에서만 수신합니다.</td><td>기기 내부에만 저장. 개발자 서버로 전송하지 않습니다.</td></tr>
+      <tr><td>현재 날씨 조회용 <strong>대략적 위치</strong></td><td>메인 화면의 현재 날씨·기온·기상 멘트를 표시하기 위해 날씨 정보 서비스(Open-Meteo)에 요청할 때 사용합니다.</td><td>좌표 값만 Open-Meteo API로 전송되며, 계정·기기 식별자와 함께 전송되지 않습니다.</td></tr>
+      <tr><td>러닝 기록(날짜·거리·시간·평균 페이스·1km 구간·경로 좌표·획득 고도·메모·착용 러닝화·삼성헬스 전송 상태)</td><td>나의 기록 통계, 코스 추천, 엠블럼·레벨, 러닝베어 성장, 공유 카드 만들기</td><td>기기 내부 저장소(<code>localStorage</code>)에만 저장</td></tr>
+      <tr><td>러닝화 정보·러닝화 마일리지</td><td>러닝화별 주행 거리·수명(교체 임박/추천 알림)·통계</td><td>기기 내부에만 저장</td></tr>
+      <tr><td>코스 후기·별점·공감, 찜한 코스, 대회 찜·준비 체크리스트, 인증샷 이미지, 러닝베어 이름/상태, 레벨·엠블럼 진행 상황, 설정값(탭 순서, 음성안내, 목표 등)</td><td>앱 기능 제공 및 사용자 설정 유지</td><td>기기 내부에만 저장</td></tr>
+      <tr><td>사진·카메라(인증샷)</td><td>사용자가 <strong>직접 선택하거나 촬영한 사진</strong>만 오운완 인증샷 합성 미리보기·저장에 사용합니다. 카메라 권한은 '카메라로 찍기'를 누를 때만 요청합니다.</td><td>기기 내부(앱 저장소) 및 사용자가 저장을 누른 경우 기기 사진 폴더(갤러리)</td></tr>
+      <tr><td>Health Connect / 삼성헬스 데이터 (사용자가 연동을 허용한 경우에만)</td><td>아래 4항 참고 — 운동 세션(달리기)·이동 거리·총 소모 칼로리 읽기/쓰기</td><td>기기 안의 Health Connect 저장소에서만 처리. 개발자 서버로 전송하지 않습니다.</td></tr>
+    </tbody>
+  </table>
+  <p>앱은 이름·전화번호·이메일 주소·연락처·결제 정보·계정 비밀번호를 수집하지 않으며, 회원가입이나 로그인 기능이 없습니다.</p>
+
+  <h2><span class="no">2</span>위치 정보의 이용과 백그라운드 위치</h2>
+  <ul>
+    <li>위치 정보는 사용자가 <strong>'러닝 시작'을 누른 활성 러닝 기록 중에만</strong> 사용합니다. 앱이 백그라운드에서 상시로 위치를 추적하지 않으며, 이를 위해 <code>ACCESS_BACKGROUND_LOCATION</code> 권한을 요청하지 않습니다.</li>
+    <li>기록 중 화면이 꺼지거나 다른 앱을 사용해도 측정이 이어지도록 Android <strong>포그라운드 서비스</strong>(알림: "GPS 러닝 측정 중")로 위치를 수신합니다. 사용자가 '기록 종료'를 누르면 측정과 위치 수신이 즉시 끝납니다.</li>
+    <li>러닝 경로·거리·고도는 기기에만 저장되며 외부로 전송되지 않습니다. '공유 카드 저장'으로 만든 이미지는 거리·시간·페이스·고도·러닝베어·레벨 정보를 담으며, 사용자가 저장/공유를 누를 때만 기기 갤러리 또는 공유 시트로 전달됩니다(경로 좌표는 포함하지 않습니다).</li>
+    <li>날씨 표시를 위해 요청 시점의 좌표가 Open-Meteo API로 전송됩니다(1항 참고). 날씨 조회는 위치 권한 없이도 기본 위치로 동작합니다.</li>
+    <li>이용자는 기기 설정 → 앱 → 저스트 런 → 권한 → 위치에서 언제든지 위치 권한을 철회할 수 있습니다. 권한을 철회하면 GPS 러닝 기록 기능만 사용할 수 없으며, 코스 추천·대회 소식 등 나머지 기능은 계속 사용할 수 있습니다.</li>
+  </ul>
+
+  <h2><span class="no">3</span>기기 내 저장과 외부 통신</h2>
+  <ul>
+    <li>러닝 기록·러닝화·후기·찜·인증샷·엠블럼·레벨·러닝베어·설정 등 <code>rc_*</code> 항목은 기기의 앱 저장소(<code>localStorage</code>)에만 보관됩니다. 개발자는 이 데이터에 접근할 수 없습니다.</li>
+    <li><strong>공개 정적 데이터 읽기</strong>: 앱은 마라톤 대회·소식(<code>races.json</code>)과 러닝 코스(<code>courses.json</code>)의 최신 목록을 GitHub에 공개된 정적 JSON 파일에서 <strong>읽기 전용</strong>으로 가져와 자동 갱신합니다. 이 요청에는 사용자의 러닝 기록이나 개인정보를 담지 않으며, GitHub는 일반적인 웹 요청 정보(IP 주소 등)를 자체 정책에 따라 처리할 수 있습니다.</li>
+    <li><strong>데이터 백업/복원</strong>: 사용자가 'JSON으로 내보내기'를 누르면 기기 안의 <code>rc_*</code> 데이터가 JSON 파일로 저장되며, 그 파일은 사용자 기기(다운로드 폴더 등)에만 남습니다. 앱이 이를 외부로 업로드하지 않습니다.</li>
+    <li>앱에는 대회 공식 홈페이지 등 <strong>외부 웹사이트 링크</strong>가 포함되어 있습니다. 링크를 누르면 기기의 기본 브라우저에서 해당 사이트가 열리며, 그 사이트의 개인정보 처리방침은 해당 운영자의 정책을 따릅니다.</li>
+  </ul>
+
+  <h2><span class="no">4</span>Health Connect(삼성헬스) 데이터의 처리</h2>
+  <ul>
+    <li>사용자가 설정 탭에서 Health Connect 연동을 직접 켜고 권한을 허용한 경우에만 동작합니다. 요청하는 권한은 다음 6개로 최소한입니다.
+      <ul>
+        <li><strong>읽기/쓰기</strong>: 운동 세션(달리기), 이동 거리, 총 소모 칼로리</li>
+      </ul>
+    </li>
+    <li><strong>쓰기</strong>: 앱에서 GPS로 측정한 러닝 기록(운동 세션·거리·칼로리)을 Health Connect에 저장해 삼성헬스 등 연결된 건강 앱에서 볼 수 있게 합니다.</li>
+    <li><strong>읽기</strong>: 최근 30일 이내 Health Connect에 저장된 달리기·트레드밀 운동 세션과 해당 세션의 거리·칼로리를 불러와 앱의 나의 기록·통계·엠블럼에 반영합니다.</li>
+    <li>Health Connect 데이터는 <strong>기기 안에서만 처리</strong>되며, 개발자 서버나 제3자에게 전송·판매·공유하지 않습니다. Health Connect 데이터를 광고, 신용평가, 보험 심사 등 다른 목적으로 사용하지 않습니다.</li>
+    <li>이용자는 Health Connect 앱(또는 Android 14 이상 설정 → 보안 및 개인정보 보호 → Health Connect)에서 언제든지 앱의 권한을 철회하거나 저장된 데이터를 삭제할 수 있습니다. 권한을 철회하면 삼성헬스 연동 기능만 중지되고 앱의 다른 기능은 계속 사용할 수 있습니다.</li>
+    <li>Health Connect 권한 사용 사유는 앱 안의 'Health Connect 권한 사용 안내' 화면에서도 확인할 수 있습니다.</li>
+  </ul>
+
+  <h2><span class="no">5</span>제3자 서비스</h2>
+  <table>
+    <thead><tr><th>제공자</th><th>사용 목적</th><th>전달되는 정보</th></tr></thead>
+    <tbody>
+      <tr><td>Open-Meteo (open-meteo.com)</td><td>현재 날씨·기온·바람·강수 표시</td><td>현재 위치의 위도·경도 좌표(날씨 조회 시). 계정 정보 없음.</td></tr>
+      <tr><td>GitHub (raw.githubusercontent.com)</td><td>공개 러닝 코스·대회/소식 JSON 읽기 전용 수신</td><td>일반 HTTP 요청 정보(IP 주소 등 GitHub 자체 정책에 따름). 앱 데이터 전송 없음.</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>앱은 <strong>광고 SDK, 분석·추적 SDK, 소셜 로그인 SDK를 사용하지 않으며</strong>, 수집한 정보를 판매·대여·제3자 제공하지 않습니다.</li>
+    <li>법령에 따른 수사기관의 적법한 요청이 있는 경우를 제외하고 이용자의 정보를 외부에 제공하지 않습니다(개발자가 보관하는 서버 데이터 자체가 없습니다).</li>
+  </ul>
+
+  <h2><span class="no">6</span>보관 기간과 삭제 방법</h2>
+  <ul>
+    <li>앱의 모든 기록은 <strong>이용자의 기기 안에만</strong> 보관되며, 개발자는 운영 서버를 두고 데이터를 보관하지 않으므로 별도의 보관 기간이 없습니다.</li>
+    <li><strong>개별 삭제</strong>: 나의 기록에서 기록을 하나씩 삭제, 러닝화·인증샷 삭제, 설정 탭의 데이터 백업/복원 등 앱 안의 삭제 기능을 언제든지 사용할 수 있습니다.</li>
+    <li><strong>전체 삭제</strong>: 기기 설정 → 앱 → 저스트 런 → 저장공간 → 데이터 삭제, 또는 앱을 삭제(uninstall)하면 기기에 저장된 앱 데이터가 함께 삭제됩니다. 앱 삭제 전에 'JSON으로 내보내기'로 백업 파일을 남겨 둘 수 있습니다.</li>
+    <li><strong>갤러리·사진 폴더</strong>에 저장한 인증샷·공유 카드 이미지는 기기 갤러리(또는 파일 앱)에서 사용자가 직접 삭제할 수 있습니다.</li>
+    <li><strong>Health Connect</strong>에 저장된 기록은 Health Connect 앱에서 직접 삭제할 수 있습니다.</li>
+    <li>앱을 다시 설치하거나 데이터를 삭제해도 서버에 별도 사본이 남지 않습니다.</li>
+  </ul>
+
+  <h2><span class="no">7</span>이용자의 권리와 권한 관리</h2>
+  <ul>
+    <li><strong>위치</strong>: 기기 설정 → 앱 → 저스트 런 → 권한 → 위치</li>
+    <li><strong>알림</strong>: 기기 설정 → 앱 → 저스트 런 → 알림 (Android 13 이상, GPS 측정 중 알림 표시용)</li>
+    <li><strong>카메라</strong>: 기기 설정 → 앱 → 저스트 런 → 권한 → 카메라</li>
+    <li><strong>배터리 최적화 예외</strong>: 기기 설정 → 앱 → 저스트 런 → 배터리 (화면 꺼짐에도 GPS 기록을 유지하기 위해 사용자가 직접 선택하는 설정)</li>
+    <li><strong>Health Connect</strong>: Health Connect 앱 → 앱 권한 → 저스트 런 또는 설정 → 보안 및 개인정보 보호 → Health Connect</li>
+    <li><strong>앱 데이터</strong>: 앱 삭제 또는 기기 설정 → 앱 → 저스트 런 → 저장공간 → 데이터 삭제</li>
+  </ul>
+
+  <h2><span class="no">8</span>아동의 개인정보</h2>
+  <p>앱은 만 14세 미만 아동을 주 대상으로 하지 않으며, 아동에게서 개인정보를 고의로 수집하지 않습니다. 앱은 계정 기반 서비스가 아니므로 이름·이메일 등 개인을 식별하는 정보를 요구하지 않습니다.</p>
+
+  <h2><span class="no">9</span>안전성과 참고 사항</h2>
+  <ul>
+    <li>앱이 제공하는 코스 거리·고도·난이도, 마라톤 대회 일정·접수 정보, 날씨·기온 정보는 <strong>참고용</strong>이며, 현장 안내·교통 통제·날씨·주최 측 공지에 따라 달라질 수 있습니다. 실제로 달리기 전에 현장 상황과 안전, 대회 공식 공지를 확인하세요.</li>
+    <li>앱은 의료 진단이나 치료를 제공하지 않으며, 칼로리 소모량은 체중 70kg 기준의 <strong>추정치</strong>입니다. Health Connect를 통해 공유되는 건강 정보는 의학적 조언이 아닙니다.</li>
+    <li>러닝 중에는 주변 교통과 안전에 유의하고, 화면보다 도로 상황을 우선해 주세요.</li>
+  </ul>
+
+  <h2><span class="no">10</span>개인정보처리방침의 변경</h2>
+  <p>본 개인정보처리방침은 법령·서비스 기능 변경(예: 새로운 외부 서비스 연동, 수집 항목 변경)에 따라 개정될 수 있습니다. 중요한 변경이 있을 때에는 개정 내용과 시행일을 이 페이지에 게시하며, 시행일 전에 앱 내 공지 또는 스토어 등록정보를 통해 알릴 수 있습니다.</p>
+  <ul>
+    <li>시행일: <strong>2026-12-28</strong></li>
+    <li>최종 수정일: <strong>2026-12-28</strong></li>
+    <li>이전 버전: 없음</li>
+  </ul>
+
+  <h2><span class="no">11</span>문의처</h2>
+  <div class="card">
+    <p style="margin:0;"><strong>앱</strong>: 저스트 런 (Just Run) · 패키지 <code>com.urirun.app</code><br>
+    <strong>개발자</strong>: 저스트 런 (Just Run) 개발자<br>
+    <strong>이메일</strong>: <a href="mailto:soulip0919@gmail.com">soulip0919@gmail.com</a></p>
+    <p style="margin:6px 0 0;">본 개인정보처리방침, 데이터 처리, 권한 철회 등에 관한 문의는 위 이메일로 연락해 주세요.</p>
+  </div>
+
+  <footer>
+    © 2026 Just Run · 저스트 런. 이 페이지는 앱의 개인정보처리방침 원문입니다.<br>
+    주소: <span id="pageUrl">https://soulip0919-gom.github.io/urirun-android/privacy-policy.html</span>
+  </footer>
+</div>
+</body>
+</html>

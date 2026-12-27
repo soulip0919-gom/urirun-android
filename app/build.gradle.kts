@@ -1,7 +1,26 @@
+import java.io.FileInputStream
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
 }
+
+// ── 릴리스 서명 키 설정 (v1.0.16) ─────────────────────────────────────────────
+// keystore.properties 는 프로젝트 루트 또는 release-signing/ 안에 두며 git 에 커밋하지 않습니다(.gitignore).
+// 파일이 없으면 release 빌드는 서명 없이 진행되고 debug 빌드는 아무 영향이 없습니다.
+val releaseKeystorePropsFile = listOf(
+    rootProject.file("keystore.properties"),
+    rootProject.file("release-signing/keystore.properties")
+).firstOrNull { it.exists() }
+val releaseKeystoreProps = Properties().apply {
+    if (releaseKeystorePropsFile != null) {
+        FileInputStream(releaseKeystorePropsFile).use { load(it) }
+    }
+}
+val hasReleaseKeystore = releaseKeystorePropsFile != null &&
+    !releaseKeystoreProps.getProperty("storeFile", "").isNullOrBlank() &&
+    !releaseKeystoreProps.getProperty("storePassword", "").isNullOrBlank()
 
 android {
     namespace = "com.urirun.app"
@@ -11,14 +30,27 @@ android {
         applicationId = "com.urirun.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 16
-        versionName = "1.0.15"
+        versionCode = 17
+        versionName = "1.0.16"
+    }
+
+    signingConfigs {
+        if (hasReleaseKeystore) {
+            create("release") {
+                storeFile = file(releaseKeystoreProps.getProperty("storeFile"))
+                storePassword = releaseKeystoreProps.getProperty("storePassword")
+                keyAlias = releaseKeystoreProps.getProperty("keyAlias")
+                keyPassword = releaseKeystoreProps.getProperty("keyPassword")
+            }
+        }
     }
 
     buildTypes {
         release {
-            // 출시용 서명 설정은 PLAY_STORE_CHECKLIST.md 의 '서명 키 생성' 단계를 참고하세요.
             isMinifyEnabled = false
+            if (hasReleaseKeystore) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
