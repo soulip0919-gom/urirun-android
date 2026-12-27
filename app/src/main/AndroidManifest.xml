@@ -6,7 +6,7 @@
 
     <!-- ───── 위치 (GPS 러닝 측정) ─────
          위치는 사용자가 'GPS 러닝 시작'을 누른 동안 포그라운드 서비스(foregroundServiceType="location")로만 사용합니다.
-         ACCESS_BACKGROUND_LOCATION 은 선언하지 않습니다 (v1.0.16 정리 · 백그라운드 상시 추적 없음). -->
+         백그라운드 위치 권한은 선언하지 않습니다 (v1.0.16 정리 · 백그라운드 상시 추적 없음). -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
@@ -19,8 +19,8 @@
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
     <!-- ───── 카메라 (오운완 인증샷 '카메라로 찍기' 촬영 시에만) ─────
-         앨범 선택은 시스템 파일 선택기(ACTION_GET_CONTENT)를 쓰므로 저장소/미디어 권한이 필요 없습니다.
-         v1.0.16: 사용하지 않던 READ_MEDIA_IMAGES · READ_EXTERNAL_STORAGE 권한을 제거했습니다. -->
+         앨범 선택은 시스템 파일 선택기(ACTION_GET_CONTENT)를 쓰므로 저장소·미디어 권한이 필요 없습니다.
+         v1.0.16: 사용하지 않던 미디어·저장소 읽기 권한을 제거했습니다. -->
     <uses-permission android:name="android.permission.CAMERA" />
 
     <!-- ───── Health Connect (삼성헬스 연동) ───── -->
