@@ -1027,6 +1027,22 @@ html, body {
 .bear-dex-stage { font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 10px; font-weight: 800; letter-spacing: .08em; color: var(--quiet); }
 .bear-dex-name { font-size: 12.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
 .bear-dex-range { font-size: 10.5px; color: var(--quiet); }
+.bear-dex-hint { font-size: 11.5px; line-height: 1.45; color: var(--quiet); }
+.bear-dex-item.unlocked { cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 120ms ease-out; }
+.bear-dex-item.unlocked:active { transform: scale(.97); }
+/* ── v1.0.15: 러닝베어 도감 상세 카드 (획득 단계 탭 · 보기 전용 · 다크 카드) ── */
+.bear-detail-modal { position: fixed; inset: 0; z-index: 110; background: rgba(4, 7, 12, .74); display: flex; align-items: center; justify-content: center; padding: 18px; }
+.bear-detail-card { position: relative; width: 100%; max-width: 360px; max-height: 92vh; overflow: auto; background: linear-gradient(180deg, #1C2430 0%, #10151C 100%); color: #EEF2F6; border-radius: 28px; padding: 22px 18px 18px; box-shadow: 0 26px 70px rgba(0,0,0,.58), inset 0 0 0 1px rgba(255,255,255,.08); display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.bear-detail-x { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,255,255,.09); color: #D5DCE4; font-family: inherit; font-size: 17px; font-weight: 800; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.bear-detail-x:active { background: rgba(255,255,255,.18); }
+.bear-detail-kicker { margin-top: 4px; font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 10px; font-weight: 800; letter-spacing: .14em; color: #8FA0B3; }
+.bear-detail-art { width: 100%; display: flex; align-items: center; justify-content: center; padding: 10px 8px 6px; background: radial-gradient(circle at 50% 42%, #2B3646 0%, #141B24 72%); border-radius: 22px; }
+.bear-detail-img { display: block; width: auto; height: 248px; max-width: 100%; object-fit: contain; border-radius: 16px; filter: drop-shadow(0 12px 18px rgb(0 0 0 / .5)); }
+.bear-detail-title { font-size: 21px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.25; word-break: keep-all; }
+.bear-detail-range { display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 6px 13px; border-radius: 999px; background: rgba(216,255,62,.14); color: #D8FF3E; font-family: 'JetBrains Mono', Pretendard, monospace; font-size: 12px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; }
+.bear-detail-desc { margin: 2px 0 4px; font-size: 14px; font-weight: 600; line-height: 1.55; color: #D5DCE4; word-break: keep-all; }
+.bear-detail-btn { width: 100%; }
+@media (max-width: 380px) { .bear-detail-img { height: 204px; } }
 @media (prefers-reduced-motion: reduce) {
   .bear-figure.is-chubby, .bear-figure.is-resting, .bear-figure.is-justran, .bear-figure.is-slim, .bear-figure.is-champion { animation: none !important; }
 }
@@ -1985,24 +2001,24 @@ html, body {
     <div class="bear-stage-wrap" id="bearStageWrap">
       <div class="bear-bubble" id="bearBubble" role="status" aria-live="polite">오늘 한 걸음만 나가볼까?</div>
       <div class="bear-figure is-chubby" id="bearFigure" data-mood="chubby">
-        <img class="bear-img" id="bearImage" src="bear/stage_01.webp" alt="러닝베어 1단계 동면 곰돌이" width="279" height="307">
+        <img class="bear-img" id="bearImage" src="bear/stage_01.webp" alt="러닝베어 1단계 쿨쿨 곰돌이" width="279" height="307">
       </div>
     </div>
     <div class="bear-gauge-row">
-      <span class="bear-stage-pill" id="bearStagePill">1단계 · 동면 곰돌이</span>
+      <span class="bear-stage-pill" id="bearStagePill">1단계 · 쿨쿨 곰돌이</span>
       <span class="bear-weight-wrap"><span class="bear-weight-val" id="bearWeightVal">100.0</span><small> / 100</small></span>
     </div>
     <div class="bar bear-bar" id="bearBar" role="progressbar" aria-label="러닝베어 몸무게 게이지" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
       <div class="bar-fill" id="bearBarFill" style="width:100%;"></div>
     </div>
     <div class="bear-meta">
-      <span class="quiet" id="bearMetaLeft">달리면 몸무게가 줄어요 · 1km = -1.5</span>
-      <span class="quiet" id="bearMetaRight">다음 단계까지 6.7km</span>
+      <span class="quiet" id="bearMetaLeft">달리면 몸무게가 줄어요 · 1km = -0.5</span>
+      <span class="quiet" id="bearMetaRight">다음 단계까지 20.0km</span>
     </div>
     <div class="bear-actions">
       <button class="btn fill-btn bear-dex-btn" id="bearDexBtn" type="button">10단계 도감 보기 <span class="bear-dex-count" id="bearDexCount">1 / 10</span></button>
     </div>
-    <div class="quiet bear-hint" id="bearHint">마지막 러닝 후 2일은 그대로, 3일째부터는 하루 +2.0씩 천천히 돌아와요.</div>
+    <div class="quiet bear-hint" id="bearHint">마지막 러닝 후 2일은 그대로, 3일째부터는 하루 +1.0씩 돌아와요. 1단계 20km · 10단계 완주 200km!</div>
   </div>
   </section>
 
@@ -2708,7 +2724,7 @@ html, body {
     </div>
     <div class="brand-slogan">JUST RUN. JUST ENJOY.</div>
     <div class="brand-slogan-sub">달리는 사람을 위한, 달리는 사람의 앱.</div>
-    <div class="quiet app-info-ver" id="appVersionText">저스트 런 v1.0.14 · Android 앱</div>
+    <div class="quiet app-info-ver" id="appVersionText">저스트 런 v1.0.15 · Android 앱</div>
   </div>
   </section>
 </div>
@@ -2716,8 +2732,20 @@ html, body {
   <div class="bear-dex-card">
     <div class="bear-dex-kicker">RUNNING BEAR COLLECTION</div>
     <div class="bear-dex-title" id="bearDexTitle">러닝베어 10단계 도감</div>
+    <div class="bear-dex-hint" id="bearDexHint">획득한 단계를 누르면 상세 카드로 볼 수 있어요</div>
     <div class="bear-dex-grid" id="bearDexGrid"></div>
     <button class="btn key-btn" id="bearDexClose" type="button">닫기</button>
+  </div>
+</div>
+<div class="bear-detail-modal hidden" id="bearDetailModal" role="dialog" aria-modal="true" aria-labelledby="bearDetailTitle">
+  <div class="bear-detail-card">
+    <button class="bear-detail-x" id="bearDetailClose" type="button" aria-label="도감 카드 닫기">✕</button>
+    <div class="bear-detail-kicker" id="bearDetailKicker">STAGE 01 · RUNNING BEAR CARD</div>
+    <div class="bear-detail-art"><img class="bear-detail-img" id="bearDetailImage" src="bear/stage_01.webp" alt="" width="279" height="307"></div>
+    <div class="bear-detail-title" id="bearDetailTitle">1단계 · 쿨쿨 곰돌이</div>
+    <div class="bear-detail-range" id="bearDetailRange">몸무게 게이지 91 ~ 100</div>
+    <p class="bear-detail-desc" id="bearDetailDesc"></p>
+    <button class="btn key-btn bear-detail-btn" id="bearDetailCloseBtn" type="button">닫기</button>
   </div>
 </div>
 
@@ -8272,25 +8300,25 @@ html, body {
   const heroLevelBadgeEl = document.getElementById('heroLevelBadge');
   if (heroLevelBadgeEl) heroLevelBadgeEl.addEventListener('click', openLevelCard);
 
-  /* ───────────── 러닝베어 (v1.0.14 · 10단계 곰돌이 러닝 메이트) ───────────── */
+  /* ───────────── 러닝베어 (v1.0.14 · 10단계 곰돌이 러닝 메이트 · v1.0.15 밸런스 -0.5/km·2일 유예 후 +1.0/일·200km, 한글 이름 개편, 도감 상세 카드) ───────────── */
   const BEAR_STORAGE_KEY = 'rc_bear_v1';
   const BEAR_DEFAULT_NAME = '러닝베어';
   const BEAR_MAX_NAME_LEN = 12;
   const BEAR_WEIGHT_MAX = 100;
-  const BEAR_KM_LOSS = 1.5;          // 1km = -1.5
+  const BEAR_KM_LOSS = 0.5;          // 1km = -0.5 (1단계 20km · 10단계 완주 200km)
   const BEAR_REST_GRACE_DAYS = 2;    // 마지막 러닝 후 2일까지 유지
-  const BEAR_MISSED_DAY_GAIN = 2.0;  // 3일째부터 하루 +2.0
+  const BEAR_MISSED_DAY_GAIN = 1.0;  // 3일째부터 하루 +1.0
   const BEAR_STAGES = [
-    { stage: 1, min: 91, max: 100, name: '동면 곰돌이' },
-    { stage: 2, min: 81, max: 90, name: '기지개 곰돌이' },
-    { stage: 3, min: 71, max: 80, name: '산책 러너' },
-    { stage: 4, min: 61, max: 70, name: '워밍업 베어' },
-    { stage: 5, min: 51, max: 60, name: '입문 러너' },
-    { stage: 6, min: 41, max: 50, name: '조깅 베어' },
-    { stage: 7, min: 31, max: 40, name: '스트라이드 베어' },
-    { stage: 8, min: 21, max: 30, name: '슬림 러너' },
-    { stage: 9, min: 11, max: 20, name: '에이스 베어' },
-    { stage: 10, min: 0, max: 10, name: '마라토너 베어' }
+    { stage: 1, min: 91, max: 100, name: '쿨쿨 곰돌이', desc: '이불 속이 제일 좋아… 오늘도 쿨쿨, 달릴 힘을 차곡차곡 모으는 중!' },
+    { stage: 2, min: 81, max: 90, name: '기지개 곰돌이', desc: '크으~ 기지개 한 번! 슬슬 러닝화 끈을 묶을 때가 온 것 같아.' },
+    { stage: 3, min: 71, max: 80, name: '아장아장 곰돌이', desc: '아장아장 첫걸음! 짧게라도 매일 나가는 게 제일 중요해.' },
+    { stage: 4, min: 61, max: 70, name: '몸풀기 곰돌이', desc: '몸이 슬슬 풀리는 걸? 가볍게 5km, 같이 뛰어볼까?' },
+    { stage: 5, min: 51, max: 60, name: '새싹 러닝베어', desc: '새싹처럼 쑥쑥! 이제 러너다운 자세가 잡히기 시작했어.' },
+    { stage: 6, min: 41, max: 50, name: '씩씩한 조깅베어', desc: '씩씩하게 조깅 타임! 제 페이스를 찾아 꾸준히 달리는 중이야.' },
+    { stage: 7, min: 31, max: 40, name: '성큼성큼 베어', desc: '보폭도 성큼성큼! 이제 한강 한 바퀴쯤은 별것 아닌데?' },
+    { stage: 8, min: 21, max: 30, name: '날렵한 러닝베어', desc: '바람을 가르는 날렵함! 뱃살은 어디로 갔을까?' },
+    { stage: 9, min: 11, max: 20, name: '에이스 베어', desc: '에이스다운 여유로운 페이스! 이제 마지막 관문만 남았어.' },
+    { stage: 10, min: 0, max: 10, name: '챔피언 러닝베어', desc: '200km 대장정 완주! 너는 이제 나의 챔피언이야!' }
   ];
   const BEAR_MOOD_CLASSES = ['is-chubby', 'is-resting', 'is-justran', 'is-slim', 'is-champion'];
   let BEAR_LAST = null;
@@ -8392,10 +8420,10 @@ html, body {
         '오늘 ' + bearKmText(state.lastRunKm) + 'km 완료! 물 한 잔 마시고 스트레칭하자!'
       ]);
     }
-    if (mood === 'champion') return pick(['완주 메달은 내 거야! 이 페이스 쭉 가자!', '마라토너 베어 출전! 오늘도 달릴 준비 완료야!', '여기까지 온 너가 정말 자랑스러워!']);
+    if (mood === 'champion') return pick(['완주 메달은 내 거야! 이 페이스 쭉 가자!', '챔피언 러닝베어 출전! 오늘도 달릴 준비 완료야!', '여기까지 온 너가 정말 자랑스러워!']);
     if (mood === 'resting') return pick([state.restDays + '일째 쉬는 중… 몸이 근질근질해!', '오늘 한 걸음만 나가볼까?', '간식 먹었더니 배가 좀 나왔엉…', '러닝화 끈 묶는 소리 들린다!']);
     if (mood === 'chubby') return pick(['오늘 한 걸음만 나가볼까?', '간식 먹었더니 배가 좀 나왔엉…', '천천히 시작해도 괜찮아. 같이 가자!', '러닝화 끈 묶는 소리 들린다!']);
-    if (mood === 'slim') return pick(['몸이 날렵해졌어! 오늘도 달려볼까?', '이 페이스라면 멀리도 가겠는데?', '슬슬 마라토너 베어가 눈앞이야!']);
+    if (mood === 'slim') return pick(['몸이 날렵해졌어! 오늘도 달려볼까?', '이 페이스라면 멀리도 가겠는데?', '슬슬 챔피언 러닝베어가 눈앞이야!']);
     return pick(['오늘도 함께 달려볼까? 난 준비됐어!', '한 걸음 더 나아가는 너를 응원해!', '물 챙기고 천천히 페이스 맞춰 가자!']);
   }
   function renderBearDex(state) {
@@ -8408,7 +8436,8 @@ html, body {
       const cls = 'bear-dex-item' + (unlocked ? ' unlocked' : ' locked') + (isCurrent ? ' current' : '');
       const nm = unlocked ? s.name : '???';
       const lock = unlocked ? '' : '<span class="bear-dex-lock" aria-hidden="true"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>';
-      return '<div class="' + cls + '" data-stage="' + s.stage + '" aria-label="' + s.stage + '단계 ' + esc(nm) + (unlocked ? ' 획득' : ' 잠김') + '">' +
+      const tappable = unlocked ? ' role="button" tabindex="0" aria-haspopup="dialog"' : ' aria-disabled="true"';
+      return '<div class="' + cls + '" data-stage="' + s.stage + '"' + tappable + ' aria-label="' + s.stage + '단계 ' + esc(nm) + (unlocked ? ' 획득' : ' 잠김') + '">' +
         '<img src="' + bearImagePath(s.stage) + '" alt="" loading="lazy" width="279" height="307">' + lock +
         '<span class="bear-dex-stage">STAGE ' + s.stage + '</span>' +
         '<span class="bear-dex-name">' + esc(nm) + '</span>' +
@@ -8454,7 +8483,7 @@ html, body {
     const fill = document.getElementById('bearBarFill');
     if (fill) fill.style.width = st.weight + '%';
     const metaL = document.getElementById('bearMetaLeft');
-    if (metaL) metaL.textContent = '달리면 몸무게가 줄어요 · 1km = -1.5' + (st.missedDays > 0 ? ' · 휴식 ' + st.missedDays + '일 +' + st.gain.toFixed(1) : '');
+    if (metaL) metaL.textContent = '달리면 몸무게가 줄어요 · 1km = -0.5' + (st.missedDays > 0 ? ' · 휴식 ' + st.missedDays + '일 +' + st.gain.toFixed(1) : '');
     const metaR = document.getElementById('bearMetaRight');
     if (metaR) metaR.textContent = st.stage >= 10 ? '최고 단계 달성!' : '다음 단계까지 ' + st.kmToNext.toFixed(1) + 'km';
     const dexCount = document.getElementById('bearDexCount');
@@ -8486,13 +8515,54 @@ html, body {
     renderBearTab();
     return name;
   }
+  function bearStageByNo(stageNo) {
+    const n = Number(stageNo);
+    for (let i = 0; i < BEAR_STAGES.length; i++) { if (BEAR_STAGES[i].stage === n) return BEAR_STAGES[i]; }
+    return null;
+  }
+  function bearUnlockedUpTo() {
+    if (!BEAR_LAST) { try { renderBearTab(); } catch (_) {} }
+    const st = BEAR_LAST;
+    if (!st) return 1;
+    return Math.max(1, Math.min(BEAR_STAGES.length, Math.max(Number(st.stage) || 1, Number(st.bestStage) || 1)));
+  }
+  // 도감 상세 카드 — 보기 전용(장착·변경 없음). 획득한 단계만 열림.
+  function openBearDetail(stageNo) {
+    const s = bearStageByNo(stageNo);
+    if (!s) return false;
+    if (s.stage > bearUnlockedUpTo()) return false;
+    const kicker = document.getElementById('bearDetailKicker');
+    if (kicker) kicker.textContent = 'STAGE ' + pad2(s.stage) + ' · RUNNING BEAR CARD';
+    const img = document.getElementById('bearDetailImage');
+    if (img) {
+      const src = bearImagePath(s.stage);
+      if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+      img.setAttribute('alt', s.stage + '단계 ' + s.name + ' 일러스트');
+    }
+    const title = document.getElementById('bearDetailTitle');
+    if (title) title.textContent = s.stage + '단계 · ' + s.name;
+    const range = document.getElementById('bearDetailRange');
+    if (range) range.textContent = '몸무게 게이지 ' + s.min + ' ~ ' + s.max;
+    const desc = document.getElementById('bearDetailDesc');
+    if (desc) desc.textContent = s.desc || '';
+    const m = document.getElementById('bearDetailModal');
+    if (m) m.classList.remove('hidden');
+    return true;
+  }
+  function closeBearDetail() {
+    const m = document.getElementById('bearDetailModal');
+    if (m) m.classList.add('hidden');
+    return true;
+  }
   function openBearDex() {
     const m = document.getElementById('bearDexModal');
     if (BEAR_LAST) renderBearDex(BEAR_LAST); else renderBearTab();
+    closeBearDetail();
     if (m) m.classList.remove('hidden');
     return true;
   }
   function closeBearDex() {
+    closeBearDetail();
     const m = document.getElementById('bearDexModal');
     if (m) m.classList.add('hidden');
     return true;
@@ -8511,6 +8581,39 @@ html, body {
   if (bearDexCloseEl) bearDexCloseEl.addEventListener('click', closeBearDex);
   const bearDexModalEl = document.getElementById('bearDexModal');
   if (bearDexModalEl) bearDexModalEl.addEventListener('click', (e) => { if (e.target === bearDexModalEl) closeBearDex(); });
+  function bearDexTappedItem(e) {
+    const t = e && e.target;
+    if (!t || typeof t.closest !== 'function') return null;
+    const item = t.closest('.bear-dex-item');
+    if (!item || typeof item.classList.contains !== 'function' || !item.classList.contains('unlocked')) return null;
+    return item;
+  }
+  const bearDexGridEl = document.getElementById('bearDexGrid');
+  if (bearDexGridEl) bearDexGridEl.addEventListener('click', (e) => {
+    const item = bearDexTappedItem(e);
+    if (!item) return; // 미획득(잠금) 단계는 눌러도 열리지 않음
+    openBearDetail(item.getAttribute('data-stage'));
+  });
+  if (bearDexGridEl) bearDexGridEl.addEventListener('keydown', (e) => {
+    if (!e || (e.key !== 'Enter' && e.key !== ' ')) return;
+    const item = bearDexTappedItem(e);
+    if (!item) return;
+    if (typeof e.preventDefault === 'function') e.preventDefault();
+    openBearDetail(item.getAttribute('data-stage'));
+  });
+  const bearDetailCloseEl = document.getElementById('bearDetailClose');
+  if (bearDetailCloseEl) bearDetailCloseEl.addEventListener('click', closeBearDetail);
+  const bearDetailCloseBtnEl = document.getElementById('bearDetailCloseBtn');
+  if (bearDetailCloseBtnEl) bearDetailCloseBtnEl.addEventListener('click', closeBearDetail);
+  const bearDetailModalEl = document.getElementById('bearDetailModal');
+  if (bearDetailModalEl) bearDetailModalEl.addEventListener('click', (e) => { if (e.target === bearDetailModalEl) closeBearDetail(); });
+  document.addEventListener('keydown', (e) => {
+    if (!e || e.key !== 'Escape') return;
+    const dm = document.getElementById('bearDetailModal');
+    const dx = document.getElementById('bearDexModal');
+    if (dm && !dm.classList.contains('hidden')) { closeBearDetail(); return; }
+    if (dx && !dx.classList.contains('hidden')) closeBearDex();
+  });
   window.__rcBear = {
     key: BEAR_STORAGE_KEY,
     defaultName: BEAR_DEFAULT_NAME,
@@ -8530,6 +8633,8 @@ html, body {
     closeRename: bearCloseRename,
     openDex: openBearDex,
     closeDex: closeBearDex,
+    openDetail: openBearDetail,
+    closeDetail: closeBearDetail,
     last: function () { return BEAR_LAST; }
   };
 
