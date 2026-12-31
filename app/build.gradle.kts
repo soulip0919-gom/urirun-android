@@ -6,7 +6,7 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
-// ── 릴리스 서명 키 설정 (v1.0.16) ─────────────────────────────────────────────
+// ── 릴리스 서명 키 설정 (v1.0.17) ─────────────────────────────────────────────
 // keystore.properties 는 프로젝트 루트 또는 release-signing/ 안에 두며 git 에 커밋하지 않습니다(.gitignore).
 // 파일이 없으면 release 빌드는 서명 없이 진행되고 debug 빌드는 아무 영향이 없습니다.
 val releaseKeystorePropsFile = listOf(
@@ -24,14 +24,14 @@ val hasReleaseKeystore = releaseKeystorePropsFile != null &&
 
 android {
     namespace = "com.urirun.app"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.urirun.app"
         minSdk = 26
-        targetSdk = 35
-        versionCode = 17
-        versionName = "1.0.16"
+        targetSdk = 36
+        versionCode = 18
+        versionName = "1.0.17"
     }
 
     signingConfigs {
@@ -76,7 +76,7 @@ dependencies {
     implementation("androidx.webkit:webkit:1.12.1")
 
     // 삼성헬스(Health Connect) 연동
-    // compileSdk 35 · AGP 8.7.3 과 호환되는 최신 1.1.0 계열 버전 (1.1.0-beta01: minCompileSdk=35, minAGP=8.6.0)
+    // compileSdk 36 · AGP 8.9.1 과 호환되는 1.1.0 계열 버전 (1.1.0-beta01: minCompileSdk=35, minAGP=8.6.0)
     // ※ 1.1.0 정식(2025-10)은 compileSdk 36 · AGP 8.9.1 이상을 요구합니다. compileSdk를 36으로 올릴 때 함께 바꿔도 됩니다.
     implementation("androidx.health.connect:connect-client:1.1.0-beta01")
 
